@@ -1448,7 +1448,7 @@ function toggleRec(){if(REC){REC.mr.stop();return;}
   const v=$('recv');v.src=url;$('recname').textContent=`${name} · ${(blob.size/1048576).toFixed(1)}MB`;$('recbox').hidden=false;toast('녹화를 마쳤다. 영상을 저장한다','#ffe0a0');saveRec();};
  mr.start(1000);REC={mr,t0:performance.now()};chipKey='';toast('● 녹화 시작 · V를 다시 누르면 멈추고 저장','#ff8a80');}
 // ----- 자동 사냥 · 자동 수련 (Z): 켠 자리 주변에서 알아서 싸우고 기술을 쓰고 환단을 먹는다 -----
-function toggleAuto(){P.auto=!P.auto;if(P.auto){P.autoHome=[P.x,P.y];P.autoDummy=mobs.some(e=>e.dummy&&dist(e,P)<320);toast('자동 사냥 시작 · 이 자리 주변에서 싸운다 (Z 또는 이동하면 멈춤)','#ffe0a0');}else{P.target=null;P.qa=null;P.huntType=null;toast('자동 사냥 멈춤');}}
+function toggleAuto(){P.auto=!P.auto;if(P.auto){P.autoHome=[P.x,P.y];P.autoDummy=mobs.some(e=>e.dummy&&dist(e,P)<320);toast(MOB?'자동 사냥 시작 · 자동 버튼을 다시 누르거나 이동하면 멈춥니다.':'자동 사냥 시작 · 이 자리 주변에서 싸운다 (Z 또는 이동하면 멈춤)','#ffe0a0');}else{P.target=null;P.qa=null;P.huntType=null;toast('자동 사냥 멈춤');}}
 function autoHunt(){if(!P.alive||DLG||INT)return;const home=P.autoHome;
  if(Math.hypot(P.x-home[0],P.y-home[1])>autoRange()+190){P.target=null;P.moveTo=[home[0],home[1]];return;}
  let t=P.target;if(!t||t.dead||!mobs.includes(t)||(t.dummy&&!P.autoDummy&&mobs.some(e=>!e.dead&&!e.dummy&&e.tm==='h'&&dist(e,P)<400))){t=null;let bd=autoRange();
@@ -2704,7 +2704,7 @@ function drawHud(){if(!running)return;hudT++;
  if(hudT%10===0){const g=curMG();$('hmg').textContent=`${LINES[g.line].n} · ${g.name} ${mastTxt(P.mast[g.id])}`;$('info').textContent=`은자 ${P.silver.toLocaleString()} · 환단 ${P.potions} · 처치 ${P.kills}`;$('hrl').textContent=currentRealmName()+' · 무혼 '+P.wongi;$('hrl').style.color=realmColor(P.realm);const t=curTitle();$('httl').textContent=t?`「${t}」`:'';
   if(skEls.mg){skEls.mg.querySelector('.n').innerHTML=`${LINES[g.line].w} · ${g.name}<br><span style="color:var(--muted);font-size:10px">${mastTxt(P.mast[g.id])}</span>`;}}
  const safe=inBase(P.x,P.y),train=!!(P.target&&P.target.dummy)||!!P.auto,pss=PASS.filter(p=>psOn(p.id)).map(p=>p.name).join(' · '),ck=`${safe}|${!!INT}|${P.gongToggle}|${P.salgi>0}|${pss}|${train}|${P.auto}|${!!REC}|${P.recall>0?Math.ceil(P.recall*2):0}`;
- if(ck!==chipKey){chipKey=ck;$('chips').innerHTML=(INT?'<span class="chip safe">실내 · 전투 불가</span>':safe?'<span class="chip safe">본진 · 전투 불가</span>':'')+(pss?`<span class="chip gs">${pss}</span>`:'')+(train?`<span class="chip rec">${P.auto?'자동 사냥 중 (Z)':'허수아비 치는 중'}</span>`:'')+(P.gongToggle?'<span class="chip gong">경공 상시</span>':'')+(P.salgi>0?'<span class="chip salgi">살기 충만 · 공격 +15%</span>':'')+(P.recall>0?`<span class="chip rec">귀환 중… ${P.recall.toFixed(1)}초</span>`:'')+(REC?'<span class="chip salgi">● 녹화 중 · V로 멈춤</span>':'');}
+ if(ck!==chipKey){chipKey=ck;$('chips').innerHTML=(INT?'<span class="chip safe">실내 · 전투 불가</span>':safe?'<span class="chip safe">본진 · 전투 불가</span>':'')+(pss?`<span class="chip gs">${pss}</span>`:'')+(train?`<span class="chip rec">${P.auto?(MOB?'자동 사냥 중':'자동 사냥 중 (Z)'):'허수아비 치는 중'}</span>`:'')+(P.gongToggle?'<span class="chip gong">경공 상시</span>':'')+(P.salgi>0?'<span class="chip salgi">살기 충만 · 공격 +15%</span>':'')+(P.recall>0?`<span class="chip rec">귀환 중… ${P.recall.toFixed(1)}초</span>`:'')+(REC?'<span class="chip salgi">● 녹화 중 · V로 멈춤</span>':'');}
  for(let i=0;i<3;i++){const s=skillOf(i),el=skEls[i];el.cd.style.height=Math.max(0,P.cds[i]/s.cd)*100+'%';{let c=el.root.querySelector('.cdn');if(!c){c=document.createElement('b');c.className='cdn';el.root.appendChild(c);}const v=P.cds[i]>0?(P.cds[i]<1?P.cds[i].toFixed(1):Math.ceil(P.cds[i])):'';if(c.textContent!==String(v))c.textContent=v;}el.root.classList.toggle('nomp',P.mp<s.mp||safe);
   const key=s.g.id+i;if(el.key!==key){el.key=key;el.n.innerHTML=`${s.short}<br><span style="color:var(--muted);font-size:10px">내공 ${s.mp}</span>`;el.root.title=`${s.name} · 내공 ${s.mp} · 재사용 ${s.cd}초`;}}
  if(skEls.gong)skEls.gong.classList.toggle('on',P.gongToggle||P.gong);
@@ -2905,10 +2905,10 @@ function routeStep(dt){if(!P.route)return;if(!P.alive||P.rmap!==(INT||M)){P.rout
  const w2=P.route[P.ri];P.moveTo=[w2[0],w2[1]];P.rstuck+=dt;if(P.rstuck>1.6){if(Math.hypot(P.x-P.rlast[0],P.y-P.rlast[1])<20){/* 막히면 옆으로 비켜서 길을 다시 찾아 돌아간다 */P.rre=(P.rre||0)+1;const g=P.rgoal,n0=P.rre;for(let k=0;k<12;k++){const a=Math.random()*6.28,d=24+n0*14;if(lineOk(P.x,P.y,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d)){moveEnt(P,Math.cos(a)*d,Math.sin(a)*d,true);break;}}if(n0>8){P.route=null;P.moveTo=null;P.qa=null;P.rre=0;toast("길이 막혔다 · T로 다시 시도할 수 있다","#ffb0a0");return;}routeTo2(g);P.rre=n0;}P.rstuck=0;P.rlast=[P.x,P.y];}}
 function routeArrive(){const g=P.rgoal;P.route=null;P.moveTo=null;if(!g)return;
  if(g.npc){const b=courtHall(g.npc);if(b&&courtInside(g.npc)){if(Math.hypot(P.x-b.doorX*T,P.y-b.doorY*T)>78){routeTo2({x:b.doorX*T,y:b.doorY*T,npc:g.npc});return;}enterBuilding(b);return;}P.talkTo=g.npc;return;}if(g.dun){P.enterDun=null;enterDungeon(g.dun,1);later(1.3,()=>{if(P.qa)startHunt(g.hunt);});return;}if(g.hunt)startHunt(g.hunt);}
-function startHunt(type){P.auto=true;P.autoHome=[P.x,P.y];P.huntType=type||null;toast(`도착 · ${type&&ET[type]?ET[type].name+'을(를) ':''}사냥한다 (Z로 멈춤)`,'#ffe0a0');}
+function startHunt(type){P.auto=true;P.autoHome=[P.x,P.y];P.huntType=type||null;toast(`도착 · ${type&&ET[type]?ET[type].name+'을(를) ':''}사냥한다 ${MOB?'· 자동 버튼으로 멈춤':'(Z로 멈춤)'}`,'#ffe0a0');}
 function qaLater(f,s){later(s,()=>{if(!P.qa)return;if(DLG){qaLater(f,.7);return;}f();});}
 function mapGo(x,y){if(INT||M!==WORLD){toast('밖으로 나간 뒤에 지도로 이동할 수 있다');return;}P.qa=null;P.huntType=null;routeTo2({x,y},'지도 위치로 자동 이동 · 움직이면 멈춘다');}
-function goMain(){if(!mainGateOk()){P.qa=null;toast(`본편을 이어가려면 조건이 필요하다 · ${gateText()} · J 이야기`,'#ffb0a0');return;}if(INT){const n=INT.npcs.find(n=>n.id===QNPC[Q.step]);if(n){P.qa={k:'main'};P.talkTo=n;return;}P.qa={k:'main'};exitBuilding();qaLater(()=>{if(!INT)goMain();},1.6);return;}if(M!==WORLD){P.qa={k:'main'};P.auto=false;toast('던전 자동 진행','#ffe0a0');return;}
+function goMain(){if(!mainGateOk()){P.qa=null;toast(`본편을 이어가려면 조건이 필요하다 · ${gateText()} · ${MOB?'메뉴 → 이야기':'J 이야기'}`,'#ffb0a0');return;}if(INT){const n=INT.npcs.find(n=>n.id===QNPC[Q.step]);if(n){P.qa={k:'main'};P.talkTo=n;return;}P.qa={k:'main'};exitBuilding();qaLater(()=>{if(!INT)goMain();},1.6);return;}if(M!==WORLD){P.qa={k:'main'};P.auto=false;toast('던전 자동 진행','#ffe0a0');return;}
  const id=QNPC[Q.step];let g=null;if(id){const n=npcs.find(x=>x.id===id);if(n){const [x,y]=npcPos(id);g={x,y,npc:n};}}
  else{const t=questTarget();if(t){g={x:t[0],y:t[1]};if(Q.step===2)g.hunt=null;else if(Q.step===7||Q.step===27||Q.step===33)g.hunt='sjinf';else if(Q.step===47)g.hunt='sealj';else if(Q.step===15)g.hunt='shadowG';else if(Q.step>=16&&Q.step<=19){g.dun=DUNORD[Q.step-16];g.hunt=null;}}}
  if(!g){toast('지금은 갈 곳이 없다');P.qa=null;return;}P.qa={k:'main'};routeTo2(g,'퀘스트 자동 진행: '+questLine());}
@@ -2985,7 +2985,7 @@ function sideContinue(town){if(!P.qa||P.qa.k!=='side'||P.qa.town!==town)return;P
 function sideHTML(){P.act=P.act||[];let h='';if(!mainGateOk())h+=`<div class="sub" style="color:#ff9a7a">본편 조건: ${gateText()}</div>`;
  h+=`<button class="ghost sm qbtn" data-q="main">${P.qa&&P.qa.k==='main'?'■ 자동 진행 멈춤 (T)':'▶ 퀘스트 자동 진행 (T)'}</button>`;
  P.act.slice(0,3).forEach((a,i)=>{const s=SQ[a.town]&&SQ[a.town][a.i];if(!s)return;const ok=a.done||(s.k==='kill'&&a.c>=s.n);h+=`<div class="sub sqi" data-q="${i}" style="color:${ok?'#8fe08a':'#e8dcc4'}">· ${townById(a.town).name}: ${ok?'보고하러 가자':s.t}${s.k==='kill'&&!ok?` (${a.c}/${s.n})`:''}</div>`;});
- if(P.act.length)h+='<div class="sub" style="opacity:.7">J 이야기</div>';return h;}
+ if(P.act.length)h+='<div class="sub" style="opacity:.7">'+(MOB?'메뉴 → 이야기':'J 이야기')+'</div>';return h;}
 function toggleQL(){const o=$('qlw');const was=!o.hidden;closeOthers();o.hidden=was;if(!was)renderQL();}
 function renderQL(){P.act=P.act||[];$('qlwsub').textContent=`끝낸 의뢰 ${P.sqTotal||0}개 · 진행 중 ${P.act.length}/6`;$('qlwtabs').innerHTML='';const L=$('qlwlist');
  L.innerHTML=`<div class="st">본편: ${questLine()}${mainGateOk()?'':` · <span style="color:#ff9a7a">조건 ${gateText()}</span>`}</div><div class="st" style="margin-bottom:8px">마을 문주나 사령관 머리 위의 <b style="color:#ffd030">!</b>를 찾아 의뢰를 받자. 의뢰 하나를 끝낼 때마다 상승무공 비급이 차례로 한 권씩 나온다.</div>`;
@@ -5456,7 +5456,7 @@ mainGateOk=(_mg=>function(){return !pqOn()&&_mg();})(mainGateOk);
 /* 메시지 */
 {const _st=showTitle;showTitle=function(a,b){if(pqOn()&&a==='흑사천'&&/본진/.test(b||'')){a='검성의 뜰';b='강호 서쪽 골짜기 · 흙벽 집';}return _st(a,b);};}
 {const _t=talkTo;talkTo=function(n){if(pqOn()&&n&&!mobs.includes(n)&&(n.id==='heukyeong'||n.id==='okc_y'||n.id==='gs_m')){P.sel=n;n.face=Math.atan2(P.y-n.y,P.x-n.x);P.vx=P.vy=0;P.moveTo=null;if(arcTalk(n))return;if(n.id==='heukyeong'){say([['강무영','…예. 곁에 있겠습니다, 그림자처럼.']]);return;}n.talk&&n.talk();return;}_t(n);};}
-{const _ri=realIntro2;realIntro2=function(){if(!pqOn())return _ri();say([['','북쪽 왕궁의 검이던 사내가 이름을 내려놓고 강호 서쪽 골짜기에 흙벽 집을 지었다.'],['','사람들은 그를 검성이라 불렀다. 천하제일검이라고도.'],['','그해 겨울, 그는 길에서 아이 하나를 주웠다. 어디서 왔느냐 물으면 길을 가리키고, 어디로 가느냐 물어도 길을 가리키던 아이.'],['검성','이름은.'],[ME,'…'+ME+'.'],['검성','배고프냐.'],['','(아이가 고개를 끄덕였다.)'],['검성','그럼 들어와라. 밥값은 물을 길어서 내고.'],['','열다섯. 훗날 흑사천주라 불릴 아이의 뜰살이가 시작되었다.'],['','(검성에게 말을 걸어 이야기를 잇는다 · T 이야기 자동 진행 · 기천경 초입에 올라야 뜰을 나선다)']],()=>showTitle('서막 · 검성의 뜰','검성의 첫째 제자'));};}
+{const _ri=realIntro2;realIntro2=function(){if(!pqOn())return _ri();say([['','북쪽 왕궁의 검이던 사내가 이름을 내려놓고 강호 서쪽 골짜기에 흙벽 집을 지었다.'],['','사람들은 그를 검성이라 불렀다. 천하제일검이라고도.'],['','그해 겨울, 그는 길에서 아이 하나를 주웠다. 어디서 왔느냐 물으면 길을 가리키고, 어디로 가느냐 물어도 길을 가리키던 아이.'],['검성','이름은.'],[ME,'…'+ME+'.'],['검성','배고프냐.'],['','(아이가 고개를 끄덕였다.)'],['검성','그럼 들어와라. 밥값은 물을 길어서 내고.'],['','열다섯. 훗날 흑사천주라 불릴 아이의 뜰살이가 시작되었다.'],['',MOB?'(검성에게 말을 걸어 이야기를 잇는다 · 자동 진행 버튼으로 퀘스트를 따라간다 · 기천경 초입에 올라야 뜰을 나선다)':'(검성에게 말을 걸어 이야기를 잇는다 · T 이야기 자동 진행 · 기천경 초입에 올라야 뜰을 나선다)']],()=>showTitle('서막 · 검성의 뜰','검성의 첫째 제자'));};}
 {const _st=start;start=function(c,t){_st(c,t);if(!c&&!t){Q.pq=1;Q.pqDone=false;Q.pqOut=0;Q.arc={};pqPlace();pqHomeSet();P.x=HOME[0];P.y=HOME[1];cwx=P.x;cwy=P.y;PL=playerLook();LOOKBY[ME]=PL;drawPortrait();$('quest').innerHTML=questText();save();}else{pqPlace();pqHomeSet();PL=playerLook();LOOKBY[ME]=PL;drawPortrait();}};}
 /* 경공 상시: 저장되고 새 게임은 켜진 채 시작 (유풍보 수련용) */
 {const _st=start;start=function(c,t){_st(c,t);if(Q.gongOn==null)Q.gongOn=true;P.gongToggle=!!Q.gongOn;if(P.gongToggle)later(2.6,()=>toast('경공 상시 켜짐 · 걸을수록 유풍보이 오른다 (Q로 끄고 켠다)','#bcd4f4'));};}
@@ -7863,6 +7863,37 @@ playerTag=function(px,py){
   ctx.fillText(faction,px,py-28);
   ctx.restore();
 };
+
+{
+  const style=document.createElement('style');
+  style.textContent=`
+    body.mob.mph #mobile-all-menu:not([hidden]){
+      top:calc(var(--vh,1vh) * 21)!important;
+      bottom:calc(var(--vh,1vh) * 21)!important;
+      left:calc(var(--sl,0px) + var(--vw,1vw) * 12)!important;
+      right:calc(var(--sr,0px) + var(--vw,1vw) * 12)!important;
+      padding:8px!important;gap:5px!important;
+      grid-auto-rows:minmax(38px,auto);
+    }
+    body.mob.mph #mobile-all-menu button{min-height:38px!important;padding:4px 5px!important;font-size:13px!important;}
+    body.mob.mph #mobile-all-menu .mobile-menu-heading{top:-8px;font-size:15px;padding:0 0 3px;gap:6px;flex-wrap:wrap;}
+    body.mob.mph #mobile-all-menu .mobile-menu-heading button{min-height:36px!important;min-width:56px;}
+    body.mob.mph #quest{
+      box-sizing:border-box;
+      top:min(var(--qtop,94px),calc(var(--vh,1vh) * 33))!important;
+      width:min(158px,calc(var(--vw,1vw) * 28));
+      max-height:min(98px,calc(var(--vh,1vh) * 29));
+      padding:4px 6px;font-size:11px;line-height:1.25;
+      overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y;
+      overflow-wrap:anywhere;
+    }
+    body.mob.mph #quest b{font-size:11px;}
+    body.mob.mph #quest .sub{font-size:10px;}
+    body.mob.mph.mqs #quest{max-height:38px;overflow-y:hidden!important;}
+    body.mob.mph #mtop .mobile-menu-quick button{min-width:36px;min-height:34px!important;font-size:11px;}
+  `;
+  document.head.append(style);
+}
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
