@@ -2497,9 +2497,11 @@ function realmColor(level){return realmColors[Math.floor(level)]||'#c7bfcf';}
 function drawTags(){let prompted=false;
  const list=INT?INT.npcs:M===WORLD?npcs:[];
  for(const n of list){if(n.away||!INT&&courtInside(n))continue;if(n.quiet&&n!==hoverNpc&&n!==P.sel&&Math.hypot(n.x-P.x,n.y-P.y)>170)continue;const [sx,sy]=toS(n.x,n.y);if(!onScreen(sx,sy))continue;const s=(n.look.s||1);
-  const hiddenLord=lordRealmHidden(n);
-  const showRealm=hiddenLord||!n.hideRealm&&n.realm!=null;
-  tagText(sx,sy-(INT?115:94),n.name+(showRealm?' · '+(hiddenLord?'??':n.realm<0?'???':REALMS[Math.floor(n.realm)]):''),showRealm&&!hiddenLord?realmColor(n.realm):'#dfdacc',(n.title||'')+(n.shop?' (상점)':''));}
+  const lord=lordRealmHidden(n);
+  const hiddenLord=lord&&!chapterSevenRealmRevealed();
+  const showRealm=lord||!n.hideRealm&&n.realm!=null;
+  const realm=lord&&!hiddenLord?npcTrueRealm(n):n.realm;
+  tagText(sx,sy-(INT?115:94),n.name+(showRealm?' · '+(hiddenLord?'??':realm<0?'???':REALMS[Math.floor(realm)]):''),showRealm&&!hiddenLord?realmColor(realm):'#dfdacc',(n.title||'')+(n.shop?' (상점)':''));}
  if(P.alive){const [px,py]=toS(P.x,P.y);playerTag(px,py-(INT?110:96)-floatH()-(P.gong?16:0));}
  if(!INT&&M===WORLD){for(const f of folk){if(f!==hoverNpc&&dist(f,P)>140)continue;const [sx,sy]=toS(f.x,f.y);if(onScreen(sx,sy))tagText(sx,sy-90,f.name,'#e0d8c8');}
   for(const id in DUNGEONS){const d=DUNGEONS[id],[sx,sy]=toS((d.x+.5)*T,(d.y+.5)*T);if(onScreen(sx,sy))tagText(sx,sy-86,d.name,'#e0c0ff',d.rec);}}
@@ -3665,6 +3667,7 @@ const LORD_R={magyoju:7,chunggae:7,geomma:7,yeonju:6,hermit:8};
 const LORD_IDS=['magyoju','chunggae','hermit','geomma','yeonju'];
 function lordRealmHidden(n){return !!n&&LORD_IDS.includes(n.id);}
 function rankRealmHidden(row,player){return lordRealmHidden(row.n)&&player.w<=row.w;}
+function chapterSevenRealmRevealed(){return Q.step>=59;}
 function lore4Setup(){
  const mj=npcs.find(n=>n.id==='magyoju');if(mj){const old=mj.name;mj.name='악호';mj.title='마교주 · 천마(天魔)';mj.age=35;LOOKBY['악호']=mj.look;NAMEID['악호']=mj.id;NAMEID[old]=mj.id;LOOKBY[old]=mj.look;}
  const cg=npcs.find(n=>n.id==='chunggae');if(cg)cg.age=36;
@@ -3712,7 +3715,7 @@ function renderRank(){const tabs=['전체','정파','사파','마교','흑월궁
  const all=rankList(),list=rankTab==='전체'?all:all.filter(x=>x.fac===rankTab),mine=all.find(x=>x.me);
  $('ranksub').textContent=`내 순위 ${mine.rk}위 · 무혼 ${P.wongi} · 등재 ${all.length}명 (초입경 이상)`;
  const td='padding:4px 8px;border-bottom:1px solid rgba(214,170,79,.15);white-space:nowrap';
- const row=x=>{const hid=rankRealmHidden(x,mine);const rc=hid?'#c7bfcf':realmColor(x.r);const realm=hid?'??':REALMS[Math.floor(x.r)];const w=lordRealmHidden(x.n)?'??':x.w;
+ const row=x=>{const hid=rankRealmHidden(x,mine);const rc=hid?'#c7bfcf':realmColor(x.r);const realm=hid?'??':REALMS[Math.floor(x.r)];const w=hid?'??':x.w;
   return `<tr style="${x.me?'background:rgba(214,170,79,.18);':''}"><td style="${td};color:#ffe08a;text-align:right">${x.rk}</td><td style="${td}">${escR(x.fac)}</td><td style="${td}">${escR(x.sect)}${x.post?`<small style="color:#9a8a6a"> · ${escR(x.post)}</small>`:''}</td><td style="${td};color:#fff0c8">${escR(x.name)}${x.lord?' <small style="color:#d6aa4f">1인자</small>':''}</td><td style="${td};color:${rc}">${realm}</td><td style="${td};text-align:right">${w}</td></tr>`;};
  const top=list.slice(0,300);const extra=!top.includes(mine)&&(rankTab==='전체'||rankTab==='구연')?row(mine):'';
  $('ranklist').innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="color:#d6aa4f;text-align:left"><th style="${td};text-align:right">순위</th><th style="${td}">소속</th><th style="${td}">문파</th><th style="${td}">이름</th><th style="${td}">경지</th><th style="${td};text-align:right">무혼</th></tr></thead><tbody>${top.map(row).join('')}${extra}</tbody></table>${list.length>300?`<div class="st2" style="margin-top:6px">상위 300명까지 표시 · 전체 ${list.length}명</div>`:''}`;}
