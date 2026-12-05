@@ -4581,7 +4581,7 @@ function arcOk(a){const p=arcProg(a);return p[0]>=p[1];}
 function c7Open(cx,cy,r0,r1,okf){for(let r=r0;r<r1;r++)for(let a=0;a<6.28;a+=.3){const x=(cx+.5+Math.cos(a)*r)*T,y=(cy+.5+Math.sin(a)*r)*T;if(inBase(x,y)||!canStand(x,y,30,true)||okf&&!okf(x,y))continue;let ok=0;for(let k=0;k<8;k++)if(lineOk(x,y,x+Math.cos(k*.785)*180,y+Math.sin(k*.785)*180,16))ok++;if(ok>=6)return[x,y];}return null;}
 const arcSpotC={};function arcSpot(a){if(arcSpotC[a.id])return arcSpotC[a.id];const ok=(x,y)=>!HOSTREG(regOf(x,y))&&!townAt(x,y,3);return arcSpotC[a.id]=c7Open(a.at[0],a.at[1],a.r[0],a.r[1],ok)||[(a.at[0]+a.r[0])*T,a.at[1]*T];}
 function arcGoal(a){const s=arcSt(a.id),q=a.q[s.i],n=npcs.find(n=>n.id===a.npc);const giver=()=>{const [x,y]=npcPos(a.npc);return{x,y,npc:n};};if(!s.on||arcOk(a))return giver();if(q.k==='talk'){const [x,y]=npcPos(q.npc);return{x,y,npc:npcs.find(n=>n.id===q.npc)};}if(q.k==='mat')return{dun:q.d};const [x,y]=arcSpot(a);return{x,y,hunt:q.m||a.q.find(z=>z.k==='kill').m};}
-function arcReward(a,s){const q=a.q[s.i],n=ARCS.indexOf(a)+1;giveMastery(120+60*n);P.silver+=1500*n;Q.st=Q.st||{};Q.st.atk=(Q.st.atk||0)+1;Q.st.hp=(Q.st.hp||0)+20*n;return `무공 수련 · 공격 +1 · 체력 +${20*n} · 은자 ${(1500*n).toLocaleString()}`;}
+function arcReward(a,s){const q=a.q[s.i],n=ARCS.indexOf(a)+1;giveMastery(120+60*n+(q.training||0));P.silver+=1500*n;Q.st=Q.st||{};Q.st.atk=(Q.st.atk||0)+1;Q.st.hp=(Q.st.hp||0)+20*n;return `무공 수련 · 공격 +1 · 체력 +${20*n} · 은자 ${(1500*n).toLocaleString()}`;}
 function arcTalk(n){if(!arcCur())return false;for(const a of ARCS){const s=arcSt(a.id),q=a.q[s.i];if(!q)continue;if(s.on&&q.k==='talk'&&q.npc===n.id&&s.c<1){say(q.say,()=>{s.c=1;save();arcNext();});return true;}if(a.npc!==n.id||a!==arcCur()&&!s.on)continue;
   if(!s.on){s.on=true;s.c=0;say(q.s,()=>{showTitle(a.name,q.t);save();arcNext();});return true;}
   if(arcOk(a)){if(q.k==='mat')mats()[q.d]-=q.n;const r=arcReward(a,s);s.i++;s.c=0;s.on=false;if(s.i>=a.q.length){Q.st=Q.st||{};for(const k of ['atk','hp','def','crit'])if(a.reward[k])Q.st[k]=(Q.st[k]||0)+a.reward[k];const it=a.reward.item;if(it&&!(ITEMS[it].relic&&ownsItem(it)))P.bag.push(it);say([...a.end,['',`(성장 이야기 「${a.name}」 완결 · ${ITEMS[it].name} · 능력치가 올랐다)`]],()=>{showTitle(a.name,'완결');onGear();arcNext();});}
@@ -4596,7 +4596,7 @@ function goArc(){const a=arcCur();if(!a){toast('성장 이야기를 모두 끝�
 {const _u2=update;update=function(dt){_u2(dt);if(CS)return;arcTick(dt);farmTick(dt);};}
 {const _tt=talkTo;talkTo=function(n){if(!mobs.includes(n)&&!n.away&&!n.folk){const e=QTALK[n.id]&&QTALK[n.id][Q.step]||QNPC[Q.step]===n.id;if(!(e&&mainGateOk())&&arcTalk(n)){P.sel=n;n.face=Math.atan2(P.y-n.y,P.x-n.x);P.vx=P.vy=0;P.moveTo=null;return;}}_tt(n);};}
 /* 장의 조건: 지역 이야기와 경지 */
-const CHREQ=[[0,620],[5,700],[11,780],[15,860],[21,950],[31,1150],[40,1370],[50,1610]];
+const CHREQ=[[0,0],[5,150],[11,250],[15,470],[21,950],[31,1150],[40,1370],[50,1610]];
 function chReq(){let r=null;for(const c of CHREQ)if(Q.step>=c[0])r=c;return r;}
 function chMiss(){if(TEST_MODE||Q.jump||Q.step>=59)return null;const r=chReq();if(!r||(P.wongi||0)>=r[1])return null;return{need:[],w:r[1]};}
 mainGateOk=function(){return !chMiss();};
@@ -5366,25 +5366,25 @@ TPL.GSY=[[-5,-6,6,4,1,'house'],[3,-4,3,3,1,'hut']];
 const PQ=[
 {id:'p1',name:'물통 두 개',where:'검성의 뜰',npc:'gs_m',at:[370,880],r:[4,22],reward:{atk:1,hp:40,item:'j_by'},end:[['검성','물통 두 개를 하루도 안 흘렸구나.'],['@ME','졸면서 길었습니다.'],['검성','…그래서 안 흘린 거다.']],q:[
  {k:'dummy',n:30,m:'wolf',t:'뜰의 허수아비를 친다',s:[['검성','검은 아직 안 가르친다. 허수아비를 쳐라.'],['@ME','검은 언제 가르쳐 주십니까.'],['검성','허수아비가 아프다고 할 때.']]},
- {k:'kill',m:'wolf',n:20,t:'약초밭을 노리는 늑대를 쫓는다',s:[['검성','약초밭에 늑대가 든다. 쫓아라.'],['@ME','쫓으면 또 옵니다.'],['검성','그럼 또 쫓아라. 그게 검이다.']]},
- {k:'mast',n:7,m:'wolf',t:'기본 무공 일곱 가지를 극으로 올린다',s:[['검성','손이 기억할 때까지 같은 걸 해라. 머리는 자주 잊는다.']]}]},
+ {k:'kill',m:'wolf',n:8,training:400,t:'약초밭을 노리는 늑대를 쫓는다',s:[['검성','약초밭에 늑대가 든다. 쫓아라.'],['@ME','쫓으면 또 옵니다.'],['검성','그럼 또 쫓아라. 그게 검이다.']]},
+ {"k":"talk","npc":"cgmaster","out":1,"at":[170,330],"rr":[11,26],"training":650,"t":"정파 천검문에 검성의 서찰을 전한다","s":[["검성","기초는 몸에 익혔다. 이번에는 정파 천검문에 가서 윤지헌에게 이 서찰을 전해라."]],"say":[["윤지헌","검성 어르신의 제자로군. 먼 길 오느라 수고했네."],["윤지헌","검을 쥐기 전에 앞발을 먼저 디뎌 보게. 산길에서 시험해 보면 차이가 날 걸세."],["@ME","가르침 감사합니다. 스승께도 전하겠습니다."]]}]},
 {id:'p2',name:'만두 하나',where:'검성의 뜰',npc:'gs_m',at:[370,880],r:[4,24],reward:{atk:2,hp:60,item:'w_hc'},end:[['악호','열 번에 아홉 번은 해가 져서 끝났잖아.'],['@ME','나머지 한 번은 내가 졸려서 그만둔 거고.'],['악호','그게 제일 열받아.'],['검성','둘 다 밥 먹어라.']],q:[
  {k:'talk',npc:'okc_y',m:'boar',t:'뜰 어귀에 쓰러진 아이를 살핀다',s:[['검성','어귀에 누가 쓰러져 있다. 가 봐라. 품에 든 그 만두, 아까부터 안 먹던데.'],['@ME','…이건 제 겁니다.'],['검성','그러니까 네가 가라.']],say:[['악호','…가까이 오지 마. 난 총단에서 왔어. 마교의.'],['@ME','만두 먹을래?'],['악호','……'],['@ME','난 하나 더 있으니까.'],['','(없었다.)'],['악호','…악호. 내 이름.']]},
- {k:'kill',m:'boar',n:30,t:'악호와 함께 멧돼지를 몰아낸다',s:[['검성','둘이 같이 해라. 뒷산 멧돼지가 장독을 깬다.'],['악호','내가 더 많이 잡을 거야.'],['@ME','그래.'],['악호','…지금 싸우자는 거야?'],['@ME','아니. 졸려서.']]},
- {k:'mast',n:12,m:'boar',t:'악호와 대련하며 무공을 익힌다',s:[['악호','한 판 하자. 열 번 하면 열 번 다 이길 거야.'],['검성','해 지면 그만해라. 밥 식는다.']]},
- {k:'realm',r:1,m:'boar',t:'초입경에 이른다',s:[['검성','둘 다 문턱에 왔다. 넘어가는 건 혼자 해야 한다.']]}]},
+ {k:'kill',m:'boar',n:10,training:450,t:'악호와 함께 멧돼지를 몰아낸다',s:[['검성','둘이 같이 해라. 뒷산 멧돼지가 장독을 깬다.'],['악호','내가 더 많이 잡을 거야.'],['@ME','그래.'],['악호','…지금 싸우자는 거야?'],['@ME','아니. 졸려서.']]},
+ {"k":"talk","npc":"okc_y","training":450,"t":"악호와 목검을 맞대 본다","s":[["악호","멧돼지는 끝났으니 한 판 붙자. 이번엔 봐주지 않을 거야."]],"say":[["","(두 사람은 해가 질 때까지 발을 바꿔 딛고 목검을 맞댔다.)"],["악호","천검문에서 배운 그 걸음, 다음에는 내가 써 볼 거야."]]},
+ {"k":"talk","npc":"gs_m","training":380,"t":"검성에게 대련을 보고한다","s":[["악호","누가 이겼는지는 사부님한테 물어보자."]],"say":[["검성","둘 다 발에 힘이 너무 들어갔다. 다시 서 봐라. 무릎부터 풀고."]]}]},
 {id:'p3',name:'나루의 심부름',where:'강호 · 흑풍채 아래 나루',npc:'gs_m',at:[370,880],r:[4,24],reward:{atk:2,hp:80,item:'j_hy'},end:[['검성','사파 늙은이 하나가 네 이야기를 묻더라.'],['@ME','누군데요.'],['검성','술친구다. 언젠가 만날 거다.']],q:[
- {k:'kill',m:'spn',n:25,out:1,at:[530,350],rr:[16,40],t:'흑풍채 아래 나루의 사파 낭인을 물리친다',s:[['검성','흑풍채 아래 나루에 정파 상단의 배가 묶였다. 뱃사공까지 못 내리게 한다더구나.'],['검성','가서 뱃사공만 데려와라. 사람은 베지 말고.'],['@ME','혼자요?'],['검성','악호는 장작을 패야 한다.'],['악호','왜 나만!']]},
- {k:'realm',r:2,m:'wolf',t:'화경에 이른다',s:[['검성','다녀왔구나. 뱃사공이 네 칼이 안 보이더라더구나.'],['@ME','안 뽑았습니다.'],['검성','그래서 안 보인 거다. 이제 화경까지 가 봐라.']]}]},
+ {k:'kill',m:'spn',n:12,training:400,out:1,at:[530,350],rr:[16,40],t:'흑풍채 아래 나루의 사파 낭인을 물리친다',s:[['검성','흑풍채 아래 나루에 정파 상단의 배가 묶였다. 뱃사공까지 못 내리게 한다더구나.'],['검성','가서 뱃사공만 데려와라. 사람은 베지 말고.'],['@ME','혼자요?'],['검성','악호는 장작을 패야 한다.'],['악호','왜 나만!']]},
+ {"k":"talk","npc":"gs_m","training":450,"t":"나루를 구한 일을 검성에게 보고한다","s":[["검성","뱃사공은 어찌 되었느냐."]],"say":[["@ME","배에 태워 건너편까지 보냈습니다."],["검성","잘했다. 검을 꺼내지 않고도 해낼 수 있는 일이 있다."]]}]},
 {id:'p4',name:'서로 다른 깃발',where:'검성의 뜰',npc:'okc_y',at:[370,880],r:[6,26],reward:{atk:3,hp:120,item:'c_dh'},end:[['악호','…돌아갈게. 내가 그 의자에 앉으면 아무도 날 끌고 가지 못해.'],['@ME','만두 줄까.'],['악호','두 개 줘. 하나는 네 몫까지.'],['','(첫눈이 내렸다. 갈색 겉옷이 산길 너머로 사라졌다.)'],['검성','…지붕 한쪽이 비겠구나.']],q:[
- {k:'kill',m:'mgd',n:30,t:'악호를 끌고 가려는 마교도를 쫓는다',s:[['악호','…총단에서 사람들이 왔어. 날 데리러.'],['@ME','가기 싫으면 안 가면 되지.'],['악호','저놈들은 묻지 않아. 끌고 가지.'],['@ME','그럼 쫓자.']]},
- {k:'mast',n:18,m:'mgd',t:'무공 열여덟 가지를 극으로 올린다',s:[['검성','쫓아낸다고 끝나지 않는다. 다음엔 더 센 놈이 온다. 그 전에 더 강해져라.']]},
- {k:'realm',r:3,m:'mgd',t:'현경에 이른다',s:[['악호','나도 현경까지 간다. 너보다 먼저.']]}]},
+ {k:'kill',m:'mgd',n:12,training:460,t:'악호를 끌고 가려는 마교도를 쫓는다',s:[['악호','…총단에서 사람들이 왔어. 날 데리러.'],['@ME','가기 싫으면 안 가면 되지.'],['악호','저놈들은 묻지 않아. 끌고 가지.'],['@ME','그럼 쫓자.']]},
+ {"k":"talk","npc":"gs_m","training":480,"t":"검성에게 마교도의 움직임을 알린다","s":[["악호","그놈들이 물러났어. 그래도 다시 올 거야."]],"say":[["검성","같은 길을 두 번 쓰진 않을 게다. 내려오는 발자국부터 읽어라."]]},
+ {"k":"talk","npc":"okc_y","training":430,"t":"악호가 내린 결정을 듣는다","s":[["검성","결정은 악호가 할 일이다. 무슨 생각인지 들어 보거라."]],"say":[["악호","내 발로 돌아갈 거야. 끌려가는 것과는 다르니까."]]}]},
 {id:'p5',name:'뜰의 바깥',where:'검성의 뜰',npc:'gs_m',at:[370,880],r:[6,30],reward:{atk:5,hp:200,def:3,item:'j_hy'},end:[['검성','뜰이 너한테 작아졌다. 나가라.'],['@ME','…쫓아내시는 겁니까.'],['검성','길을 잃으면 돌아올 데가 있는 거다. 그러니 나가도 된다.'],['검성','다음에 오면 검을 주마.'],['@ME','다음에 오겠습니다.'],['','(열아홉, 그는 그 문을 나섰다. 그리고 오래 돌아가지 않았다.)']],q:[
- {k:'kill',m:'bear',n:30,t:'겨울 산의 흑곰을 물리친다',s:[['검성','악호가 가고 나서 네가 더 많이 잔다.'],['@ME','졸려서요.'],['검성','자면서 강해지는 건 무서운 일이다. 고드름이 너를 비켜 가더구나.'],['검성','곰이나 잡아라. 깨어서.']]},
- {k:'mast',n:26,m:'bear',t:'무공 스물여섯 가지를 극으로 올린다',s:[['검성','검성의 검은 하나가 아니다. 다섯 가지 무기를 다 손에 익혀라.']]},
- {k:'realm',r:4,m:'bear',t:'생사경에 이른다',s:[['검성','생사경이다. 여기서 많이들 멈춘다.']]},
- {k:'realm',r:5,m:'tiger',t:'기천경 초입에 이른다',s:[['검성','하나 더. 기천경 초입에 들면 문을 열어 주마.'],['@ME','문은 원래 안 잠그시잖아요.'],['검성','네 안의 문 말이다.']]}]},
+ {k:'kill',m:'bear',n:10,training:500,t:'겨울 산의 흑곰을 물리친다',s:[['검성','악호가 가고 나서 네가 더 많이 잔다.'],['@ME','졸려서요.'],['검성','자면서 강해지는 건 무서운 일이다. 고드름이 너를 비켜 가더구나.'],['검성','곰이나 잡아라. 깨어서.']]},
+ {"k":"talk","npc":"bingju","out":1,"at":[260,240],"rr":[14,28],"training":760,"t":"정파 설검각에 들러 가르침을 청한다","s":[["검성","설검각에 다녀와라. 눈 속에서도 상대의 발걸음을 읽는 법을 거기서 배울 수 있다."]],"say":[["백설린","눈밭에서는 검 끝보다 발자국이 먼저 말을 하지요. 저기서부터 함께 걸어 봅시다."],["@ME","부탁드립니다."]]},
+ {"k":"talk","npc":"gs_m","training":550,"t":"검성에게 설검각에서 배운 걸 보여 준다","s":[["검성","다녀왔구나. 배운 것을 한 번 보여라."]],"say":[["검성","칼보다 네 걸음이 달라졌다. 여행은 그걸 배우는 거다."]]},
+ {"k":"talk","npc":"gs_m","training":550,"t":"강호로 나서기 전 검성에게 인사한다","s":[["검성","짐을 싸 이제 떠날 때가 됐다."]],"say":[["@ME","돌아와 인사드리겠습니다."],["검성","아직 못 본 곳부터 가거라."]]}]},
 {id:'p6',name:'강호의 객잔',where:'강호 · 천하객잔',npc:'innkeeper',at:[360,385],r:[14,40],reward:{atk:3,hp:150,item:'c_dh'},end:[['객잔 주인','사흘치라 했는데 석 달을 계셨소.'],['@ME','외상.'],['객잔 주인','…달아 두겠소.']],q:[
  {k:'kill',m:'spn',n:30,t:'객잔 뒷길을 막은 사파 낭인을 몰아낸다',s:[['객잔 주인','손님, 칼 차셨구먼. 잘됐소. 객잔 뒷길에 낭인들이 진을 쳐서 손님이 끊겼소.'],['@ME','밥값 대신?'],['객잔 주인','사흘치 공짜요.'],['@ME','하지.']]},
  {k:'talk',npc:'e4',m:'spn',t:'술동이를 인 여인을 만난다',s:[['객잔 주인','아까부터 저 술동이 인 여자가 손님을 찾더이다.']],say:[['윤설하','어머, 뒷길 놈들 치운 게 당신이에요?'],['@ME','밥값.'],['윤설하','난 윤설하. 원수 갚으러 다니다 다 갚아서 할 일이 없어졌어요. 장사나 할까 했는데.'],['윤설하','당신, 갈 데 있어요? 있으면 나도 껴 줘요. 재밌어 보이니까.'],['@ME','…갈 데는 없는데.'],['윤설하','그럼 만들면 되죠.']]},
@@ -5478,7 +5478,7 @@ mainGateOk=(_mg=>function(){return !pqOn()&&_mg();})(mainGateOk);
 /* 메시지 */
 {const _st=showTitle;showTitle=function(a,b){if(pqOn()&&a==='흑사천'&&/본진/.test(b||'')){a='검성의 뜰';b='강호 서쪽 골짜기 · 흙벽 집';}return _st(a,b);};}
 {const _t=talkTo;talkTo=function(n){if(pqOn()&&n&&!mobs.includes(n)&&(n.id==='heukyeong'||n.id==='okc_y'||n.id==='gs_m')){P.sel=n;n.face=Math.atan2(P.y-n.y,P.x-n.x);P.vx=P.vy=0;P.moveTo=null;if(arcTalk(n))return;if(n.id==='heukyeong'){say([['강무영','…예. 곁에 있겠습니다, 그림자처럼.']]);return;}n.talk&&n.talk();return;}_t(n);};}
-{const _ri=realIntro2;realIntro2=function(){if(!pqOn())return _ri();say([['','북쪽 왕궁의 검이던 사내가 이름을 내려놓고 강호 서쪽 골짜기에 흙벽 집을 지었다.'],['','사람들은 그를 검성이라 불렀다. 천하제일검이라고도.'],['','그해 겨울, 그는 길에서 아이 하나를 주웠다. 어디서 왔느냐 물으면 길을 가리키고, 어디로 가느냐 물어도 길을 가리키던 아이.'],['검성','이름은.'],[ME,'…'+ME+'.'],['검성','배고프냐.'],['','(아이가 고개를 끄덕였다.)'],['검성','그럼 들어와라. 밥값은 물을 길어서 내고.'],['','열다섯. 훗날 흑사천주라 불릴 아이의 뜰살이가 시작되었다.'],['',MOB?'(검성에게 말을 걸어 이야기를 잇는다 · 자동 진행 버튼으로 퀘스트를 따라간다 · 기천경 초입에 올라야 뜰을 나선다)':'(검성에게 말을 걸어 이야기를 잇는다 · T 이야기 자동 진행 · 기천경 초입에 올라야 뜰을 나선다)']],()=>showTitle('서막 · 검성의 뜰','검성의 첫째 제자'));};}
+{const _ri=realIntro2;realIntro2=function(){if(!pqOn())return _ri();say([['','북쪽 왕궁의 검이던 사내가 이름을 내려놓고 강호 서쪽 골짜기에 흙벽 집을 지었다.'],['','사람들은 그를 검성이라 불렀다. 천하제일검이라고도.'],['','그해 겨울, 그는 길에서 아이 하나를 주웠다. 어디서 왔느냐 물으면 길을 가리키고, 어디로 가느냐 물어도 길을 가리키던 아이.'],['검성','이름은.'],[ME,'…'+ME+'.'],['검성','배고프냐.'],['','(아이가 고개를 끄덕였다.)'],['검성','그럼 들어와라. 밥값은 물을 길어서 내고.'],['','열다섯. 훗날 흑사천주라 불릴 아이의 뜰살이가 시작되었다.'],['',MOB?'(검성에게 말을 걸어 이야기를 잇는다 · 자동 진행 버튼으로 퀘스트를 따라간다 · 서막의 심부름과 수련을 마치면 뜰을 나선다)':'(검성에게 말을 걸어 이야기를 잇는다 · T 이야기 자동 진행 · 서막의 심부름과 수련을 마치면 뜰을 나선다)']],()=>showTitle('서막 · 검성의 뜰','검성의 첫째 제자'));};}
 {const _st=start;start=function(c,t){_st(c,t);if(!c&&!t){Q.pq=1;Q.pqDone=false;Q.pqOut=0;Q.arc={};pqPlace();pqHomeSet();P.x=HOME[0];P.y=HOME[1];cwx=P.x;cwy=P.y;PL=playerLook();LOOKBY[ME]=PL;drawPortrait();$('quest').innerHTML=questText();save();}else{pqPlace();pqHomeSet();PL=playerLook();LOOKBY[ME]=PL;drawPortrait();}};}
 /* 경공 상시: 저장되고 새 게임은 켜진 채 시작 (유풍보 수련용) */
 {const _st=start;start=function(c,t){_st(c,t);if(Q.gongOn==null)Q.gongOn=true;P.gongToggle=!!Q.gongOn;if(P.gongToggle)later(2.6,()=>toast('경공 상시 켜짐 · 걸을수록 유풍보이 오른다 (Q로 끄고 켠다)','#bcd4f4'));};}
@@ -8412,6 +8412,19 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
     if(move&&label)label.textContent=move.name+' · '+(P.mast[move.id]>=99.99?'극':(P.mast[move.id]||0).toFixed(2)+'%');
   };
   attachAutoQuest();
+}
+{
+  const style=document.createElement('style');
+  style.textContent=`
+    body.mob #hud{box-sizing:border-box;width:284px;height:105px;min-width:0;}
+    body.mob.mph #hud{width:204px;height:82px;}
+    body.mob #hud #portrait{flex:none;}
+    body.mob #hud>div{flex:1;min-width:0;}
+    body.mob #hud>div>div:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+    body.mob #hud .bar{width:100%;}
+    body.mob #hud #hmg{display:block;max-width:none;max-height:15px;line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}
+  `;
+  document.head.append(style);
 }
 requestAnimationFrame(frame);
 setTimeout(boot,60);
