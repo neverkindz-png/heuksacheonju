@@ -1907,7 +1907,9 @@ function updInterior(){const I=INT;if(P.y<(I.h-1.7)*T)I.armed=true;
 
 // ================= 저장 =================
 const SAVEKEY='hscj_v6';var GUIDE=false,SYNCOPEN=false;
-function save(){try{const [x,y]=wpos();localStorage.setItem(SAVEKEY,JSON.stringify({Q,equip:P.equip,bag:P.bag,potions:P.potions,kills:P.kills,silver:P.silver,mpUp:P.mpUp,mast:P.mast,mg:P.mg,ps:P.ps,realmSel:P.realmSel,learned:P.learned,x,y,test:TEST_MODE,base:P.base,troops:P.troops,store:P.store,name:P.name,autoRi:P.autoRi??1,troopMode:P.troopMode,troopPost:P.troopPost,hermitWins:P.hermitWins||0,sq:P.sq||{},act:P.act||[],sqTotal:P.sqTotal||0,bookIdx:P.bookIdx||0}));}catch(e){}}
+const CHARACTER_SAVE_PREFIX=SAVEKEY+'_character_';
+let activeCharacterId=null;
+function save(){try{const [x,y]=wpos();const data=JSON.stringify({characterId:activeCharacterId,Q,equip:P.equip,bag:P.bag,potions:P.potions,kills:P.kills,silver:P.silver,mpUp:P.mpUp,mast:P.mast,mg:P.mg,ps:P.ps,realmSel:P.realmSel,learned:P.learned,x,y,test:TEST_MODE,base:P.base,troops:P.troops,store:P.store,name:P.name,autoRi:P.autoRi??1,troopMode:P.troopMode,troopPost:P.troopPost,hermitWins:P.hermitWins||0,sq:P.sq||{},act:P.act||[],sqTotal:P.sqTotal||0,bookIdx:P.bookIdx||0});if(activeCharacterId)localStorage.setItem(CHARACTER_SAVE_PREFIX+activeCharacterId,data);localStorage.setItem(SAVEKEY,data);}catch(e){}}
 function loadSave(){try{return JSON.parse((localStorage.getItem(SAVEKEY)||'null')/* 없앤 백룡·황룡·청룡은 흑룡·적룡으로 바꿔 준다 */.replace(/"D([ycw])_/g,(m,k)=>k==='w'?'"Dr_':'"Db_'));}catch(e){return null;}}
 
 // ================= 입력 =================
@@ -4950,8 +4952,8 @@ const SYNC=(function(){const G=k=>{try{return localStorage.getItem(k);}catch(e){
  /* 이 기기 저장 */
  {const _s=save;save=function(){if(nosave)return;_s();S(AK,Date.now());};}
  {const _st=start;start=function(c,t){if(!c){const o=G(SAVEKEY);if(o){S(PK,o);S(PK+'_at',G(AK)||0);}if(prevRef&&cloud&&st==='ok')prevRef.set(cloud).catch(()=>{});}_st(c,t);};}
- const setLocal=(t,at)=>{const c=clean(t);if(!c)return false;const o=G(SAVEKEY);if(o&&sig(o)!==sig(c)){S(PK,o);S(PK+'_at',G(AK)||0);}if(!S(SAVEKEY,c))return false;S(AK,at||Date.now());return true;};
- const after=()=>{$('bcont').hidden=!G(SAVEKEY);};
+ const setLocal=(t,at)=>{const c=clean(t);if(!c)return false;const o=G(SAVEKEY);if(o&&sig(o)!==sig(c)){S(PK,o);S(PK+'_at',G(AK)||0);}try{preserveCurrentCharacter();const entry=archiveCharacterSave(parse(c));if(!S(SAVEKEY,entry.data))return false;}catch(_){return false;}S(AK,at||Date.now());return true;};
+ const after=()=>refreshCharacterSaves();
  /* 온라인 */
  const adopt=()=>{if(!cloud||!setLocal(cloud.s,cloud.at))return false;meta={rev:cloud.rev,h:sig(G(SAVEKEY))};put();st='ok';after();return true;};
  function rec(){if(!ready||busy)return;const loc=G(SAVEKEY);if(!cloud){st='ok';push();return;}if(cloud.rev===meta.rev){st='ok';return;}
@@ -5726,7 +5728,7 @@ async function boot(){loadAssets();await loadInkArt();genWorld();buildMapImage()
  }
  placeCourtLeaders();stationBorderMasters();baseSetup();invSetup();charSetup();forceSetup();armySetup();templeSetup();picksSetup();fix3Setup();packSetup();lore4Setup();terrainFixNpcs();unoccludeNpcs();for(const B of BOSSES)mobs.push(makeBoss(B));
  for(const t of TOWNS)if(t.yard)for(const [dx,dy] of [[-2,-1],[1,-2],[2,1],[-1,2]])mobs.push(makeMob('dummy',(t.x+dx+.5)*T,(t.y+dy+.5)*T));for(const [dx,dy] of [[-2.6,8],[-1.5,9.2],[.1,10.2]])mobs.push(makeMob('dummy',(690+dx)*T,(380+dy)*T));worldReady=true;P.x=HOME[0];P.y=HOME[1];cwx=P.x;cwy=P.y;calcRealm();PL=playerLook();LOOKBY[ME]=PL;buildSkillBar();drawPortrait();
- $('bnew').disabled=false;$('bnew').textContent='새로 시작';$('btest').remove();if(loadSave())$('bcont').hidden=false;$('bch')?.remove();}
+ $('bnew').disabled=false;$('bnew').textContent='새로 시작';$('btest').remove();refreshCharacterSaves();$('bch')?.remove();}
 function start(cont,test){const s=cont?loadSave():null;
  if(s){Object.assign(Q,s.Q);P.equip=Object.assign({hat:null,pants:null,neck:null,ring:null,ring2:null},s.equip);TEST_MODE=false;Object.assign(P.base,s.base||{});P.store=(s.store||[]).filter(id=>ITEMS[id]);P.name=s.name||'흑사천주';P.autoRi=s.autoRi??1;P.troops=s.troops||0;P.troopMode=s.troopMode||'guard';P.troopPost=s.troopPost||null;P.hermitWins=s.hermitWins||0;P.sq=s.sq||{};P.act=(s.act||[]).filter(a=>SQ[a.town]&&SQ[a.town][a.i]);P.sqTotal=s.sqTotal||0;P.bookIdx=s.bookIdx||0;P.bag=s.bag;P.potions=s.potions;P.kills=s.kills||0;P.silver=s.silver||0;P.mpUp=s.mpUp||0;if(s.mast)Object.assign(P.mast,s.mast);if(s.mg)Object.assign(P.mg,s.mg);if(s.ps)Object.assign(P.ps,s.ps);if(s.realmSel!=null)P.realmSel=s.realmSel;if(s.learned)P.learned=s.learned;if(s.x&&canStand(s.x,s.y,10,true)){P.x=s.x;P.y=s.y;}}
  else{try{localStorage.removeItem(SAVEKEY);}catch(e){}freshReal2D();}
@@ -8100,6 +8102,97 @@ function grantTrueArmor(){
       },!ready()||ownsItem(result.id)));
     }
   };
+}
+function characterId(){
+  return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+}
+function characterSave(key){
+  try{
+    const saved=JSON.parse(localStorage.getItem(key)||'null');
+    return saved&&Number.isFinite(saved.Q?.step)&&Array.isArray(saved.bag)&&saved.equip?saved:null;
+  }catch(_){return null;}
+}
+function storedCharacterId(saved){
+  return typeof saved.characterId==='string'&&/^[a-z0-9-]{1,80}$/i.test(saved.characterId)?saved.characterId:null;
+}
+function archiveCharacterSave(saved){
+  const id=storedCharacterId(saved)||characterId();
+  const data=JSON.stringify({...saved,characterId:id});
+  localStorage.setItem(CHARACTER_SAVE_PREFIX+id,data);
+  return {id,data};
+}
+function preserveCurrentCharacter(){
+  const current=characterSave(SAVEKEY);
+  if(!current)return null;
+  const id=storedCharacterId(current);
+  if(id&&characterSave(CHARACTER_SAVE_PREFIX+id))return id;
+  const entry=archiveCharacterSave(current);
+  localStorage.setItem(SAVEKEY,entry.data);
+  return entry.id;
+}
+function refreshCharacterSaves(){
+  const list=$('character-saves'),original=$('bcont');
+  if(!list||!original)return;
+  original.hidden=true;
+  list.replaceChildren();
+  const current=characterSave(SAVEKEY),currentId=current&&storedCharacterId(current);
+  const entries=[];
+  if(current&&(RELEASE_TEST_BUILD||!current.test&&!current.Q.publicTestProfile))entries.push({key:SAVEKEY,saved:current});
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const key=localStorage.key(i);
+      if(!key?.startsWith(CHARACTER_SAVE_PREFIX))continue;
+      const saved=characterSave(key);
+      if(saved&&storedCharacterId(saved)!==currentId&&(RELEASE_TEST_BUILD||!saved.test&&!saved.Q.publicTestProfile))entries.push({key,saved});
+    }
+  }catch(_){}
+  for(const {key,saved} of entries){
+    const button=document.createElement('button');
+    button.className='ghost';button.disabled=!worldReady;
+    button.textContent=releaseText('이어하기')+' · '+(saved.name||'무명');
+    button.onclick=()=>{
+      if(running||!worldReady)return;
+      try{
+        preserveCurrentCharacter();
+        if(key!==SAVEKEY){
+          const data=localStorage.getItem(key);
+          if(!data)throw Error('Missing save');
+          localStorage.setItem(SAVEKEY,data);
+        }
+      }catch(_){toast('저장 공간을 확인해 주세요. 기존 캐릭터는 그대로 있습니다.');return;}
+      start(true);
+    };
+    list.append(button);
+  }
+  list.hidden=entries.length===0;
+}
+{
+  const lastStart=start;
+  start=function(cont,test){
+    if(running)return;
+    try{
+      const id=preserveCurrentCharacter();
+      if(cont&&!loadSave()){refreshCharacterSaves();return;}
+      activeCharacterId=cont?(id||characterId()):characterId();
+    }catch(_){toast('저장 공간이 부족해 기존 캐릭터를 보관하지 못했습니다. 시작을 취소했습니다.');return;}
+    return lastStart(cont,test);
+  };
+  const list=document.createElement('div');
+  list.id='character-saves';list.className='btns';
+  list.style.cssText='margin-top:8px;max-height:32vh;overflow:auto;overscroll-behavior:contain;display:flex;flex-wrap:wrap;justify-content:center;gap:6px';
+  $('bcont').parentElement.after(list);
+  window.addEventListener('storage',event=>{
+    if(!running&&(event.key===SAVEKEY||event.key?.startsWith(CHARACTER_SAVE_PREFIX)))refreshCharacterSaves();
+  });
+  try{
+    const current=characterSave(SAVEKEY),backup=characterSave(SAVEKEY+'_prev');
+    if(backup&&current&&backup.name!==current.name){
+      const id=storedCharacterId(backup);
+      const recovery='previous-save';
+      if(!characterSave(CHARACTER_SAVE_PREFIX+(id||recovery)))archiveCharacterSave({...backup,characterId:id||recovery});
+    }
+  }catch(_){}
+  refreshCharacterSaves();
 }
 requestAnimationFrame(frame);
 setTimeout(boot,60);
