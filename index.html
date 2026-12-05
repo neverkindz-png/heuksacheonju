@@ -1464,7 +1464,7 @@ function autoHunt(){if(!P.alive||DLG||INT)return;const home=P.autoHome;
  let t=P.target;if(!t||t.dead||!mobs.includes(t)||(t.dummy&&!P.autoDummy&&mobs.some(e=>!e.dead&&!e.dummy&&e.tm==='h'&&dist(e,P)<400))){t=null;let bd=autoRange();
   if(!P.autoDummy)for(const e of mobs){if(e.dead||e.dummy||needDuel(e)||(e.human&&e.tm!=='h'&&!e.aggro2)||e.unreach>time)continue;const d=Math.hypot(e.x-P.x,e.y-P.y)+(P.huntType&&e.type!==P.huntType?500:0);if(Math.hypot(e.x-home[0],e.y-home[1])>autoRange()+150)continue;if(d<bd+(P.huntType?500:0)){bd=d;t=e;}}
   if(!t){bd=600;for(const e of mobs){if(!e.dummy)continue;const d=dist(e,P);if(d<bd){bd=d;t=e;}}}P.target=t;}
- if(!t)return;if(P.hp<pMaxHp()*.4&&P.potions>0)potion();if(t.dummy)return;
+ if(!t)return;if(t.dummy)return;
  const d=dist(t,P);for(let i=0;i<3;i++){const s=skillOf(i);if(P.cds[i]<=0&&P.mp>s.mp+40&&d<s.g.rng*2.2){P.aim=Math.atan2(t.y-P.y,t.x-P.x);useSkill(i);break;}}}
 function dash(){if(P.dashCd>0||!P.alive||P.dashT>0)return;const a=P.moving?P.moveDir:P.aim;const D=psOn('bobeop')?340:240;P.dashT=.18;P.dvx=Math.cos(a)*D/.18;P.dvy=Math.sin(a)*D/.18;P.inv=.26;P.dashCd=3;P.dashMult=0;}
 function potion(){if(P.potCd>0||!P.alive)return;if(P.potions<=0){toast('환단이 없다');return;}P.potions--;P.potCd=10;const h=Math.round(pMaxHp()*(.45+P.base.pharm*.05));P.hp=Math.min(pMaxHp(),P.hp+h);floater(P.x,P.y,'+'+h,'#7fe0a0',18);save();}
@@ -3952,7 +3952,7 @@ function hostTick(dt){
  for(const n of L){if(act>=HOST_MAX)break;if(!lineOk(n.x,n.y,P.x,P.y,8))continue;const m=makeMob('hostman',n.x,n.y),s=HOST_ST[Math.floor(n.realm)];Object.assign(m,{name:n.name,realm:Math.floor(n.realm),hp:s[0],maxHp:s[0],atk:s[1],def:s[2],look:n.look,art:n.art,dset:n.dset,tm:'h',hostile:true,leap:n.realm>=3,state:'chase',face:n.face||0});mobs.push(m);n.hostMob=m;n.hostDead=0;n.away=true;act++;if(P.sel===n)P.sel=null;if(P.talkTo===n)P.talkTo=null;}
 }
 /* 자동 진행 중 덤벼 오는 적은 먼저 물리치고 이어 간다 */
-function qaGuard(){if(!realWorld()||!P.alive||P.target||!P.route||DLG)return;let b=null,bd=230;for(const e of mobs){if(e.dead||e.dummy||e.unreach>time||needDuel(e)||!['chase','wind','recover'].includes(e.state)||!(e.tm==='h'||e.aggro2))continue;const d=dist(e,P);if(d<bd){bd=d;b=e;}}if(b)P.target=b;if(P.hp<pMaxHp()*.4&&P.potions>0)potion();}
+function qaGuard(){if(!realWorld()||!P.alive||P.target||!P.route||DLG)return;let b=null,bd=230;for(const e of mobs){if(e.dead||e.dummy||e.unreach>time||needDuel(e)||!['chase','wind','recover'].includes(e.state)||!(e.tm==='h'||e.aggro2))continue;const d=dist(e,P);if(d<bd){bd=d;b=e;}}if(b)P.target=b;}
 /* 3) 적지에서 쓰러지면 가본 마을 가운데 가장 가까운 곳에서 깨어난다 */
 let dieAt=null;{const _pd=playerDie;playerDie=function(){dieAt=!TEST_MODE&&M===WORLD&&!INT&&HOSTREG(regOf(P.x,P.y))?[P.x,P.y]:null;_pd();};
  const _rs=respawn;respawn=function(){_rs();if(!dieAt)return;const [dx,dy]=dieAt;dieAt=null;let t=null,bd=1e9;for(const o of TOWNS){if(o.hidden||!o.base||hostileTown(o)||!(Q.seen.includes(o.id)||o.id==='hsc'))continue;const d=Math.hypot(o.x*T-dx,o.y*T-dy);if(d<bd){bd=d;t=o;}}
@@ -3981,7 +3981,7 @@ function tintSets(){faceCrops();let refL=0;const K=Object.keys(ART).filter(k=>/^
 let infT=0;function infilTick(dt){if(Q.step!==7&&Q.step!==27||M!==WORLD||INT||!P.alive)return;infT-=dt;if(infT>0)return;infT=2;if(Math.hypot(716*T-P.x,532*T-P.y)>1400)return;const L=mobs.filter(m=>m.type==='sjinf'&&!m.dead);if(L.some(m=>dist(m,P)<380&&!(m.unreach>time)))return;const left=10-(Q.k2||0);let n=Math.min(3,left);L.sort((a,b)=>dist(a,P)-dist(b,P));
  for(let k=0;k<40&&n>0;k++){const a=Math.random()*6.28,d=220+Math.random()*130,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;if(!canStand(x,y,16,true)||!lineOk(x,y,P.x,P.y,11))continue;let m=L.shift();if(!m){m=makeMob('sjinf',x,y);m.keep=true;mobs.push(m);}m.x=x;m.y=y;m.hx=x;m.hy=y;m.unreach=0;m.state='chase';n--;}}
 /* 던전 자동 진행: 덤비는 적을 물리치며 계단을 찾아 내려가고, 요왕을 잡으면 밖으로 나와 본편을 잇는다 */
-let dunT=0;function dunTick(dt){if(M===WORLD||INT||!P.qa||P.qa.k!=='main'||DLG||!P.alive){dunT=0;return;}P.auto=false;P.huntType=null;if(P.hp<pMaxHp()*.4&&P.potions>0)potion();
+let dunT=0;function dunTick(dt){if(M===WORLD||INT||!P.qa||P.qa.k!=='main'||DLG||!P.alive){dunT=0;return;}P.auto=false;P.huntType=null;
  if(Q.step<16||Q.step>19||DUNORD[Q.step-16]!==M.id){dunT+=dt;if(dunT>3&&!P.target){dunT=0;exitDungeon();later(2,()=>{if(P.qa&&M===WORLD)goMain();});}return;}
  if(P.target&&!P.target.dead)return;let b=null,bd=230;for(const e of mobs){if(e.dead||e.unreach>time||!['chase','wind','recover'].includes(e.state)||e.boss&&!e.awake)continue;const d=dist(e,P);if(d<bd){bd=d;b=e;}}if(b){P.target=b;return;}
  const boss=mobs.find(m=>m.boss&&!m.dead);if(boss){if(dist(boss,P)<420){boss.talked=true;if(!boss.awake)wakeBoss(boss);P.target=boss;}else P.moveTo=[boss.x,boss.y];return;}
@@ -4296,7 +4296,7 @@ function warTick(dt){const w=WAR;if(!w)return;w.t+=dt;if(!P.alive){w.lost=true;r
   for(const m of mobs)if(m.type==='warfoe'&&!m.dead&&(m.unreach>time||Math.hypot(m.x-w.o[0],m.y-w.o[1])>900)){const p=at(w.o,(w.dir||1)*200*Math.random(),(Math.random()-.5)*120);if(canStand(p[0],p[1],14,true)){m.x=p[0];m.y=p[1];m.unreach=0;m.state='chase';}}
   if(P.qa&&P.qa.k==='main'&&!P.target){let b=null,bd=700;for(const m of mobs)if((m.type==='warfoe'||m===w.boss)&&!m.dead){const d=dist(m,P);if(d<bd){bd=d;b=m;}}if(b)P.target=b;}
   warBar();}
- if(P.qa&&P.hp<pMaxHp()*.4&&P.potions>0)potion();
+ 
  if(w.boss?w.boss.dead:w.kills>=w.need)warWin();}
 function warWin(){const w=WAR,ev=w.ev;for(const m of mobs)if(m.type==='warfoe')m.dead=true;mobs=mobs.filter(m=>m.type!=='warfoe');P.target=null;P.hp=Math.max(P.hp,pMaxHp()*.5);const rp=w.replay;WAR=null;warBar();
  const end=()=>{WA=[];if(rp){P.x=rp[0];P.y=rp[1];cwx=P.x;cwy=P.y;showTitle('회상이 끝났다',ev.name);return;}warMark(ev.id,2);{const sv=ev.silver||3000;P.silver+=sv;giveMastery(120);toast('전장의 공 · 은자 +'+sv.toLocaleString()+' · 무공 수련','#ffd860');}ev.done();save();};
@@ -4533,7 +4533,7 @@ let forgeTab='mandok';function forgeMenu(){let d=$('forgew');if(!d){d=document.c
 /* 던전 자동 반복 사냥 */
 let farmT=0,farmGo=0;function farmToggle(id){if(P.farm){P.farm=null;P.auto=false;P.target=null;P.moveTo=null;toast('던전 반복 사냥을 멈췄다');return;}if(INT||WAR||CS||!P.alive){toast('지금은 시작할 수 없다');return;}P.farm=id;P.qa=null;P.auto=false;farmGo=0;toast(`${DUNGEONS[id].name} 반복 사냥을 시작한다 (이동키를 누르면 멈춤)`,'#ffe0a0');if(M===WORLD){const d=DUNGEONS[id];routeTo2({x:(d.x+.5)*T,y:(d.y+1.6)*T},DUNGEONS[id].name+'(으)로 간다');}}
 function farmTick(dt){if(!P.farm||DLG||!P.alive||INT)return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>keys[k])){farmToggle();return;}farmGo-=dt;
- if(P.hp<pMaxHp()*.45&&P.potions>0)potion();if(P.potions<4&&P.silver>=(ITEMS.potion.price||30)*15){P.silver-=(ITEMS.potion.price||30)*15;P.potions+=15;toast('환단 15개를 샀다 (은자)');}
+ if(P.potions<4&&P.silver>=(ITEMS.potion.price||30)*15){P.silver-=(ITEMS.potion.price||30)*15;P.potions+=15;toast('환단 15개를 샀다 (은자)');}
  if(M===WORLD){const d=DUNGEONS[P.farm],x=(d.x+.5)*T,y=(d.y+1.6)*T;if(Math.hypot(x-P.x,y-P.y)<170){if(farmGo<=0){farmGo=4;P.route=null;enterDungeon(P.farm,1);}}else if(!P.route&&!P.target&&farmGo<=0){farmGo=4;routeTo2({x,y});}return;}
  if(M.id!==P.farm)return;if(P.target&&!P.target.dead&&mobs.includes(P.target)&&!(P.target.unreach>time))return;let b=null,bd=1e9;const left=mobs.filter(e=>!e.dead&&!e.boss&&!(e.unreach>time));for(const e of left){const s=dist(e,P);if(s<bd){bd=s;b=e;}}const tot=30+M.fl*10;
  if(b&&(bd<260||left.length>tot*.12)){P.target=b;P.moveTo=null;return;}const boss=mobs.find(e=>e.boss&&!e.dead);if(boss){boss.talked=true;if(dist(boss,P)<420){if(!boss.awake)wakeBoss(boss);P.target=boss;}else P.moveTo=[boss.x,boss.y];return;}
@@ -5484,7 +5484,7 @@ mainGateOk=(_mg=>function(){return !pqOn()&&_mg();})(mainGateOk);
 function dummyQ(){const a=arcCur();if(!a)return false;const s=arcSt(a.id),q=a.q[s.i];return !!(q&&s.on&&q.k==='dummy'&&!arcOk(a));}
 {const _ta=toggleAuto;toggleAuto=function(){_ta();if(P.auto)P.autoDummy=dummyQ();};const _ah=autoHunt;autoHunt=function(){if(P.autoDummy&&!dummyQ())P.autoDummy=false;_ah();if(!P.autoDummy&&P.target&&P.target.dummy)P.target=null;};}
 /* 체력 40% 아래면 환단을 저절로 먹는다 · 환단은 10초에 한 번 (사용자 2026-12-04) */
-{const _u=update;update=function(dt){_u(dt);if(running&&P.alive&&!CS&&P.potCd<=0&&P.potions>0&&P.hp<pMaxHp()*.4)potion();};}
+{const _u=update;update=function(dt){_u(dt);};}
 function pqBoot(){const t=townById('gsy');
  addNpc({id:'gs_m',name:'검성',title:'천하제일검 · 스승',town:'gsy',dx:-1,dy:-1,realm:-1,hideRealm:true,art:'u_geomseong',look:Object.assign({},C6_LOOK),talk:SAY('검성',['물은 길었느냐.','검은 손으로 쥐는 게 아니다. 쥐고 싶은 마음을 놓는 데서 시작하지.','졸리면 자라. 대신 깨어 있을 땐 깨어 있어라.'])});
  addNpc({id:'okc_y',name:'악호',title:'검성의 제자 · 마교에서 온 아이',town:'gsy',dx:2,dy:1,realm:2,hideRealm:true,look:{robe:'#6a4a30',trim:'#3a2418',hair:'#0b0b0b',weapon:'sword',blade:'#c8ccd0',longhair:true,s:.88,kind:'musa'},talk:SAY('악호',['한 판 더 하자.','언젠가 총단의 제일 높은 의자에 앉을 거야. 그럼 아무도 날 못 끌고 가.','…만두는 고마웠어. 말은 안 할 거지만.'])});
@@ -7611,7 +7611,7 @@ chapter8Tick=function(dt){
   let target=remaining.reduce((best,e)=>best&&dist(best,P)<dist(e,P)?best:e,null);
   if(!target)return;
   P.target=target;P.moveTo=null;
-  if(P.hp<pMaxHp()*.5&&P.potions>0)potion();
+  
   if(dist(target,P)>Math.max(45,curMG().rng*.76)){
     chapter8Step(P,target.x,target.y,dt,Math.max(150,pSpdMul()*165));
   }else if(P.atkCd<=0){
@@ -7966,6 +7966,56 @@ playerTag=function(px,py){
   const next=$('dnx'),auto=$('dauto');
   next.before(hints);
   hints.append(next,auto);
+}
+
+function autoPotionPercent(){
+  const value=Q.autoPotionPercent;
+  if(value===0)return 0;
+  return Number.isInteger(value)&&value>=1&&value<=100?value:40;
+}
+function updateAutoPotion(){
+  const percent=autoPotionPercent();
+  const max=pMaxHp();
+  if(percent&&P.alive&&P.potions>0&&P.potCd<=0&&P.hp<max&&P.hp*100<=max*percent)potion();
+}
+{
+  const priorUpdate=update;
+  update=function(dt){
+    priorUpdate(dt);
+    if(running&&!paused()&&!CS&&!DLG&&P.alive)updateAutoPotion();
+  };
+  const button=document.createElement('button');
+  button.className='ghost sm';button.textContent='물약 자동 먹기';
+  const dialog=document.createElement('div');
+  dialog.id='auto-potion-settings';
+  dialog.className='ovl';dialog.hidden=true;
+  dialog.style.zIndex='130';
+  dialog.innerHTML='<form class="box panel" style="width:min(340px,88%);text-align:center"><h2>물약 자동 먹기</h2><p><label><input name="enabled" type="checkbox"> 자동으로 환단 먹기</label></p><p><label>체력 <input name="percent" type="number" min="1" max="100" step="1" required inputmode="numeric" style="width:4em"> % 이하</label></p><div class="btns"><button type="submit">적용</button> <button type="button" class="ghost">닫기</button></div></form>';
+  document.body.append(dialog);
+  const form=dialog.querySelector('form'),enabled=form.elements.enabled,percent=form.elements.percent;
+  const close=()=>{dialog.hidden=true;SYNCOPEN=false;};
+  enabled.onchange=()=>{percent.disabled=!enabled.checked;};
+  form.querySelector('[type=button]').onclick=close;
+  dialog.onkeydown=event=>{event.stopPropagation();if(event.key==='Escape')close();};
+  form.onsubmit=event=>{
+    event.preventDefault();
+    if(enabled.checked&&!percent.reportValidity())return;
+    Q.autoPotionPercent=enabled.checked?Number(percent.value):0;
+    save();
+    close();
+    toast(Q.autoPotionPercent?'체력 '+Q.autoPotionPercent+'% 이하에서 환단 사용':'물약 자동 먹기 끔');
+  };
+  button.onclick=()=>{
+    if(!running)return;
+    const current=autoPotionPercent();
+    enabled.checked=current>0;
+    percent.value=current||40;
+    percent.disabled=!enabled.checked;
+    for(const key in keys)keys[key]=false;
+    mobClear();
+    SYNCOPEN=true;dialog.hidden=false;
+  };
+  document.querySelector('#mmwrap .mbtn').append(button);
 }
 requestAnimationFrame(frame);
 setTimeout(boot,60);
