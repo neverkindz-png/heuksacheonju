@@ -1344,7 +1344,7 @@ function curTitle(){return arcDone('p11')||(!Q.pq&&Q.step>=35)?'황금단장':''
 function weaponLine(){const w=ITEMS[P.equip.weapon];return w?w.weapon:'fist';}
 function curMG(){return MG[P.mg[weaponLine()]];}
 const mastTxt=m=>m>=99.99?'극':m.toFixed(2)+'%';
-function calcRealm(){let s=0;for(const id in MG){const g=MG[id];if(g.tier>1&&!(P.learned||[]).includes(id))continue;s+=Math.min(99.99,P.mast[id]||0)/99.99*(g.tier===3?40:g.tier===2?25:10);}P.wongi=Math.round(s+(TEST_MODE?600:Math.min(600,Q.gi||0)));let r=0;for(let i=0;i<REALM_AT.length;i++)if(P.wongi>=REALM_AT[i])r=i;const up=r>(P.realmCap??r);P.realmCap=r;if(P.realmSel==null||up)P.realmSel=r;P.realm=Math.min(P.realmSel,r);return up;}
+function calcRealm(){let s=0;for(const id in MG){const g=MG[id];if(!activeMartial(g))continue;if(g.tier>1&&!(P.learned||[]).includes(id))continue;s+=Math.min(99.99,P.mast[id]||0)/99.99*(g.tier===3?40:g.tier===2?25:10)*martialWeight(g);}P.wongi=Math.round(s+(TEST_MODE?600:Math.min(600,Q.gi||0)));let r=0;for(let i=0;i<REALM_AT.length;i++)if(P.wongi>=REALM_AT[i])r=i;const up=r>(P.realmCap??r);P.realmCap=r;if(P.realmSel==null||up)P.realmSel=r;P.realm=Math.min(P.realmSel,r);return up;}
 // 무혼 조절: 경지를 한 단계씩 낮추거나 올린다 (최대치는 무혼이 정한다)
 function setRealm(d){const n=Math.max(0,Math.min(P.realmCap,P.realm+d));if(n===P.realm){toast(d>0?'무혼을 더 끌어올릴 수 없다':'이보다 무혼을 낮출 수 없다');return;}P.realmSel=n;P.realm=n;PL=playerLook();LOOKBY[ME]=PL;drawPortrait();
  showTitle(`${REALMS[n]}`,d>0?'무혼을 끌어올린다':'무혼을 갈무리한다');shake=d>0?8:0;burst(P.x,P.y,d>0?30:10,d>0?'#ffd36a':'#8a8aa0',d>0?400:160);save();}
@@ -1842,7 +1842,7 @@ function toggleChar(){closeOthers('char');ui.char=!ui.char;$('charw').hidden=!ui
 function renderCharOld(){const eq=$('ceq');eq.innerHTML='';const pos={weapon:[1,1],hat:[1,2],neck:[1,3],ring:[1,4],armor:[4,1],pants:[4,2],shoes:[4,3],ring2:[4,4],acc:[4,5]};
  for(const k of ['weapon','hat','neck','ring','armor','pants','shoes','ring2','acc']){const it=ITEMS[P.equip[k]],d=document.createElement('div');d.className='eqs2'+(it?' g'+it.g:'');d.style.gridColumn=pos[k][0];d.style.gridRow=pos[k][1];
   d.innerHTML=it?`<div><img alt="" src="${drawIcon(it,52)}" style="width:32px;height:32px"><span class="g${it.g}">${it.name}</span><small>${itemStat(it)}</small></div>`:`<div><small>${SLOTN[k]}</small></div>`;d.title=it?'클릭하면 벗는다':'';d.onclick=()=>{unequip(k);renderChar();};eq.appendChild(d);}
- for(const [c,r,txt] of [[1,5,'비급 '+P.learned.length+'/60'],[1,6,'환단 '+P.potions],[2,6,'은자 '+P.silver.toLocaleString()],[3,6,'처치 '+P.kills],[4,6,'별호 '+(curTitle()||'-')]]){const d=document.createElement('div');d.className='eqs2';d.style.gridColumn=c;d.style.gridRow=r;d.innerHTML=`<div><small>${txt}</small></div>`;eq.appendChild(d);}
+ for(const [c,r,txt] of [[1,5,'비급 '+P.learned.length+'/30'],[1,6,'환단 '+P.potions],[2,6,'은자 '+P.silver.toLocaleString()],[3,6,'처치 '+P.kills],[4,6,'별호 '+(curTitle()||'-')]]){const d=document.createElement('div');d.className='eqs2';d.style.gridColumn=c;d.style.gridRow=r;d.innerHTML=`<div><small>${txt}</small></div>`;eq.appendChild(d);}
  const cp=document.createElement('canvas');cp.id='cport';cp.width=260;cp.height=300;eq.appendChild(cp);const g=cp.getContext('2d');
  drawEquipmentStage(cp);
  const a=pAtk(),df=pDef(),gm=curMG();$('crealm').textContent=REALMS[P.realm];$('ctitle').textContent=`흑사천 · ${playerRole()}`;
@@ -1866,7 +1866,7 @@ function renderMGOld(){calcRealm();const cp=P.realmCap;$('mgsum').textContent=`�
   const sk=document.createElement('div');sk.className='mtx';sk.style.marginTop='10px';sk.innerHTML='<b style="color:var(--ink)">기술 (1·2·3)</b> · 지금 쓰는 무공에 따라 바뀐다. '+LINE_ORDER.map(l=>`${LINES[l].n}: ${LSK[l].map(s=>s[0]).join('·')}`).join(' / ');list.appendChild(sk);return;}
  const cur=P.mg[mgTab],L=LINES[mgTab];
  const info=document.createElement('div');info.className='mtx';info.style.marginBottom='6px';info.textContent=`${L.n}: ${mgTab==='fist'?'권갑을 끼거나 맨손일 때':L.w+'을(를) 들었을 때'} 쓰인다. 권 → 검 → 도 → 창 → 부 순으로 느려지고 강해진다.`;list.appendChild(info);
- for(let i=0;i<20;i++){const g=MG[mgTab+i],m=P.mast[g.id],lock=g.tier>1&&!P.learned.includes(g.id);const sp=Math.max(1,Math.min(5,Math.round((.58-g.spd)/.09))),pw=Math.max(1,Math.min(5,Math.round((g.pow-.4)/.42)));
+ for(const g of martialList(mgTab)){const m=P.mast[g.id],lock=g.tier>1&&!P.learned.includes(g.id);const sp=Math.max(1,Math.min(5,Math.round((.58-g.spd)/.09))),pw=Math.max(1,Math.min(5,Math.round((g.pow-.4)/.42)));
   const d=document.createElement('div');d.className='mg'+(cur===g.id?' cur':'');
   d.innerHTML=`<div><b>${g.name}</b><span class="tier${g.tier>=2?' s':''}"${g.tier===3?' style="border-color:#ffb347;color:#ffd08a"':''}>${g.tier===3?'절세':g.tier===2?'상승':'일반'}</span><div class="mtx">${ANIMN[g.anim]}${g.hits>1?` · ${g.hits}연타`:''}${g.d?' · '+g.d:''}</div></div><div class="pips">${pips(sp)}<small>속도</small></div><div class="pips">${pips(pw)}<small>위력</small></div><div><div class="mbar"><i style="width:${m/99.99*100}%"></i></div><div class="mtx${m>=99.99?' k':''}">${mastTxt(m)}</div></div><div></div>`;
   const b=document.createElement('button');b.className='sm';b.textContent=lock?'비급 필요':cur===g.id?'사용 중':'사용';b.disabled=lock||cur===g.id;if(lock)d.style.opacity=.55;b.onclick=()=>{P.mg[mgTab]=g.id;toast(`${L.n} 무공을 ${g.name}(으)로 바꿨다`);renderMG();save();};d.lastChild.appendChild(b);list.appendChild(d);}}
@@ -2844,7 +2844,7 @@ function zCheck(){P.zOn=false;}
 function isGS(){return false;}
 function nextRelic(){const own=[...Object.values(P.equip),...P.bag];const w='R_'+weaponLine();return [...RELICS].sort((a,b)=>(b===w)-(a===w)).find(id=>!own.includes(id));}
 function gsCheck(){P.gsOn=false;}
-function ultOK2(){return Object.keys(MG).filter(id=>MG[id].tier===2&&P.learned.includes(id)&&P.mast[id]>=99.99).length>=10;}
+function ultOK2(){return Object.keys(MG).filter(id=>activeMartial(MG[id])&&MG[id].tier===2&&P.learned.includes(id)&&P.mast[id]>=99.99).length>=4;}
 /* 드랍 */
 function pickGear(g){const ok=it=>it.g===g&&!it.leg&&!it.relic&&EQS2.includes(it.slot)&&(g>=3||!it.uniq);const all=Object.values(ITEMS).filter(ok);
  const sl=['weapon','weapon','hat','armor','pants','shoes','neck','ring','acc'].filter(s=>all.some(it=>it.slot===s));const s=sl[(Math.random()*sl.length)|0];const L=all.filter(it=>it.slot===s);return L.length?L[(Math.random()*L.length)|0].id:'w_cg';}
@@ -2855,12 +2855,12 @@ function dropGrade(t,inD){const{w}=dropTable(t,inD);let r=Math.random()*w.reduce
 function dropFrom(e){const inD=M!==WORLD,t=mobTier(e),el=e.elite?4:1;
  if(Math.random()<dropTable(t,inD).ch/100*el)dropItem(e.x,e.y,pickGear(dropGrade(t,inD)));
  if(Math.random()<(e.elite?.6:.04*(inD?1.6:1)))dropItem(e.x,e.y,'potion');
- if(Math.random()<(inD?.012:.005)*(e.elite?3:1))dropItem(e.x,e.y,pick(BOOKS2));
- if(inD&&Math.random()<.003*(e.elite?3:1)*(P.realm>=3?2:1))dropItem(e.x,e.y,pick(BOOKS));
+ if(Math.random()<(inD?.012:.005)*(e.elite?3:1))dropUnlockedBook(e,BOOKS2);
+ if(inD&&Math.random()<.003*(e.elite?3:1)*(P.realm>=3?2:1))dropUnlockedBook(e,BOOKS);
  {const c=P.realmCap||0,k=e.elite?3:1;if(c>=3&&Math.random()<(inD?.01:.004)*k)dropItem(e.x,e.y,'bk_osun');if(c>=5&&Math.random()<(inD?.004:.0015)*k)dropItem(e.x,e.y,'bk_paljin');if(inD&&c>=5&&Math.random()<.008*k)dropItem(e.x,e.y,pickGear(3));}}
-function bossDrops(b){const dun=b.id.startsWith('d_');if(b.drop)dropItem(b.x,b.y,b.drop);if(dun&&Math.random()<.5)dropItem(b.x,b.y,pick(BOOKS));if(Math.random()<.6)dropItem(b.x,b.y,pick(BOOKS2));if((P.realmCap||0)>=3&&Math.random()<.35)dropItem(b.x,b.y,'bk_osun');if((P.realmCap||0)>=5&&Math.random()<.12)dropItem(b.x,b.y,'bk_paljin');if(Math.random()<.6)dropItem(b.x,b.y,pickGear(2));dropItem(b.x,b.y,'c_dh');P.silver+=2500;}
+function bossDrops(b){const dun=b.id.startsWith('d_');if(b.drop)dropItem(b.x,b.y,b.drop);if(dun&&Math.random()<.5)dropUnlockedBook(b,BOOKS);if(Math.random()<.6)dropUnlockedBook(b,BOOKS2);if((P.realmCap||0)>=3&&Math.random()<.35)dropItem(b.x,b.y,'bk_osun');if((P.realmCap||0)>=5&&Math.random()<.12)dropItem(b.x,b.y,'bk_paljin');if(Math.random()<.6)dropItem(b.x,b.y,pickGear(2));dropItem(b.x,b.y,'c_dh');P.silver+=2500;}
 /* 무공: 극이 되면 같은 계열 다음 무공으로 갈아탄다 */
-function autoNextMG(g){let nx=null;for(let i=0;i<20;i++){const c=MG[g.line+i];if(!c||c.id===g.id)continue;if(c.tier>1&&!P.learned.includes(c.id))continue;if(P.mast[c.id]<99.99){nx=c;break;}}
+function autoNextMG(g){let nx=null;for(const c of martialList(g.line)){if(!c||c.id===g.id)continue;if(c.tier>1&&!P.learned.includes(c.id))continue;if(P.mast[c.id]<99.99){nx=c;break;}}
  if(nx){P.mg[g.line]=nx.id;later(2.4,()=>toast(`${LINES[g.line].n} · 다음 무공 「${nx.name}」(으)로 바꿔 수련한다`,'#ffd08a'));if(ui.mg)renderMG();}else later(2.4,()=>toast(`${LINES[g.line].n}에서 익힌 무공을 모두 극으로 올렸다`,'#ffd08a'));}
 /* 시작 상태 */
 function freshReal2D(){TEST_MODE=false;P.equip={weapon:'w_cg',armor:'a_hm',hat:null,shoes:'s_mh',acc:null,pants:'p_mm',neck:null,ring:null,ring2:null};P.bag=['w_yy','w_cgg','w_bcc','w_gsb'];P.learned=[];
@@ -2975,7 +2975,7 @@ function buildSideQuests(){const towns=sideTowns();
   if(ores[1])L.push({k:'talk',npc:ores[1].id,t:`${other.name}의 ${ores[1].name}에게 안부를 전하고 오라`});L.push(kq(3,60));
   if(res[2]||res[0])L.push({k:'talk',npc:(res[2]||res[0]).id,t:`${(res[2]||res[0]).name}에게 요즘 들판 사정을 묻고 오라`});L.push(kq(4,80));L.push(kq(0,100,'잡아 마을 길을 깨끗이 하라'));
   }/* 마을 의뢰는 없앴다 (사용자 2026-12-04) */}
-function nextBook2(){P.bookIdx=P.bookIdx||0;for(let k=0;k<40;k++){const i=(P.bookIdx+k)%40,id=LINE_ORDER[i%5]+(8+Math.floor(i/5));if(!P.learned.includes(id)&&!P.bag.includes('bk_'+id)){P.bookIdx=i+1;return'bk_'+id;}}return'c_dh';}
+function nextBook2(){P.bookIdx=P.bookIdx||0;for(let k=0;k<15;k++){const i=(P.bookIdx+k)%15,id=LINE_ORDER[i%5]+(8+Math.floor(i/5));if(!P.learned.includes(id)&&!P.bag.includes('bk_'+id)){P.bookIdx=i+1;return'bk_'+id;}}return'c_dh';}
 function isOurs(n){return !!n&&(/^e\d+$/.test(n.id)||n.id==='heukyeong'||!!n.gd||n.id==='geumrang'||n.id==='eunwol');}
 function lordName(n){return n.gd||n.id==='geumrang'||n.id==='eunwol'?'단장님':'천주님';}
 function sideTalk(n){P.act=P.act||[];P.sq=P.sq||{};const O=isOurs(n),LN=lordName(n);
@@ -3038,7 +3038,7 @@ function sourceOf2(it){if(!it)return[];const S=[];if(it.relic)return['남쪽 깊
  for(const B of BOSSES)if(B.drop===it.id)S.push(`${B.name} 처치 (확정) · ${B.desc}`);for(const id in DUNGEONS){const b=DUNGEONS[id].boss;if(b.drop===it.id)S.push(`${b.name} 처치 (확정) · ${DUNGEONS[id].name} 3층`);}
  if(it.id.startsWith('L_'))S.push('흑사천 병기고(석백로) 합성: 같은 부위 신품 3개 → 전설');
  if(it.learnPass)return it.learnPass==='osun'?['현경부터 · 모든 몹 0.4% (던전 1%) · 보스 35%']:['기천경 초입부터 · 모든 몹 0.15% (던전 0.4%) · 보스 12%'];
- if(it.learn){const g=MG[it.learn];if(g.tier===2)return['성장 이야기 · 본편 보상 (순서대로 한 권씩)','모든 몹 0.5% (던전 1.2%) · 보스 60%'];return['본편의 장을 끝낼 때마다 한 권','그 밖에는 던전에서만: 던전 몹 0.3% · 던전 보스 50%'];}
+ if(it.learn){const g=MG[it.learn];if(g.tier===2)return['성장 이야기 · 본편 보상 (순서대로 한 권씩)','해당 계열 일반 3종 극 달성 후 몬스터·보스 드랍'];return['본편의 장을 끝낼 때마다 한 권','해당 계열 상승 3종 극 달성 후 던전에서만: 던전 몹 0.3% · 던전 보스 50%'];}
  if(!EQS2.includes(it.slot))return S;
  if(it.g<=3&&!it.leg&&!it.uniq){const rows=[[0,0],[1,0],[2,0],[2,1]].map(([t,inD])=>{const{ch,w}=dropTable(t,inD);return[t,inD,ch*w[it.g]/w.reduce((a,b)=>a+b,0)];}).filter(r=>r[2]>0);
   if(rows.length)S.push(`몹 드랍 (${GRADE[it.g].n} 장비 중 하나): ${rows.map(([t,inD,p])=>`${inD?'던전':TIERN[t]} ${p>=1?p.toFixed(1):p.toFixed(2)}%`).join(' · ')} · 정예 몹 4배`);
@@ -3051,9 +3051,9 @@ function renderDrops2(){const tabs=$('dropwtabs');tabs.innerHTML='';$('dropwsub'
  const L=$('dropwlist');L.innerHTML='';const row=(html,x,y)=>{const d=document.createElement('div');d.className='it';d.innerHTML=`<div class="l">${html}</div><div class="r"></div>`;if(x!=null){const b=document.createElement('button');b.className='sm';b.textContent='▶ 가기';b.onclick=()=>{$('dropw').hidden=true;mapGo(x,y);};d.querySelector('.r').appendChild(b);}L.appendChild(d);};
  const nm=id=>{const it=ITEMS[id];return it?`<span class="g${it.g}">${it.name}</span>`:'';};
  if(dropTab2==='area'){L.insertAdjacentHTML('beforeend','<div class="st" style="margin-bottom:6px">몹이 강할수록(상급) 좋은 등급이 잘 나온다. 정예 몹은 4배, 던전은 1.8배이고 신품도 나온다.</div>');
-  for(const h of HUNTS){const types=h.mobs.map(m=>m[0]),top=Math.max(...types.map(t=>mobTier(ET[t]))),{ch,w}=dropTable(top,false),tot=w.reduce((a,b)=>a+b,0);row(`<b style="color:#d6aa4f">${h.name}</b> <span class="st">사냥터 · ${TIERN[top]}</span><div class="st">${types.map(t=>ET[t].name).join(', ')}</div><div class="st">장비 ${(ch).toFixed(1)}% · 명품 ${(ch*w[2]/tot).toFixed(2)}%${w[3]?` · 신품 ${(ch*w[3]/tot).toFixed(2)}%`:''} · 상승비급 0.5%</div>`,(h.x+.5)*T,(h.y+.5)*T);}
+  for(const h of HUNTS){const types=h.mobs.map(m=>m[0]),top=Math.max(...types.map(t=>mobTier(ET[t]))),{ch,w}=dropTable(top,false),tot=w.reduce((a,b)=>a+b,0);row(`<b style="color:#d6aa4f">${h.name}</b> <span class="st">사냥터 · ${TIERN[top]}</span><div class="st">${types.map(t=>ET[t].name).join(', ')}</div><div class="st">장비 ${(ch).toFixed(1)}% · 명품 ${(ch*w[2]/tot).toFixed(2)}%${w[3]?` · 신품 ${(ch*w[3]/tot).toFixed(2)}%`:''} · 해당 계열 일반 3종 극 달성 후 상승비급 0.5%</div>`,(h.x+.5)*T,(h.y+.5)*T);}
   for(const r in SPAWN){const types=SPAWN[r].map(s=>s[0]).filter(t=>!ET[t].human||ET[t].tm==='h');row(`<b style="color:#d6aa4f">${RNAME[r]}</b> <span class="st">들판</span><div class="st">${types.map(t=>`${ET[t].name}(${TIERN[mobTier(ET[t])]})`).join(', ')}</div>`);}}
- if(dropTab2==='boss'){L.insertAdjacentHTML('beforeend','<div class="st" style="margin-bottom:6px">보스는 고유 신품 장비를 반드시 떨군다. 그 밖에 상승비급 60% · 명품 60% · 대환단 · 은자 2,500. 절세비급 50%는 던전 보스만.</div>');
+ if(dropTab2==='boss'){L.insertAdjacentHTML('beforeend','<div class="st" style="margin-bottom:6px">보스는 고유 신품 장비를 반드시 떨군다. 명품 60% · 대환단 · 은자 2,500. 해당 계열 일반 3종 극 달성 후 상승비급 60%, 상승 3종 극 달성 후 던전 보스 절세비급 50%.</div>');
   for(const B of BOSSES)row(`<b style="color:#ff9a8a">${B.name}</b> <span class="st">체력 ${B.hp.toLocaleString()}</span><div class="st">${B.desc}</div><div>${nm(B.drop)}</div>`,(B.x+.5)*T,(B.y+.5)*T);
   for(const id in DUNGEONS){const d=DUNGEONS[id];row(`<b style="color:#ff9a8a">${d.boss.name}</b> <span class="st">${d.name} ${d.floors}층 · 던전은 체력 3배</span><div class="st">${d.rec}</div><div>${nm(d.boss.drop)}</div>`,(d.x+.5)*T,(d.y+1.2)*T);}
   if(hermitKnown()||Q.step>=5){const hm=townById('hermit');row(`<b style="color:#fff4b0">${hermitKnown()?'「패산군」 남궁혁':'이름 없는 노인'}</b> <span class="st">전투(R) · 이길수록 강해진다</span><div class="st">이길 때마다 검성의 유품 하나</div><div>${RELICS.map(nm).join(' · ')}</div>`,(hm.x+.5)*T,(hm.y+2)*T);}
@@ -3223,7 +3223,7 @@ function renderInv(){calcRealm();$('invsilver').textContent=`은자 ${P.silver.t
   d.innerHTML=it?`<img src="${drawIcon(it)}"><small style="color:${GCOL[it.g]}">${esc2(it.name)}</small>`:`<span class="ph">${SLOTN[k]}</span>`;d.onclick=()=>{invSel=it?{from:'eq',k}:null;renderInv();};doll.appendChild(d);}
  const g=curMG(),nx=P.realmCap<REALM_AT.length-1?`다음 ${REALMS[P.realmCap+1]}까지 ${REALM_AT[P.realmCap+1]-P.wongi}`:'최고 경지';
  const rows=[['소속','구연 · 흑사천'],['직책',playerRole()],['경지',REALMS[P.realm]],['최고 경지',REALMS[P.realmCap]],['체력',pMaxHp()],['내공',pMaxMp()],['공격',Math.round(pAtk())],['방어',pDef()],['치명타',Math.round(pCrit()*100)+'%'],['경공','+'+gear('spd')+'%'],
-  ['무공',`${LINES[g.line].n} · ${g.name}`],['수련도',mastTxt(P.mast[g.id])],['상시 무공',PASS.filter(p=>psOn(p.id)).map(p=>p.name).join('·')||'-'],['상승무공',`${P.learned.filter(id=>MG[id].tier===2).length}/40`],['절세무공',`${P.learned.filter(id=>MG[id].tier===3).length}/20`],['검성 유품',`${relicN()}/9`],['병력',`${P.troops||0}명`],['처치',P.kills]];
+  ['무공',`${LINES[g.line].n} · ${g.name}`],['수련도',mastTxt(P.mast[g.id])],['상시 무공',PASS.filter(p=>psOn(p.id)).map(p=>p.name).join('·')||'-'],['상승무공',`${P.learned.filter(id=>MG[id].tier===2).length}/15`],['절세무공',`${P.learned.filter(id=>MG[id].tier===3).length}/15`],['검성 유품',`${relicN()}/9`],['병력',`${P.troops||0}명`],['처치',P.kills]];
  $('istats').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc2(v)}</dd>`).join('');
  $('itabs').innerHTML='';for(const [k,n] of[['bag',`가방 ${stackOf(P.bag).length}칸`],['store',`보관함 ${stackOf(P.store).length}/60`]]){const b=document.createElement('button');b.className='tab'+(invTab===k?' on':'');b.textContent=n;b.onclick=()=>{invTab=k;invSel=null;renderInv();};$('itabs').appendChild(b);}
  const bag=$('bag');bag.innerHTML='';if(invTab==='bag')setButtons(bag);const dups=dupBooks();if(invTab==='bag'&&dups.length>=3){const b=document.createElement('button');b.className='sm';b.style.margin='0 0 6px';b.textContent=`이미 익힌 비급 3권 → 안 익힌 절세무공 비급 1권 (${dups.length}권)`;b.onclick=exchangeBooks;bag.appendChild(b);}
@@ -3272,7 +3272,7 @@ function renderMG(){calcRealm();const cp=P.realmCap;$('mgsum').textContent=`최�
    det.innerHTML=`<b style="color:#d6aa4f">${s.name}</b> <span class="st2${m>=99.99?' k2':''}">${m>=99.99?'극':'수련도 '+m.toFixed(2)}</span><div class="st2">${s.d}<br>${how}</div>`;const b=document.createElement('button');b.className='sm';b.textContent=on?'끄기':'켜기';b.disabled=m<99.99;b.onclick=()=>{P.ps[s.id]=!P.ps[s.id];if(s.id==='paljin'&&P.ps.paljin)P.ps.osun=false;if(s.id==='osun'&&P.ps.osun)P.ps.paljin=false;toast(`${s.name} ${P.ps[s.id]?'켜짐':'꺼짐'}`);onGear();renderMG();};det.appendChild(b);}
   else det.innerHTML='<div class="st2">켜 두는 무공이다. 극이어야 켤 수 있다.<br><b style="color:#d6aa4f">기술 (2·3·4)</b>는 든 무기에 따라 바뀐다: '+LINE_ORDER.map(l=>`${MGTABN[l]} ${LSK[l].map(s=>s[0]).join('·')}`).join(' / ')+'</div>';return;}
  const L=LINES[mgTab],cur=P.mg[mgTab];
- for(let i=0;i<20;i++){const g=MG[mgTab+i],lock=g.tier>1&&!P.learned.includes(g.id),m=lock?0:(P.mast[g.id]||0);const c=document.createElement('div');c.className='mgi'+(cur===g.id?' cur':'')+(lock?' lock':'')+(mgSel===g.id?' sel':'');
+ for(const g of martialList(mgTab)){const lock=g.tier>1&&!P.learned.includes(g.id),m=lock?0:(P.mast[g.id]||0);const c=document.createElement('div');c.className='mgi'+(cur===g.id?' cur':'')+(lock?' lock':'')+(mgSel===g.id?' sel':'');
   c.innerHTML=`<img src="${drawPose(g)}"><div class="mb"><i style="width:${m/99.99*100}%"></i></div><small style="color:${g.tier===3?'#ffd08a':g.tier===2?'#c8b4ff':'#e8dcc4'}">${g.name}</small><span class="mg-mastery-value">${lock?'미습득':shortMastery(m)}</span>`;const stats=martialNumbers(g);c.title=`${g.name} · 공격력 ${stats.power} · 공속 ${stats.seconds.toFixed(2)}초/회`;c.onclick=()=>{mgSel=g.id;if(!lock&&(P.mg[mgTab]!==g.id||weaponLine()!==mgTab))useMG(g.id);renderMG();};grid.appendChild(c);}
  const g=MG[mgSel]&&MG[mgSel].line===mgTab?MG[mgSel]:MG[cur]||MG[mgTab+'0'];const lock=g.tier>1&&!P.learned.includes(g.id),m=lock?0:(P.mast[g.id]||0);const stats=martialNumbers(g);
  det.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><img src="${drawPose(g,64)}" style="width:64px;height:64px"><div style="flex:1"><b style="color:#d6aa4f;font-size:15px">${g.name}</b> <span class="st2">${g.tier===3?'절세':g.tier===2?'상승':'일반'}</span><div class="st2">${L.n} · ${ANIMN[g.anim]}${g.hits>1?` · ${g.hits}연타`:''} · 공격력 ${stats.power} · 공속 ${stats.seconds.toFixed(2)}초/회</div><div class="st2${m>=99.99?' k2':''}">${lock?'비급을 읽어야 익힌다':m>=99.99?'극':'수련도 '+m.toFixed(2)}${g.d?' · '+g.d:''}</div></div></div>`;
@@ -3391,8 +3391,8 @@ function renderChar(){calcRealm();const r=P.realm,rc=RCOLS[Math.min(r,RCOLS.leng
  const C=[['攻','공격',Math.round(pAtk())],['防','방어',pDef()],['體','체력',pMaxHp()],['氣','내공',pMaxMp()],['會','치명',Math.round(pCrit()*100)+'%'],['輕','경공','+'+(gear('spd')+(psOn('bobeop')?15:0)+Math.round(P.realm*2.5))+'%']];
  $('ccards').innerHTML=C.map(([g,n,v])=>`<div class="card"><div class="gy">${g}</div><div><b>${v}</b><small>${n}</small></div></div>`).join('');
  const g=curMG(),m=P.mast[g.id]||0;$('cmrow').innerHTML=`<img src="${drawPose(g,64)}"><div style="flex:1;min-width:0"><b style="color:#fff0c8;font-size:15px">${g.name}</b> <span style="color:#bfa77a;font-size:12px">${LINES[g.line].n} · ${g.tier===3?'절세':g.tier===2?'상승':'일반'}</span><div class="mbar2"><i style="width:${m/99.99*100}%"></i></div><small style="color:${m>=99.99?'#ffd36a':'#bfa77a'}">${m>=99.99?'극':'수련도 '+m.toFixed(2)}</small></div><div class="meds">${PASS.map(p=>`<div class="med2${psOn(p.id)?' on':''}" title="${p.name}${psOn(p.id)?' · 켜짐':P.mast[p.id]>=99.99?' · 꺼짐':' · 수련 '+(P.mast[p.id]||0).toFixed(1)}">${PASSICON[p.id]}</div>`).join('')}</div>`;
- const [k1,k2,k3]=[1,2,3].map(t=>Object.values(MG).filter(g=>g.tier===t&&(t===1||P.learned.includes(g.id))&&P.mast[g.id]>=99.99).length);
- const PR=[['일반무공 극',k1,40,'#d8c8a0'],['상승무공 극',k2,40,'#b48cff'],['절세무공 극',k3,20,'#ffb347']];
+ const [k1,k2,k3]=[1,2,3].map(t=>Object.values(MG).filter(g=>activeMartial(g)&&g.tier===t&&(t===1||P.learned.includes(g.id))&&P.mast[g.id]>=99.99).length);
+ const PR=[['일반무공 극',k1,15,'#d8c8a0'],['상승무공 극',k2,15,'#b48cff'],['절세무공 극',k3,15,'#ffb347']];
  $('cprog').innerHTML=PR.map(([n,v,mx,c])=>`<div class="pg">${n} <b style="color:${c}">${v}/${mx}</b><div class="pb"><i style="width:${Math.min(100,v/mx*100)}%;background:${c}"></i></div></div>`).join('');
  const bl=P.base?Object.values(P.base).reduce((a,b)=>a+b,0):0;
  $('cfacts').innerHTML=[['은자',P.silver.toLocaleString()],['병력',(P.troops||0)+'명'],['본진 건물',bl+'/25'],['처치',P.kills.toLocaleString()]].map(([k,v])=>`<div class="fact"><b>${v}</b><small>${k}</small></div>`).join('');
@@ -3417,9 +3417,9 @@ function fitArt(){for(const n of npcs){if(n.art&&/^royal|king|eunuch|minister/.t
 function unhideNpcs(){for(const n of npcs){const tx=n.x/T,ty=n.y/T;const b=BUILDINGS.find(b=>tx>b.x-1.2&&tx<b.x+b.w+1.2&&ty>b.y-3.2&&ty<b.y+.2);if(!b)continue;
   for(let k=0;k<20;k++){const x=(b.doorX+(k%5-2)*.9)*T,y=(b.doorY+1.4+Math.floor(k/5)*.9)*T;if(canStand(x,y,14,true)&&!npcs.some(o=>o!==n&&Math.hypot(o.x-x,o.y-y)<T*.9)){n.x=x;n.y=y;break;}}}}
 /* 무공 수련 보상: 의뢰 · 본편으로도 일반 무공을 올린다 */
-function giveMastery(pts){let left=pts*.12,guard=0;while(left>0&&guard++<12){let g=curMG();if(g.tier!==1||P.mast[g.id]>=99.99){g=null;const order=[weaponLine(),...LINE_ORDER.filter(l=>l!==weaponLine())];for(const l of order){for(let i=0;i<8;i++){const c=MG[l+i];if(P.mast[c.id]<99.99){g=c;break;}}if(g)break;}}
-  /* 일반무공이 모두 극이면 익힌 상승무공을 절반 속도로 */if(!g){const ws=[weaponLine(),...LINE_ORDER.filter(l=>l!==weaponLine())];for(const l of ws){for(let i=8;i<16;i++){const c=MG[l+i];if(c&&c.tier===2&&P.learned.includes(c.id)&&P.mast[c.id]<99.99){g=c;break;}}if(g)break;}if(g){const nd=99.99-P.mast[g.id],ad=Math.min(nd,left*.5);P.mast[g.id]=+(P.mast[g.id]+ad).toFixed(3);left-=ad*2;if(P.mast[g.id]>=99.98){P.mast[g.id]=99.99;toast(`수련 보상 · ${g.name} 극`,'#ffd08a');}continue;}}
-  if(!g)break;const need=99.99-P.mast[g.id],add=Math.min(need,left);P.mast[g.id]=+(P.mast[g.id]+add).toFixed(3);left-=add;
+function giveMastery(pts){let left=pts*.12,guard=0;while(left>0&&guard++<12){let g=curMG();if(g.tier!==1||P.mast[g.id]>=99.99){g=null;const order=[weaponLine(),...LINE_ORDER.filter(l=>l!==weaponLine())];for(const l of order){for(const c of martialList(l,1)){if(P.mast[c.id]<99.99){g=c;break;}}if(g)break;}}
+  /* 일반무공이 모두 극이면 익힌 상승무공을 절반 속도로 */if(!g){const ws=[weaponLine(),...LINE_ORDER.filter(l=>l!==weaponLine())];for(const l of ws){for(const c of martialList(l,2)){if(c&&c.tier===2&&P.learned.includes(c.id)&&P.mast[c.id]<99.99){g=c;break;}}if(g)break;}if(g){const nd=99.99-P.mast[g.id],ad=Math.min(nd,left*.5/martialWeight(g));P.mast[g.id]=+(P.mast[g.id]+ad).toFixed(3);left-=ad*2*martialWeight(g);if(P.mast[g.id]>=99.98){P.mast[g.id]=99.99;toast(`수련 보상 · ${g.name} 극`,'#ffd08a');}continue;}}
+  if(!g)break;const need=99.99-P.mast[g.id],add=Math.min(need,left/martialWeight(g));P.mast[g.id]=+(P.mast[g.id]+add).toFixed(3);left-=add*martialWeight(g);
   if(P.mast[g.id]>=99.99){P.mast[g.id]=99.99;toast(`수련 보상 · ${g.name} 극`,'#ffd08a');if(g.line===weaponLine())autoNextMG(g);}}
  if(calcRealm())later(1.2,()=>showTitle(`경지 상승 · ${currentRealmName()}`,`무혼 ${P.wongi}`));}
 /* 자동 사냥 범위 */
@@ -4753,7 +4753,7 @@ drawRealmAura=function(sx,sy,r,fl,front){if(front||r<3)return;const k=Math.min(1
 /* 자동 수련: 가진 비급을 읽고, 극이 된 무공 대신 덜 익힌 무공을 쥔다. 다 익혔어도 실전이 무혼로 쌓인다 */
 let trT=0;function trainTick(dt){if(TEST_MODE||!P.alive||WAR||CS||DLG||INT||!P.auto&&!P.farm)return;trT-=dt;if(trT>0)return;trT=3;
  for(const id of [...P.bag]){const it=ITEMS[id];if(it&&it.learn&&MG[it.learn]&&!P.learned.includes(it.learn)){P.bag.splice(P.bag.indexOf(id),1);P.learned.push(it.learn);P.mast[it.learn]=P.mast[it.learn]||0;toast(`비급을 읽어 ${MG[it.learn].name}을(를) 익혔다`,'#ffe08a');save();}}
- if((P.mast[curMG().id]||0)<99.99)return;const line=curMG().line;for(const l of [line,...LINE_ORDER.filter(x=>x!==line)])for(let i=0;i<20;i++){const c=MG[l+i];if(!c||c.tier>1&&!P.learned.includes(c.id)||(P.mast[c.id]||0)>=99.99)continue;if(useMG(c.id)!==false&&curMG().id===c.id)return;}}
+ if((P.mast[curMG().id]||0)<99.99)return;const line=curMG().line;for(const l of [line,...LINE_ORDER.filter(x=>x!==line)])for(const c of martialList(l)){if(!c||c.tier>1&&!P.learned.includes(c.id)||(P.mast[c.id]||0)>=99.99)continue;if(useMG(c.id)!==false&&curMG().id===c.id)return;}}
 {const _u12=update;update=function(dt){_u12(dt);if(running&&worldReady)trainTick(dt);};}
 {const _k12=killEnemy;killEnemy=function(e){_k12(e);if(TEST_MODE||e.dummy||e.warfoe)return;Q.gi=(Q.gi||0)+giGain(e);if(Q.gi-(Q.giC||0)>=1||Q.gi<(Q.giC||0)){Q.giC=Q.gi;if(calcRealm())showTitle(`경지 상승 · ${currentRealmName()}`,`무혼 ${P.wongi}`);}};}
 /* 던전 반복: 이야기에 쓸 재료를 다 모으면 돌아가고, 벅찬 우두머리는 물러났다가 다시 온다 */
@@ -5327,7 +5327,7 @@ function dunMobSpawn(){const D=DUNGEONS[M.id];for(let k=0;k<60;k++){const i=Math
 function stackOf(L){const o={},r=[];L.forEach((id,i)=>{if(o[id])o[id].n++;else r.push(o[id]={id,i,n:1});});return r;}
 for(const k in SQ)delete SQ[k];
 /* 극 무공이 하나 늘 때마다 공격이 조금씩 오른다 */
-let mxKey='',mxAtk=0;{const _c=calcRealm;calcRealm=function(){const r=_c();let a=0;for(const id in MG){const g=MG[id];if((g.tier===1||P.learned.includes(id))&&(P.mast[id]||0)>=99.99)a+=g.tier===3?1.2:g.tier===2?.9:.6;}mxAtk=TEST_MODE?0:a;return r;};const _g=gear;gear=function(k){return _g(k)+(k==='atk'?mxAtk:0);};}
+let mxKey='',mxAtk=0;{const _c=calcRealm;calcRealm=function(){const r=_c();let a=0;for(const id in MG){const g=MG[id];if(activeMartial(g)&&(g.tier===1||P.learned.includes(id))&&(P.mast[id]||0)>=99.99)a+=(g.tier===3?1.2:g.tier===2?.9:.6)*martialWeight(g);}mxAtk=TEST_MODE?0:a;return r;};const _g=gear;gear=function(k){return _g(k)+(k==='atk'?mxAtk:0);};}
 /* 기천경 심화부터는 던전에서 무기 · 장신구를 갖출수록 무혼이 잘 쌓인다 */
 const GEARN=['','','','신품','전설','상승전설','절세전설'];
 function gearNeed(){const c=P.realmCap||0;return c<6?0:c<8?3:c<10?4:c<12?5:6;}
@@ -6996,13 +6996,12 @@ const trueWeaponNames={fist:'흑천무형',sword:'흑천무명',saber:'흑천무
 for(const [line,name] of Object.entries(trueWeaponNames)){
   const relic=ITEMS['R_'+line],id='T_'+line;
   ITEMS[id]={...relic,id,g:trueWeaponGrade,name:'진(眞) '+name,relic:0,uniq:1,atk:relic.atk+5,crit:relic.crit+1,
-    blade:'#bac0cb',glow:null,desc:'같은 계열 절세전설 무기 세 자루를 합성한 검정 등급 무기.'};
+    blade:'#bac0cb',glow:null,desc:'같은 계열 무기를 합성한 검정 등급 무기.'};
 }
 function makeTrueWeapon(line){
-  const id='Z_'+line,result=ITEMS['T_'+line];
-  if(!result)return false;
-  const indices=P.bag.map((item,i)=>item===id?i:-1).filter(i=>i>=0).slice(0,3);
-  if(indices.length<3)return false;
+  const result=ITEMS['T_'+line],recipe=trueDirectRecipe(line);
+  if(!result||!recipe)return false;
+  const indices=recipe.indices.slice(0,recipe.count);
   for(const i of indices.reverse())P.bag.splice(i,1);
   P.bag.push(result.id);onGear();save();
   showTitle(result.name,'진 · 검정 무기 완성');shake=11;
@@ -7012,15 +7011,15 @@ function makeTrueWeapon(line){
 const normalTrueSynth=synthHTML;
 synthHTML=function(box){
   normalTrueSynth(box);
-  const section=estateSection(box,'진 · 검정 무기 합성','같은 계열 절세전설 무기 3개를 검성 무기보다 조금 강한 진 무기로 합성한다.');
+  const section=estateSection(box,'진 · 검정 무기 합성','같은 계열 무기로 진 검정까지 바로 합성한다. 절세전설 3개, 상승전설 9개, 전설 27개 또는 신품 81개.');
   for(const [line,label] of Object.entries(mobileWeaponNames)){
-    const count=P.bag.filter(id=>id==='Z_'+line).length;
-    const button=estateButton('진 · 검정 '+label+' · '+count+'/3',()=>{
+    const recipe=trueDirectRecipe(line);
+    const button=estateButton('진 · 검정 '+label+' · '+(recipe?GRADE[recipe.grade].n+' '+recipe.count+'개':'재료 장비 부족'),()=>{
       if(makeTrueWeapon(line)){
         if($('forgew')&&!$('forgew').hidden)forgeMenu();
         else if(ui.shop)renderShop();
       }
-    },count<3);
+    },!recipe);
     button.style.cssText='background:#17131d;color:#dfc3ff;border:1px solid #aa80e0;margin:4px';
     section.append(button);
   }
@@ -7037,14 +7036,14 @@ function trueWeaponChecks(line){
     relics:RWPN.every(id=>ownsItem(id)),
     realm:P.realmCap>=trueWeaponRealm,
     silver:P.silver>=trueWeaponFee,
-    count:P.bag.filter(id=>id==='Z_'+line).length
+    count:trueDirectRecipe(line)?3:0
   };
 }
 const originalTrueCraft=makeTrueWeapon;
 makeTrueWeapon=function(line){
   const c=trueWeaponChecks(line);
   if(!c.relics||!c.realm||!c.silver||c.count<3){
-    toast('검성 무기 5종 · 무극경 초월 · 같은 계열 절세전설 3개 · 은자 5,000이 필요합니다.');
+    toast('검성 무기 5종 · 무극경 초월 · 같은 계열 무기 (절세전설 3개 또는 동등한 하위 장비) · 은자 5,000이 필요합니다.');
     return false;
   }
   P.silver-=trueWeaponFee;
@@ -7066,7 +7065,7 @@ synthHTML=function(box){
 };
 const truePreSource=sourceOf2;
 sourceOf2=function(it){
-  if(it?.id?.startsWith('T_'))return ['검성 무기 5종 보유 · 무극경 초월 이상 · 같은 계열 절세전설 3개 · 은자 5,000'];
+  if(it?.id?.startsWith('T_'))return ['검성 무기 5종 보유 · 무극경 초월 이상 · 같은 계열 무기 (절세전설 3개 또는 동등한 하위 장비) · 은자 5,000'];
   return truePreSource(it);
 };
 /* 검성 장신구는 대응 절세전설보다 모든 능력치가 같거나 높다. */
@@ -7266,7 +7265,7 @@ function releaseRepurchase(receipt,count=1){
     if(!MG[id]||P.mast[id]>=99.99)return;
     if(!Q.practiceHint){Q.practiceHint=true;toast(releaseText('허수아비는 무공 숙련이 아주 조금 오릅니다.'));}
     const g=MG[id],before=P.mast[id];
-    P.mast[id]=Math.min(99.99,+(before+(g.tier===3?.003:g.tier===2?.006:.012)).toFixed(4));
+    P.mast[id]=Math.min(99.99,+(before+(g.tier===3?.003:g.tier===2?.006:.012)/martialWeight(g)).toFixed(4));
     if(P.mast[id]>=99.99){autoNextMG(g);save();}
     if(Math.floor(before)!==Math.floor(P.mast[id]))calcRealm();
   };
@@ -8179,8 +8178,8 @@ function refreshCharacterSaves(){
   };
   const list=document.createElement('div');
   list.id='character-saves';list.className='btns';
-  list.style.cssText='margin-top:8px;max-height:32vh;overflow:auto;overscroll-behavior:contain;display:flex;flex-wrap:wrap;justify-content:center;gap:6px';
-  $('bcont').parentElement.after(list);
+  list.style.cssText='max-height:24vh;max-width:min(65%,430px);overflow:auto;overscroll-behavior:contain;display:inline-flex;vertical-align:middle;flex-wrap:wrap;justify-content:center;gap:6px';
+  $('bcont').after(list);
   window.addEventListener('storage',event=>{
     if(!running&&(event.key===SAVEKEY||event.key?.startsWith(CHARACTER_SAVE_PREFIX)))refreshCharacterSaves();
   });
@@ -8193,6 +8192,100 @@ function refreshCharacterSaves(){
     }
   }catch(_){}
   refreshCharacterSaves();
+}
+function martialIndex(g){return Number(g.id.slice(g.line.length));}
+function activeMartial(g){return !!g&&[0,1,2,8,9,10,16,17,18].includes(martialIndex(g));}
+function martialList(line,tier){
+  return [0,1,2,8,9,10,16,17,18].map(i=>MG[line+i]).filter(g=>!tier||g.tier===tier);
+}
+function martialWeight(g){return (g.tier===3?4:8)/3;}
+function activeMartialId(id){
+  const g=MG[id];
+  if(!g||activeMartial(g))return id;
+  const start=(g.tier-1)*8;
+  return g.line+(start+(martialIndex(g)-start)%3);
+}
+function dropUnlockedBook(actor,pool){
+  const allowed=pool.filter(id=>{
+    const g=MG[ITEMS[id]?.learn];
+    return activeMartial(g)&&g.tier>1&&martialList(g.line,g.tier-1).every(m=>
+      (m.tier===1||P.learned.includes(m.id))&&(P.mast[m.id]||0)>=99.99);
+  });
+  if(allowed.length)dropItem(actor.x,actor.y,pick(allowed));
+}
+function trueDirectRecipe(line){
+  for(let grade=6;grade>=0;grade--){
+    const key='weapon|'+line+'|'+grade;
+    const count=3**(7-grade);
+    const indices=grade===6?P.bag.flatMap((id,i)=>id==='Z_'+line?[i]:[]):upgradeIndices(key);
+    if(indices.length>=count&&(grade===6||upgradeRecipe(key,6-grade)))return {indices,count,grade};
+  }
+  return null;
+}
+function migrateMartialSave(saved){
+  if(!saved||saved.Q.martialVersion===1)return saved;
+  const learned=new Set(saved.learned||[]),mast=saved.mast||{},nextLearned=new Set();
+  for(const line of LINE_ORDER)for(const tier of [1,2,3]){
+    const group=Object.values(MG).filter(g=>g.line===line&&g.tier===tier);
+    const known=group.filter(g=>tier===1||learned.has(g.id));
+    let total=known.reduce((sum,g)=>sum+clamp2(Number(mast[g.id])||0,0,99.99),0)/martialWeight(group[0]);
+    const preferred=[...new Set(known.slice().sort((a,b)=>(mast[b.id]||0)-(mast[a.id]||0)).map(g=>activeMartialId(g.id)))];
+    const active=[...new Set([...preferred,...martialList(line,tier).map(g=>g.id)])];
+    for(const g of group)mast[g.id]=0;
+    for(const [i,id] of active.entries()){
+      if(tier>1&&i>=preferred.length&&total<.00005)break;
+      if(tier>1)nextLearned.add(id);
+      const value=Math.min(99.99,total);
+      mast[id]=Math.round(value*10000)/10000;
+      total=Math.max(0,total-value);
+    }
+  }
+  saved.learned=[...nextLearned];saved.mast=mast;
+  for(const line of LINE_ORDER){
+    const id=activeMartialId(saved.mg?.[line]);
+    if(saved.mg)saved.mg[line]=MG[id]&&(MG[id].tier===1||nextLearned.has(id))?id:line+'0';
+  }
+  for(const key of ['bag','store'])if(Array.isArray(saved[key]))saved[key]=saved[key].map(id=>{
+    const move=ITEMS[id]?.learn;
+    return move?'bk_'+activeMartialId(move):id;
+  });
+  saved.Q.martialVersion=1;
+  return saved;
+}
+{
+  const names=['속공','균형','강공'];
+  for(const line of LINE_ORDER)for(const tier of [1,2,3]){
+    const forms=martialList(line,tier);
+    const base=LINES[line].pow*[1,2.45,3.5][tier-1];
+    forms.forEach((g,i)=>{
+      g.name+=' · '+names[i];
+      g.spd=+(LINES[line].spd*[.76,1,1.28][i]).toFixed(3);
+      g.pow=+(base*[.72,1,1.36][i]).toFixed(2);
+      g.hits=1;
+      const book=ITEMS['bk_'+g.id];
+      if(book)book.name='「'+g.name+'」 비급';
+    });
+  }
+  for(const pool of [BOOKS,BOOKS2]){
+    const kept=pool.filter(id=>activeMartial(MG[ITEMS[id]?.learn]));
+    pool.splice(0,pool.length,...kept);
+  }
+  const previousLoad=loadSave;
+  loadSave=function(){return migrateMartialSave(previousLoad());};
+  const previousStart=start;
+  start=function(...args){
+    if(!args[0])Q.martialVersion=1;
+    const result=previousStart(...args);
+    if(running){
+      P.learned=[...new Set(P.learned.map(activeMartialId))];
+      for(const line of LINE_ORDER)P.mg[line]=activeMartialId(P.mg[line]);
+      calcRealm();
+      save();
+    }
+    return result;
+  };
+  const previousGain=mastGain;
+  mastGain=function(g,e){return previousGain(g,e)/martialWeight(g);};
 }
 requestAnimationFrame(frame);
 setTimeout(boot,60);
