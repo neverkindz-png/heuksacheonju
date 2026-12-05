@@ -1907,7 +1907,7 @@ function updInterior(){const I=INT;if(P.y<(I.h-1.7)*T)I.armed=true;
 
 // ================= 저장 =================
 const SAVEKEY='hscj_v6';var GUIDE=false,SYNCOPEN=false;
-function save(){try{const [x,y]=wpos();localStorage.setItem(SAVEKEY,JSON.stringify({Q,equip:P.equip,bag:P.bag,potions:P.potions,kills:P.kills,silver:P.silver,mpUp:P.mpUp,mast:P.mast,mg:P.mg,ps:P.ps,realmSel:war8()?(chapter8Return?.[2]??P.realmCap):P.realmSel,learned:P.learned,x,y,test:TEST_MODE,base:P.base,troops:P.troops,store:P.store,name:P.name,autoRi:P.autoRi??1,troopMode:P.troopMode,troopPost:P.troopPost,hermitWins:P.hermitWins||0,sq:P.sq||{},act:P.act||[],sqTotal:P.sqTotal||0,bookIdx:P.bookIdx||0}));}catch(e){}}
+function save(){try{const [x,y]=wpos();localStorage.setItem(SAVEKEY,JSON.stringify({Q,equip:P.equip,bag:P.bag,potions:P.potions,kills:P.kills,silver:P.silver,mpUp:P.mpUp,mast:P.mast,mg:P.mg,ps:P.ps,realmSel:P.realmSel,learned:P.learned,x,y,test:TEST_MODE,base:P.base,troops:P.troops,store:P.store,name:P.name,autoRi:P.autoRi??1,troopMode:P.troopMode,troopPost:P.troopPost,hermitWins:P.hermitWins||0,sq:P.sq||{},act:P.act||[],sqTotal:P.sqTotal||0,bookIdx:P.bookIdx||0}));}catch(e){}}
 function loadSave(){try{return JSON.parse((localStorage.getItem(SAVEKEY)||'null')/* 없앤 백룡·황룡·청룡은 흑룡·적룡으로 바꿔 준다 */.replace(/"D([ycw])_/g,(m,k)=>k==='w'?'"Dr_':'"Db_'));}catch(e){return null;}}
 
 // ================= 입력 =================
@@ -5760,7 +5760,7 @@ function openChapter8(){
   const state=chapter8State();
   const heading=document.createElement('h2');heading.textContent='제8장 · 연합군 원정';
   const detail=document.createElement('p');
-  detail.textContent=(state.front>=2?'흑월궁와 마교 본진을 모두 함락했습니다.':'구연·정파·사파·천령조정 연합의 원정. 진하운는 자연경으로 고정되며, 상승·절세 수련은 3배입니다.')+' 전사 아군 '+Object.keys(state.fallen).length+'명.';
+  detail.textContent=(state.front>=2?'흑월궁와 마교 본진을 모두 함락했습니다.':'구연·정파·사파·천령조정 연합의 원정. 경지는 평소처럼 조절할 수 있으며, 상승·절세 수련은 3배입니다.')+' 전사 아군 '+Object.keys(state.fallen).length+'명.';
   const win=document.createElement('div');win.className='win panel';
   const close=document.createElement('button');close.className='sm';close.textContent='닫기';close.onclick=()=>{panel.hidden=true;};
   win.append(heading,detail);
@@ -5779,10 +5779,9 @@ function chapter8Start(){
     DUNGEONS[id]={...origin,floors:2,name:i?'마교 본진 · 흑천궁':'흑월궁 본진 · 검마전',mobs:[['warfoe',1]],boss:{...boss,human:true,look:npc?.look||{robe:'#211522',weapon:'sword',s:1.4}}};
   }
   P.farm=null;P.qa=null;P.auto=false;P.route=null;P.moveTo=null;
-  chapter8Return=[P.x,P.y,P.realmSel];enterDungeon(chapter8Ids[state.front],state.floor||1);
+  chapter8Return=[P.x,P.y];enterDungeon(chapter8Ids[state.front],state.floor||1);
 }
 function leaveChapter8(){
-  P.realmSel=chapter8Return?.[2]??P.realmCap;
   chapter8Return=null;chapter8Allies=[];P.auto=false;P.target=null;P.route=null;
   calcRealm();PL=playerLook();LOOKBY[ME]=PL;drawPortrait();
 }
@@ -5811,7 +5810,7 @@ function populateChapter8(){
     if(canStand(x,y,13,true)){a.x=x;a.y=y;}
   }
   chapter8Allies=WA;WA=previous;
-  P.realm=7;P.realmSel=7;P.inv=2;
+  P.inv=2;
   state.floor=M.fl;save();
 }
 function chapter8Defender(n,front){
@@ -5865,9 +5864,7 @@ function chapter8Win(b){
   save();
 }
 {
-  const oldCalc=calcRealm,oldSet=setRealm,oldGain=mastGain,oldUpdate=update,oldDeath=onBossDeath,oldKill=killEnemy;
-  calcRealm=function(){const changed=oldCalc();if(war8()){P.realm=7;P.realmSel=7;}return changed;};
-  setRealm=function(d){if(war8()){toast('원정 중에는 자연경으로 고정됩니다.');return;}return oldSet(d);};
+  const oldGain=mastGain,oldUpdate=update,oldDeath=onBossDeath,oldKill=killEnemy;
   mastGain=function(g,e){return oldGain(g,e)*(war8()&&g.tier>=2?(chapter8Drill?5:3):1);};
   update=function(dt){oldUpdate(dt);chapter8Tick(dt);};
   onBossDeath=function(b){if(b.chapter8Boss){chapter8Win(b);return;}return oldDeath(b);};
@@ -6840,12 +6837,6 @@ chapter8Tick=function(dt){
     }
   }
 };
-const beforeCorridorCalc=calcRealm;
-calcRealm=function(){
-  const changed=beforeCorridorCalc();
-  if(war8())P.realm=7;
-  return changed;
-};
 const corridorQuest=questText;
 questText=function(){
   if(!war8())return corridorQuest();
@@ -6928,7 +6919,7 @@ populateChapter8=function(){
     a.id8=id;a.maxHp=7200;a.hp=s.health[id]!=null?Math.min(a.maxHp,s.health[id]*2):a.maxHp;
   }
   chapter8Allies.push(...WA);WA=previous;
-  s.floor=M.fl;P.realm=P.realmSel=7;save();
+  s.floor=M.fl;save();
 };
 releaseCorridorWave=function(dt){
   if(M.fl!==1)return;
@@ -7928,9 +7919,25 @@ playerTag=function(px,py){
     const request=root.requestFullscreen||root.webkitRequestFullscreen;
     try{if(request)Promise.resolve(request.call(root)).then(lock,()=>{});}catch(_){}
   },true);
-  document.addEventListener('fullscreenchange',mobRe);
-  const refreshPhoneRotation=()=>{if(mobPhone()){mobClear();mobRe();}};
+  let phoneRotationTimer=0;
+  const refreshPhoneRotation=()=>{
+    if(!mobPhone())return;
+    mobClear();
+    mobLayout();
+    clearTimeout(phoneRotationTimer);
+    phoneRotationTimer=setTimeout(()=>mobLayout(),350);
+  };
+  document.addEventListener('fullscreenchange',()=>{if(mobPhone())refreshPhoneRotation();else mobRe();});
   screen.orientation?.addEventListener?.('change',refreshPhoneRotation);
+  window.addEventListener('orientationchange',refreshPhoneRotation);
+  matchMedia('(orientation:portrait)').addEventListener('change',refreshPhoneRotation);
+  let phoneViewportPortrait=innerHeight>innerWidth;
+  window.visualViewport?.addEventListener('resize',()=>{
+    const portrait=innerHeight>innerWidth;
+    if(portrait===phoneViewportPortrait)return;
+    phoneViewportPortrait=portrait;
+    refreshPhoneRotation();
+  });
 
 
 }
