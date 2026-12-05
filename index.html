@@ -7112,15 +7112,12 @@ for(const id of ['R_ring','R_ring2'])Object.assign(ITEMS[id],{atk:18,crit:15,hp:
     }
     body.mob #mobile-all-menu .mobile-menu-heading button{min-width:78px;min-height:46px!important;}
     body.mob #mtop #mmb{min-height:44px!important;font-size:14px!important;}
-    #mobile-main-shortcuts{display:none;}
-    body.mob:not(.mwin):not(.cson) #mobile-main-shortcuts:not([hidden]){
-      display:flex;position:fixed;top:calc(var(--st,0px) + 6px);left:50%;transform:translateX(-50%);
-      z-index:9;gap:4px;flex-wrap:wrap;justify-content:center;max-width:53%;
-      pointer-events:none;
+    body.mob #mtop .mobile-menu-quick{
+      display:flex;flex:0 0 100%;flex-wrap:wrap;gap:4px;justify-content:flex-end;
     }
-    #mobile-main-shortcuts button{
-      min-width:44px;min-height:44px;padding:4px 7px;font-size:13px;
-      pointer-events:auto;touch-action:manipulation;
+    body.mob #mtop .mobile-menu-quick button{
+      flex:1;min-width:42px;min-height:44px!important;padding:0 4px;font-size:12px;
+      touch-action:manipulation;
     }
     @media(max-width:500px) and (orientation:portrait){
       body.mob:not(.rot) #mobile-all-menu:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important;}
@@ -7133,15 +7130,15 @@ for(const id of ['R_ring','R_ring2'])Object.assign(ITEMS[id],{atk:18,crit:15,hp:
     const toggle=$('mmb'),menu=$('mobile-all-menu');
     if(!toggle||!menu||menu.dataset.fullMenu)return;
     menu.dataset.fullMenu='1';
-    const shortcuts=document.createElement('nav');
-    shortcuts.id='mobile-main-shortcuts';shortcuts.setAttribute('aria-label','기본 메뉴');shortcuts.hidden=!running;
-    for(const [label,action] of [['소지품',toggleInv],['무공',toggleMG],['정보',toggleChar],['지도',toggleMap],['도감',toggleDrops],['귀환',()=>startRecall()],['범위',()=>cycleAutoRange(1)],['나가기',()=>exitGame()]]){
+    const shortcuts=document.createElement('div');
+    shortcuts.className='mobile-menu-quick';
+    for(const [label,action] of [['귀환',()=>startRecall()],['범위',()=>cycleAutoRange(1)],['나가기',()=>exitGame()]]){
       const button=document.createElement('button');
-      button.className='sm';button.textContent=label;
-      button.onclick=()=>{if(running){menu.hidden=true;action();}};
+      button.textContent=label;
+      button.onclick=event=>{event.stopPropagation();if(running){menu.hidden=true;action();}};
       shortcuts.append(button);
     }
-    document.body.append(shortcuts);
+    toggle.after(shortcuts);
     menu.setAttribute('role','dialog');menu.setAttribute('aria-label','게임 메뉴');
     toggle.setAttribute('aria-controls',menu.id);
     const oldClick=toggle.onclick;
@@ -7163,8 +7160,6 @@ for(const id of ['R_ring','R_ring2'])Object.assign(ITEMS[id],{atk:18,crit:15,hp:
       if(e.key==='Escape'&&!menu.hidden){menu.hidden=true;e.stopImmediatePropagation();}
     },true);
   };
-  const oldStart=start;
-  start=function(...args){oldStart(...args);const shortcuts=$('mobile-main-shortcuts');if(shortcuts)shortcuts.hidden=false;};
   if(MOB)mobBuild();
 }
 
