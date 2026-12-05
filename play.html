@@ -2975,13 +2975,12 @@ function buildSideQuests(){const towns=sideTowns();
   if(ores[1])L.push({k:'talk',npc:ores[1].id,t:`${other.name}의 ${ores[1].name}에게 안부를 전하고 오라`});L.push(kq(3,60));
   if(res[2]||res[0])L.push({k:'talk',npc:(res[2]||res[0]).id,t:`${(res[2]||res[0]).name}에게 요즘 들판 사정을 묻고 오라`});L.push(kq(4,80));L.push(kq(0,100,'잡아 마을 길을 깨끗이 하라'));
   }/* 마을 의뢰는 없앴다 (사용자 2026-12-04) */}
-function nextBook2(){P.bookIdx=P.bookIdx||0;for(let k=0;k<15;k++){const i=(P.bookIdx+k)%15,id=LINE_ORDER[i%5]+(8+Math.floor(i/5));if(!P.learned.includes(id)&&!P.bag.includes('bk_'+id)){P.bookIdx=i+1;return'bk_'+id;}}return'c_dh';}
 function isOurs(n){return !!n&&(/^e\d+$/.test(n.id)||n.id==='heukyeong'||!!n.gd||n.id==='geumrang'||n.id==='eunwol');}
 function lordName(n){return n.gd||n.id==='geumrang'||n.id==='eunwol'?'단장님':'천주님';}
 function sideTalk(n){P.act=P.act||[];P.sq=P.sq||{};const O=isOurs(n),LN=lordName(n);
  for(const a of P.act){const q=SQ[a.town]&&SQ[a.town][a.i];if(q&&q.k==='talk'&&!a.done&&q.npc===n.id){a.done=true;say([...(n.lines2||['…그렇군요.']).map(l=>[n.name,l]),['',`(이야기를 들었다. ${townById(a.town).giver.name}에게 돌아가 알리자)`]]);save();sideContinue(a.town);return true;}}
  const tid=n.giverOf;if(!tid||!SQ[tid])return false;const list=SQ[tid],a=P.act.find(x=>x.town===tid);
- if(a){const q=list[a.i];if(a.done||(q.k==='kill'&&a.c>=q.n)){P.act.splice(P.act.indexOf(a),1);P.sq[tid]=a.i+1;P.sqTotal=(P.sqTotal||0)+1;const silver=800+a.i*700+(townById(tid).r>12?2000:0);P.silver+=silver;const bk=nextBook2();P.bag.push(bk);giveMastery(40);
+ if(a){const q=list[a.i];if(a.done||(q.k==='kill'&&a.c>=q.n)){P.act.splice(P.act.indexOf(a),1);P.sq[tid]=a.i+1;P.sqTotal=(P.sqTotal||0)+1;const silver=800+a.i*700+(townById(tid).r>12?2000:0);P.silver+=silver;const bk='c_dh';P.bag.push(bk);giveMastery(40);
    let zb=null;{const zl=[3,6,9,12,15].indexOf(P.sqTotal);if(zl>=0){const id=LINE_ORDER[zl]+'16';if(!P.learned.includes(id)&&!P.bag.includes('bk_'+id)){zb='bk_'+id;P.bag.push(zb);showTitle('絶世秘笈',ITEMS[zb].name);}}}
    let gi=null;if(Math.random()<.35){gi=pickGear(Math.min(2,1+(a.i>3?1:0)));P.bag.push(gi);}
    say([[n.name,O?`역시 ${LN}이십니다. 약속한 몫을 올리겠습니다.`:'수고하셨소. 약속한 보수요.'],['',`(의뢰 완료 · 은자 +${silver.toLocaleString()} · ${ITEMS[bk].name}${zb?' · 절세 '+ITEMS[zb].name:''}${gi?' · '+ITEMS[gi].name:''})`],[n.name,O?(a.i+1<list.length?`다음에도 ${LN}께 부탁드리겠습니다.`:`이 고을 일은 이제 다 정리되었습니다. 감사합니다, ${LN}.`):(a.i+1<list.length?'다음에 또 부탁할 일이 있소.':'이제 이 마을에서 부탁할 일은 없소. 고맙소.')]]);burst(P.x,P.y,30,'#ffe08a',360);save();sideContinue(tid);return true;}
@@ -2997,7 +2996,7 @@ function autoSide(i){P.act=P.act||[];const a=P.act[i];if(!a)return;if(INT){toast
 function sideContinue(town){if(!P.qa||P.qa.k!=='side'||P.qa.town!==town)return;P.huntType=null;const i=(P.act||[]).findIndex(x=>x.town===town);if(i>=0){qaLater(()=>autoSide(P.act.findIndex(x=>x.town===town)),1.2);return;}
  const gv=townById(town).giver;if((P.sq[town]||0)<SQ[town].length&&P.act.length<6)qaLater(()=>{sideTalk(gv);qaLater(()=>{const j=P.act.findIndex(x=>x.town===town);if(j>=0)autoSide(j);else P.qa=null;},.9);},1.2);else{P.qa=null;toast(`${townById(town).name}의 의뢰를 모두 끝냈다`,'#ffe08a');}}
 function sideHTML(){P.act=P.act||[];let h='';if(!mainGateOk())h+=`<div class="sub" style="color:#ff9a7a">본편 조건: ${gateText()}</div>`;
- h+=`<button class="ghost sm qbtn" data-q="main">${P.qa&&P.qa.k==='main'?'■ 자동 진행 멈춤 (T)':'▶ 퀘스트 자동 진행 (T)'}</button>`;
+ if(!MOB)h+=`<button class="ghost sm qbtn" data-q="main">${P.qa&&P.qa.k==='main'?'■ 자동 진행 멈춤 (T)':'▶ 퀘스트 자동 진행 (T)'}</button>`;
  P.act.slice(0,3).forEach((a,i)=>{const s=SQ[a.town]&&SQ[a.town][a.i];if(!s)return;const ok=a.done||(s.k==='kill'&&a.c>=s.n);h+=`<div class="sub sqi" data-q="${i}" style="color:${ok?'#8fe08a':'#e8dcc4'}">· ${townById(a.town).name}: ${ok?'보고하러 가자':s.t}${s.k==='kill'&&!ok?` (${a.c}/${s.n})`:''}</div>`;});
  if(P.act.length)h+='<div class="sub" style="opacity:.7">'+(MOB?'메뉴 → 이야기':'J 이야기')+'</div>';return h;}
 function toggleQL(){const o=$('qlw');const was=!o.hidden;closeOthers();o.hidden=was;if(!was)renderQL();}
@@ -3038,7 +3037,7 @@ function sourceOf2(it){if(!it)return[];const S=[];if(it.relic)return['남쪽 깊
  for(const B of BOSSES)if(B.drop===it.id)S.push(`${B.name} 처치 (확정) · ${B.desc}`);for(const id in DUNGEONS){const b=DUNGEONS[id].boss;if(b.drop===it.id)S.push(`${b.name} 처치 (확정) · ${DUNGEONS[id].name} 3층`);}
  if(it.id.startsWith('L_'))S.push('흑사천 병기고(석백로) 합성: 같은 부위 신품 3개 → 전설');
  if(it.learnPass)return it.learnPass==='osun'?['현경부터 · 모든 몹 0.4% (던전 1%) · 보스 35%']:['기천경 초입부터 · 모든 몹 0.15% (던전 0.4%) · 보스 12%'];
- if(it.learn){const g=MG[it.learn];if(g.tier===2)return['성장 이야기 · 본편 보상 (순서대로 한 권씩)','해당 계열 일반 3종 극 달성 후 몬스터·보스 드랍'];return['본편의 장을 끝낼 때마다 한 권','해당 계열 상승 3종 극 달성 후 던전에서만: 던전 몹 0.3% · 던전 보스 50%'];}
+ if(it.learn){const g=MG[it.learn];if(g.tier===2)return['해당 계열 일반 3종 극 달성 후 몬스터·보스 드랍','속공 → 균형 → 강공 순서로 획득'];return['본편의 장을 끝낼 때마다 한 권','해당 계열 상승 3종 극 달성 후 던전에서만: 던전 몹 0.3% · 던전 보스 50%'];}
  if(!EQS2.includes(it.slot))return S;
  if(it.g<=3&&!it.leg&&!it.uniq){const rows=[[0,0],[1,0],[2,0],[2,1]].map(([t,inD])=>{const{ch,w}=dropTable(t,inD);return[t,inD,ch*w[it.g]/w.reduce((a,b)=>a+b,0)];}).filter(r=>r[2]>0);
   if(rows.length)S.push(`몹 드랍 (${GRADE[it.g].n} 장비 중 하나): ${rows.map(([t,inD,p])=>`${inD?'던전':TIERN[t]} ${p>=1?p.toFixed(1):p.toFixed(2)}%`).join(' · ')} · 정예 몹 4배`);
@@ -3965,7 +3964,6 @@ let dieAt=null;{const _pd=playerDie;playerDie=function(){dieAt=!TEST_MODE&&M===W
 /* 4) 본편 보상: 상승무공 비급 한 단계에 한 권(끝까지 가면 전부), 장비, 장이 끝날 때 절세무공 */
 let rwStep=-1;const RW_ZEOL={11:0,15:1,21:2,31:3,40:4,50:0,59:1};
 function mainReward(st){const got=[];const give=id=>{P.bag.push(id);got.push(ITEMS[id].name);};
- if(st>=40){for(let k=0;k<40;k++){const b=nextBook2();if(b==='c_dh')break;give(b);}}else{const b=nextBook2();if(b!=='c_dh')give(b);}
  const gr=st<5?1:st<21?2:3;if(st%2===1||RW_ZEOL[st]!=null){const it=pickGear(gr);if(it)give(it);}
  if(RW_ZEOL[st]!=null){const id=LINE_ORDER[RW_ZEOL[st]]+(st>=50?'18':'17');if(MG[id]&&!P.learned.includes(id)&&!P.bag.includes('bk_'+id)){give('bk_'+id);later(2.6,()=>showTitle('絶世秘笈',ITEMS['bk_'+id].name));}}
  if(got.length){later(1.8,()=>toast(`본편 보상 · ${got.length>3?got.slice(0,2).join(' · ')+` 외 ${got.length-2}`:got.join(' · ')} (소지품 I)`,'#ffd36a'));save();}}
@@ -4583,7 +4581,7 @@ function arcOk(a){const p=arcProg(a);return p[0]>=p[1];}
 function c7Open(cx,cy,r0,r1,okf){for(let r=r0;r<r1;r++)for(let a=0;a<6.28;a+=.3){const x=(cx+.5+Math.cos(a)*r)*T,y=(cy+.5+Math.sin(a)*r)*T;if(inBase(x,y)||!canStand(x,y,30,true)||okf&&!okf(x,y))continue;let ok=0;for(let k=0;k<8;k++)if(lineOk(x,y,x+Math.cos(k*.785)*180,y+Math.sin(k*.785)*180,16))ok++;if(ok>=6)return[x,y];}return null;}
 const arcSpotC={};function arcSpot(a){if(arcSpotC[a.id])return arcSpotC[a.id];const ok=(x,y)=>!HOSTREG(regOf(x,y))&&!townAt(x,y,3);return arcSpotC[a.id]=c7Open(a.at[0],a.at[1],a.r[0],a.r[1],ok)||[(a.at[0]+a.r[0])*T,a.at[1]*T];}
 function arcGoal(a){const s=arcSt(a.id),q=a.q[s.i],n=npcs.find(n=>n.id===a.npc);const giver=()=>{const [x,y]=npcPos(a.npc);return{x,y,npc:n};};if(!s.on||arcOk(a))return giver();if(q.k==='talk'){const [x,y]=npcPos(q.npc);return{x,y,npc:npcs.find(n=>n.id===q.npc)};}if(q.k==='mat')return{dun:q.d};const [x,y]=arcSpot(a);return{x,y,hunt:q.m||a.q.find(z=>z.k==='kill').m};}
-function arcReward(a,s){const q=a.q[s.i],n=ARCS.indexOf(a)+1;giveMastery(120+60*n);P.silver+=1500*n;Q.st=Q.st||{};Q.st.atk=(Q.st.atk||0)+1;Q.st.hp=(Q.st.hp||0)+20*n;const bk=nextBook2();P.bag.push(bk);return `무공 수련 · 공격 +1 · 체력 +${20*n} · 은자 ${(1500*n).toLocaleString()} · ${ITEMS[bk].name}`;}
+function arcReward(a,s){const q=a.q[s.i],n=ARCS.indexOf(a)+1;giveMastery(120+60*n);P.silver+=1500*n;Q.st=Q.st||{};Q.st.atk=(Q.st.atk||0)+1;Q.st.hp=(Q.st.hp||0)+20*n;return `무공 수련 · 공격 +1 · 체력 +${20*n} · 은자 ${(1500*n).toLocaleString()}`;}
 function arcTalk(n){if(!arcCur())return false;for(const a of ARCS){const s=arcSt(a.id),q=a.q[s.i];if(!q)continue;if(s.on&&q.k==='talk'&&q.npc===n.id&&s.c<1){say(q.say,()=>{s.c=1;save();arcNext();});return true;}if(a.npc!==n.id||a!==arcCur()&&!s.on)continue;
   if(!s.on){s.on=true;s.c=0;say(q.s,()=>{showTitle(a.name,q.t);save();arcNext();});return true;}
   if(arcOk(a)){if(q.k==='mat')mats()[q.d]-=q.n;const r=arcReward(a,s);s.i++;s.c=0;s.on=false;if(s.i>=a.q.length){Q.st=Q.st||{};for(const k of ['atk','hp','def','crit'])if(a.reward[k])Q.st[k]=(Q.st[k]||0)+a.reward[k];const it=a.reward.item;if(it&&!(ITEMS[it].relic&&ownsItem(it)))P.bag.push(it);say([...a.end,['',`(성장 이야기 「${a.name}」 완결 · ${ITEMS[it].name} · 능력치가 올랐다)`]],()=>{showTitle(a.name,'완결');onGear();arcNext();});}
@@ -4604,7 +4602,7 @@ function chMiss(){if(TEST_MODE||Q.jump||Q.step>=59)return null;const r=chReq();i
 mainGateOk=function(){return !chMiss();};
 const wRealm=w=>{let r=0;REALM_AT.forEach((v,i)=>{if(w>=v)r=i;});return REALMS[r];};
 gateText=function(){const m=chMiss();return m?`무혼 ${P.wongi||0}/${m.w} (${wRealm(m.w)})`:'';};{const _gm2=goMain;goMain=function(){const m=chMiss();if(!WAR&&!INT&&M===WORLD&&!TEST_MODE&&!Q.jump&&arcCur()){goArc();return;}if(m&&!WAR&&!INT&&M===WORLD){trainGo(m);return;}if(0&&m&&!WAR&&!INT&&M===WORLD){if(m.need.length){goArc();return;}/* 경지만 모자라면 마지막 이야기 터에서 자동 수련 */const a=ARCS[Math.min(m.r[1],ARCS.length)-1],[x,y]=arcSpot(a);toast(`${REALMS[m.r[2]]}까지 수련한다`,'#ffe0a0');const ty=a.q.filter(z=>z.k==='kill').pop().m;if(Math.hypot(x-P.x,y-P.y)<260)startHunt(ty);else{P.qa={k:'train'};routeTo2({x,y,hunt:ty},'수련 터로 간다');}return;}_gm2();};}
-{const _sh=sideHTML;sideHTML=function(){const a=arcCur();let h='';if(a&&!TEST_MODE){const s=arcSt(a.id),q=a.q[Math.min(s.i,a.q.length-1)],p=arcProg(a);h=`<div class="sub" style="color:#ffd36a">성장 이야기 「${a.name}」 · ${a.where}</div><div class="sub">${s.on?(arcOk(a)?npcs.find(n=>n.id===a.npc).name+'에게 돌아간다':`${q.t} (${Math.min(p[0],p[1])}/${p[1]})`):npcs.find(n=>n.id===a.npc).name+'을(를) 만난다'} · ${s.i}/${a.q.length}</div><button class="ghost sm qbtn" data-q="arc">${P.qa&&P.qa.k==='arc'?'■ 성장 이야기 멈춤':MOB&&mobPhone()?'▶ 자동 진행':'▶ 성장 이야기 자동 진행'}</button>`;}return h+_sh();};}
+{const _sh=sideHTML;sideHTML=function(){const a=arcCur();let h='';if(a&&!TEST_MODE){const s=arcSt(a.id),q=a.q[Math.min(s.i,a.q.length-1)],p=arcProg(a);h=`<div class="sub" style="color:#ffd36a">성장 이야기 「${a.name}」 · ${a.where}</div><div class="sub">${s.on?(arcOk(a)?npcs.find(n=>n.id===a.npc).name+'에게 돌아간다':`${q.t} (${Math.min(p[0],p[1])}/${p[1]})`):npcs.find(n=>n.id===a.npc).name+'을(를) 만난다'} · ${s.i}/${a.q.length}</div>`;if(!MOB)h+=`<button class="ghost sm qbtn" data-q="arc">${P.qa&&P.qa.k==='arc'?'■ 성장 이야기 멈춤':'▶ 성장 이야기 자동 진행'}</button>`;}return h+_sh();};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-q="arc"]');if(!b||!running)return;e.stopPropagation();if(P.qa&&P.qa.k==='arc'){P.qa=null;P.auto=false;P.route=null;}else goArc();},true);
 {const _cd=csDom;csDom=function(){_cd();if($('bforge'))return;const mb=document.querySelector('#mmwrap .mbtn');if(mb){const b=document.createElement('button');b.id='bforge';b.className='ghost sm';b.textContent='제련 · 던전';b.onclick=()=>{if(running)forgeMenu();};mb.appendChild(b);}};}
 {const _ps=paused;}
@@ -5367,7 +5365,7 @@ TOWNS.push({id:'gsy',name:'검성의 뜰',x:370,y:880,r:7,style:'hut',tpl:'GSY'}
 TPL.GSY=[[-5,-6,6,4,1,'house'],[3,-4,3,3,1,'hut']];
 const PQ=[
 {id:'p1',name:'물통 두 개',where:'검성의 뜰',npc:'gs_m',at:[370,880],r:[4,22],reward:{atk:1,hp:40,item:'j_by'},end:[['검성','물통 두 개를 하루도 안 흘렸구나.'],['@ME','졸면서 길었습니다.'],['검성','…그래서 안 흘린 거다.']],q:[
- {k:'dummy',n:60,m:'wolf',t:'뜰의 허수아비를 친다',s:[['검성','검은 아직 안 가르친다. 허수아비를 쳐라.'],['@ME','검은 언제 가르쳐 주십니까.'],['검성','허수아비가 아프다고 할 때.']]},
+ {k:'dummy',n:30,m:'wolf',t:'뜰의 허수아비를 친다',s:[['검성','검은 아직 안 가르친다. 허수아비를 쳐라.'],['@ME','검은 언제 가르쳐 주십니까.'],['검성','허수아비가 아프다고 할 때.']]},
  {k:'kill',m:'wolf',n:20,t:'약초밭을 노리는 늑대를 쫓는다',s:[['검성','약초밭에 늑대가 든다. 쫓아라.'],['@ME','쫓으면 또 옵니다.'],['검성','그럼 또 쫓아라. 그게 검이다.']]},
  {k:'mast',n:7,m:'wolf',t:'기본 무공 일곱 가지를 극으로 올린다',s:[['검성','손이 기억할 때까지 같은 걸 해라. 머리는 자주 잊는다.']]}]},
 {id:'p2',name:'만두 하나',where:'검성의 뜰',npc:'gs_m',at:[370,880],r:[4,24],reward:{atk:2,hp:60,item:'w_hc'},end:[['악호','열 번에 아홉 번은 해가 져서 끝났잖아.'],['@ME','나머지 한 번은 내가 졸려서 그만둔 거고.'],['악호','그게 제일 열받아.'],['검성','둘 다 밥 먹어라.']],q:[
@@ -8212,7 +8210,13 @@ function dropUnlockedBook(actor,pool){
     return activeMartial(g)&&g.tier>1&&martialList(g.line,g.tier-1).every(m=>
       (m.tier===1||P.learned.includes(m.id))&&(P.mast[m.id]||0)>=99.99);
   });
-  if(allowed.length)dropItem(actor.x,actor.y,pick(allowed));
+  const candidate=allowed.filter(id=>{
+    const g=MG[ITEMS[id].learn];
+    if(g.tier!==2)return true;
+    const missing=martialList(g.line,2).find(move=>!P.learned.includes(move.id)&&!ownsItem('bk_'+move.id));
+    return missing?.id===g.id;
+  });
+  if(candidate.length)dropItem(actor.x,actor.y,pick(candidate));
 }
 function trueDirectRecipe(line){
   for(let grade=6;grade>=0;grade--){
@@ -8375,6 +8379,39 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
     body.mob.mph #mact div.on{border-color:#7aa6d5;}
   `;
   document.head.append(style);
+}
+{
+  const style=document.createElement('style');
+  style.textContent=`
+    body.mob #hud .mgl,body.mob.mph #hud .mgl{
+      display:block;font-size:11px;line-height:1.3;white-space:normal;
+      max-width:165px;color:#f3d399;
+    }
+    body.mob #qbar #mgo{
+      position:absolute;right:0;top:calc(100% + 5px);
+      width:auto;min-width:86px;height:29px;min-height:29px;padding:3px 8px;
+      display:block;white-space:nowrap;font-size:11px;
+    }
+    body.mob:not(.mph) #mtop{top:calc(267px + var(--st,0px));}
+    body:not(.mob) #qbar #mgo{display:none;}
+  `;
+  document.head.append(style);
+  const attachAutoQuest=()=>{
+    const button=$('mgo'),bar=$('qbar');
+    if(!button||!bar||button.parentElement===bar)return;
+    bar.append(button);button.setAttribute('aria-label','퀘스트 자동 진행');
+  };
+  const previousMobBuild=mobBuild,previousMobTick=mobTick;
+  mobBuild=function(){previousMobBuild();attachAutoQuest();};
+  mobTick=function(){
+    previousMobTick();
+    if(!MOB||!running)return;
+    const button=$('mgo');
+    if(button&&button.parentElement===$('qbar'))button.textContent=P.qa||P.route?'■ 진행 멈춤':'▶ 퀘스트 자동 진행';
+    const move=curMG(),label=$('hmg');
+    if(move&&label)label.textContent=move.name+' · '+(P.mast[move.id]>=99.99?'극':(P.mast[move.id]||0).toFixed(2)+'%');
+  };
+  attachAutoQuest();
 }
 requestAnimationFrame(frame);
 setTimeout(boot,60);
