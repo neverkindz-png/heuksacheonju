@@ -4491,7 +4491,7 @@ const hatC={dragonBlackS:['#141319','#76717d'],dragonBlackV2:['#141319','#76717d
 const headC=new Map();function headOf(im){if(headC.has(im))return headC.get(im);let r=[.5,.02];try{const H=64,w2=Math.max(8,Math.round(H*im.width/im.height)),c=mkCanvas(w2,H),g=c.getContext('2d');g.drawImage(im,0,0,w2,H);const d=g.getImageData(0,0,w2,H).data,n2=w2*H,m=new Uint8Array(n2),e=new Uint8Array(n2),lab=new Int32Array(n2);for(let i=0;i<n2;i++)m[i]=d[i*4+3]>130?1:0;for(let y=1;y<H-1;y++)for(let x=1;x<w2-1;x++){let k=1;for(let a=-1;a<=1&&k;a++)for(let b=-1;b<=1;b++)if(!m[(y+b)*w2+x+a]){k=0;break;}e[y*w2+x]=k;}
  let best=0,bn=0,n=0;for(let i=0;i<n2;i++)if(e[i]&&!lab[i]){n++;const st=[i];lab[i]=n;let k=0;while(st.length){const q=st.pop();k++;for(const o of [1,-1,w2,-w2])if(e[q+o]&&!lab[q+o]){lab[q+o]=n;st.push(q+o);}}if(k>bn){bn=k;best=n;}}
  let ty=-1;for(let y=0;y<H&&ty<0;y++)for(let x=0;x<w2;x++)if(lab[y*w2+x]===best){ty=y;break;}let t=0,k=0;for(let y=ty;y<Math.min(H,ty+5);y++)for(let x=0;x<w2;x++)if(lab[y*w2+x]===best){t+=x;k++;}if(k)r=[(t/k+.5)/w2,(ty-1)/H];}catch(e){}headC.set(im,r);return r;}
-function drawHatAt(x,yTop,tilt,g=ctx,scale=INT?94/80:1){const it=ITEMS[P.equip.hat];if(!it||Q.hatOff||!P.alive)return;const lk=heroLookKey();if(lk==='sageV2'||lk==='void')return;const [col,rim]=lk==='trueBlackV2'?['#20222d','#52586a']:hatCol(lk),k=scale,w=15;g.save();g.translate(x,yTop+4*k);if(tilt)g.rotate(tilt);g.scale(k,k);g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,4.4,w*.72,2.6,0,0,7);g.fill();
+function drawHatAt(x,yTop,tilt,g=ctx,scale=INT?94/80:1){const it=ITEMS[P.equip.hat];if(!it||Q.hatOff||!P.alive||clIdx()===0)return;const lk=heroLookKey();if(lk==='sageV2'||lk==='void')return;const [col,rim]=lk==='trueBlackV2'?['#20222d','#52586a']:hatCol(lk),k=scale*(lk==='trueBlackV2'?.7:1),w=15;g.save();g.translate(x,yTop+4*k);if(tilt)g.rotate(tilt);g.scale(k,k);g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,4.4,w*.72,2.6,0,0,7);g.fill();
  const q=g.createLinearGradient(-w,0,w,0);q.addColorStop(0,shade2(col,.72));q.addColorStop(.45,shade2(col,1.18));q.addColorStop(1,shade2(col,.62));g.fillStyle=q;g.beginPath();g.moveTo(-w,1.8);g.quadraticCurveTo(-5,-3.6,0,-8.4);g.quadraticCurveTo(5,-3.6,w,1.8);g.quadraticCurveTo(0,7.4,-w,1.8);g.fill();g.strokeStyle=rim;g.lineWidth=.9;g.beginPath();g.moveTo(-w,1.8);g.quadraticCurveTo(0,7.4,w,1.8);g.stroke();g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=.5;for(let j=-3;j<=3;j++){g.beginPath();g.moveTo(0,-8);g.lineTo(j*4.2,3.2-Math.abs(j)*.35);g.stroke();}g.restore();}
 function drawHat(sx,sy){}function shade2(hex,f){const n=parseInt(hex.slice(1),16);return `rgb(${[n>>16,n>>8&255,n&255].map(v=>Math.min(255,Math.round(v*f))).join(',')})`;}
 {const _deh=drawEnt;drawEnt=function(e){_deh(e);if(e===P&&!(WAR&&WAR.as)&&!(CS&&CS.hideP)&&P.alive){const [sx,sy]=toS(P.x,P.y);drawHat(sx,sy);drawWeaponGlow(sx,sy);}};}
@@ -5038,7 +5038,7 @@ body.mob #mmwrap #qbar{position:fixed;display:flex;right:calc(8px + var(--sr));t
   for(const k of ['s0','s1','s2','ult','atk'])if(mEls[k])mEls[k].classList.add('sic');if(mEls.ult)mEls.ult.insertAdjacentHTML('beforeend',SKI.ult);if(mEls.atk){mEls.atk.classList.add('big');mEls.atk.insertAdjacentHTML('beforeend',SKI.atk);}{const a=$('skills').children[1];a.classList.add('sic','big');a.insertAdjacentHTML('beforeend',SKI.atk);}mobUnits();skPut();arcLay();},200);
  /* 오른쪽 아래 둥근 배치: 기본 공격을 가운데 두고 두 겹으로 돈다 */
  function arcPut(e,R,deg,d,c,k){if(!e)return;const a=deg*Math.PI/180,r=c+R*Math.cos(a)-d/2,b=c+R*Math.sin(a)-d/2;e.style.width=e.style.height=d*k+'px';e.style.right=r*k+'px';e.style.bottom=b*k+'px';}
- function arcLay(){if(MOB){const phone=mobPhone(),k=phone?Math.min(1.12,Math.max(.9,SH()/360)):1.3,c=46;arcPut(mEls.atk,0,0,80,c,k);['s0','s1','s2','ult'].forEach((n,i)=>arcPut(mEls[n],80,25+i*42,43,c,k));['dash','gong','pot','auto'].forEach((n,i)=>{if(!phone){arcPut(mEls[n],161,-8+i*18.6,46,c,k);return;}const e=mEls[n];e.style.width=e.style.height=38*k+'px';e.style.right=(6+i*42)*k+'px';e.style.bottom=88*k+'px';});arcPut(mEls.duel,phone?154:214,phone?4:2,44,c,k);$('mact').style.width=250*k+'px';$('mact').style.height=180*k+'px';for(const n in mEls)mEls[n].style.fontSize=(n==='atk'?13:11)*k+'px';return;}
+ function arcLay(){if(MOB){const phone=mobPhone(),k=phone?Math.min(1.12,Math.max(.9,SH()/360)):1.3,c=46;arcPut(mEls.atk,0,0,phone?64:80,c,k);['s0','s1','s2','ult'].forEach((n,i)=>arcPut(mEls[n],80,25+i*42,43,c,k));['dash','gong','pot','auto'].forEach((n,i)=>{if(!phone){arcPut(mEls[n],161,-8+i*18.6,46,c,k);return;}const e=mEls[n],col=i%2,row=Math.floor(i/2);e.style.width=e.style.height=34*k+'px';e.style.right=(8+col*38)*k+'px';e.style.bottom=(82+row*38)*k+'px';});arcPut(mEls.duel,phone?154:214,phone?4:2,44,c,k);$('mact').style.width=250*k+'px';$('mact').style.height=180*k+'px';for(const n in mEls)mEls[n].style.fontSize=(n==='atk'?13:11)*k+'px';return;}
   const K=[...$('skills').children];if(K.length<12)return;const k=Math.max(.72,Math.min(1.05,innerHeight/900)),c=58;arcPut(K[1],0,0,88,c,1);for(let i=0;i<4;i++)arcPut(K[2+i],110,-8+i*34.5,62,c,1);for(let i=0;i<5;i++)arcPut(K[6+i],176,-9+i*18.2,50,c,1);K[11].style.display='none';Object.assign(K[0].style,{width:'118px',height:'40px',right:'252px',bottom:'18px'});$('skills').style.zoom=k;}
  {const _l=mobLayout;mobLayout=function(){_l();arcLay();};}addEventListener('resize',()=>setTimeout(arcLay,90));
  let sk='';function skPut(){if(!skEls[0])return;const k=[0,1,2].map(i=>skillOf(i).type).join();if(k===sk)return;sk=k;for(let i=0;i<3;i++)for(const r of [skEls[i].root,mEls['s'+i]]){if(!r)continue;const o=r.querySelector('svg');if(o)o.remove();r.insertAdjacentHTML('beforeend',skIcon(i));}}
@@ -5258,7 +5258,7 @@ addEventListener('keydown',e=>{if(!TN)return;if(e.code==='Escape')tnClose();e.st
 /* 흑룡 · 적룡 새 갑옷: 그림이 검을 들고 있으므로 검일 때 쓴다 */
 {const _dl=dragLook;dragLook=function(){const k=_dl();if(!k||PL.weapon!=='sword')return k;const n=k.replace(/V2$/,'S');return ART[n+'0_0']?n:k;};}
 {const _pp=playerSetPortrait;playerSetPortrait=function(){const k=heroLookKey();return k&&/S$/.test(k)&&ART[k.replace(/S$/,'V2')+'_face']||_pp();};}
-const hatArtOn=()=>PL.weapon==='sword'&&!heroLookKey()&&ITEMS[P.equip.hat]&&!Q.hatOff&&P.alive&&ART.heroHat0_0;
+const hatArtOn=()=>clIdx()!==0&&PL.weapon==='sword'&&!heroLookKey()&&ITEMS[P.equip.hat]&&!Q.hatOff&&P.alive&&ART.heroHat0_0;
 for(const w of ['sword','fist','saber','spear','axe'])hatC[w]=['#8a7552','#54432c'];
 
 /* ================= v69 옷 한 벌: 갑옷 · 바지 · 신 · 모자는 무혼을 따라 자란다. 모습은 얻은 것 가운데 고른다 ================= */
@@ -6002,7 +6002,7 @@ function sellStack(id,count){
     row.style.flexWrap='wrap';row.append(quantity,selected,all);
   };
 }
-CLT[0].look='dragonBlackV2';
+CLT[0].look=null;
 heroLookKey=function(){
   const look=CLT[clIdx()].look;
   return look&&ART[look+'0_0']?look:null;
@@ -8072,6 +8072,7 @@ function grantTrueArmor(){
   const oldSetButtons=setButtons;
   setButtons=function(box){
     oldSetButtons(box);
+    if(clIdx()===0){for(const b of box.querySelectorAll('button'))if(/^삿갓 /.test(b.textContent))b.remove();return;}
     if(!trueBlackLook())return;
     const toggle=[...box.querySelectorAll('button')].find(b=>/^삿갓 (쓰기|벗기)$/.test(b.textContent));
     if(toggle){
@@ -8293,17 +8294,40 @@ Object.assign(INK_FILES,{"trueBlackV20_0":"data:image/png;base64,iVBORw0KGgoAAAA
   const loadOriginalInk=loadInkArt;
   loadInkArt=async function(){
     await loadOriginalInk();
+    for(const [key,sprite] of Object.entries(ART)){
+      if(!/^dragonBlack(?:V2|S)/.test(key))continue;
+      const canvas=mkCanvas(sprite.width,sprite.height),g=canvas.getContext('2d');
+      g.filter='brightness(1.26) saturate(.8)';
+      g.drawImage(sprite,0,0);
+      ART[key]=canvas;
+    }
     for(let row=0;row<2;row++)for(let dir=0;dir<4;dir++){
       const key='trueBlackV2'+row+'_'+dir,sprite=ART[key];
       if(!sprite)continue;
       const w=sprite.width,h=sprite.height,canvas=mkCanvas(w,h),g=canvas.getContext('2d');
+      if(dir!==0){
+        const drift=dir===1?-.11:dir===3?.11:0;
+        const silk=g.createLinearGradient(w*.2,h*.76,w*.8,h*.98);
+        silk.addColorStop(0,'#161a22');
+        silk.addColorStop(.52,'#353945');
+        silk.addColorStop(.64,'#171a21');
+        silk.addColorStop(1,'#08090d');
+        g.fillStyle=silk;
+        g.beginPath();g.moveTo(w*.28,h*.69);
+        g.bezierCurveTo(w*.27,h*.84,w*(.23+drift),h*.92,w*(.14+drift),h*.977);
+        g.quadraticCurveTo(w*(.51+drift),h*1.01,w*(.82+drift),h*.982);
+        g.quadraticCurveTo(w*.73,h*.91,w*.70,h*.70);
+        g.closePath();g.fill();
+      }
+      g.filter='brightness(.77) contrast(1.13)';
       g.drawImage(sprite,0,0);
+      g.filter='none';
       g.globalCompositeOperation='source-atop';
       const sheen=g.createLinearGradient(0,h*.37,w,h*.72);
       sheen.addColorStop(0,'rgba(170,188,218,0)');
       sheen.addColorStop(.30,'rgba(170,188,218,0)');
-      sheen.addColorStop(.43,'rgba(145,163,196,.17)');
-      sheen.addColorStop(.49,'rgba(215,226,246,.30)');
+      sheen.addColorStop(.43,'rgba(145,163,196,.21)');
+      sheen.addColorStop(.49,'rgba(215,226,246,.39)');
       sheen.addColorStop(.57,'rgba(151,173,207,.05)');
       sheen.addColorStop(.67,'rgba(170,188,218,0)');
       sheen.addColorStop(1,'rgba(170,188,218,0)');
@@ -8337,6 +8361,34 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
     g.drawImage(sprite,sprite.width*.5-size/2,0,size,size,0,0,116,116);
     return ART.trueBlackV2_face=portrait;
   };
+}
+{
+  const style=document.createElement('style');
+  style.textContent=`
+    body.mob.mph #mobile-all-menu:not([hidden]){
+      left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+      transform:translate(-50%,-50%)!important;
+      width:min(375px,calc(var(--vw,1vw) * 65))!important;
+      max-height:calc(var(--vh,1vh) * 66)!important;
+      border-radius:9px;padding:7px!important;
+    }
+    body.mob.mph #mtop{
+      width:min(160px,calc(var(--vw,1vw) * 28));right:calc(92px + var(--sr,0px));gap:3px;
+    }
+    body.mob.mph #mtop #mmb{
+      grid-column:3/5;min-height:27px!important;font-size:11px!important;
+    }
+    body.mob.mph #mtop button,body.mob.mph #mtop button.mz,body.mob.mph #mtop .mobile-menu-quick button{
+      min-height:25px!important;font-size:10px;
+      background:rgba(24,20,16,.88);border-color:#716046;border-radius:6px;
+    }
+    body.mob.mph #mmwrap #qbar{top:calc(111px + var(--st));gap:3px;}
+    body.mob.mph #qbar button{width:37px;height:37px;font-size:9px;}
+    body.mob.mph #qbar svg{width:19px;height:19px;}
+    body.mob.mph #mact div{border-color:#957a47;background:rgba(23,19,15,.87);}
+    body.mob.mph #mact div.on{border-color:#7aa6d5;}
+  `;
+  document.head.append(style);
 }
 requestAnimationFrame(frame);
 setTimeout(boot,60);
