@@ -4900,7 +4900,7 @@ function mobLayout(){const b=document.body.classList,bs=document.body.style,rs=d
  reversePortrait=ROT&&mobPhone()&&(orientation?.type==='portrait-secondary'||orientation?.angle===180||window.orientation===180);
  GUIDE=MOB&&innerHeight>innerWidth&&!autoRotate;b.toggle('guide',GUIDE);b.toggle('rot',ROT);rs.setProperty('--vw',SW()/100+'px');rs.setProperty('--vh',SH()/100+'px');mobUnits();rs.background='#000';
  if(ROT){bs.width=SW()+'px';bs.height=SH()+'px';bs.left=reversePortrait?'0':innerWidth+'px';bs.top=reversePortrait?innerHeight+'px':'0';bs.right=bs.bottom='auto';bs.transformOrigin='0 0';bs.transform=reversePortrait?'rotate(-90deg)':'rotate(90deg)';}else{bs.width=bs.height=bs.left=bs.top=bs.right=bs.bottom=bs.transformOrigin=bs.transform='';}
- resize();if(!MOB)return;const ph=mobPhone();b.toggle('mph',ph);b.remove('mpt');if(!mZ){mZ=1;if(ph)b.add('mqs');}DPRMAX=MQV[MQI];resize();const zk=SW()+'x'+SH();if(!CS&&mobLayout.k!==zk){mobLayout.k=zk;Z=Math.max(.5,Math.min(1,SH()/(ph?540:780)));VW=W/Z;VH=H/Z;}const sc=ph?.84:1;for(const k in mEls){const e=mEls[k],[d,rx,by]=e.dataset.p.split(',').map(Number);e.style.width=e.style.height=d*sc+'px';e.style.right=rx*sc+'px';e.style.bottom=by*sc+'px';e.style.fontSize=(k==='atk'?17:d<50?11.5:11)*(ph?.94:1)+'px';}}
+ resize();if(!MOB)return;const ph=mobPhone();b.toggle('mph',ph);b.remove('mpt');if(!mZ)mZ=1;DPRMAX=MQV[MQI];resize();const zk=SW()+'x'+SH();if(!CS&&mobLayout.k!==zk){mobLayout.k=zk;Z=Math.max(.5,Math.min(1,SH()/(ph?540:780)));VW=W/Z;VH=H/Z;}const sc=ph?.84:1;for(const k in mEls){const e=mEls[k],[d,rx,by]=e.dataset.p.split(',').map(Number);e.style.width=e.style.height=d*sc+'px';e.style.right=rx*sc+'px';e.style.bottom=by*sc+'px';e.style.fontSize=(k==='atk'?17:d<50?11.5:11)*(ph?.94:1)+'px';}}
 function mobTick(){if(!MOB)return;const pz=running&&paused()||!!DLG||!running;document.body.classList.toggle('mwin',pz);if(pz&&!mPaused)mobClear();mPaused=pz;if(!running)return;
  const pr=$('prompt'),U=$('muse'),t=pr.hidden?'':pr.textContent.replace(/클릭(으로|해서)?|또는|\(?[EG]\)?(?=\s|$|:|키)/g,'').replace(/\s+·?\s*$/,'').trim();U.hidden=!t;if(t&&U.textContent!==t)U.textContent=t;
  if(mAtk&&!pz)mobAim();
@@ -5033,7 +5033,7 @@ body.mob #mmwrap #qbar{position:fixed;display:flex;right:calc(8px + var(--sr));t
   for(const k of ['s0','s1','s2','ult','atk'])if(mEls[k])mEls[k].classList.add('sic');if(mEls.ult)mEls.ult.insertAdjacentHTML('beforeend',SKI.ult);if(mEls.atk){mEls.atk.classList.add('big');mEls.atk.insertAdjacentHTML('beforeend',SKI.atk);}{const a=$('skills').children[1];a.classList.add('sic','big');a.insertAdjacentHTML('beforeend',SKI.atk);}mobUnits();skPut();arcLay();},200);
  /* 오른쪽 아래 둥근 배치: 기본 공격을 가운데 두고 두 겹으로 돈다 */
  function arcPut(e,R,deg,d,c,k){if(!e)return;const a=deg*Math.PI/180,r=c+R*Math.cos(a)-d/2,b=c+R*Math.sin(a)-d/2;e.style.width=e.style.height=d*k+'px';e.style.right=r*k+'px';e.style.bottom=b*k+'px';}
- function arcLay(){if(MOB){const k=mobPhone()?Math.min(1.12,Math.max(.9,SH()/360)):1.3,c=46;arcPut(mEls.atk,0,0,80,c,k);['s0','s1','s2','ult'].forEach((n,i)=>arcPut(mEls[n],80,25+i*42,43,c,k));['dash','gong','pot','auto'].forEach((n,i)=>arcPut(mEls[n],161,-8+i*18.6,46,c,k));arcPut(mEls.duel,214,2,44,c,k);$('mact').style.width=250*k+'px';$('mact').style.height=180*k+'px';for(const n in mEls)mEls[n].style.fontSize=(n==='atk'?13:11)*k+'px';return;}
+ function arcLay(){if(MOB){const phone=mobPhone(),k=phone?Math.min(1.12,Math.max(.9,SH()/360)):1.3,c=46;arcPut(mEls.atk,0,0,80,c,k);['s0','s1','s2','ult'].forEach((n,i)=>arcPut(mEls[n],80,25+i*42,43,c,k));['dash','gong','pot','auto'].forEach((n,i)=>arcPut(mEls[n],phone?78:161,phone?43+i*32:-8+i*18.6,phone?38:46,c,k));arcPut(mEls.duel,phone?80:214,phone?175:2,44,c,k);$('mact').style.width=250*k+'px';$('mact').style.height=180*k+'px';for(const n in mEls)mEls[n].style.fontSize=(n==='atk'?13:11)*k+'px';return;}
   const K=[...$('skills').children];if(K.length<12)return;const k=Math.max(.72,Math.min(1.05,innerHeight/900)),c=58;arcPut(K[1],0,0,88,c,1);for(let i=0;i<4;i++)arcPut(K[2+i],110,-8+i*34.5,62,c,1);for(let i=0;i<5;i++)arcPut(K[6+i],176,-9+i*18.2,50,c,1);K[11].style.display='none';Object.assign(K[0].style,{width:'118px',height:'40px',right:'252px',bottom:'18px'});$('skills').style.zoom=k;}
  {const _l=mobLayout;mobLayout=function(){_l();arcLay();};}addEventListener('resize',()=>setTimeout(arcLay,90));
  let sk='';function skPut(){if(!skEls[0])return;const k=[0,1,2].map(i=>skillOf(i).type).join();if(k===sk)return;sk=k;for(let i=0;i<3;i++)for(const r of [skEls[i].root,mEls['s'+i]]){if(!r)continue;const o=r.querySelector('svg');if(o)o.remove();r.insertAdjacentHTML('beforeend',skIcon(i));}}
@@ -7882,9 +7882,9 @@ playerTag=function(px,py){
       bottom:auto!important;
       left:auto!important;
       right:calc(var(--sr,0px) + 8px)!important;
-      width:min(330px,calc(var(--vw,1vw) * 48))!important;
+      width:min(305px,calc(var(--vw,1vw) * 40))!important;
       height:auto!important;
-      max-height:calc(var(--vh,1vh) * 48)!important;
+      max-height:calc(var(--vh,1vh) * 45)!important;
       grid-template-columns:repeat(2,minmax(0,1fr))!important;
       padding:8px!important;gap:5px!important;
       grid-auto-rows:minmax(38px,auto);
@@ -7896,14 +7896,16 @@ playerTag=function(px,py){
       box-sizing:border-box;
       top:min(var(--qtop,94px),calc(var(--vh,1vh) * 33))!important;
       width:min(158px,calc(var(--vw,1vw) * 28));
-      max-height:min(98px,calc(var(--vh,1vh) * 29));
+      max-height:calc(var(--vh,1vh) * 34);
       padding:4px 6px;font-size:11px;line-height:1.25;
       overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y;
       overflow-wrap:anywhere;
     }
     body.mob.mph #quest b{font-size:11px;}
     body.mob.mph #quest .sub{font-size:10px;}
-    body.mob.mph.mqs #quest{max-height:38px;overflow-y:hidden!important;}
+    body.mob.mph.mqs #quest{max-height:48px;overflow-y:auto!important;}
+    body.mob.mph #quest{scrollbar-width:thin;}
+    body.mob.mph #quest::-webkit-scrollbar{display:block;width:4px;}
     body.mob.mph #mtop .mobile-menu-quick button{min-width:36px;min-height:34px!important;font-size:11px;}
   `;
   document.head.append(style);
