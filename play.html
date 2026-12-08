@@ -8561,7 +8561,8 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
     const maxed=tier=>allList(mgTab,tier).every(g=>(g.tier===1||(P.learned||[]).includes(g.id))&&(P.mast[g.id]||0)>=99.99);
     const has2=shown(mgTab,2).length,has3=shown(mgTab,3).length;
     let hint='';
-    if(!has2)hint=maxed(1)?'일반 무공을 모두 극으로 올렸다. 이제 상승 무공 비급을 찾을 수 있다.':'일반 무공을 모두 극으로 올려야 상승 무공이 열린다.';
+    const open=typeof sangOpen!=='function'||sangOpen();
+    if(!has2)hint=!maxed(1)?'일반 무공을 모두 극으로 올려야 상승 무공이 열린다.':open?'일반 무공을 모두 극으로 올렸다. 이제 상승 무공 비급을 찾을 수 있다.':'일반 무공을 모두 극으로 올렸다. 서막부터 외전까지 이야기를 모두 마치면 상승의 장(제4장)이 열리고 상승 비급이 떨어진다.';
     else if(!has3&&shown(mgTab,2).length===allList(mgTab,2).length)hint=maxed(2)?'상승 무공을 모두 극으로 올렸다. 이제 절세 무공 비급을 찾을 수 있다.':'상승 무공을 모두 극으로 올려야 절세 무공이 열린다.';
     if(hint){const d=document.createElement('div');d.className='st2';d.style.cssText='margin:6px 0 2px;color:#b9a27a';d.textContent=hint;grid.after(d);}
   };
@@ -9427,6 +9428,52 @@ window.GM_SRC={fist:['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABlCAYA
   heroStageArt=function(){const lv=wornSetLv();if(lv==null)return prevStage();const src=ART[(PACK_WPN[PL.weapon]||'heroSword')+'0_0'];return src?dye(src,Object.assign({worn:true,tear:lv<=1?1:lv<=3?.5:0},PAL[lv]),'set'+lv):prevStage();};
   window.setOutfitPal=PAL;
   window.__outfitDbg={dye,GM,samplePal,drawSetHat};
+}
+
+/* ===== Claude: 16_progress ===== */
+/* 성장 흐름 (사용자 2026-12-08 묶음 4)
+   1) 검성을 떠나 흑사천을 세우기 전, 강호의 사냥터를 돌며 오래 수련한다 (서막에 「강호 수련」 이야기를 끼운다).
+   2) 일반 무공 이야기(서막 · 제1~3장 · 외전)를 모두 마치고 제4장에 들어서야 상승 무공 비급이 떨어진다. */
+{
+  const H=id=>HUNTS.find(h=>h.id===id);
+  const at=id=>{const h=H(id);return h?[Math.round(h.x),Math.round(h.y)]:[360,385];};
+  const rr=id=>{const h=H(id);return [2,h?Math.max(6,h.r-4):20];};
+  const TRAIN={id:'p7h',name:'강호 수련',where:'강호 · 사냥터',npc:'innkeeper',at:[360,385],r:[14,40],reward:{atk:4,hp:220,def:2,item:'c_dh'},
+    end:[['객잔 주인','석 달이면 돌아온다더니 반년이오. 외상은 그대로고.'],['윤설하','칼끝이 달라졌어요. 이제 구연에 가도 되겠다.'],['@ME','…외상은 구연에서 갚을게.'],['객잔 주인','그 말, 석 달 전에도 들었소.']],
+    q:[
+      {k:'kill',m:'bear',n:100,at:at('h_bear'),rr:rr('h_bear'),t:'흑곰 산림에서 흑곰과 겨룬다',s:[['객잔 주인','구연까지 가려면 북동쪽 산을 넘어야 하오. 흑곰 산림을 지나야 하는데, 요즘 곰이 길을 막는다오.'],['윤설하','구연 사람들은 이름보다 칼을 먼저 본대요. 가는 길에 몸 좀 풀어요.'],['@ME','얼마나.'],['윤설하','곰이 천주 얼굴을 기억할 때까지요.']]},
+      {k:'kill',m:'lion',n:100,at:at('h_lion'),rr:rr('h_lion'),t:'사자평원의 사자 무리를 상대한다',s:[['강무영','사자평원의 사자는 무리로 덤빕니다. 한 마리를 베면 셋이 옵니다.'],['@ME','그럼 셋을 베지.'],['강무영','…그렇게 백 번 하시면 됩니다.']]},
+      {k:'kill',m:'tiger',n:80,at:at('h_tiger'),rr:rr('h_tiger'),t:'맹호곡의 호랑이를 이겨 낸다',s:[['윤설하','맹호곡 호랑이는 사냥꾼들도 피해 간대요. 거기서 버티면 어디 가서도 안 밀려요.'],['@ME','졸린데.'],['윤설하','호랑이 앞에서 졸면 진짜로 자게 돼요.']]},
+      {k:'kill',m:'golem',n:50,at:at('h_golem'),rr:rr('h_golem'),t:'돌거인 협곡에서 칼을 단련한다',s:[['강무영','돌거인 협곡입니다. 칼이 튕겨 나옵니다. 힘이 아니라 결을 베셔야 합니다.'],['@ME','결?'],['강무영','검성께서 허수아비부터 치게 하신 까닭을 아시게 될 겁니다.']]},
+    ]};
+  /* 이름을 버린 청년(p7) 다음, 구연의 다리(p8) 앞에 넣는다 */
+  if(ARCBY.p8&&!ARCBY.p7h){const i=ARCS.findIndex(a=>a.id==='p8');ARCS.splice(i,0,TRAIN);ARCBY.p7h=TRAIN;}
+  /* 이미 구연 이야기를 시작했거나 서막을 마친 저장은 수련을 마친 것으로 본다 */
+  const skipTrain=()=>{if(!Q||arcDone('p7h'))return;if(Q.pqDone||pqStarted('p8')||arcDone('p8')||Q.step>0||!pqOn()){Q.arc=Q.arc||{};Q.arc.p7h={i:TRAIN.q.length,c:0,on:false};}};
+  /* 사냥터 하나를 마치면 객잔까지 돌아가지 않고 바로 다음 사냥터로 (마지막만 객잔에 보고) */
+  const prevKill=arcKill;
+  const adv=()=>{
+    if(!Q||!Q.arc||!Q.arc.p7h)return;
+    const a=ARCBY.p7h,s=arcSt('p7h'),q=a.q[s.i];
+    if(!s.on||!q||s.i>=a.q.length-1||!arcOk(a)||DLG||CS)return;
+    const r=arcReward(a,s);s.i++;s.c=0;const q2=a.q[s.i];
+    say([['',`(${r})`],...q2.s],()=>{showTitle(a.name,q2.t);onGear();arcNext();});save();
+  };
+  arcKill=function(e){prevKill(e);adv();};
+  const prevCur=arcCur;
+  arcCur=function(){skipTrain();return prevCur();};
+
+  /* 상승의 장: 제4장(마교 대전)부터 상승 비급이 떨어진다 */
+  window.sangOpen=function(){return !!Q&&!pqOn()&&(Q.step||0)>=21;};
+  const prevBook=dropUnlockedBook;
+  dropUnlockedBook=function(actor,pool){
+    if(!sangOpen())pool=pool.filter(id=>{const g=MG[ITEMS[id]?.learn];return !g||g.tier!==2;});
+    return prevBook(actor,pool);
+  };
+  let tk=0;
+  const prevUpd=update;
+  update=function(dt){prevUpd(dt);if(!running)return;tk-=dt;if(tk>0)return;tk=1;adv();
+    if(sangOpen()&&!Q.sangMsg){Q.sangMsg=1;later(2,()=>{showTitle('상승의 장','이제부터 상승 무공 비급이 떨어진다');toast('일반 무공을 모두 극으로 올린 계열부터 상승 비급이 나온다 (사냥터 · 던전 · 보스)','#ffd08a');});save();}};
 }
 
 requestAnimationFrame(frame);
