@@ -8458,6 +8458,80 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
   setInterval(update,250);
 }
 
+/* ===== Claude: 02_martial ===== */
+/* 무공 되살리기: 계열마다 일반 8 · 상승 8 · 절세 4 모두 쓴다. 한 무공의 무혼 몫을 원래대로(가중 1) 돌려 올극 = 2800 */
+{
+  const OLD_ACTIVE=[0,1,2,8,9,10,16,17,18];
+  const oldWeight=tier=>(tier===3?4:8)/3;
+  activeMartial=function(g){return !!g;};
+  martialList=function(line,tier){
+    return Object.values(MG).filter(g=>g.line===line&&(!tier||g.tier===tier)).sort((a,b)=>martialIndex(a)-martialIndex(b));
+  };
+  martialWeight=function(){return 1;};
+  activeMartialId=function(id){return id;};
+
+  /* 이름 · 수치: 원래 무공 이름에 성격(속공/균형/강공)을 붙이고, 타수로 위력을 나눠 초당 피해를 맞춘다 */
+  const SUFFIX={spd:'속공',bal:'균형',pow:'강공'};
+  const KS={spd:.76,bal:1,pow:1.28},KP={spd:.72,bal:1,pow:1.36};
+  for(const line of LINE_ORDER){
+    const L=LINES[line];
+    for(const g of martialList(line)){
+      const i=martialIndex(g);
+      const src=i<16?MGN[line][i]:MGN3[line][i-16];
+      if(!src)continue;
+      const o=src[2]||{};
+      const kind=g.kind||(g.sig?'bal':['bal','spd','pow','spd','pow','bal','spd','pow'][i%8]);
+      g.kind=kind;
+      g.name=src[0]+' · '+SUFFIX[kind];
+      g.hits=Math.max(1,Math.min(3,o.hits||1));
+      const base=L.pow*[1,2.45,3.5][g.tier-1]*(g.sig?1.1:1);
+      g.spd=+(L.spd*KS[kind]).toFixed(3);
+      g.pow=+(base*KP[kind]*(.97+.015*(i%5))/g.hits).toFixed(2);
+      const book=ITEMS['bk_'+g.id];
+      if(book)book.name='「'+g.name+'」 비급';
+    }
+  }
+  /* 비급 목록을 모든 무공으로 되돌린다 */
+  const books=tier=>Object.keys(ITEMS).filter(k=>k.startsWith('bk_')&&ITEMS[k].learn&&MG[ITEMS[k].learn]&&MG[ITEMS[k].learn].tier===tier);
+  BOOKS.splice(0,BOOKS.length,...books(3));
+  BOOKS2.splice(0,BOOKS2.length,...books(2));
+
+  /* 저장 옮기기: 줄였던 판(martialVersion 1)의 수련도를 여러 무공으로 다시 나눈다. 무혼 합은 그대로 */
+  migrateMartialSave=function(saved){
+    if(!saved||!saved.Q)return saved;
+    const v=saved.Q.martialVersion;
+    if(v===2)return saved;
+    if(v===1){
+      const mast=saved.mast||{},learned=new Set(saved.learned||[]);
+      for(const line of LINE_ORDER)for(const tier of [1,2,3]){
+        const group=martialList(line,tier);
+        const olds=OLD_ACTIVE.map(i=>MG[line+i]).filter(g=>g&&g.tier===tier&&(tier===1||learned.has(g.id)));
+        let total=olds.reduce((s,g)=>s+Math.min(99.99,Math.max(0,Number(mast[g.id])||0)),0)*oldWeight(tier);
+        total=Math.round(total*10000)/10000;
+        const cur=saved.mg&&saved.mg[line];
+        const order=[...group].sort((a,b)=>(b.id===cur)-(a.id===cur)||martialIndex(a)-martialIndex(b));
+        for(const g of group)mast[g.id]=0;
+        for(const g of order){
+          if(total<.00005)break;
+          const value=Math.min(99.99,total);
+          mast[g.id]=Math.round(value*10000)/10000;
+          total=Math.max(0,total-value);
+          if(tier>1)learned.add(g.id);
+        }
+      }
+      saved.mast=mast;saved.learned=[...learned];
+    }
+    saved.Q.martialVersion=2;
+    return saved;
+  };
+  const previousStart=start;
+  start=function(...args){
+    const result=previousStart(...args);
+    if(running&&Q){Q.martialVersion=2;calcRealm();save();}
+    return result;
+  };
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
