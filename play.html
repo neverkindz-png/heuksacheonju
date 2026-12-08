@@ -9222,6 +9222,43 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
   };
 }
 
+/* ===== Claude: 13_npc_gear ===== */
+/* 지역 고수 · 수장도 경지에 맞는 세트를 입는다 (세트_설계.md 6).
+   화경 풍진 · 현경 석린 · 명혼경 한월 · 기천경 초입 뇌정 · 기천경 심화 적하 · 자연경 천원 · 그 위는 태허.
+   칭호 아래에 「○○ 세트」로 보이고, 결투하면 그만큼 단단하다 */
+{
+  const CRAFT=['태허','건곤','무량'];
+  window.npcGearLv=function(realm){
+    if(realm==null||realm<2)return -1;
+    const r=Math.floor(realm);
+    return r>=9?6+Math.min(2,r-9):Math.min(5,r-2);
+  };
+  window.npcGearName=function(realm){const lv=npcGearLv(realm);return lv<0?'':(lv<=5?GSETS[lv].n:CRAFT[lv-6])+' 세트';};
+  const tag=n=>{if(n.baseTitle==null)n.baseTitle=n.title||'';const g=n.realm<2?'':npcGearName(n.realm);n.title=n.baseTitle+(g?(n.baseTitle?' · ':'')+g:'');};
+  window.npcGearRefresh=function(){for(const n of npcs)if(n&&n.realm!=null)tag(n);};
+  const prevSetup=setupNpcs;
+  setupNpcs=function(...a){const r=prevSetup(...a);npcGearRefresh();return r;};
+  setInterval(()=>{if(typeof running!=='undefined'&&running)npcGearRefresh();},4000);   /* 장이 넘어가며 경지가 오르면 세트도 바뀐다 */
+
+  /* 결투: 세트 단계만큼 체력 · 공격 · 방어가 오른다 */
+  const prevBoss=makeBoss;
+  makeBoss=function(B){
+    const b=prevBoss(B);
+    if(!B||!B.human)return b;
+    const id=typeof B.id==='string'&&B.id.startsWith('duel_')?B.id.slice(5):null;
+    const n=id?npcs.find(x=>x.id===id):npcs.find(x=>x.name===B.name&&x.realm!=null);
+    const realm=n&&n.realm>=0?n.realm:B.realm;
+    const lv=npcGearLv(realm);
+    if(lv<0)return b;
+    const k=lv+1;
+    b.hp=b.maxHp=Math.round(b.hp*(1+.04*k));b.atk=Math.round(b.atk*(1+.03*k));b.def=(b.def||0)+Math.round(k*1.5);
+    b.gearLv=lv;
+    const g=npcGearName(realm);
+    if(g&&b.desc&&!b.desc.includes(g))b.desc+=' · '+g;
+    return b;
+  };
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
