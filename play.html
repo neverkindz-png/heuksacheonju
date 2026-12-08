@@ -8805,6 +8805,24 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
   };
 }
 
+/* ===== Claude: 08_char_prog ===== */
+/* 인물 정보: 무공 극 개수를 되살린 무공 수에 맞춘다 (일반 40 · 상승 40 · 절세 20) */
+{
+  const old=renderChar;
+  renderChar=function(...a){
+    const r=old(...a);
+    const box=$('cprog');if(!box)return r;
+    const all=Object.values(MG);
+    const PR=[[1,'일반무공 극','#d8c8a0'],[2,'상승무공 극','#b48cff'],[3,'절세무공 극','#ffb347']].map(([t,n,c])=>{
+      const list=all.filter(g=>g.tier===t);
+      const v=list.filter(g=>(t===1||(P.learned||[]).includes(g.id))&&(P.mast[g.id]||0)>=99.99).length;
+      return [n,v,list.length,c];
+    });
+    box.innerHTML=PR.map(([n,v,mx,c])=>`<div class="pg">${n} <b style="color:${c}">${v}/${mx}</b><div class="pb"><i style="width:${Math.min(100,v/mx*100)}%;background:${c}"></i></div></div>`).join('');
+    return r;
+  };
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
