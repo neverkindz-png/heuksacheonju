@@ -9609,6 +9609,144 @@ window.GM_SRC={fist:['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABlCAYA
   window.evForce=k=>{if(EV.cur)leave(EV.cur,null);EV.cur=null;return k==='ambush'?startAmbush(true):startRival(true);};
 }
 
+/* ===== Claude: 18_feud ===== */
+/* 살아 있는 강호 2 (사용자 2026-12-08 묶음 5)
+   어느 날 정파 문파와 사파 문파가 시비 끝에 들판에서 칼을 뽑는다. 중재하러 갔던 구연맹 파견관이 싸움에 휘말렸다.
+   흑사천주가 직접 가서 양쪽 우두머리를 꺾어 칼을 거두게 한다 (졸개를 베면 원한이 남아 보상이 줄어든다).
+   구연맹 사람이 모두 쓰러지거나, 제때 가지 않으면 실패. */
+{
+  const PAIRS=[
+    {j:'thg',s:'dub',at:[375,470]},
+    {j:'yongmun',s:'saryeong',at:[378,302]},
+    {j:'songmun',s:'jeokgang',at:[385,425]},
+    {j:'baegak',s:'dangol',at:[362,515]},
+    {j:'hyeonmu',s:'hwangsa',at:[410,545]},
+  ];
+  const GU_LOOK={robe:'#2f4a44',trim:'#c9b27a',weapon:'sword',blade:'#dfe6ec',kind:'dopo',gwan:'#1e2a26'};
+  const F={t:420+Math.random()*240,cur:null,gone:[]};
+  window.__FEUD=F;
+  const ch=()=>{const s=Q.step||0;return s>=50?6:s>=40?5:s>=31?4:s>=21?3:s>=11?2:s>=5?1:0;};
+  const ok=()=>running&&Q&&P.alive&&M===WORLD&&!INT&&!DLG&&!CS&&!WAR&&!engagedBoss&&!(typeof pqOn==='function'&&pqOn())&&!(window.__EV&&__EV.cur);
+  const tn=id=>TOWNS.find(t=>t.id===id);
+  const site=c=>{const [x,y]=c.at;for(let r=0;r<14;r++)for(let k=0;k<12;k++){const a=k/12*6.283,px=(x+Math.cos(a)*r)*T,py=(y+Math.sin(a)*r)*T;if(canStand(px,py,40,true)&&!townAt(px,py,4))return [px,py];}return [x*T,y*T];};
+
+  /* 소식이 온다 */
+  const announce=force=>{
+    const pool=PAIRS.filter(p=>tn(p.j)&&tn(p.s));if(!pool.length)return false;
+    const c=pool[Math.floor(Math.random()*pool.length)],J=tn(c.j),S=tn(c.s),[sx,sy]=site(c);
+    F.cur={c,J,S,x:sx,y:sy,phase:'news',due:time+300,units:[],kills:0,guDead:0};
+    say([['구연맹 전령','천주! 큰일 났습니다. '+J.name+'과 '+S.name+'이 들판에서 칼을 뽑았습니다!'],
+      ['구연맹 전령','말리러 간 구연맹 파견관께서 그 한가운데 갇혔습니다. 구연은 중립이라 칼을 들 수도 없고…'],
+      [ME,'정파와 사파가 붙었는데 구연 사람이 끼었다고?'],['구연맹 전령','연주님께서 천주께 부탁드리라 하셨습니다. 양쪽 우두머리만 꺾으면 칼을 거둘 겁니다.']],null,[
+      {label:'중재하러 간다',fn:()=>{F.cur.phase='go';showTitle('문파 분쟁 중재',`${J.name} · ${S.name} — 5분 안에 가라 (지도 화살표)`);toast('졸개는 베지 마라. 피가 더 흐르면 전쟁이 된다','#9fe0c8');}},
+      {label:'모른 척한다',fn:()=>{F.cur=null;F.t=600;toast('…구연맹 파견관이 크게 다쳐 실려 갔다는 소문이 돌았다','#a0a0a0');}}]);
+    return true;};
+
+  /* 싸움터: 가까이 가면 그때 사람들이 나타나 싸우고 있다 */
+  const unit=(type,x,y,side,name,extra)=>{const m=makeMob(type,x,y);Object.assign(m,{feud:side,name,hx:x,hy:y,mvx:0,mvy:0,orb:0,tm:'n',aggro2:false,keep:true},extra||{});m.maxHp=m.hp;mobs.push(m);F.cur.units.push(m);return m;};
+  const spawnFight=()=>{
+    const f=F.cur,g=ch(),k=1+.25*g;
+    const put=(ang,r)=>{for(let t=0;t<20;t++){const a=ang+(Math.random()-.5)*1.2,rr=r*(.6+Math.random()*.6),x=f.x+Math.cos(a)*rr,y=f.y+Math.sin(a)*rr;if(canStand(x,y,18,true))return [x,y];}return [f.x,f.y];};
+    const aJ=Math.atan2(f.J.y*T-f.y,f.J.x*T-f.x),aS=Math.atan2(f.S.y*T-f.y,f.S.x*T-f.x);
+    const boost=m=>{m.hp=m.maxHp=Math.round(m.hp*k);m.atk=Math.round(m.atk*(1+.1*g));m.def+=g;};
+    for(let i=0;i<6;i++){const [x,y]=put(aJ,200);boost(unit(i<2?'jpg':'jpm',x,y,'j',f.J.name+(i<2?' 고수':' 무사')));}
+    for(let i=0;i<6;i++){const [x,y]=put(aS,200);boost(unit(i<2?'spg':'spn',x,y,'s',f.S.name+(i<2?' 무사':' 낭인')));}
+    const lead=(type,ang,side,name,col)=>{const [x,y]=put(ang,150);const m=unit(type,x,y,side,name,{feudLeader:true,elite:true,realm:4+Math.min(3,g*.5),
+      hp:Math.round(18000*k),atk:125+16*g,def:15+g*2,spd:185,look:Object.assign({},ET[type].look,{s:1.2,aura:col})});m.maxHp=m.hp;return m;};
+    f.LJ=lead('jpg',aJ,'j',f.J.name+' 대사형','#9fc8e0');f.LS=lead('spg',aS,'s',f.S.name+' 대사형','#e07a5a');
+    for(let i=0;i<3;i++){const [x,y]=put(Math.random()*6.283,60);const m=unit('trav',x,y,'g',i?'구연맹 수행무사':'구연맹 파견관',{feudGu:true,hp:5000+1500*g,atk:30,def:10+g,spd:130,look:Object.assign({},GU_LOOK,i?{}:{s:1.1})});m.maxHp=m.hp;}
+    f.phase='fight';showTitle('문파 분쟁',`${f.J.name} 대 ${f.S.name} · 구연맹 파견관이 갇혀 있다`);shake=6;};
+
+  /* 문파 사람들끼리의 싸움 (주인공을 노리지 않는다) */
+  const foes=e=>{const f=F.cur;if(!f)return [];return f.units.filter(u=>!u.dead&&!u.yielded&&!u.withdraw&&u!==e&&(e.feud==='g'?false:u.feud!==e.feud));};
+  const feudAI=(e,dt)=>{
+    const f=F.cur;e.cd-=dt;e.hitT-=dt;
+    if(e.withdraw){const a=e.wdA;mobMove(e,dt,Math.cos(a)*e.spd*.7,Math.sin(a)*e.spd*.7,e.spd);e.walk+=dt*7;e.wdT-=dt;if(e.wdT<=0)e.dead=true;return;}
+    if(e.yielded||e.feud==='g'){mobMove(e,dt,0,0,e.spd);return;}
+    let t=e.ft;if(!t||t.dead||t.yielded||t.withdraw||e.stuck>3||Math.random()<dt*.3){const old=e.stuck>3?t:null;e.stuck=0;t=null;let bd=900;for(const u of foes(e)){if(u===old)continue;const d=Math.hypot(u.x-e.x,u.y-e.y)*(u.feudGu?3:1)*(.85+Math.random()*.3);if(d<bd){bd=d;t=u;}}e.ft=t;}
+    if(!t){mobMove(e,dt,0,0,e.spd);return;}
+    const dx=t.x-e.x,dy=t.y-e.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
+    if(d>e.range+t.r+(e.stuck>1?70:28)){const px=e.x,py=e.y;mobMove(e,dt,Math.cos(a)*e.spd*.8,Math.sin(a)*e.spd*.8,e.spd);e.stuck=Math.hypot(e.x-px,e.y-py)<e.spd*dt*.2?(e.stuck||0)+dt:0;return;}
+    mobMove(e,dt,0,0,e.spd);e.face=a;e.stuck=0;if(e.cd>0)return;e.cd=1.2+Math.random()*.6;
+    fx.push({k:'arc',x:e.x,y:e.y,a,spread:1.4,r:e.range,t:.15,max:.15,col:e.feud==='j'?'150,190,230':'230,110,80'});
+    let v=Math.max(4,e.atk*(.8+Math.random()*.4)-(t.def||0))*.6*(t.feudGu?.45:1);
+    t.hp-=v;t.hitT=.15;
+    if(t.feudLeader&&t.hp<t.maxHp*.4)t.hp=t.maxHp*.4;   /* 우두머리는 졸개 칼에 쓰러지지 않는다 */
+    if(t.hp<=0){t.dead=true;burst(t.x,t.y,12,'#3a0c08',200);if(t.feudGu){f.guDead++;toast(`${t.name}이(가) 쓰러졌다!`,'#ff9a8a');}}
+  };
+  const prevMob=updMob;
+  updMob=function(e,dt){
+    if(e.feud&&(F.cur||e.withdraw)&&!(e.aggro2||e.duel||e.tm==='h')){try{feudAI(e,dt);}catch(err){console.error('[18_feud]',err);}return;}
+    return prevMob(e,dt);};
+
+  /* 중재 중: 범위 공격은 졸개 · 구연맹 사람을 비켜 간다 (직접 노리거나 덤벼든 자만 맞는다) */
+  const prevHit=hitEnemy;
+  hitEnemy=function(e,mult,kb){
+    if(e&&e.feud&&!e.feudLeader&&(F.cur||e.withdraw)&&e!==P.target&&!e.aggro2)return;
+    if(e&&e.feudLeader&&e.yielded)return;
+    return prevHit(e,mult,kb);};
+
+  /* 우두머리는 죽지 않고 무릎을 꿇는다 · 졸개를 베면 원한이 쌓인다 */
+  const prevKill=killEnemy;
+  killEnemy=function(e){
+    const f=F.cur;
+    if(f&&e.feudLeader&&!e.yielded){e.hp=Math.max(1,Math.round(e.maxHp*.05));e.yielded=true;e.duel=false;e.aggro2=false;e.tm='n';e.state='idle';if(engagedBoss===e)engagedBoss=null;if(P.target===e){P.target=null;}if(P.sel===e)P.sel=null;
+      burst(e.x,e.y,20,'#e8d8a0',260);say([[e.name,e.feud==='j'?'…졌소. 정파의 이름으로, 오늘은 칼을 거두겠소.':'크윽… 흑사천주가 끼어들 줄이야. 알았다, 물러난다.']]);
+      for(const u of f.units)if(u.feud===e.feud&&u!==e&&!u.dead){u.withdraw=true;u.wdA=Math.atan2((e.feud==='j'?f.J:f.S).y*T-u.y,(e.feud==='j'?f.J:f.S).x*T-u.x);u.wdT=9;u.aggro2=false;u.tm='n';}
+      return;}
+    if(f&&e.feud&&!e.feudLeader){prevKill(e);if(e.feudGu){f.guDead++;}else{f.kills++;toast(`${e.feud==='j'?f.J.name:f.S.name} 사람을 베었다 · 원한이 남는다 (${f.kills})`,'#ffb080');}return;}
+    return prevKill(e);};
+
+  const endFeud=(win)=>{
+    const f=F.cur;if(!f)return;F.cur=null;F.t=480+Math.random()*300;
+    /* 남은 사람들은 제 갈 길로 물러난다 (구연맹 사람은 구연맹 쪽으로) */
+    for(const u of f.units)if(!u.dead){u.withdraw=true;u.aggro2=false;u.duel=false;u.tm='n';if(engagedBoss===u)engagedBoss=null;if(P.target===u)P.target=null;
+      if(u.wdA==null){const h=u.feudGu?{x:790,y:290}:u.feud==='j'?f.J:f.S;u.wdA=Math.atan2(h.y*T-u.y,h.x*T-u.x);}u.wdT=u.feudGu?12:9;F.gone.push(u);}
+    if(!win)return;
+    const g=ch(),mult=Math.max(.3,1-.15*f.kills),sv=Math.round((2400+500*g)*mult);
+    Q.feudDone=(Q.feudDone||0)+1;
+    say([['구연맹 파견관','천주… 살았습니다. 정파도 사파도 천주 앞에서는 칼을 거두는군요.'],
+      ['구연맹 파견관',f.kills?'다만 흘린 피가 있으니, 이 원한은 한동안 남을 겁니다.':'한 사람도 죽지 않았습니다. 연주님께 그대로 고하겠습니다.'],[ME,'다음엔 말리러 가지 말고 날 먼저 불러.']],()=>{
+      P.silver+=sv;P.bag.push('c_dh','c_dh');let txt=`은자 ${sv} · 대환단 2`;if(!f.kills||Math.random()<mult){const it=pick(DROP2);P.bag.push(it);txt=ITEMS[it].name+' · '+txt;}
+      toast(`중재 성공 (${Q.feudDone}번째) · ${txt}`,'#9fe0c8');showTitle('중재 성공','구연맹의 신망이 높아졌다');save();});
+  };
+  const fail=msg=>{const f=F.cur;if(!f)return;if(!msg){endFeud(false);return;}toast(msg,'#ff9a8a');showTitle('중재 실패',`${f.J.name}과 ${f.S.name}의 원한이 깊어졌다`);endFeud(false);};
+
+  /* 지도 화살표: 분쟁이 나면 그곳을 가리킨다 */
+  const prevQT=questTarget;
+  questTarget=function(){const f=F.cur;if(f&&(f.phase==='go'||f.phase==='fight')&&M===WORLD&&!INT)return [f.x,f.y];return prevQT();};
+
+  let warnT=0;
+  const tick=dt=>{
+    if(F.gone.length){for(const u of F.gone)if(!u.dead&&(Math.hypot(u.x-P.x,u.y-P.y)>2100||M!==WORLD))u.dead=true;F.gone=F.gone.filter(u=>!u.dead);}
+    const f=F.cur;
+    if(f){
+      if(f.phase==='news')return;
+      const d=Math.hypot(P.x-f.x,P.y-f.y);
+      if(f.phase==='go'){
+        if(M===WORLD&&d<1500)spawnFight();
+        else if(time>f.due){fail('늦었다… 구연맹 파견관이 크게 다쳐 실려 갔다');return;}
+        else if(time>warnT){warnT=time+60;toast(`문파 분쟁 · ${f.J.name} 대 ${f.S.name} · 남은 시간 ${Math.ceil((f.due-time)/60)}분`,'#9fe0c8');}
+        return;}
+      if(f.phase==='fight'){
+        if(!P.alive||M!==WORLD){fail('중재가 무너졌다');return;}
+        if(f.units.filter(u=>u.feudGu&&!u.dead).length===0){fail('구연맹 사람들이 모두 쓰러졌다');return;}
+        if(d<420&&!f.met&&!DLG&&!CS){f.met=true;
+          say([['구연맹 파견관','천주! 와 주셨군요. 양쪽 다 피가 올라 말이 안 통합니다.'],['구연맹 파견관','우두머리 둘만 꺾어 주십시오. 졸개들까지 베시면 이건 전쟁이 됩니다.'],[ME,'알았다. 대사형 둘. 나머지는 안 건드린다.']],()=>{
+            for(const L2 of [f.LJ,f.LS])if(!L2.dead&&!L2.yielded){L2.tm='h';L2.duel=true;L2.aggro2=true;L2.state='chase';}
+            P.target=f.LJ;showTitle('중재','두 문파의 대사형을 꺾어라 · 졸개는 베지 마라');});}
+        if(f.LJ.yielded&&f.LS.yielded){if(!DLG&&!CS)endFeud(true);return;}
+        if(d>2600){fail('싸움터를 떠났다 · 구연맹 파견관이 홀로 남았다');return;}
+      }
+    }else if(ok()){F.t-=dt;if(F.t<=0){if((Q.step||0)>=5&&!curHunt&&!townAt(P.x,P.y,2))announce();else F.t=20;}}
+  };
+  const prevUpd=update;
+  update=function(dt){prevUpd(dt);if(!running)return;try{tick(Math.min(dt,.1));}catch(err){console.error('[18_feud]',err);}};
+
+  /* 시험용 */
+  window.feudForce=()=>{if(F.cur)fail('');return announce(true);};
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
