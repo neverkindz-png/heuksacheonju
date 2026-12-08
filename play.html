@@ -8631,164 +8631,6 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
   });
 }
 
-/* ===== Claude: 06_wskill ===== */
-/* 무기 절기: 기술 칸 하나(PC 2번 키 · 모바일 기술 버튼)만 되살린다.
-   무기마다 성격이 다르고(권 연타 · 검 하늘에서 검 백 자루 · 도 큰 베기 · 창 긴 꿰뚫기 · 부 느리고 무거움),
-   무공마다 모양이 다르다(무공 번호로 네 가지 모양, 속공/균형/강공으로 속도와 무게, 단계로 크기).
-   한 적이 한 번 절기에서 받는 피해에는 상한이 있어 무공 고유의 성격을 지우지 않는다. 궁극기는 그대로 끈다. */
-{
-  const PAT={
-    fist:[['연환절권','앞으로 주먹을 빠르게 쏟아붓는다'],['선풍연각','몸을 돌리며 발차기를 연달아 찬다'],['백렬장','앞으로 짧은 장풍을 여러 번 밀어낸다'],['천붕권','빠른 연타 끝에 한 방을 크게 꽂는다']],
-    sword:[['만검낙천','하늘에서 검 백 자루가 과녁 둘레에 떨어진다'],['검우성하','앞으로 길게 검 백 자루가 쏟아진다'],['검륜','나를 둘러싸고 검 백 자루가 떨어진다'],['유성검우','과녁에서 바깥으로 소용돌이치며 검 백 자루가 떨어진다']],
-    saber:[['단천일도','앞을 크고 넓게 한 번 벤다'],['회천도','한 바퀴 크게 돌며 벤다'],['십자참','엇갈린 두 번의 큰 베기'],['파랑도','앞으로 커다란 도기를 날린다']],
-    spear:[['관일창','한 줄로 길게 꿰뚫는다'],['삼첨창','세 갈래로 길게 찌른다'],['돌진관창','앞으로 돌진하며 꿰뚫는다'],['천리창','잠깐 모은 뒤 아주 멀리 꿰뚫는다']],
-    axe:[['개산벽력','오래 모았다가 앞을 내리찍는다'],['열지부','땅을 갈라 앞으로 균열을 낸다'],['도약참','과녁에게 뛰어올라 내리찍는다'],['선풍파산','두 바퀴 돌고 마지막에 내리찍는다']]};
-  /* 한 적이 받는 피해 상한 (기본 한 번 휘두름의 몇 배) · 재사용 · 내공 */
-  const LB={fist:3.2,sword:3.0,saber:3.4,spear:3.4,axe:5.2},LC={fist:7,sword:10,saber:8,spear:8,axe:12};
-  /* 초당 위력 · 초당 내공이 같도록: 위력 배수 = 재사용 배수 = 내공 배수 */
-  const KC={spd:.85,bal:1,pow:1.15},KB=KC,KN={spd:'속공',bal:'균형',pow:'강공'};
-  const wsDef=g=>{
-    const pat=martialIndex(g)%4,[name,desc]=PAT[g.line][pat],kind=g.kind||'bal';
-    return {g,pat,kind,name,desc,budget:LB[g.line]*KB[kind],cd:+(LC[g.line]*KC[kind]).toFixed(1),
-      mp:Math.round((20+g.tier*10+(g.line==='axe'?10:0))*KC[kind]),ts:[1,1.2,1.4][g.tier-1]};
-  };
-  window.weaponSkillOf=g=>wsDef(g);
-
-  const oldSkillOf=skillOf;
-  skillOf=function(i){
-    if(i!==0)return oldSkillOf(i);
-    const d=wsDef(curMG());
-    return {g:d.g,name:`${d.g.name.split(' · ')[0]} · ${d.name}`,short:d.name,type:'wsk',mp:d.mp,cd:d.cd,mul:d.budget,def:d};
-  };
-
-  /* 맞히기 도우미: 한 적당 받을 몫(units)의 합이 total을 넘지 않는다 */
-  const mkHit=(C,total)=>{
-    const used=new Map(),unit=C.d.budget*C.swing/total;
-    return (e,kb,units=1)=>{
-      if(!e||e.dead||needDuel(e))return;
-      const u=used.get(e)||0,take=Math.min(units,total-u);if(take<=1e-6)return;
-      used.set(e,u+take);hitByBasic=C.g.id;hitEnemy(e,unit*take,kb);hitByBasic=null;
-    };
-  };
-  const inCircle=(x,y,R)=>mobs.filter(e=>!e.dead&&Math.hypot(e.x-x,e.y-y)<R+e.r);
-  const inArc=(x,y,a,spread,R)=>mobs.filter(e=>{if(e.dead)return false;const dx=e.x-x,dy=e.y-y,dd=Math.hypot(dx,dy);if(dd>R+e.r)return false;return dd<e.r+10||adiff(Math.atan2(dy,dx),a)<spread/2+Math.atan2(e.r,dd);});
-  const inLine=(x,y,a,len,w)=>{const c=Math.cos(a),s=Math.sin(a);return mobs.filter(e=>{if(e.dead)return false;const dx=e.x-x,dy=e.y-y,t=dx*c+dy*s;if(t<-e.r||t>len+e.r)return false;return Math.abs(-dx*s+dy*c)<w+e.r;});};
-  const arcFx=(x,y,a,spread,r,t,col)=>fx.push({k:'arc',x,y,a,spread,r,t,max:t,col});
-  const ringFx=(x,y,r0,r1,t,col,w)=>fx.push({k:'ring',x,y,r0,r1,t,max:t,col,w});
-
-  const CAST={
-    fist(C){
-      const {d,g}=C,n=(d.kind==='spd'?12:d.kind==='pow'?7:9)+(g.tier-1)*2,dur=d.kind==='pow'?1:.8,step=dur/n;
-      const H=mkHit(C,n),R=g.rng*1.35*d.ts;
-      for(let k=0;k<n;k++)later(k*step,()=>{
-        if(!P.alive)return;const a=P.face,last=d.pat===3&&k===n-1;
-        P.anim={type:d.pat===1?'kick':d.pat===2?'palm':'punch',t:step*.9,max:step*.9,alt:k%2};
-        const units=d.pat===3?(last?n*.4:n*.6/(n-1)):1;
-        if(d.pat===1){for(const e of inCircle(P.x,P.y,R))H(e,150,units);ringFx(P.x,P.y,20,R,.14,C.col,3);}
-        else if(d.pat===2){const L=R*1.8;for(const e of inLine(P.x,P.y,a,L,46))H(e,220,units);fx.push({k:'line',x1:P.x,y1:P.y,x2:P.x+Math.cos(a)*L,y2:P.y+Math.sin(a)*L,t:.12,max:.12,w:6});}
-        else{const sp=last?3:1.9,r=last?R*1.5:R;for(const e of inArc(P.x,P.y,a,sp,r))H(e,last?360:140,units);arcFx(P.x,P.y,a,sp,r,last?.3:.12,C.col);
-          if(d.pat===0)moveEnt(P,Math.cos(a)*5,Math.sin(a)*5,true);
-          if(last){shake=Math.max(shake,9);ringFx(P.x+Math.cos(a)*60,P.y+Math.sin(a)*60,20,r,.3,C.col,6);}}
-      });
-    },
-    sword(C){
-      const {d,a}=C,N=100,dur=d.kind==='spd'?1.2:d.kind==='pow'?2:1.6,H=mkHit(C,8),R=230*d.ts;
-      const px=P.x,py=P.y,tx=C.focus?C.focus.x:px+Math.cos(a)*220,ty=C.focus?C.focus.y:py+Math.sin(a)*220;
-      P.anim={type:'slash',t:.4,max:.4};shake=Math.max(shake,4);
-      for(let k=0;k<N;k++){
-        const u=k/N;let x,y;
-        if(d.pat===0){const rr=Math.sqrt(Math.random())*R,aa=Math.random()*6.283;x=tx+Math.cos(aa)*rr;y=ty+Math.sin(aa)*rr;}
-        else if(d.pat===1){const along=60+u*620*d.ts+(Math.random()-.5)*40,side=(Math.random()-.5)*150;x=px+Math.cos(a)*along-Math.sin(a)*side;y=py+Math.sin(a)*along+Math.cos(a)*side;}
-        else if(d.pat===2){const aa=Math.random()*6.283,rr=90+Math.random()*(R+40);x=px+Math.cos(aa)*rr;y=py+Math.sin(aa)*rr;}
-        else{const aa=u*6.283*3,rr=20+u*R*1.1;x=tx+Math.cos(aa)*rr;y=ty+Math.sin(aa)*rr;}
-        const delay=d.pat===1||d.pat===3?u*dur:Math.random()*dur;
-        later(delay,()=>{fx.push({k:'wsk',type:'sword',x,y,t:.45,max:.45,col:C.col});
-          later(.27,()=>{for(const e of inCircle(x,y,46))H(e,120,1);if(k%4===0)burst(x,y,4,'#dfe8ff',160);});});
-      }
-    },
-    saber(C){
-      const {d,g,a}=C,R=g.rng*2.4*d.ts;
-      if(d.pat===0){const H=mkHit(C,1);P.anim={type:'slash',t:.4,max:.4};later(.12,()=>{for(const e of inArc(P.x,P.y,a,3.6,R))H(e,420);arcFx(P.x,P.y,a,3.6,R,.35,C.col);fx.push({k:'martial',x:P.x,y:P.y,a,style:1,t:.48,max:.48});shake=Math.max(shake,9);});}
-      else if(d.pat===1){const H=mkHit(C,1),r=R*.85;P.anim={type:'spin',t:.5,max:.5};later(.15,()=>{for(const e of inCircle(P.x,P.y,r))H(e,380);ringFx(P.x,P.y,30,r,.35,C.col,7);for(let j=0;j<4;j++)fx.push({k:'martial',x:P.x,y:P.y,a:a+j*1.571,style:0,t:.4,max:.4});shake=Math.max(shake,8);});}
-      else if(d.pat===2){const H=mkHit(C,2);[-.5,.5].forEach((o,j)=>later(.08+j*.22,()=>{P.anim={type:'slash',t:.22,max:.22,alt:j};for(const e of inArc(P.x,P.y,a+o,2.2,R*.9))H(e,320);arcFx(P.x,P.y,a+o,2.2,R*.9,.25,C.col);fx.push({k:'martial',x:P.x,y:P.y,a:a+o,style:1,t:.36,max:.36});shake=Math.max(shake,6);}));}
-      else{P.anim={type:'slash',t:.35,max:.35};const c=Math.cos(a),s=Math.sin(a);projs.push({x:P.x,y:P.y,vx:c*850,vy:s*850,life:.9*d.ts,r:72,own:'p',mult:d.budget*C.swing,hit:new Set(),kind:'qi',col:C.col});}
-    },
-    spear(C){
-      const {d,a}=C,c=Math.cos(a),s=Math.sin(a);
-      const line=(ang,len,w,H,units)=>{for(const e of inLine(P.x,P.y,ang,len,w))H(e,420,units);fx.push({k:'line',x1:P.x,y1:P.y,x2:P.x+Math.cos(ang)*len,y2:P.y+Math.sin(ang)*len,t:.3,max:.3,w:9});fx.push({k:'martial',x:P.x,y:P.y,a:ang,style:2,t:.45,max:.45});};
-      if(d.pat===0){const H=mkHit(C,1);P.anim={type:'thrust',t:.3,max:.3};later(.08,()=>line(a,640*d.ts,34,H,1));}
-      else if(d.pat===1){const H=mkHit(C,1);P.anim={type:'thrust',t:.3,max:.3};later(.08,()=>{for(const o of [-.28,0,.28])line(a+o,520*d.ts,30,H,.6);});}
-      else if(d.pat===2){const H=mkHit(C,1),D=420*d.ts,x0=P.x,y0=P.y;P.dashT=.2;P.dvx=c*D/.2;P.dvy=s*D/.2;P.dashMult=0;P.inv=.28;P.anim={type:'thrust',t:.3,max:.3};
-        later(.2,()=>{for(const e of inLine(x0,y0,a,D+60,44))H(e,420);fx.push({k:'line',x1:x0,y1:y0,x2:P.x,y2:P.y,t:.35,max:.35,w:12});});}
-      else{const H=mkHit(C,1);P.atkCd=Math.max(P.atkCd,.5);ringFx(P.x,P.y,90,10,.3,C.col,4);later(.3,()=>{P.anim={type:'thrust',t:.3,max:.3};line(P.face,900*d.ts,24,H,1);shake=Math.max(shake,6);});}
-    },
-    axe(C){
-      const {d,a}=C,wind=d.kind==='spd'?.5:d.kind==='pow'?.9:.7,H=mkHit(C,1);
-      P.atkCd=Math.max(P.atkCd,wind+.25);P.anim={type:'chop',t:wind,max:wind};ringFx(P.x,P.y,150,20,wind,C.col,5);
-      const smash=(x,y,r,units)=>{for(const e of inCircle(x,y,r))H(e,560,units);ringFx(x,y,20,r+20,.4,C.col,9);burst(x,y,26,'#8a7a5a',420);shake=Math.max(shake,14);};
-      if(d.pat===0)later(wind,()=>{const f=P.face;smash(P.x+Math.cos(f)*90,P.y+Math.sin(f)*90,170*d.ts,1);});
-      else if(d.pat===1)later(wind,()=>{const f=P.face,x0=P.x,y0=P.y;for(let k=1;k<=6;k++)later(k*.06,()=>{const x=x0+Math.cos(f)*k*95,y=y0+Math.sin(f)*k*95;for(const e of inCircle(x,y,80*d.ts))H(e,420);ringFx(x,y,10,90*d.ts,.3,C.col,6);burst(x,y,8,'#8a7a5a',260);shake=Math.max(shake,8);});});
-      else if(d.pat===2){const t=C.focus&&dist(C.focus,P)<360?C.focus:null,D=t?Math.max(0,dist(t,P)-40):260;
-        later(wind*.55,()=>{P.dashT=.2;P.dvx=Math.cos(a)*D/.2;P.dvy=Math.sin(a)*D/.2;P.dashMult=0;P.inv=.3;});
-        later(wind+.05,()=>smash(P.x,P.y,190*d.ts,1));}
-      else{for(const f of [.3,.6])later(wind*f,()=>{P.anim={type:'spin',t:.25,max:.25};for(const e of inCircle(P.x,P.y,C.g.rng*1.6))H(e,300,.2);ringFx(P.x,P.y,30,C.g.rng*1.6,.25,C.col,5);});
-        later(wind,()=>{const f=P.face;smash(P.x+Math.cos(f)*80,P.y+Math.sin(f)*80,160*d.ts,.6);});}
-    }
-  };
-
-  useSkill=function(i){
-    if(i!==0)return;
-    const S=skillOf(0),d=S.def,g=d.g;
-    if(!P.alive||P.cds[0]>0)return;if(!canFight())return;
-    if(P.mp<S.mp){toast('내공이 부족하다');return;}
-    P.mp-=S.mp;P.cds[0]=S.cd;
-    const focus=[P.target,hoverMob].find(e=>e&&!e.dead&&dist(e,P)<780);
-    const a=focus?Math.atan2(focus.y-P.y,focus.x-P.x):P.aim;
-    P.face=a;P.aimT=.4;P.moveTo=null;P.recall=0;
-    const swing=g.pow*g.hits*(.68+.32*Math.min(99.99,P.mast[g.id]||0)/99.99);
-    floats.push({x:P.x,y:P.y,z:110,v:S.name,col:'#ffe0a0',size:15,t:1,max:1});
-    CAST[g.line]({g,d,a,focus,swing,col:LINES[g.line].col});
-  };
-
-  /* 떨어지는 검 그리기 */
-  const oldTop=drawFxTop;
-  drawFxTop=function(){
-    oldTop();
-    for(const f of fx){
-      if(f.k!=='wsk'||f.type!=='sword')continue;
-      const al=f.t/f.max,p=1-al,fall=Math.min(1,p/.6),h=(1-fall)*380,[sx,sy]=toS(f.x,f.y);
-      const top=sy-h-72,bot=sy-h-(fall>=1?10:0),fade=Math.min(1,al*2.2);
-      ctx.save();ctx.globalCompositeOperation='lighter';
-      ctx.strokeStyle=`rgba(${f.col},${.35*fade})`;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(sx,top-40*(1-fall));ctx.lineTo(sx,bot);ctx.stroke();
-      ctx.strokeStyle=`rgba(255,255,255,${.95*fade})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx,top);ctx.lineTo(sx,bot);ctx.stroke();
-      ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx-8,top+14);ctx.lineTo(sx+8,top+14);ctx.stroke();
-      if(fall>=1){const q=(p-.6)/.4;ctx.strokeStyle=`rgba(${f.col},${1-q})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(sx,sy,18+q*30,(18+q*30)*.5,0,0,7);ctx.stroke();}
-      ctx.restore();
-    }
-  };
-
-  /* 기술 칸: 첫 칸만 다시 보인다 */
-  const showSlot=()=>{if(skEls[0]?.root){skEls[0].root.hidden=false;const k=skEls[0].root.querySelector('.k');if(k)k.textContent='2';}};
-  const oldBar=buildSkillBar;
-  buildSkillBar=function(){oldBar();showSlot();};
-  showSlot();
-  const css=document.createElement('style');
-  css.textContent='body.mob #mact [data-p="58,94,4"]{display:flex!important;}body.mob.mwin #mact [data-p="58,94,4"],body.mob.cson #mact [data-p="58,94,4"]{display:none!important;}';
-  document.head.append(css);
-
-  /* 무공 창: 고른 무공의 절기 설명 */
-  const oldRender=renderMG;
-  renderMG=function(){
-    oldRender();
-    if(mgTab==='spec'||!LINES[mgTab])return;
-    const det=document.querySelector('#mglist .idet');if(!det)return;
-    const g=MG[mgSel]&&MG[mgSel].line===mgTab?MG[mgSel]:MG[P.mg[mgTab]]||MG[mgTab+'0'];
-    const d=wsDef(g),el=document.createElement('div');el.className='st2';el.style.marginTop='6px';
-    el.innerHTML=`<b style="color:#e8c37a">절기 (2) · ${d.name}</b> — ${d.desc}. ${KN[d.kind]} · 재사용 ${d.cd}초 · 내공 ${d.mp}`;
-    det.appendChild(el);
-  };
-}
-
 /* ===== Claude: 07_starter ===== */
 /* 처음 받는 기본 무기 다섯(청강검 · 유엽도 · 철권갑 · 백철창 · 개산부): 팔 수 없고 버리기만 된다.
    잘 모르고 버렸다면, 없는 기본 무기가 잡몹에게서 가끔 떨어진다 */
@@ -9869,6 +9711,30 @@ window.GM_SRC={fist:['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABlCAYA
   const prevUpd=update;
   update=function(dt){prevUpd(dt);if(!running)return;
     try{stroll(Math.min(dt,.1));PT.tk-=dt;if(PT.tk<=0){PT.tk=1;patrolTick();}}catch(err){console.error('[19_world]',err);}};
+}
+
+/* ===== Claude: 20_ult ===== */
+/* 필살기 되돌림 (사용자 2026-12-08): 무기 절기는 너무 약하다 → 예전의 맵 전체를 쓸어 버리는 필살기 「흑사멸천」을 되살린다.
+   다른 기술(2·3·4번)은 그대로 없앤다. PC 5번 키 · 모바일 궁극기 버튼.
+   예전 그대로: 반경 1150 안의 모든 적에게 두 번 큰 피해 · 내공 200 · 재사용 30초 · 상승 무공 4개를 극으로 올려야 열린다 */
+{
+  useUlt=function(){
+    if(!P.alive||(P.ultCd||0)>0)return;
+    if(!TEST_MODE&&!ultOK2()){toast('흑사멸천은 상승 무공 4개를 극으로 올려야 펼칠 수 있다','#ffb0a0');return;}
+    if(!canFight())return;if(P.mp<ULT.mp){toast('내공이 부족하다');return;}
+    P.mp-=ULT.mp;P.ultCd=ULT.cd;P.inv=1.8;P.anim={type:'spin',t:1.2,max:1.2};const g=curMG(),px=P.x,py=P.y,RR=1150;
+    showTitle(`${g.name} · ${ULT.name}`,'필살기');ULTFX={t:0,x:px,y:py};shake=6;
+    for(let k=0;k<30;k++){const a=Math.random()*7,d=Math.sqrt(Math.random())*RR,x=px+Math.cos(a)*d,y=py+Math.sin(a)*d;
+      later(.75+Math.random()*.7,()=>{fx.push({k:'dark',x,y,r:170+Math.random()*130,t:.7,max:.7});burst(x,y,16,'#3a0a3a',520);destroyTerrain(x,y,3);craters.push({x,y,r:90+Math.random()*70});if(craters.length>120)craters.shift();shake=Math.max(shake,20);});}
+    for(const [delay,m] of [[.8,30],[1.4,30]])later(delay,()=>{for(const e of mobs){if(e.dead||e.dummy||needDuel(e))continue;if(Math.hypot(e.x-px,e.y-py)<RR)hitEnemy(e,m*g.pow,900);}});
+  };
+  const showUlt=()=>{if(skEls.ult?.root){skEls.ult.root.hidden=false;const n=skEls.ult.root.querySelector('.n');if(n&&!n.dataset.ul){n.dataset.ul=1;}}};
+  const oldBar=buildSkillBar;
+  buildSkillBar=function(){oldBar();showUlt();};
+  showUlt();
+  const css=document.createElement('style');
+  css.textContent='body.mob #mact [data-p="58,160,30"]{display:flex!important;}body.mob.mwin #mact [data-p="58,160,30"],body.mob.cson #mact [data-p="58,160,30"]{display:none!important;}';
+  document.head.append(css);
 }
 
 requestAnimationFrame(frame);
