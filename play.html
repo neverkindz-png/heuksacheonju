@@ -8608,6 +8608,22 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
   setInterval(place,200);addEventListener('resize',()=>{lastPos='';setTimeout(place,50);});
 }
 
+/* ===== Claude: 05_quest_tap ===== */
+/* 퀘스트 창을 누르면 퀘스트 자동 진행 (창 안의 버튼은 원래대로) */
+{
+  const style=document.createElement('style');
+  style.textContent='#quest{cursor:pointer;}#quest.qtap{box-shadow:0 0 0 2px rgba(214,170,79,.7) inset;}';
+  document.head.append(style);
+  const q=$('quest');
+  q.addEventListener('click',e=>{
+    if(!running||paused()||DLG)return;
+    if(e.target.closest('button,a,input,select,[data-q]'))return;
+    q.classList.add('qtap');setTimeout(()=>q.classList.remove('qtap'),180);
+    if(P.qa||P.route){toast('퀘스트 자동 진행 중이다 · 멈추려면 「멈춤」');return;}
+    autoQuest2();
+  });
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
