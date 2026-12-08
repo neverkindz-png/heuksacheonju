@@ -9747,6 +9747,130 @@ window.GM_SRC={fist:['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABlCAYA
   window.feudForce=()=>{if(F.cur)fail('');return announce(true);};
 }
 
+/* ===== Claude: 19_world ===== */
+/* 살아 있는 강호 3 (사용자 2026-12-08 묶음 5)
+   1) 각 지역의 문주 · 고수는 처음엔 화경 · 현경에서 시작해, 흑사천주가 장을 넘길 때마다 함께 성장한다.
+   2) 그들도 문도를 모은다 (칭호에 「문도 N명」, 장마다 늘어난다). 문파 근처에는 순찰 문도가 돌며 짐승을 잡는다.
+   3) 마을의 이름 있는 사람들도 제자리에만 서 있지 않고 집 근처를 거닌다. */
+{
+  const ch=()=>{if(!Q)return 0;const s=Q.step||0;return s>=50?6:s>=40?5:s>=31?4:s>=21?3:s>=11?2:s>=5?1:0;};
+  const CHN=['제1장','제2장','제3장','제4장','제5장','제6장','제7장'];
+  const FAC={
+    j:'sm2 cg bwm thg ggj ogr cheongrim yongmun baegak munwol songmun baekryeon hyeonmu seolmun cloudgate yeonhwa songhak goldriver cwj bhm umg',
+    s:'hp hrg dub gjj heukryong saryeong jeokgang pungun sanhyeol hwangsa dangol',
+    m:'magyo wpb jyb yugok heuksae jinyeom heukyeomgwan mawol ma_s1 ma_s2 ma_s3',
+    h:'sjs nug bcd har gwiwol mukhyeon cheonroe saryu amcheon sj_s1 sj_s2 sj_s3'};
+  const facOf={};for(const k in FAC)for(const id of FAC[k].split(' '))facOf[id]=k;
+  const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h/9973;};
+
+  /* 1) 성장하는 지역 인물 */
+  const NAMED=['bingju','cgmaster','hyeolsu','yeoncheong'];
+  const grows=n=>n&&n.realm!=null&&n.realm>=0&&!n.lord&&(NAMED.includes(n.id)||!n.strong&&/_master$|_m$/.test(n.id));
+  const want=(n,c)=>{const r0=n.realm0,start=r0>=4?3:2,top=Math.min(7.5,r0+1.5);return Math.round((start+(top-start)*Math.min(1,c/6))*2)/2;};
+  const troops=(n,c)=>Math.round((30+Math.floor(hsh(n.id)*45))*(1+.6*c));
+  const grow=()=>{
+    if(!Q||!npcs.length)return;const c=ch(),ups=[];
+    for(const n of npcs){if(!grows(n))continue;
+      if(n.realm0==null||(n.realmSet!=null&&n.realm!==n.realmSet))n.realm0=n.realm;   /* 이야기가 경지를 바꿨으면 그것을 새 바탕으로 */
+      if(n.title0==null)n.title0=n.baseTitle!=null?n.baseTitle:(n.title||'');
+      const r=want(n,c),before=n.realmSet;
+      n.realm=n.realmSet=r;n.grow=true;
+      n.baseTitle=n.title0+(n.title0?' · ':'')+'문도 '+troops(n,c)+'명';
+      if(before!=null&&r>before)ups.push([n,before,r]);}
+    if(typeof npcGearRefresh==='function')npcGearRefresh();
+    if(Q.growCh==null){Q.growCh=c;return;}
+    if(c>Q.growCh){Q.growCh=c;save();
+      const top=ups.sort((a,b)=>b[2]-a[2]).slice(0,3).map(([n,a,b])=>`${n.name} ${npcRealmLabel?npcRealmLabel(a):a}→${npcRealmLabel?npcRealmLabel(b):b}`);
+      later(3,()=>{showTitle('강호가 자란다',`${CHN[c]||''} · 각 지역 고수들도 경지를 올리고 문도를 모았다`);if(top.length)toast('경지 상승: '+top.join(' · ')+(ups.length>3?` 외 ${ups.length-3}명`:''),'#d6c08a');});}
+  };
+  const prevSetup=setupNpcs;
+  setupNpcs=function(...a){const r=prevSetup(...a);try{grow();}catch(e){console.error('[19_world]',e);}return r;};
+  setInterval(()=>{if(typeof running!=='undefined'&&running)try{grow();}catch(e){console.error('[19_world]',e);}},4000);
+
+  /* 지역 인물과의 비무도 장이 넘어갈수록 단단하다 */
+  const prevBoss=makeBoss;
+  makeBoss=function(B){const b=prevBoss(B);
+    if(B&&typeof B.id==='string'&&B.id.startsWith('duel_')){const n=npcs.find(x=>x.id===B.id.slice(5));if(n&&n.grow){const c=ch();b.hp=b.maxHp=Math.round(b.hp*(1+.1*c));b.atk=Math.round(b.atk*(1+.05*c));}}
+    return b;};
+
+  /* 2) 순찰 문도: 문파 근처를 돌며 짐승을 잡는다 (주인공에겐 중립) */
+  const PT={groups:{},tk:0};
+  window.__PATROL=PT;
+  const TY={j:['jpg','jpm'],s:['spg','spn'],m:['mgd','mgd'],h:['sw','sjinf']};
+  const spawnPatrol=t=>{
+    const f=facOf[t.id],c=ch(),n=Math.min(5,2+Math.floor(c/2)),R=(t.r+4)*T,a0=Math.atan2(P.y-t.y*T,P.x-t.x*T)+(Math.random()-.5)*1.2,g={t,a:a0,dir:Math.random()<.5?1:-1,units:[]};
+    for(let i=0;i<n;i++){let x=t.x*T+Math.cos(a0)*R+(i%3-1)*40,y=t.y*T+Math.sin(a0)*R+Math.floor(i/3)*40;
+      for(let k=0;k<12&&!canStand(x,y,18,true);k++){x+=(Math.random()-.5)*120;y+=(Math.random()-.5)*120;}
+      if(!canStand(x,y,18,true))continue;
+      const m=makeMob(TY[f][i?1:0],x,y);
+      Object.assign(m,{patrol:t.id,name:t.name+(i?' 순찰 문도':' 순찰조장'),tm:'n',aggro2:false,duel:false,keep:true,hx:x,hy:y,mvx:0,mvy:0,orb:0,silver:null,pIdx:i});
+      const k2=1+.2*c;m.hp=m.maxHp=Math.round(m.hp*k2);m.atk=Math.round(m.atk*(1+.08*c));
+      mobs.push(m);g.units.push(m);}
+    PT.groups[t.id]=g;};
+  const patrolAI=(e,dt)=>{
+    const g=PT.groups[e.patrol];if(!g){e.dead=true;return;}
+    e.cd-=dt;e.hitT-=dt;
+    /* 짐승이 가까우면 먼저 벤다 */
+    let t=e.prey;if(!t||t.dead||!mobs.includes(t)||Math.hypot(t.x-e.x,t.y-e.y)>420){t=null;let bd=260;for(const m of mobs){if(m.dead||m.human||m.boss||m.dummy||m.npc)continue;const d=Math.hypot(m.x-e.x,m.y-e.y);if(d<bd){bd=d;t=m;}}e.prey=t;}
+    if(t){const dx=t.x-e.x,dy=t.y-e.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
+      if(d>e.range+t.r+20){mobMove(e,dt,Math.cos(a)*e.spd,Math.sin(a)*e.spd,e.spd);return;}
+      mobMove(e,dt,0,0,e.spd);e.face=a;if(e.cd>0)return;e.cd=1.1+Math.random()*.5;
+      fx.push({k:'arc',x:e.x,y:e.y,a,spread:1.4,r:e.range,t:.15,max:.15,col:'220,200,150'});
+      t.hp-=Math.max(6,e.atk*(.8+Math.random()*.4)-(t.def||0));t.hitT=.12;t.state=t.state==='idle'?'idle':t.state;
+      if(t.hp<=0){t.dead=true;burst(t.x,t.y,10,'#3a0c08',200);}return;}
+    /* 아니면 문파 둘레를 돈다 (조장이 앞, 문도는 뒤를 따른다) */
+    const T0=g.t,R=(T0.r+4)*T;
+    if(e.pIdx===0){const tx=T0.x*T+Math.cos(g.a)*R,ty=T0.y*T+Math.sin(g.a)*R,d=Math.hypot(tx-e.x,ty-e.y);
+      if(d<60||e.stuck>2){g.a+=g.dir*.35;e.stuck=0;}
+      const a=Math.atan2(ty-e.y,tx-e.x),px=e.x,py=e.y;mobMove(e,dt,Math.cos(a)*e.spd*.45,Math.sin(a)*e.spd*.45,e.spd);
+      e.stuck=Math.hypot(e.x-px,e.y-py)<e.spd*.45*dt*.2?(e.stuck||0)+dt:0;}
+    else{const L=g.units.find(u=>u.pIdx===0&&!u.dead)||g.units.find(u=>!u.dead&&u!==e);if(!L){mobMove(e,dt,0,0,e.spd);return;}
+      const ox=L.x-Math.cos(L.face)*(50+20*e.pIdx)+(e.pIdx%2?30:-30),oy=L.y-Math.sin(L.face)*(50+20*e.pIdx),d=Math.hypot(ox-e.x,oy-e.y);
+      if(d>40){const a=Math.atan2(oy-e.y,ox-e.x),k=Math.min(1,d/120);mobMove(e,dt,Math.cos(a)*e.spd*.55*k,Math.sin(a)*e.spd*.55*k,e.spd);}else mobMove(e,dt,0,0,e.spd);}
+  };
+  const prevMob=updMob;
+  updMob=function(e,dt){
+    if(e.patrol&&!(e.aggro2||e.duel||e.tm==='h')){try{patrolAI(e,dt);}catch(err){console.error('[19_world]',err);}return;}
+    return prevMob(e,dt);};
+  /* 범위 공격은 순찰 문도를 비켜 간다 (직접 노리면 맞는다) */
+  const prevHit=hitEnemy;
+  hitEnemy=function(e,mult,kb){if(e&&e.patrol&&e!==P.target&&!e.aggro2)return;return prevHit(e,mult,kb);};
+
+  const patrolTick=()=>{
+    for(const id in PT.groups){const g=PT.groups[id];g.units=g.units.filter(u=>!u.dead&&mobs.includes(u));
+      const far=M!==WORLD||Math.hypot(g.t.x*T-P.x,g.t.y*T-P.y)>(g.t.r*T+2600);
+      if(far||!g.units.length){for(const u of g.units)u.dead=true;delete PT.groups[id];if(!far)PT.groups[id]={t:g.t,units:[],cool:time+120};}}
+    if(M!==WORLD||INT||(typeof pqOn==='function'&&pqOn()))return;
+    const near=TOWNS.filter(t=>facOf[t.id]&&Math.hypot(t.x*T-P.x,t.y*T-P.y)<t.r*T+1500).sort((a,b)=>Math.hypot(a.x*T-P.x,a.y*T-P.y)-Math.hypot(b.x*T-P.x,b.y*T-P.y)).slice(0,3);
+    for(const t of near){const g=PT.groups[t.id];if(g&&(g.units.length||time<g.cool))continue;spawnPatrol(t);}
+  };
+
+  /* 3) 이름 있는 마을 사람들이 집 근처를 거닌다 */
+  let near=[],nearT=0;
+  const strollOk=n=>!n.away&&!n.shop&&!n.court&&!n.quiet&&!n.soldier&&n.look&&n.town&&n.id!==QNPC[Q.step]&&!/^(smith|pharm|lib|tp|giv)_/.test(n.id);
+  const stroll=dt=>{
+    if(M!==WORLD||INT)return;
+    if(time>nearT){nearT=time+.7;near=npcs.filter(n=>Math.abs(n.x-P.x)+Math.abs(n.y-P.y)<1500&&strollOk(n));}
+    for(const n of near){
+      if(n.hm0==null)n.hm0=[n.x,n.y];
+      const dp=Math.hypot(n.x-P.x,n.y-P.y);
+      if(dp<150||DLG&&P.sel===n){n.wm=false;if(dp<150)n.face=Math.atan2(P.y-n.y,P.x-n.x);continue;}
+      n.wt2=(n.wt2==null?Math.random()*5:n.wt2)-dt;
+      if(n.wt2<=0){n.wt2=3+Math.random()*6;
+        if(Math.random()<.5){const a=Math.random()*6.283,r=Math.random()*2.2*T,x=n.hm0[0]+Math.cos(a)*r,y=n.hm0[1]+Math.sin(a)*r;n.sg2=canStand(x,y,n.r||16,true)?[x,y]:null;}else n.sg2=null;}
+      if(n.sg2){const dx=n.sg2[0]-n.x,dy=n.sg2[1]-n.y,d=Math.hypot(dx,dy);
+        if(d<8){n.sg2=null;n.wm=false;continue;}
+        const a=Math.atan2(dy,dx),px=n.x,py=n.y,nx=n.x+Math.cos(a)*55*dt,ny=n.y+Math.sin(a)*55*dt;if(canStand(nx,ny,(n.r||16)*.7,false)){n.x=nx;n.y=ny;}n.face=a;n.wm=true;n.walk=(n.walk||0)+dt*5;
+        if(Math.hypot(n.x-px,n.y-py)<.5)n.sg2=null;}
+      else n.wm=false;
+    }
+  };
+
+  const prevUpd=update;
+  update=function(dt){prevUpd(dt);if(!running)return;
+    try{stroll(Math.min(dt,.1));PT.tk-=dt;if(PT.tk<=0){PT.tk=1;patrolTick();}}catch(err){console.error('[19_world]',err);}};
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
