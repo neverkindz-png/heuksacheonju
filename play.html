@@ -8923,6 +8923,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     const lv=ctx.dun!=null?GDUN[ctx.dun]:0;
     if(lv==null)return oldPick(g);
     if(ctx.dun==null&&!ctx.boss&&Math.random()<.45)return null;          /* 필드는 드랍을 줄인다 */
+    if(ctx.dun!=null&&!ctx.boss&&Math.random()<.75)return null;          /* 던전 졸개도 드물게 (한 마리당 5% 안팎) */
     if(Math.random()<.22)return accDrop(ctx.dun!=null||g>=1);
     return setPart(lv,ctx.dun==null?ctx.boss:false);
   };
@@ -9065,6 +9066,109 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     if(p)p.textContent='같은 부위 3개를 합치면 다음 단계가 된다: 천원(장신구는 은) → 태허 → 건곤 → 무량 → 흑천. 9개면 두 단계, 27개면 세 단계까지.';
     return r;
   };
+}
+
+/* ===== Claude: 11_dungeons ===== */
+/* 세트 던전: 한 층짜리 넓은 맵 다섯 곳. 구조가 저마다 다르다 (동굴 · 협곡 · 방 · 들판 · 심연).
+   일반 몹은 삿갓 · 바지 · 신 · 무기 · 장신구, 갑의는 보스만 (09_sets). 보스는 45초 뒤 다시 나온다 (원판 기능) */
+{
+  const NEW={
+    seokrin:{name:'석린굴',x:430,y:250,theme:8,floors:1,lay:'cave',from:'hp',pw:1,
+      mobs:[['spider',3],['jiang',2],['golem',.6]],rec:'석린 세트 · 독거미 · 강시 · 돌거인',
+      boss:{name:'석린 갑주귀',realm:4.5,hp:22000,atk:140,def:18,look:{robe:'#5a6068',trim:'#b8c4cc',weapon:'axe',s:1.6,aura:'#a8b8c8'},col:'#b8c4cc',desc:'석린굴 깊은 곳 · 돌비늘 갑옷을 두른 귀신',drop:null}},
+    hanwol:{name:'한월곡',x:120,y:140,theme:9,floors:1,lay:'canyon',from:'bwm',pw:1.1,
+      mobs:[['iwolf',3],['bear',2],['tiger',.6]],rec:'한월 세트 · 설랑 · 흑곰 · 백호',
+      boss:{name:'한월 검귀',realm:4.5,hp:25000,atk:148,def:18,look:{robe:'#d8e8f4',trim:'#7ab0e0',weapon:'sword',longhair:true,s:1.5,aura:'#a8e0ff'},col:'#a8e0ff',desc:'한월곡 끝 · 달빛 아래 칼을 든 망령',drop:null}},
+    noejeong:{name:'뇌정봉',x:930,y:304,theme:6,floors:1,lay:'rooms',from:'umg',pw:1.25,
+      mobs:[['shadow',3],['golem',1.2],['sw',1]],rec:'뇌정 세트 · 그림자 병사 · 돌거인 · 흑월궁 무인',
+      boss:{name:'뇌정 천왕',realm:5,hp:30000,atk:162,def:21,look:{robe:'#2a2a48',trim:'#ffe060',weapon:'spear',s:1.7,aura:'#ffe880'},col:'#ffe060',desc:'뇌정봉 꼭대기 · 벼락을 부리는 장수',drop:null}},
+    jeokha:{name:'적하평원',x:600,y:700,theme:4,floors:1,lay:'plain',from:'temple',pw:1.45,
+      mobs:[['lion',3],['tiger',1.5],['ghoul',1.2]],rec:'적하 세트 · 사자 · 백호 · 혈귀',
+      boss:{name:'적하 사자왕',beast:'lion',s:2.6,realm:5,hp:36000,atk:176,def:24,col:'#ff8050',pal:['#c05a30','#5a2010'],desc:'적하평원 · 노을빛 갈기의 사자왕',drop:null}},
+    cheonwon:{name:'천원심연',x:420,y:900,theme:1,floors:1,lay:'abyss',from:'hermit',pw:1.8,
+      mobs:[['shadowG',1],['bjiang',1],['golemK',.5],['ghoul',2]],rec:'천원 세트 · 가장 깊은 던전 · 그림자 장수 · 혈강시 · 바위왕',
+      boss:{name:'천원 수호신장',realm:5.5,hp:46000,atk:200,def:28,look:{robe:'#f0e0b0',trim:'#ffd060',weapon:'saber',s:1.9,aura:'#fff0a0'},col:'#ffd060',desc:'천원심연 한가운데 · 하늘의 으뜸을 지키는 신장',drop:null}},
+  };
+  Object.assign(DUNGEONS,NEW);
+  const LV={seokrin:1,hanwol:2,noejeong:3,jeokha:4,cheonwon:5};
+  if(window.GDUN)Object.assign(GDUN,LV);
+
+  /* 바깥 길: 가까운 고을에서 입구까지 오솔길을 낸다 */
+  const prevWorld=genWorld;
+  genWorld=function(...a){
+    const r=prevWorld(...a);
+    for(const id in NEW){const d=NEW[id],tw=TOWNS.find(t=>t.id===d.from);
+      if(tw)carve([tw.x,tw.y],[d.x,d.y],false);
+      clearDisk(d.x,d.y,4,TL.GROUND);tset(d.x,d.y,TL.ENTR);}
+    return r;
+  };
+
+  /* 맵 만들기 */
+  const W=TL.MOUNT,G=TL.GROUND;
+  const disk=(t,n,cx,cy,r)=>{for(let y=Math.floor(cy-r);y<=cy+r;y++)for(let x=Math.floor(cx-r);x<=cx+r;x++){if(x<3||y<3||x>n-4||y>n-4)continue;if((x-cx)**2+(y-cy)**2<=r*r)t[y*n+x]=G;}};
+  const line=(t,n,a,b,r)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.max(1,Math.ceil(d));for(let i=0;i<=k;i++)disk(t,n,a[0]+(b[0]-a[0])*i/k,a[1]+(b[1]-a[1])*i/k,r);};
+  const LAY={
+    cave(t,n,rnd){for(let i=0;i<n*n;i++){const x=i%n,y=(i/n)|0;t[i]=(x<3||y<3||x>n-4||y>n-4||rnd()<.44)?W:G;}
+      for(let it=0;it<5;it++){const t2=new Uint8Array(t);for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){let c=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(t[(y+dy)*n+x+dx]===W)c++;t2[y*n+x]=c>=5?W:G;}t.set(t2);}},
+    canyon(t,n,rnd){t.fill(W);let x=10,y=n/2,a=0;const pts=[[x,y]];
+      while(x<n-12){a+=(rnd()-.5)*.9;a=Math.max(-1.1,Math.min(1.1,a));x+=Math.cos(a)*3;y=Math.max(14,Math.min(n-14,y+Math.sin(a)*5));pts.push([x,y]);}
+      for(let i=1;i<pts.length;i++)line(t,n,pts[i-1],pts[i],4+((i*7)%4));
+      for(let b=0;b<6;b++){const p=pts[Math.floor(rnd()*pts.length)];let q=[p[0],p[1]];const s=rnd()<.5?-1:1;for(let k=0;k<6;k++){const nq=[q[0]+(rnd()-.5)*10,q[1]+s*(4+rnd()*4)];line(t,n,q,nq,3);q=nq;}disk(t,n,q[0],q[1],6);}},
+    rooms(t,n,rnd){t.fill(W);const C=5,cs=n/C,rm=[];
+      for(let j=0;j<C;j++)for(let i=0;i<C;i++){const w=6+rnd()*5,h=6+rnd()*5,cx=(i+.5)*cs+(rnd()-.5)*4,cy=(j+.5)*cs+(rnd()-.5)*4;rm.push([cx,cy]);
+        for(let y=Math.floor(cy-h);y<=cy+h;y++)for(let x=Math.floor(cx-w);x<=cx+w;x++)if(x>3&&y>3&&x<n-4&&y<n-4)t[y*n+x]=G;}
+      const seen=new Set([0]),edges=[];
+      while(seen.size<C*C){const a=[...seen][Math.floor(rnd()*seen.size)],ai=a%C,aj=(a/C)|0,nb=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[ai+dx,aj+dy]).filter(([x,y])=>x>=0&&y>=0&&x<C&&y<C).map(([x,y])=>y*C+x).filter(b=>!seen.has(b));
+        if(!nb.length)continue;const b=nb[Math.floor(rnd()*nb.length)];seen.add(b);edges.push([a,b]);}
+      for(let k=0;k<6;k++){const a=Math.floor(rnd()*C*C),b=a%C<C-1?a+1:a-1;edges.push([a,b]);}
+      for(const [a,b] of edges){const p=rm[a],q=rm[b];line(t,n,p,[q[0],p[1]],1.6);line(t,n,[q[0],p[1]],q,1.6);}},
+    plain(t,n,rnd){for(let i=0;i<n*n;i++){const x=i%n,y=(i/n)|0;t[i]=(x<4||y<4||x>n-5||y>n-5)?W:G;}
+      for(let k=0;k<70;k++){const cx=6+rnd()*(n-12),cy=6+rnd()*(n-12),r=1+rnd()*3.2;for(let y=Math.floor(cy-r);y<=cy+r;y++)for(let x=Math.floor(cx-r);x<=cx+r;x++)if((x-cx)**2+(y-cy)**2<=r*r&&rnd()<.85)t[y*n+x]=W;}},
+    abyss(t,n,rnd){t.fill(W);const c=n/2;
+      for(let y=0;y<n;y++)for(let x=0;x<n;x++){const d=Math.hypot(x-c,y-c);if(d<n/2-4&&(d<9||Math.floor((d-9)/9)%1===0&&((d-9)%9)<6))t[y*n+x]=G;}
+      for(let ring=0;ring<6;ring++){const r=9+ring*9+7.5,g=rnd()*Math.PI*2;for(const off of [0,Math.PI*(.8+rnd()*.4)]){const a=g+off;disk(t,n,c+Math.cos(a)*r,c+Math.sin(a)*r,3.2);}}},
+  };
+
+  const prevGen=genDungeon;
+  genDungeon=function(id,fl){
+    const D=DUNGEONS[id];if(!D||!D.lay||!LAY[D.lay])return prevGen(id,fl);
+    const n=120,rnd=rng32((hash(7,id.length*131+id.charCodeAt(0),11)*1e9)|0),t=new Uint8Array(n*n);
+    LAY[D.lay](t,n,rnd);
+    /* 가장 큰 덩어리만 남긴다 */
+    const lab=new Int32Array(n*n).fill(-1),q=new Int32Array(n*n);let best=-1,bs=0;
+    for(let i=0;i<n*n;i++){if(t[i]!==G||lab[i]>=0)continue;let h=0,tt=0;q[tt++]=i;lab[i]=i;while(h<tt){const j=q[h++],x=j%n,y=(j/n)|0;for(const [dx,dy] of D4){const k2=(y+dy)*n+x+dx;if(t[k2]===G&&lab[k2]<0){lab[k2]=i;q[tt++]=k2;}}}if(tt>bs){bs=tt;best=i;}}
+    for(let i=0;i<n*n;i++)if(t[i]===G&&lab[i]!==best)t[i]=W;
+    const far=s=>{const d=new Int32Array(n*n).fill(-1);let h=0,tt=0,last=s;q[tt++]=s;d[s]=0;while(h<tt){const j=q[h++];last=j;const x=j%n,y=(j/n)|0;for(const [dx,dy] of D4){const k2=(y+dy)*n+x+dx;if(t[k2]!==W&&d[k2]<0){d[k2]=d[j]+1;q[tt++]=k2;}}}return {last,d};};
+    let a,b;
+    if(D.lay==='abyss'){const c=(n/2|0)*n+(n/2|0);b=c;a=far(c).last;}
+    else{a=far(best).last;b=far(a).last;}
+    for(const c of [a,b]){const cx=c%n,cy=(c/n)|0;for(let y=cy-2;y<=cy+2;y++)for(let x=cx-2;x<=cx+2;x++)if(x>1&&y>1&&x<n-2&&y<n-2)t[y*n+x]=G;}
+    const fb=far(a);
+    t[a]=TL.UP;
+    const M2={kind:'dungeon',id,fl,n,tiles:t,reg:new Uint8Array(n*n).fill(D.theme),start:a,end:b,dist:fb.d,armed:false};
+    const img=document.createElement('canvas');img.width=n;img.height=n;const g=img.getContext('2d'),im=g.createImageData(n,n),rc=RCOL[D.theme];
+    for(let i=0;i<n*n;i++){const v=t[i],col=v===W?[20,16,14]:v===TL.UP||v===TL.DOWN?[240,210,120]:rc;im.data[i*4]=col[0];im.data[i*4+1]=col[1];im.data[i*4+2]=col[2];im.data[i*4+3]=255;}
+    g.putImageData(im,0,0);M2.img=img;return M2;
+  };
+
+  /* 넓은 맵이니 몹을 더 많이, 던전마다 세기를 달리 */
+  const prevMob=makeMob;
+  makeMob=function(type,x,y){
+    const e=prevMob(type,x,y),D=M&&M!==WORLD&&DUNGEONS[M.id];
+    if(D&&D.pw&&D.pw!==1){e.hp=e.maxHp=Math.round(e.hp*D.pw);e.atk=Math.round(e.atk*(1+(D.pw-1)*.6));}
+    return e;
+  };
+  const prevEnter=enterDungeon;
+  enterDungeon=function(id,fl){
+    const r=prevEnter(id,fl),D=DUNGEONS[id];
+    if(D&&D.lay){const want=70;let k=0;const top=()=>{if(M===WORLD||M.id!==id){if(k++<40)setTimeout(top,100);return;}for(let i=0;i<want-40&&i<400;i++)dunMobSpawnAny();};setTimeout(top,100);}
+    return r;
+  };
+  function dunMobSpawnAny(){const D=DUNGEONS[M.id];for(let k=0;k<80;k++){const i=Math.floor(Math.random()*M.n*M.n);if(M.tiles[i]!==G||M.dist[i]<10)continue;const x=(i%M.n+.5)*T,y=((i/M.n|0)+.5)*T;if(Math.hypot(x-P.x,y-P.y)<560)continue;const e=makeMob(pickW(D.mobs),x,y);e.hp=e.maxHp=Math.round(e.hp*2.2);e.atk=Math.round(e.atk*1.8);e.tm='h';mobs.push(e);return;}}
+  /* 넓은 던전은 70마리까지 차오른다 */
+  const prevUpd=update;
+  update=function(dt){prevUpd(dt);if(M===WORLD||INT||!P.alive)return;const D=DUNGEONS[M.id];if(!D||!D.lay||war8())return;
+    M.reT2=(M.reT2||0)-dt;if(M.reT2<=0){M.reT2=1.2;if(mobs.filter(e=>!e.dead&&!e.boss).length<70)dunMobSpawnAny();}};
 }
 
 requestAnimationFrame(frame);
