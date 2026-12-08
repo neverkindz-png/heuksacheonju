@@ -8481,7 +8481,8 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
 
   /* 이름 · 수치: 원래 무공 이름에 성격(속공/균형/강공)을 붙이고, 타수로 위력을 나눠 초당 피해를 맞춘다 */
   const SUFFIX={spd:'속공',bal:'균형',pow:'강공'};
-  const KS={spd:.76,bal:1,pow:1.28},KP={spd:.72,bal:1,pow:1.36};
+  /* 같은 계열 · 같은 단계면 초당 피해 · 사거리 · 범위가 모두 같다. 속공은 빠르고 약하게, 강공은 느리고 세게 (사용자 2026-12-08) */
+  const KS={spd:.76,bal:1,pow:1.28},KP=KS;
   for(const line of LINE_ORDER){
     const L=LINES[line];
     for(const g of martialList(line)){
@@ -8493,13 +8494,18 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
       g.kind=kind;
       g.name=src[0]+' · '+SUFFIX[kind];
       g.hits=Math.max(1,Math.min(3,o.hits||1));
-      const base=L.pow*[1,2.45,3.5][g.tier-1]*(g.sig?1.1:1);
+      const base=L.pow*[1,2.45,3.5][g.tier-1];
       g.spd=+(L.spd*KS[kind]).toFixed(3);
-      g.pow=+(base*KP[kind]*(.97+.015*(i%5))/g.hits).toFixed(2);
+      g.pow=base*KP[kind]/g.hits;
+      g.rng=L.rng+[0,15,25][g.tier-1];
+      g.arc=L.arc;
       const book=ITEMS['bk_'+g.id];
       if(book)book.name='「'+g.name+'」 비급';
     }
   }
+  /* 프레임 끝수 이월: 빠른 무공이 화면 갱신 간격 때문에 손해 보지 않게 */
+  const prevBasic=basicAttack;
+  basicAttack=function(...a){const c=P.atkCd;const r=prevBasic(...a);if(c<0&&c>-.1)P.atkCd+=c;return r;};
   /* 비급 목록을 모든 무공으로 되돌린다 */
   const books=tier=>Object.keys(ITEMS).filter(k=>k.startsWith('bk_')&&ITEMS[k].learn&&MG[ITEMS[k].learn]&&MG[ITEMS[k].learn].tier===tier);
   BOOKS.splice(0,BOOKS.length,...books(3));
@@ -8638,11 +8644,12 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
     axe:[['개산벽력','오래 모았다가 앞을 내리찍는다'],['열지부','땅을 갈라 앞으로 균열을 낸다'],['도약참','과녁에게 뛰어올라 내리찍는다'],['선풍파산','두 바퀴 돌고 마지막에 내리찍는다']]};
   /* 한 적이 받는 피해 상한 (기본 한 번 휘두름의 몇 배) · 재사용 · 내공 */
   const LB={fist:3.2,sword:3.0,saber:3.4,spear:3.4,axe:5.2},LC={fist:7,sword:10,saber:8,spear:8,axe:12};
-  const KB={spd:.9,bal:1,pow:1.12},KC={spd:.85,bal:1,pow:1.15},KN={spd:'속공',bal:'균형',pow:'강공'};
+  /* 초당 위력 · 초당 내공이 같도록: 위력 배수 = 재사용 배수 = 내공 배수 */
+  const KC={spd:.85,bal:1,pow:1.15},KB=KC,KN={spd:'속공',bal:'균형',pow:'강공'};
   const wsDef=g=>{
     const pat=martialIndex(g)%4,[name,desc]=PAT[g.line][pat],kind=g.kind||'bal';
     return {g,pat,kind,name,desc,budget:LB[g.line]*KB[kind],cd:+(LC[g.line]*KC[kind]).toFixed(1),
-      mp:20+g.tier*10+(g.line==='axe'?10:0),ts:[1,1.2,1.4][g.tier-1]};
+      mp:Math.round((20+g.tier*10+(g.line==='axe'?10:0))*KC[kind]),ts:[1,1.2,1.4][g.tier-1]};
   };
   window.weaponSkillOf=g=>wsDef(g);
 
