@@ -5260,7 +5260,7 @@ const hatArtOn=()=>clIdx()!==0&&PL.weapon==='sword'&&!heroLookKey()&&ITEMS[P.equ
 for(const w of ['sword','fist','saber','spear','axe'])hatC[w]=['#8a7552','#54432c'];
 
 /* ================= v69 옷 한 벌: 갑옷 · 바지 · 신 · 모자는 무혼을 따라 자란다. 모습은 얻은 것 가운데 고른다 ================= */
-const CLS=['armor','pants','shoes','hat'],isCl=id=>!!(ITEMS[id]&&CLS.includes(ITEMS[id].slot));
+const CLS=['armor','pants','shoes','hat'];let isCl=id=>!!(ITEMS[id]&&CLS.includes(ITEMS[id].slot));
 {const C=[['흑사천 도복',{def:2},{def:1},{spd:3},{def:1}],['흑사천 도복',{def:4,hp:30},{def:2,hp:30,spd:1},{spd:6},{def:1,hp:20}],['흑사천 문파복',{def:6,hp:70},{def:4,hp:60,spd:3},{spd:10},{def:2,hp:60}]];
  C.forEach(([n,a,p,s,h],i)=>{const mk=(sl,o)=>{const id='C'+i+'_'+sl;ITEMS[id]=Object.assign({id,slot:sl,g:i,name:n,price:0,cloth:1,leg:1,desc:'무혼이 오르면 저절로 좋아지는 옷.'},o);};mk('armor',Object.assign({kind:'dopo',robe:'#121014',trim:'#c9a043'},a));mk('pants',Object.assign({pant:'#1a1614'},p));mk('shoes',Object.assign({boot:'#17110e'},s));mk('hat',Object.assign({kind:'satgat',col:'#54432c'},h));});
  Object.assign(ITEMS.Dr_armor,{def:11,hp:190});Object.assign(ITEMS.Dr_pants,{def:8,hp:130});Object.assign(ITEMS.Dr_hat,{def:5,hp:150});Object.assign(ITEMS.Dr_shoes,{def:3,spd:17});}
@@ -8819,6 +8819,243 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
       return [n,v,list.length,c];
     });
     box.innerHTML=PR.map(([n,v,mx,c])=>`<div class="pg">${n} <b style="color:${c}">${v}/${mx}</b><div class="pb"><i style="width:${Math.min(100,v/mx*100)}%;background:${c}"></i></div></div>`).join('');
+    return r;
+  };
+}
+
+/* ===== Claude: 09_sets ===== */
+/* ===== 장비 세트 (세트_설계.md 2안) =====
+   떨어지는 세트: 풍진(필드) → 석린 → 한월 → 뇌정 → 적하 → 천원(던전). 장신구는 철 → 은.
+   조합 세트: 천원·은 같은 부위 3개 → 태허(전설) → 건곤(상승전설) → 무량(절세전설) → 흑천.
+   새 능력: 회피(eva) · 공속(aspd) · 적중(acc) */
+const GSETS=[
+  {k:'pj',n:'풍진',g:1,price:60, robe:'#7a6a50',trim:'#a08a60',pant:'#5a4c38',boot:'#3a2e22',blade:'#9a9a90',from:'필드의 여러 몹'},
+  {k:'sr',n:'석린',g:1,price:120,robe:'#5a6066',trim:'#8a9aa0',pant:'#4a5056',boot:'#2e3236',blade:'#8e98a6',from:'던전'},
+  {k:'hw',n:'한월',g:2,price:200,robe:'#3a4a66',trim:'#b8d0ff',pant:'#2e3a52',boot:'#1e2638',blade:'#c8d8f0',from:'던전'},
+  {k:'nj',n:'뇌정',g:2,price:350,robe:'#2a2a40',trim:'#ffe060',pant:'#24243a',boot:'#18182a',blade:'#e8e070',from:'던전'},
+  {k:'jh',n:'적하',g:3,price:500,robe:'#6a1a1a',trim:'#ff8a4a',pant:'#4a1414',boot:'#2a0c0c',blade:'#e07050',from:'던전'},
+  {k:'cw',n:'천원',g:3,price:800,robe:'#1a1a24',trim:'#e8c060',pant:'#16161e',boot:'#0e0e14',blade:'#f0e0a0',from:'가장 깊은 던전'}];
+const GSET_PARTS=['hat','armor','pants','shoes','fist','sword','saber','spear','axe'];
+const GSET_WN={fist:'권갑',sword:'검',saber:'도',spear:'창',axe:'부'};
+const GSET_PN={hat:'삿갓',armor:'갑의',pants:'바지',shoes:'신',neck:'목걸이',ring:'반지',acc:'옥패'};
+const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
+{
+  /* 능력 이름 */
+  for(const row of [['eva','회피','%'],['aspd','공속','%'],['acc','적중','%']])if(!STATK.some(s=>s[0]===row[0]))STATK.push(row);
+  const r1=v=>Math.round(v*10)/10;
+  GSETS.forEach((S,lv)=>{
+    const eva=[0,1,1,1.5,1.5,2][lv],asp=[0,0,1,1,1.5,2][lv],crt=[0,0,0,1,1,2][lv],hpA=[0,0,0,0,40,80][lv];
+    const extra=(scale)=>{const o={};if(eva)o.eva=r1(eva*scale);if(asp)o.aspd=r1(asp*scale);if(crt)o.crit=Math.max(1,Math.round(crt*scale));if(hpA)o.hp=Math.round(hpA*scale);return o;};
+    const base={g:S.g,price:S.price,gset:lv,uniq:0};
+    const note=`${S.n} 세트 · ${S.from}에서 나온다.`+(lv===5?' 같은 부위 셋을 합치면 태허(전설)가 된다.':'');
+    ITEMS[gsetId(lv,'armor')]=Object.assign({slot:'armor',name:`${S.n} 갑의`,def:[3,4,6,7,9,11][lv],kind:'gap',robe:S.robe,trim:S.trim,desc:note+' 갑의는 던전 보스만 떨군다.'},extra(1),base);
+    ITEMS[gsetId(lv,'hat')]=Object.assign({slot:'hat',name:`${S.n} 삿갓`,def:[1,2,3,3,4,5][lv],kind:'satgat',desc:note},extra(.6),base);
+    ITEMS[gsetId(lv,'pants')]=Object.assign({slot:'pants',name:`${S.n} 바지`,def:[2,3,4,5,6,8][lv],pant:S.pant,desc:note},extra(.8),base);
+    ITEMS[gsetId(lv,'shoes')]=Object.assign({slot:'shoes',name:`${S.n} 신`,spd:[3,5,7,9,11,13][lv],def:[0,1,1,2,2,3][lv]||undefined,boot:S.boot,desc:note},extra(.6),base);
+    const atk=[4,6,8,10,12,14][lv];
+    const W={fist:{atk,aspd:[3,4,5,6,7,8][lv]},sword:{atk,acc:[3,4,5,6,7,8][lv],crit:[1,2,2,3,3,4][lv]},saber:{atk,crit:[3,4,5,6,7,9][lv]},spear:{atk,acc:[5,6,8,9,11,12][lv]},axe:{atk:Math.round(atk*1.3)}};
+    for(const w in W)ITEMS[gsetId(lv,w)]=Object.assign({slot:'weapon',weapon:w,name:`${S.n}${GSET_WN[w]}`,blade:S.blade,desc:note},W[w],base);
+  });
+  /* 장신구: 철 · 은 */
+  const AC=[{k:'A1',n:'철',g:0,price:50,neck:{hp:40},ring:{atk:2},acc:{hp:40,mp:15},gem:'#9a9a9a'},
+            {k:'A2',n:'은',g:1,price:150,neck:{hp:70,crit:2},ring:{atk:3,crit:2},acc:{hp:70,mp:25,atk:1},gem:'#e0e4ea'}];
+  for(const A of AC)for(const s of ['neck','ring','acc']){
+    const it=Object.assign({slot:s,name:`${A.n} ${GSET_PN[s]}`,g:A.g,price:A.price,gacc:A.k,desc:`${A.n} 장신구 · 필드 몹과 던전에서 나온다.`+(A.k==='A2'?' 같은 종류 셋을 합치면 태허 장신구가 된다.':'')},A[s]);
+    if(s==='acc')it.jade=A.gem;else it.gem=A.gem;
+    ITEMS[A.k+'_'+s]=it;
+  }
+  /* 조합 세트 이름: 전설 → 태허 · 상승전설 → 건곤 · 절세전설 → 무량 · 진 검정 → 흑천 */
+  const CR={L_:['태허',2,2,{fist:9,sword:9,spear:13}],U_:['건곤',3,3,{fist:12,sword:12,spear:16}],Z_:['무량',4,4,{fist:15,sword:15,spear:20}],R_:[null,4.5,4.5,{fist:16,sword:16,spear:22}],T_:['흑천',5,5,{fist:18,sword:18,spear:24}]};
+  for(const p in CR){
+    const [nm,eva,asp,wx]=CR[p];
+    for(const id in ITEMS){
+      if(!id.startsWith(p))continue;const it=ITEMS[id];
+      if(nm){
+        if(it.slot==='weapon')it.name=nm+GSET_WN[it.weapon];
+        else if(it.slot==='ring')it.name=`${nm} 반지`+(p==='T_'||p==='R_'?(id.endsWith('ring2')?' · 양':' · 음'):'');
+        else if(GSET_PN[it.slot])it.name=`${nm} ${GSET_PN[it.slot]}`;
+      }
+      if(['armor','hat','pants','shoes'].includes(it.slot)){it.eva=eva;it.aspd=asp;}
+      if(it.slot==='weapon'){if(it.weapon==='fist')it.aspd=wx.fist;if(it.weapon==='sword')it.acc=wx.sword;if(it.weapon==='spear')it.acc=wx.spear;}
+    }
+  }
+  /* 흑천 삿갓 · 바지 · 신 (무량 같은 부위 셋으로 만든다) */
+  Object.assign(ITEMS,{
+    T_hat:{id:'T_hat',slot:'hat',name:'흑천 삿갓',g:8,atk:11,def:20,hp:660,eva:5,aspd:5,kind:'satgat',leg:1,price:0,desc:'무량 삿갓 셋을 합쳐 만든 흑천의 삿갓.'},
+    T_pants:{id:'T_pants',slot:'pants',name:'흑천 바지',g:8,def:33,hp:700,spd:22,eva:5,aspd:5,pant:'#0a0a0e',leg:1,price:0,desc:'무량 바지 셋을 합쳐 만든 흑천의 바지.'},
+    T_shoes:{id:'T_shoes',slot:'shoes',name:'흑천 신',g:8,def:13,spd:50,eva:5,aspd:5,boot:'#060608',leg:1,price:0,desc:'무량 신 셋을 합쳐 만든 흑천의 신.'}});
+  for(const id in ITEMS)if(!ITEMS[id].id)ITEMS[id].id=id;
+  for(const c of CLT){if(c.p==='L_')c.n='태허 세트';if(c.p==='U_')c.n='건곤 세트';if(c.p==='Z_')c.n='무량 세트';}
+
+  /* 능력 효과 */
+  const oldAspd=aspdMul;aspdMul=function(g){return oldAspd(g)*(1+gear('aspd')/100);};
+  const oldCalc=calc;
+  calc=function(a,d,mult){
+    if(a===P&&d&&d!==P){const acc=gear('acc');if(acc>0&&d.def){const def=d.def;d.def=def*(1-Math.min(.6,acc/100));try{return oldCalc(a,d,mult);}finally{d.def=def;}}}
+    return oldCalc(a,d,mult);
+  };
+  const oldHurt=hurtPlayer;
+  hurtPlayer=function(src,mult){
+    if(P.inv>0||!P.alive)return;
+    const eva=Math.min(35,gear('eva'));
+    if(eva>0&&Math.random()*100<eva){floats.push({x:P.x,y:P.y,z:70,v:'회피',col:'#bfe0ff',size:14,t:.7,max:.7});return;}
+    return oldHurt(src,mult);
+  };
+
+  /* 드랍: 필드는 풍진 · 철/은, 던전은 그 던전의 세트. 갑의는 던전 보스만 */
+  window.GDUN={mandok:1,gobun:2,bingok:3,hyeolma:4};
+  let ctx=null;
+  const setPart=(lv,allowArmor,line)=>{
+    const parts=['hat','pants','shoes',line||weaponLine(),pick(LINE_ORDER)];if(allowArmor)parts.push('armor','armor');
+    return gsetId(lv,pick(parts));
+  };
+  const accDrop=better=>(better&&Math.random()<.5?'A2_':'A1_')+pick(['neck','ring','acc']);
+  const oldPick=pickGear;
+  pickGear=function(g){
+    if(!ctx)return oldPick(g);
+    const lv=ctx.dun!=null?GDUN[ctx.dun]:0;
+    if(lv==null)return oldPick(g);
+    if(ctx.dun==null&&!ctx.boss&&Math.random()<.45)return null;          /* 필드는 드랍을 줄인다 */
+    if(Math.random()<.22)return accDrop(ctx.dun!=null||g>=1);
+    return setPart(lv,ctx.dun==null?ctx.boss:false);
+  };
+  const oldDropItem=dropItem;
+  dropItem=function(x,y,id){
+    if(!id)return;
+    if(ctx&&ctx.dun!=null&&ctx.boss&&/^L_/.test(id)){const lv=GDUN[ctx.dun];if(lv==null)return oldDropItem(x,y,id);id=gsetId(lv,'armor');}
+    return oldDropItem(x,y,id);
+  };
+  const oldFrom=dropFrom;
+  dropFrom=function(e){
+    const dun=M!==WORLD&&M&&M.id?M.id:null;ctx={dun,boss:false};
+    try{return oldFrom(e);}finally{ctx=null;}
+  };
+  const oldBoss=bossDrops;
+  bossDrops=function(b){
+    const dun=b&&b.id&&b.id.startsWith('d_')?b.id.slice(2):null;ctx={dun,boss:true};
+    try{
+      oldBoss(b);
+      if(dun!=null&&GDUN[dun]!=null&&Math.random()<.18)oldDropItem(b.x,b.y,gsetId(GDUN[dun],'armor'));
+      if(dun==null&&Math.random()<.3)oldDropItem(b.x,b.y,setPart(0,true));
+    }finally{ctx=null;}
+  };
+
+  /* 조합: 천원 · 은 같은 부위 3개 → 태허 → 건곤 → 무량. 무량 삿갓·바지·신 3개 → 흑천 */
+  const oldGroup=upgradeGroup;
+  upgradeGroup=function(it){
+    if(it&&it.gset!=null){if(it.gset!==5)return null;return [it.slot,it.slot==='weapon'?it.weapon:'','3','S'].join('|');}
+    if(it&&it.gacc){if(it.gacc!=='A2')return null;return [it.slot==='ring2'?'ring':it.slot,'','3','S'].join('|');}
+    if(it&&/^Z_(hat|pants|shoes)$/.test(it.id))return [it.slot,'','5','T'].join('|');
+    return oldGroup(it);
+  };
+  const oldRecipe=upgradeRecipe;
+  upgradeRecipe=function(key,levels){
+    const [slot,line,raw,tag]=key.split('|');
+    if(tag==='S'){if(!Number.isInteger(levels)||levels<1||levels>3)return null;const r=ITEMS[['L_','U_','Z_'][levels-1]+(line||slot)];return r?{result:r,slot,line,grade:3,count:3**levels}:null;}
+    if(tag==='T'){if(levels!==1)return null;const r=ITEMS['T_'+slot];return r?{result:r,slot,line,grade:6,count:3}:null;}
+    /* 옛 일반 장비는 신품까지만 합친다. 태허(전설)는 천원 · 은으로만 만든다 */
+    if(Number(raw)<4&&Number(raw)+levels>3)return null;
+    return oldRecipe(key,levels);
+  };
+
+  /* 옷도 다시 아이템이다: 삿갓 · 갑의 · 바지 · 신이 떨어지고, 입은 것을 그대로 입는다.
+     경지에 따라 저절로 바뀌는 것은 기본 무명 도복(C0~C2)과 겉모습뿐. 검성의 유품 옷은 무극천존에서 그대로 받는다. */
+  isCl=id=>/^C\d_/.test(id||'');
+  const baseCl=id=>/^C\d_/.test(id||'');
+  clBest=function(sl){
+    const r=P.realmCap||0;let best='C'+Math.min(2,r)+'_'+sl;
+    const c=[...(Q.cl||[]).filter(id=>ITEMS[id]&&ITEMS[id].slot===sl)];
+    const ri=CLT.findIndex(x=>x.p==='R_');if(ri>0&&clStage()>=ri&&ITEMS['R_'+sl])c.push('R_'+sl);
+    let bs=gearScore(ITEMS[best]);
+    for(const id of c){const v=gearScore(ITEMS[id]);if(ITEMS[id].g>ITEMS[best].g||(ITEMS[id].g===ITEMS[best].g&&v>bs)){bs=v;best=id;}}
+    return best;
+  };
+  clothSweep=function(quiet){
+    if(!Q.cl)Q.cl=[];Q.clInit=1;
+    for(const L of [P.bag,P.store||[]])for(let i=L.length-1;i>=0;i--)if(baseCl(L[i]))L.splice(i,1);
+    /* 처음 입고 시작하는 흑의 무복 · 무명 바지 · 마혜도 기본 옷으로 친다 */
+    for(const s of CLS){const cur=P.equip[s];if(!cur||!ITEMS[cur]||baseCl(cur)||['a_hm','p_mm','s_mh'].includes(cur))P.equip[s]=clBest(s);}
+    const t=clTop();if(clSeen>=0&&t>clSeen&&!quiet)showTitle(CLT[t].n,'무혼을 따라 겉모습이 바뀌었다');clSeen=t;
+  };
+
+  /* 얻는 곳 */
+  const DNAME=lv=>Object.keys(GDUN).filter(d=>GDUN[d]===lv).map(d=>DUNGEONS[d]?.name).filter(Boolean).join(' · ');
+  const oldSrc=sourceOf2;
+  sourceOf2=function(it){
+    if(it&&it.gset!=null){const lv=it.gset,where=lv===0?'필드의 여러 몹 · 필드 보스':(DNAME(lv)||GSETS[lv].from);return [it.slot==='armor'&&lv>0?where+' 보스':where];}
+    if(it&&it.gacc)return ['필드 몹 · 던전 몹'+(it.gacc==='A2'?' (조금 드묾)':'')];
+    if(it&&/^T_(hat|pants|shoes)$/.test(it.id))return ['무량 '+GSET_PN[it.slot]+' 3개 합성'];
+    if(it&&it.starter)return ['처음 받는 기본 무기 · 잃으면 잡몹에게서 다시 나온다'];
+    if(it&&/^L_/.test(it.id))return ['천원 '+(it.slot==='weapon'?GSET_WN[it.weapon]:GSET_PN[it.slot==='ring2'?'ring':it.slot])+' 3개 합성'+(['neck','ring','acc'].includes(it.slot)?' (장신구는 은 '+GSET_PN[it.slot]+' 3개)':'')];
+    if(it&&/^U_/.test(it.id))return ['태허 같은 부위 3개 합성'];
+    if(it&&/^Z_/.test(it.id))return ['건곤 같은 부위 3개 합성'];
+    return oldSrc(it);
+  };
+  /* 지역 몹이 떨군 옛 일반 장비는 그대로 쓸 수 있다. 상점·합성의 옛 장비 줄도 그대로 둔다 */
+}
+
+/* ===== Claude: 10_inv_ui ===== */
+/* 소지품: 삿갓 · 갑의 · 바지 · 신 칸을 되살린다 (겉모습 고르기는 위의 「옷 · 모습 고르기」 단추로).
+   인물 정보의 상승·절세 무공 수를 40 · 20 기준으로, 회피 · 공속 · 적중을 보인다 */
+{
+  const css=document.createElement('style');
+  /* 왼쪽: 무기 · 삿갓 · 갑의 · 바지 · 신 / 오른쪽: 목걸이 · 옥패 · 반지 · 반지 */
+  const L=['weapon','hat','armor','pants','shoes'],Rt=['neck','acc','ring','ring2'];
+  css.textContent='#pdoll .eqi{height:74px!important;min-height:0!important;box-sizing:border-box;bottom:auto!important;right:auto!important;transform:none!important;}'+
+    '#pdoll .eqi img{max-height:42px;}#pdoll .eqi small{font-size:10px;line-height:1.1;}'+
+    L.map((s,i)=>`#pdoll .eqi.s_${s}{left:6px!important;top:${4+i*79}px!important;}`).join('')+
+    Rt.map((s,i)=>`#pdoll .eqi.s_${s}{left:calc(100% - 84px)!important;top:${4+i*79}px!important;}`).join('');
+  document.head.append(css);
+  const old=renderInv;
+  renderInv=function(...a){
+    const r=old(...a);
+    const D=$('pdoll');
+    if(D){
+      for(const k of CLS)D.querySelectorAll('.s_'+k).forEach(e=>e.remove());
+      for(const k of CLS){
+        const it=ITEMS[P.equip[k]],d=document.createElement('div');
+        d.className='eqi s_'+k+(invSel&&invSel.from==='eq'&&invSel.k===k?' sel':'');d.dataset.item=it?it.id:'';
+        if(it){d.style.borderColor=GCOL[it.g];d.style.boxShadow='0 0 8px '+GCOL[it.g]+'55';}
+        d.innerHTML=it?`<img src="${drawIcon(it)}"><small style="color:${GCOL[it.g]}">${esc2(it.name)}</small>`:`<span class="ph">${SLOTN[k]}</span>`;
+        d.onclick=()=>{invSel=it?{from:'eq',k}:null;renderInv();};
+        D.appendChild(d);
+      }
+    }
+    const st=$('istats');
+    if(st){
+      const dts=[...st.querySelectorAll('dt')];
+      const set=(name,val)=>{const dt=dts.find(x=>x.textContent===name);if(dt&&dt.nextElementSibling)dt.nextElementSibling.textContent=val;};
+      const n=t=>Object.values(MG).filter(g=>g.tier===t).length;
+      set('상승무공',`${P.learned.filter(id=>MG[id]&&MG[id].tier===2).length}/${n(2)}`);
+      set('절세무공',`${P.learned.filter(id=>MG[id]&&MG[id].tier===3).length}/${n(3)}`);
+      const sp=dts.find(x=>x.textContent==='경공');
+      if(sp&&!st.querySelector('[data-gx]')){
+        let after=sp.nextElementSibling;
+        for(const [k,nm] of [['eva','회피'],['aspd','공속'],['acc','적중']]){
+          const v=gear(k);if(!v)continue;
+          const dt=document.createElement('dt');dt.textContent=nm;dt.dataset.gx=1;const dd=document.createElement('dd');dd.textContent='+'+(Math.round(v*10)/10)+'%';
+          after.after(dt,dd);after=dd;
+        }
+      }
+    }
+    return r;
+  };
+
+  /* 합성 목록: 등급 이름 대신 세트 이름 (천원 · 은 → 태허 → 건곤 → 무량 → 흑천) */
+  const MAP={'전설':'태허','상승전설':'건곤','절세전설':'무량','진 · 검정':'흑천'};
+  const oldSynth=synthHTML;
+  synthHTML=function(box){
+    const r=oldSynth(box);
+    for(const row of box.querySelectorAll('.it')){
+      const acc=/목걸이|반지|패물|옥패/.test(row.textContent);
+      const w=document.createTreeWalker(row,NodeFilter.SHOW_TEXT);let n;const nodes=[];while(n=w.nextNode())nodes.push(n);
+      if(!/태허|건곤|무량|흑천/.test(row.textContent))continue;
+      let chip=0;
+      for(const t of nodes){const s=t.nodeValue.trim();if(s!=='신품'&&!MAP[s])continue;
+        t.nodeValue=chip++?'':(s==='신품'?(acc?'은 ':'천원 '):MAP[s]+' ');}
+    }
+    const p=box.querySelector('section p');
+    if(p)p.textContent='같은 부위 3개를 합치면 다음 단계가 된다: 천원(장신구는 은) → 태허 → 건곤 → 무량 → 흑천. 9개면 두 단계, 27개면 세 단계까지.';
     return r;
   };
 }
