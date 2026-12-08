@@ -8532,6 +8532,26 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
   };
 }
 
+/* ===== Claude: 03_mg_hide ===== */
+/* 무공 창: 익힌 무공만 보인다. 상승·절세는 비급을 읽어 익혀야 나타난다 */
+{
+  const allList=martialList;
+  const shown=(line,tier)=>allList(line,tier).filter(g=>g.tier===1||(P.learned||[]).includes(g.id));
+  const render=renderMG;
+  renderMG=function(){
+    martialList=shown;
+    try{render();}finally{martialList=allList;}
+    if(mgTab==='spec'||!LINES[mgTab])return;
+    const grid=document.querySelector('#mglist .mgrid');if(!grid)return;
+    const maxed=tier=>allList(mgTab,tier).every(g=>(g.tier===1||(P.learned||[]).includes(g.id))&&(P.mast[g.id]||0)>=99.99);
+    const has2=shown(mgTab,2).length,has3=shown(mgTab,3).length;
+    let hint='';
+    if(!has2)hint=maxed(1)?'일반 무공을 모두 극으로 올렸다. 이제 상승 무공 비급을 찾을 수 있다.':'일반 무공을 모두 극으로 올려야 상승 무공이 열린다.';
+    else if(!has3&&shown(mgTab,2).length===allList(mgTab,2).length)hint=maxed(2)?'상승 무공을 모두 극으로 올렸다. 이제 절세 무공 비급을 찾을 수 있다.':'상승 무공을 모두 극으로 올려야 절세 무공이 열린다.';
+    if(hint){const d=document.createElement('div');d.className='st2';d.style.cssText='margin:6px 0 2px;color:#b9a27a';d.textContent=hint;grid.after(d);}
+  };
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
