@@ -8781,6 +8781,30 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
   };
 }
 
+/* ===== Claude: 07_starter ===== */
+/* 처음 받는 기본 무기 다섯(청강검 · 유엽도 · 철권갑 · 백철창 · 개산부): 팔 수 없고 버리기만 된다.
+   잘 모르고 버렸다면, 없는 기본 무기가 잡몹에게서 가끔 떨어진다 */
+{
+  const STARTER=['w_cg','w_yy','w_cgg','w_bcc','w_gsb'].filter(id=>ITEMS[id]);
+  for(const id of STARTER){const it=ITEMS[id];it.uniq=1;it.starter=1;if(!/팔 수 없다/.test(it.desc||''))it.desc=(it.desc?it.desc+' ':'')+'기본 무기라 팔 수 없다. 버리면 잡몹에게서 다시 주울 수 있다.';}
+  const oldPrice=sellPrice;
+  sellPrice=function(it){return it&&it.starter?0:oldPrice(it);};
+  const oldDrop=dropBag;
+  dropBag=function(i){
+    const id=P.bag[i],it=ITEMS[id];
+    if(it&&it.starter&&P.dropArm!==id+i){P.dropArm=id+i;toast(`기본 무기다. 버리면 잡몹에게서 다시 주워야 한다. [버리기]를 한 번 더 누르면 ${it.name}을(를) 버린다`,'#ffb0a0');return;}
+    return oldDrop(i);
+  };
+  const owns=id=>P.bag.includes(id)||(P.store||[]).includes(id)||Object.values(P.equip||{}).includes(id);
+  const oldFrom=dropFrom;
+  dropFrom=function(e){
+    oldFrom(e);
+    if(!e||e.boss||e.human||e.dummy)return;
+    const missing=STARTER.filter(id=>!owns(id));
+    if(missing.length&&Math.random()<.06)dropItem(e.x,e.y,pick(missing));
+  };
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
