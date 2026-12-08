@@ -9476,6 +9476,139 @@ window.GM_SRC={fist:['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABlCAYA
     if(sangOpen()&&!Q.sangMsg){Q.sangMsg=1;later(2,()=>{showTitle('상승의 장','이제부터 상승 무공 비급이 떨어진다');toast('일반 무공을 모두 극으로 올린 계열부터 상승 비급이 나온다 (사냥터 · 던전 · 보스)','#ffd08a');});save();}};
 }
 
+/* ===== Claude: 17_events ===== */
+/* 살아 있는 강호 1 (사용자 2026-12-08 묶음 5)
+   1) 정파 고수가 내 사냥터에 와서 몬스터를 쓸어 간다 → 「겨룬다」(비무) 또는 「사냥터를 내준다」(3분 동안 그가 사냥한다)
+   2) 흑월궁 12무사가 길목에서 매복한다 → 「싸운다」 또는 「도망친다」(경공으로 잠깐 빨라진다, 멀어지면 따돌린다)
+   서막 · 대화 · 연출 · 전쟁 · 던전 · 다른 결투 중에는 일어나지 않는다. 사건 사이는 5~9분 */
+{
+  const EV={t:200+Math.random()*120,cur:null,tk:0};
+  window.__EV=EV;
+  const ok=()=>running&&Q&&P.alive&&M===WORLD&&!INT&&!DLG&&!CS&&!WAR&&!engagedBoss&&!(typeof pqOn==='function'&&pqOn());
+  const npcBy=id=>npcs.find(n=>n.id===id);
+  const spotNear=(x,y,r0,r1,inHunt)=>{for(let k=0;k<60;k++){const a=Math.random()*6.283,r=r0+Math.random()*(r1-r0),px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;
+    if(!canStand(px,py,30,true)||townAt(px,py,2))continue;if(inHunt&&Math.hypot(px/T-inHunt.x,py/T-inHunt.y)>inHunt.r)continue;return [px,py];}return null;};
+  const ch=()=>{const s=Q.step||0;return s>=50?6:s>=40?5:s>=31?4:s>=21?3:s>=11?2:s>=5?1:0;};   /* 장이 넘어갈수록 강해진다 */
+
+  /* 정파 고수: 청연이 가장 자주, 백설린 · 윤지헌도 온다 */
+  const RIVAL={
+    chunggae:{w:3,hp:120000,atk:240,def:26,spd:230,realm:7,
+      hi:[['청연','어, 흑사천주? 여기가 네 사냥터였나. 요즘 지팡이가 근질거려서 말이야.'],['청연','짐승들, 내가 좀 쓸어 가도 되겠지? 싫으면… 말 말고 손으로 해.']],
+      yield:'하하, 통 크네. 반 시진만 빌릴게. 짐승 가죽은 청죽문 겨울옷이 되겠지.',back:'아직 내 차례야. 조금만 기다려.',bye:'잘 썼어, 흑사천주. 다음엔 네가 내 산에 와.',
+      win:'…역시 너야. 사냥터는 네 거다. 다음엔 내가 이긴다.'},
+    bingju:{w:1,hp:72000,atk:205,def:22,spd:220,realm:5.5,
+      hi:[['백설린','설검각 제자들이 쓸 짐승 가죽이 필요해서요. 이 사냥터, 잠시 빌리겠습니다.'],['백설린','흑사천의 땅이라도… 강호의 산은 먼저 칼을 든 사람의 것이지요.']],
+      yield:'의외로 점잖으시군요. 오래 머물지 않겠습니다.',back:'아직입니다. 기다려 주세요.',bye:'고맙습니다. 설검각은 빚을 잊지 않아요.',
+      win:'…검성의 첫째 제자답군요. 사냥터는 돌려 드리죠.'},
+    cgmaster:{w:1,hp:46000,atk:172,def:20,spd:215,realm:4,
+      hi:[['윤지헌','흑사천주시군. 청검문 수련생들을 데리고 사냥을 나왔소.'],['윤지헌','이 근방 짐승은 우리가 맡겠소. 이의가 있다면 칼로 말하시오.']],
+      yield:'고맙소. 수련생들이 오래 기억할 것이오.',back:'곧 끝나오.',bye:'사냥터를 돌려 드리오. 흑사천의 도량은 소문과 다르구려.',
+      win:'…졌소. 사냥터는 흑사천주의 것이오.'}};
+  const AMB=['흑사천주. 목을 내놓으면 길은 열어 주지.','검마님께서 네 이름을 입에 올리셨다. 여기서 멈춰라.','길목을 잘못 골랐군, 흑사천주.','열둘 중 하나가 네 목을 가져가면 검마의 자리에 가까워진다.'];
+
+  const mkBoss=(n,px,py,st,kind)=>{
+    const g=ch(),k=1+.12*g;
+    const b=makeBoss({id:'duel_'+n.id,human:true,name:n.name,realm:st.realm,hp:Math.round(st.hp*k),atk:Math.round(st.atk*(1+.06*g)),def:st.def+g,
+      x:px/T-.5,y:py/T-.5,look:n.look,col:n.look.aura||n.look.trim||'#d6aa4f',desc:(n.baseTitle||n.title||'')+' · '+REALMS[Math.min(10,Math.floor(st.realm))]});
+    b.npc=n;b.ev=kind;b.met=true;b.spd=st.spd;b.evSt=st;b.phase='come';b.kills=0;b.hitCd=0;
+    n.away=true;mobs.push(b);EV.cur=b;return b;};
+  const fight=b=>{b.duel=b.talked=b.awake=true;b.met=true;engagedBoss=b;P.target=b;P.sel=b;P.moveTo=null;showTitle('비무',`${b.npc.baseTitle||b.npc.title} ${b.name}`);shake=8;};
+  const leave=(b,msg)=>{if(!b||b.dead)return;b.dead=true;burst(b.x,b.y,18,b.col,260);if(b.npc)b.npc.away=false;if(engagedBoss===b)engagedBoss=null;if(P.target===b)P.target=null;if(P.sel===b)P.sel=null;if(msg)toast(msg,'#cfd8e0');};
+
+  /* 1) 정파 고수가 사냥터에 온다 */
+  const startRival=force=>{
+    const hz=curHunt;if(!hz&&!force)return false;
+    const pool=Object.keys(RIVAL).filter(id=>{const n=npcBy(id);return n&&!n.away;});if(!pool.length)return false;
+    let r=Math.random()*pool.reduce((s,id)=>s+RIVAL[id].w,0),id=pool[0];for(const x of pool){r-=RIVAL[x].w;if(r<=0){id=x;break;}}
+    const n=npcBy(id),st=RIVAL[id];
+    const sp=spotNear(P.x,P.y,520,760,hz)||spotNear(P.x,P.y,420,700);if(!sp)return false;
+    const b=mkBoss(n,sp[0],sp[1],st,'rival');b.hunt=hz;b.until=time+90;
+    toast(`${n.name}이(가) ${hz?hz.name:'이 근방'}에 나타났다 · 짐승을 베고 있다`,'#9fc8e0');return true;};
+  const talkRival=b=>{const st=b.evSt,n=b.npc;b.phase='talk';
+    say(st.hi.map(l=>[l[0],l[1]]),null,[
+      {label:'겨룬다',fn:()=>say([[ME,'내 사냥터다. 가져가고 싶으면 이겨 봐.'],[n.name,'좋지. 그 말 기다렸어.']],()=>{b.phase='duel';fight(b);})},
+      {label:'사냥터를 내준다',fn:()=>say([[ME,'…마음대로 해. 오래는 말고.'],[n.name,st.yield]],()=>{b.phase='hunt';b.until=time+180;showTitle('사냥터를 내주었다',`${n.name}이(가) 3분 동안 이곳의 짐승을 쓸어 간다`);})}]);};
+
+  /* 2) 흑월궁 12무사가 길목에서 매복한다 */
+  const onRoad=()=>!curHunt&&!townAt(P.x,P.y,6)&&Math.hypot(P.vx||0,P.vy||0)>40;
+  const startAmbush=force=>{
+    if(!force&&((Q.step||0)<5||!onRoad()))return false;
+    const pool=npcs.filter(n=>/^sj_dae\d$/.test(n.id)&&!n.away&&n.look);if(!pool.length)return false;
+    const n=pool[Math.floor(Math.random()*pool.length)];
+    const sp=spotNear(P.x,P.y,300,440);if(!sp)return false;
+    const rl=Math.max(4,n.realm||4);
+    const b=mkBoss(n,sp[0],sp[1],{hp:18000+rl*7000,atk:120+rl*18,def:14+rl*2,spd:215,realm:rl},'ambush');
+    b.until=time+60;shake=6;
+    later(.2,()=>{if(!b.dead&&!DLG){b.phase='talk';say([['','길가 풀숲에서 보랏빛 도포가 일어섰다.'],[n.name,AMB[Math.floor(Math.random()*AMB.length)]]],null,[
+      {label:'싸운다',fn:()=>{b.phase='duel';fight(b);}},
+      {label:'도망친다',fn:()=>{b.phase='flee';b.duel=b.awake=true;engagedBoss=b;P.evRun=time+9;P.moveTo=null;showTitle('도주','경공을 끌어올린다 · 9초 동안 몸이 가볍다');toast(`${n.name}이(가) 뒤쫓는다 · 멀리 떨어지면 따돌린다`,'#c0a8ff');}}]);}});
+    return true;};
+
+  /* 경공: 도망칠 때 잠깐 빨라진다 */
+  const prevMv=mvMul;
+  mvMul=function(){return prevMv()*(P.evRun&&time<P.evRun?1.65:1);};
+
+  /* 비무에서 이기면 */
+  const prevWon=npcDuelWon;
+  npcDuelWon=function(b){
+    if(!b.ev)return prevWon(b);
+    const n=b.npc;n.away=false;engagedBoss=null;P.target=null;P.sel=null;shake=14;EV.cur=null;
+    Q.evWon=Q.evWon||{};const key=b.ev+'_'+n.id,first=!Q.evWon[key];Q.evWon[key]=(Q.evWon[key]||0)+1;
+    const line=b.ev==='rival'?b.evSt.win:'…흑월궁 12무사를 이렇게… 검마님께 고하겠다.';
+    say([[n.name,line]],()=>{
+      const sv=(b.ev==='rival'?1500:900)+ch()*200;P.silver+=sv;P.bag.push('c_dh');let txt=`은자 ${sv} · 대환단`;
+      if(first){const it=pick(DROP2);P.bag.push(it);txt=`${ITEMS[it].name} · `+txt;}
+      toast(`${b.ev==='rival'?'사냥터를 지켰다':'매복을 깨뜨렸다'} · ${txt}`,'#d6aa4f');save();});
+  };
+
+  /* 정파 고수의 사냥: 가까운 짐승에게 걸어가 벤다 (주인공에게 떨어지는 것은 없다) */
+  const huntAI=(b,dt,toP)=>{   /* toP: 주인공 쪽으로 베어 들어온다 */
+    b.hitCd-=dt;
+    if(!b.tgt||b.tgt.dead||!mobs.includes(b.tgt)){b.tgt=null;let bd=toP?1e9:700;
+      for(const e of mobs){if(e.dead||e.boss||e.human||e.dummy||e===b)continue;if(b.hunt&&Math.hypot(e.x/T-b.hunt.x,e.y/T-b.hunt.y)>b.hunt.r+4)continue;
+        const d=Math.hypot(e.x-b.x,e.y-b.y)+(toP?1.5*Math.hypot(e.x-P.x,e.y-P.y):0);if(d<bd){bd=d;b.tgt=e;}}}
+    const e=b.tgt;
+    if(toP&&(!e||Math.hypot(e.x-P.x,e.y-P.y)>Math.hypot(b.x-P.x,b.y-P.y))){b.tgt=null;b.face=Math.atan2(P.y-b.y,P.x-b.x);moveEnt(b,Math.cos(b.face)*170*dt,Math.sin(b.face)*170*dt,false);b.walk+=dt*9;return;}
+    if(!e){b.walk=0;return;}
+    const dx=e.x-b.x,dy=e.y-b.y,d=Math.hypot(dx,dy);b.face=Math.atan2(dy,dx);
+    if(d>80){moveEnt(b,Math.cos(b.face)*170*dt,Math.sin(b.face)*170*dt,false);b.walk+=dt*9;return;}
+    if(b.hitCd>0)return;b.hitCd=.55;
+    fx.push({k:'ring',x:e.x,y:e.y,r0:14,r1:78,t:.22,max:.22,col:'170,210,235',w:5});
+    e.hp-=Math.max(e.maxHp*.5,b.atk*6);if(e.hp<=0){e.dead=true;burst(e.x,e.y,12,'#3a0c08',220);b.kills++;if(P.target===e){P.target=null;}}
+  };
+
+  const tick=dt=>{
+    const b=EV.cur;
+    if(b){
+      if(b.dead||!mobs.includes(b)){if(b.npc)b.npc.away=false;EV.cur=null;return;}
+      const d=Math.hypot(P.x-b.x,P.y-b.y);
+      if(!b.awake)b.met=true;   /* 원래의 결투 신청 대사 대신 이 사건의 대사를 쓴다 */
+      if(!P.alive){leave(b,null);return;}
+      if(b.ev==='rival'){
+        if(!b.awake){huntAI(b,dt,b.phase==='come');
+          if(b.phase==='come'&&d<330&&!DLG&&!CS)talkRival(b);
+          if(b.phase==='come'&&time>b.until)leave(b,`${b.name}이(가) 사냥을 마치고 떠났다`);
+          if(b.phase==='hunt'){if(d<200&&!DLG&&!b.backT){b.backT=time+20;toast(`${b.name}: ${b.evSt.back}`,'#9fc8e0');}if(b.backT&&time>b.backT)b.backT=0;
+            if(time>b.until&&!DLG&&!CS){if(d<700)say([[b.name,b.evSt.bye]]);leave(b,`${b.name}이(가) 짐승 ${b.kills}마리를 베고 떠났다`);}}
+          if(d>2600&&b.phase!=='hunt')leave(b,null);}
+      }else if(b.ev==='ambush'){
+        if(b.phase==='come'&&!DLG){b.face=Math.atan2(P.y-b.y,P.x-b.x);if(d>140){moveEnt(b,Math.cos(b.face)*120*dt,Math.sin(b.face)*120*dt,false);b.walk+=dt*7;}if(time>b.until)leave(b,null);}
+        if(b.phase==='flee'&&d>900){leave(b,`${b.name}을(를) 따돌렸다`);P.evRun=0;}
+      }
+      return;
+    }
+    if(!ok())return;
+    EV.t-=dt;if(EV.t>0)return;
+    const fired=(curHunt&&(Q.step||0)>=1&&startRival())||startAmbush();
+    if(fired)EV.t=300+Math.random()*240;else EV.t=4;
+  };
+  const prevUpd=update;
+  update=function(dt){prevUpd(dt);if(!running)return;try{tick(Math.min(dt,.1));}catch(err){console.error('[17_events]',err);}};
+
+  /* 시험용: evForce('rival') · evForce('ambush') */
+  window.evForce=k=>{if(EV.cur)leave(EV.cur,null);EV.cur=null;return k==='ambush'?startAmbush(true):startRival(true);};
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
