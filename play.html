@@ -8426,6 +8426,38 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
   `;
   document.head.append(style);
 }
+/* ===== Claude: 01_hmg ===== */
+/* 모바일 좌상단 무공 줄: 계열·무공명 / 수련도 두 줄로 고정 (번갈아 바뀌지 않게) */
+{
+  const style=document.createElement('style');
+  style.textContent=`
+    body.mob #hud #hmg{display:none!important;}
+    #hmg2{display:none;}
+    body.mob #hud #hmg2{display:block;font-size:11px;line-height:14px;color:inherit;font-variant-numeric:tabular-nums;}
+    body.mob #hud #hmg2 b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    body.mob #hud #hmg2 span{display:block;white-space:nowrap;opacity:.85;}
+    body.mob #hud{height:auto!important;min-height:105px;}
+    body.mob.mph #hud{min-height:82px;}
+  `;
+  document.head.append(style);
+  const ensure=()=>{
+    let el=$('hmg2');
+    if(!el){const old=$('hmg');if(!old)return null;el=document.createElement('div');el.id='hmg2';el.className='mgl';el.innerHTML='<b></b><span></span>';old.after(el);}
+    return el;
+  };
+  let last='';
+  const update=()=>{
+    if(!MOB||typeof P==='undefined'||!P||!P.mast)return;
+    const g=curMG();if(!g)return;
+    const el=ensure();if(!el)return;
+    const m=P.mast[g.id]||0;
+    const a=`${LINES[g.line].n} · ${g.name}`,b='수련도 '+(m>=99.99?'극':m.toFixed(2)+'%');
+    const key=a+'|'+b;if(key===last)return;last=key;
+    el.firstChild.textContent=a;el.lastChild.textContent=b;
+  };
+  setInterval(update,250);
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
