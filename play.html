@@ -8427,35 +8427,44 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
   document.head.append(style);
 }
 /* ===== Claude: 01_hmg ===== */
-/* 모바일 좌상단 무공 줄: 계열·무공명 / 수련도 두 줄로 고정 (번갈아 바뀌지 않게) */
+/* 좌상단 무공 표시: 계열·무공명 / 수련도 두 줄로 고정.
+   옛 #hmg 칸을 화면에서 떼어 내 숨은 칸으로 바꾸고(옛 코드들은 거기에만 쓴다), 그 자리에 두 줄 칸을 놓는다 */
 {
   const style=document.createElement('style');
   style.textContent=`
-    body.mob #hud #hmg{display:none!important;}
-    #hmg2{display:none;}
-    body.mob #hud #hmg2{display:block;font-size:11px;line-height:14px;color:inherit;font-variant-numeric:tabular-nums;}
-    body.mob #hud #hmg2 b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    body.mob #hud #hmg2 span{display:block;white-space:nowrap;opacity:.85;}
-    body.mob #hud{height:auto!important;min-height:105px;}
-    body.mob.mph #hud{min-height:82px;}
+    #hmg.hmg-sink,body.mob #hmg.hmg-sink{display:none!important;}
+    #hud #hmg2{display:block!important;max-width:none!important;white-space:normal!important;font-variant-numeric:tabular-nums;}
+    #hud #hmg2 b,#hud #hmg2 span{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;animation:none!important;}
+    #hud #hmg2 b{font-weight:600;}
+    #hud #hmg2 span{opacity:.85;}
+    body.mob #hud #hmg2{font-size:11px;line-height:14px;}
+    body.mob #hud{height:auto!important;min-height:105px;width:auto!important;min-width:284px;max-width:min(380px,48vw);}
+    body.mob.mph #hud{min-height:82px;min-width:204px;}
+    /* 이름 · 경지 · 무혼 줄이 … 으로 잘리지 않게: 칸을 글자만큼 넓힌다 */
+    body.mob #hud>div>div:first-child{overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;}
+    body.mob #hud #hrl{overflow:visible!important;text-overflow:clip!important;max-width:none!important;white-space:nowrap!important;}
   `;
   document.head.append(style);
-  const ensure=()=>{
-    let el=$('hmg2');
-    if(!el){const old=$('hmg');if(!old)return null;el=document.createElement('div');el.id='hmg2';el.className='mgl';el.innerHTML='<b></b><span></span>';old.after(el);}
+  const setup=()=>{
+    if($('hmg2'))return $('hmg2');
+    const old=$('hmg');if(!old)return null;
+    const el=document.createElement('div');el.id='hmg2';el.className='mgl';el.innerHTML='<b></b><span></span>';
+    old.replaceWith(el);
+    old.className='hmg-sink';document.body.append(old);
     return el;
   };
+  setup();
   let last='';
   const update=()=>{
-    if(!MOB||typeof P==='undefined'||!P||!P.mast)return;
+    if(typeof P==='undefined'||!P||!P.mast||!P.mg)return;
+    const el=setup();if(!el)return;
     const g=curMG();if(!g)return;
-    const el=ensure();if(!el)return;
     const m=P.mast[g.id]||0;
     const a=`${LINES[g.line].n} · ${g.name}`,b='수련도 '+(m>=99.99?'극':m.toFixed(2)+'%');
-    const key=a+'|'+b;if(key===last)return;last=key;
+    const key=a+'|'+b;if(key===last&&el.firstChild.textContent===a)return;last=key;
     el.firstChild.textContent=a;el.lastChild.textContent=b;
   };
-  setInterval(update,250);
+  setInterval(update,200);
 }
 
 /* ===== Claude: 02_martial ===== */
@@ -8550,6 +8559,53 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
     else if(!has3&&shown(mgTab,2).length===allList(mgTab,2).length)hint=maxed(2)?'상승 무공을 모두 극으로 올렸다. 이제 절세 무공 비급을 찾을 수 있다.':'상승 무공을 모두 극으로 올려야 절세 무공이 열린다.';
     if(hint){const d=document.createElement('div');d.className='st2';d.style.cssText='margin:6px 0 2px;color:#b9a27a';d.textContent=hint;grid.after(d);}
   };
+}
+
+/* ===== Claude: 04_mob_auto ===== */
+/* 모바일: 오른쪽 아래 공격 버튼 바로 위에 「자동 사냥」 버튼 (옛 작은 자동 버튼은 숨김) */
+{
+  const style=document.createElement('style');
+  style.textContent=`
+    #mautoh{display:none;}
+    body.mob #mautoh{display:flex;position:absolute;z-index:8;pointer-events:auto;overflow:visible;align-items:center;justify-content:center;gap:4px;
+      height:34px;padding:0 10px;border-radius:17px;box-sizing:border-box;
+      border:1.5px solid rgba(214,170,79,.75);background:rgba(28,18,14,.88);color:#f3e6c8;
+      font:700 13px "Noto Sans KR",sans-serif;white-space:nowrap;touch-action:none;user-select:none;-webkit-user-select:none;}
+    body.mob #mautoh.on{border-color:#5a8fd6;box-shadow:inset 0 0 12px #5a8fd6;color:#cfe3ff;}
+    body.mob #mautoh.dn{background:rgba(90,60,30,.95);}
+    body.mob.mph #mautoh{height:26px;font-size:12px;padding:0 8px;}
+    body.mob.mwin #mautoh,body.mob.cson #mautoh{display:none!important;}
+    body.mob #mact [data-p="46,200,86"]{display:none!important;}
+  `;
+  document.head.append(style);
+  const btn=document.createElement('div');btn.id='mautoh';btn.textContent='자동 사냥';
+  document.body.append(btn);
+  const press=ev=>{ev.preventDefault();ev.stopPropagation();btn.classList.add('dn');if(running&&!paused())toggleAuto();};
+  const release=()=>btn.classList.remove('dn');
+  btn.addEventListener('touchstart',press,{passive:false});
+  btn.addEventListener('touchend',release);btn.addEventListener('touchcancel',release);
+  btn.addEventListener('mousedown',press);btn.addEventListener('mouseup',release);btn.addEventListener('mouseleave',release);
+  let lastPos='';
+  const place=()=>{
+    if(!MOB)return;
+    const on=!!(typeof P!=='undefined'&&P&&P.auto);
+    btn.classList.toggle('on',on);
+    const t=on?'자동 사냥 중':'자동 사냥';if(btn.textContent!==t)btn.textContent=t;
+    const atk=document.querySelector('#mact [data-p="84,2,2"]');if(!atk)return;
+    if(btn.parentElement!==atk.parentElement)atk.parentElement.append(btn);
+    const aw=atk.offsetWidth;if(!aw)return;
+    const w=Math.max(aw+10,btn.offsetWidth),h=btn.offsetHeight||34,gap=document.body.classList.contains('mph')?3:6;
+    const left=Math.round(Math.min(atk.parentElement.clientWidth-w,atk.offsetLeft+aw/2-w/2)),top=Math.round(atk.offsetTop-h-gap);
+    const kids=[...atk.parentElement.children].filter(c=>c!==atk&&c!==btn&&c.offsetWidth);
+    const key=left+','+top+','+aw+','+kids.map(c=>c.style.right+c.style.bottom).join();if(key===lastPos)return;lastPos=key;
+    btn.style.left=left+'px';btn.style.top=top+'px';btn.style.minWidth=Math.round(aw+10)+'px';
+    /* 공격 버튼 위에 쌓인 버튼들(유풍보 · 경공 · 환단 등)은 자동 사냥 버튼 높이만큼 위로 올린다 */
+    for(const c of kids){
+      const over=c.offsetTop<atk.offsetTop&&c.offsetLeft<left+w&&c.offsetLeft+c.offsetWidth>left;
+      c.style.transform=over?`translateY(${-(h+gap)}px)`:'';
+    }
+  };
+  setInterval(place,200);addEventListener('resize',()=>{lastPos='';setTimeout(place,50);});
 }
 
 requestAnimationFrame(frame);
