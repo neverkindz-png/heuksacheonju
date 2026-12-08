@@ -8917,12 +8917,20 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     return gsetId(lv,pick(parts));
   };
   const accDrop=better=>(better&&Math.random()<.5?'A2_':'A1_')+pick(['neck','ring','acc']);
+  /* 풍진: 필드 몹 무리마다 떨구는 부위가 정해져 있다 (도감 「세트」에 길 안내) */
+  window.FJ_PART={hat:['wolf','fox','tiger'],pants:['boar','bear','lion'],shoes:['snake','spider','centipede'],
+    weapon:['gwb','jpm','jpg','spn','spg','mgd','mgh','sw','sm'],acc:['jiang','bjiang','shadow','shadowG','golem','golemK']};
+  const fjOf=t=>Object.keys(FJ_PART).find(k=>FJ_PART[k].includes(t));
   const oldPick=pickGear;
   pickGear=function(g){
     if(!ctx)return oldPick(g);
     const lv=ctx.dun!=null?GDUN[ctx.dun]:0;
     if(lv==null)return oldPick(g);
     if(ctx.dun==null&&!ctx.boss&&Math.random()<.45)return null;          /* 필드는 드랍을 줄인다 */
+    if(ctx.dun==null&&!ctx.boss&&ctx.type){const k=fjOf(ctx.type);
+      if(k==='acc')return accDrop(g>=1);
+      if(k==='weapon')return gsetId(0,Math.random()<.5?weaponLine():pick(LINE_ORDER));
+      if(k)return gsetId(0,k);}
     if(ctx.dun!=null&&!ctx.boss&&Math.random()<.75)return null;          /* 던전 졸개도 드물게 (한 마리당 5% 안팎) */
     if(Math.random()<.22)return accDrop(ctx.dun!=null||g>=1);
     return setPart(lv,ctx.dun==null?ctx.boss:false);
@@ -8935,7 +8943,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
   };
   const oldFrom=dropFrom;
   dropFrom=function(e){
-    const dun=M!==WORLD&&M&&M.id?M.id:null;ctx={dun,boss:false};
+    const dun=M!==WORLD&&M&&M.id?M.id:null;ctx={dun,boss:false,type:e&&e.type};
     try{return oldFrom(e);}finally{ctx=null;}
   };
   const oldBoss=bossDrops;
@@ -8990,7 +8998,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
   const DNAME=lv=>Object.keys(GDUN).filter(d=>GDUN[d]===lv).map(d=>DUNGEONS[d]?.name).filter(Boolean).join(' · ');
   const oldSrc=sourceOf2;
   sourceOf2=function(it){
-    if(it&&it.gset!=null){const lv=it.gset,where=lv===0?'필드의 여러 몹 · 필드 보스':(DNAME(lv)||GSETS[lv].from);return [it.slot==='armor'&&lv>0?where+' 보스':where];}
+    if(it&&it.gset!=null){const lv=it.gset,where=lv===0?(it.slot==='armor'?'필드 보스':'필드의 '+(FJ_PART[it.slot]||FJ_PART.weapon).filter(t=>ET[t]).map(t=>ET[t].name).join(' · ')+' · 필드 보스 (도감 「세트」에서 길 안내)'):(DNAME(lv)||GSETS[lv].from);return [it.slot==='armor'&&lv>0?where+' 보스':where];}
     if(it&&it.gacc)return ['필드 몹 · 던전 몹'+(it.gacc==='A2'?' (조금 드묾)':'')];
     if(it&&/^T_(hat|pants|shoes)$/.test(it.id))return ['무량 '+GSET_PN[it.slot]+' 3개 합성'];
     if(it&&it.starter)return ['처음 받는 기본 무기 · 잃으면 잡몹에게서 다시 나온다'];
@@ -9169,6 +9177,49 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
   const prevUpd=update;
   update=function(dt){prevUpd(dt);if(M===WORLD||INT||!P.alive)return;const D=DUNGEONS[M.id];if(!D||!D.lay||war8())return;
     M.reT2=(M.reT2||0)-dt;if(M.reT2<=0){M.reT2=1.2;if(mobs.filter(e=>!e.dead&&!e.boss).length<70)dunMobSpawnAny();}};
+}
+
+/* ===== Claude: 12_guide ===== */
+/* 도감 「세트」: 풍진은 어느 몹이 어느 부위를 떨구는지 · 어디서 나오는지 길 안내. 던전 세트는 던전으로 길 안내 */
+{
+  const near=(type)=>{
+    const h=HUNTS.find(v=>v.mobs.some(m=>m[0]===type));
+    if(h)return {x:(h.x+.5)*T,y:(h.y+.5)*T,where:h.name};
+    const regs=Object.keys(SPAWN).filter(r=>SPAWN[r].some(s=>s[0]===type)).map(Number);
+    if(!regs.length)return null;
+    const px=P.x/T,py=P.y/T;let best=null,bd=1e9;
+    for(let y=20;y<N-20;y+=6)for(let x=20;x<N-20;x+=6){const i=y*N+x;if(!regs.includes(reg[i]))continue;const t=tiles[i];if(t!==TL.GROUND&&t!==TL.ROAD&&t!==TL.TREE)continue;
+      if(TOWNS.some(w=>Math.hypot(w.x-x,w.y-y)<w.r+8))continue;const d=Math.hypot(x-px,y-py);if(d<bd){bd=d;best=[x,y,reg[i]];}}
+    return best&&{x:(best[0]+.5)*T,y:(best[1]+.5)*T,where:RNAME[best[2]]+' 들판'};
+  };
+  const PN={hat:'삿갓',pants:'바지',shoes:'신',weapon:'무기 (권갑 · 검 · 도 · 창 · 부)',acc:'장신구 (철 · 은 목걸이 · 반지 · 옥패)'};
+  const old=renderDrops2;
+  renderDrops2=function(){
+    old();
+    const tabs=$('dropwtabs');
+    if(tabs&&!tabs.querySelector('[data-set]')){const b=document.createElement('button');b.dataset.set=1;b.className='tab'+(dropTab2==='set'?' on':'');b.textContent='세트';b.onclick=()=>{dropTab2='set';renderDrops2();};tabs.appendChild(b);}
+    if(dropTab2!=='set')return;
+    const L=$('dropwlist');L.innerHTML='';
+    const go=(x,y)=>{$('dropw').hidden=true;mapGo(x,y);};
+    const row=(html,x,y)=>{const d=document.createElement('div');d.className='it';d.innerHTML=`<div class="l">${html}</div><div class="r"></div>`;
+      if(x!=null){const b=document.createElement('button');b.className='sm';b.textContent='▶ 가기';b.onclick=()=>go(x,y);d.querySelector('.r').appendChild(b);}L.appendChild(d);};
+    const col=lv=>GSETS[lv]&&GSETS[lv].trim||'#d6aa4f';
+    L.insertAdjacentHTML('beforeend','<div class="st" style="margin-bottom:6px">풍진은 필드 몹 무리마다 떨구는 부위가 정해져 있다. 갑의는 필드 보스만. 석린부터는 던전에서 나오고, 갑의는 그 던전 보스만 떨군다. 드랍은 드물다.</div>');
+    L.insertAdjacentHTML('beforeend',`<div style="margin:6px 0 2px;font-weight:800;color:#d6aa4f">풍진 (風塵) · 필드</div>`);
+    for(const k of ['hat','pants','shoes','weapon','acc']){
+      const found=FJ_PART[k].filter(t=>ET[t]).map(t=>[t,near(t)]).filter(v=>v[1]);
+      const p=found.map(v=>v[1]).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0];
+      row(`<b>${PN[k]}</b> <span class="st">← ${found.map(v=>ET[v[0]].name).join(' · ')}</span>${p?`<div class="st">가까운 곳: ${p.where}</div>`:''}`,p&&p.x,p&&p.y);
+    }
+    row(`<b>갑의</b> <span class="st">← 필드 보스 (30%)</span><div class="st">${BOSSES.map(b=>b.name).join(' · ')}</div>`);
+    for(let lv=1;lv<GSETS.length;lv++){
+      const ids=Object.keys(GDUN).filter(d=>GDUN[d]===lv&&DUNGEONS[d]);
+      L.insertAdjacentHTML('beforeend',`<div style="margin:8px 0 2px;font-weight:800;color:${col(lv)}">${GSETS[lv].n} · 던전</div>`);
+      for(const id of ids){const d=DUNGEONS[id];row(`<b>${d.name}</b> <span class="st">${d.floors>1?d.floors+'층 · ':''}삿갓 · 바지 · 신 · 무기 · 장신구</span><div class="st">갑의: ${d.boss.name} 처치 시 드물게</div>`,(d.x+.5)*T,(d.y+1.2)*T);}
+    }
+    L.insertAdjacentHTML('beforeend','<div class="st" style="margin-top:8px">같은 부위 3개를 합치면 다음 단계: 천원(장신구는 은) → 태허 → 건곤 → 무량 → 흑천. 검성 옷은 무량과 흑천 사이.</div>');
+    if(typeof fixTextIn==='function')fixTextIn($('dropw'));
+  };
 }
 
 requestAnimationFrame(frame);
