@@ -9835,17 +9835,21 @@ window.GPT_SET_IMG={
 }
 
 /* ===== Claude: 24_speed ===== */
-/* 24_speed.js — 이동 속도를 약 20% 느리게 (사용자 2026-12-09: 천년 느낌, "조금만")
-   걷기 285→228, 경공 620→496. 몬스터·보스·NPC 무사도 같은 비율(0.8)로 느리게 해서 쫓고 쫓기는 관계는 그대로 둔다.
+/* 24_speed.js — 이동 속도 (사용자 2026-12-09: 천년 느낌)
+   걷기 285→228(약 20%). 경공 620→380: "경공이 너무 빠르다"고 해서 한 번 더 줄임.
+   몬스터·보스·NPC 무사는 0.8배로 느리게 해서 쫓고 쫓기는 관계는 걷기 기준으로 그대로 둔다.
+   공격은 제자리에서: 기본 공격 때마다 12만큼 앞으로 나가던 것을 없앤다(사용자 2026-12-09).
    공격 속도는 바꾸지 않는다(02_martial.js). */
 {
-  const K=.8;
-  P.spd=Math.round(285*K);P.gongSpd=Math.round(620*K);
+  const K=.8,WALK=Math.round(285*K),GONG=380;
+  P.spd=WALK;P.gongSpd=GONG;
   const slow=()=>{if(typeof mobs==='undefined'||!mobs)return;for(const e of mobs){if(e&&!e._spdK&&e.spd>0){e.spd*=K;e._spdK=1;}}};
   const prevUpdate=update;
   update=function(dt,...a){slow();return prevUpdate(dt,...a);};
   const prevStart=start;
-  start=function(...a){P.spd=Math.round(285*K);P.gongSpd=Math.round(620*K);const r=prevStart(...a);P.spd=Math.round(285*K);P.gongSpd=Math.round(620*K);return r;};
+  start=function(...a){P.spd=WALK;P.gongSpd=GONG;const r=prevStart(...a);P.spd=WALK;P.gongSpd=GONG;return r;};
+  const prevBasic=basicAttack;
+  basicAttack=function(...a){const x=P.x,y=P.y,r=prevBasic(...a);P.x=x;P.y=y;return r;};
 }
 
 /* ===== Claude: 25a_pj_data ===== */
@@ -9881,11 +9885,16 @@ window.PJ_SPR={stand:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYA
   function draw(sx,sy,ghost,gface){
     const [angle,dir]=faceDir(gface??P.face);
     const row=ROW[dir],mirror=dir===3;
-    let sheet,col,lean=0;
+    let sheet,col,lean=0,lift=0;
     const atk=!ghost&&P.anim&&IM[PL.weapon];
+    /* 경공 극(유풍보 99.99): 다리를 움직이지 않고 공중에 뜬 채 그대로 날아간다 */
+    const fly=!ghost&&!atk&&P.moving&&P.gong&&((P.mast&&P.mast.bobeop)||0)>=99.99;
     if(atk){
       const prog=Math.min(1,Math.max(0,1-P.anim.t/P.anim.max));
       sheet=IM[PL.weapon];col=Math.min(3,Math.floor(prog*4));
+    }else if(fly){
+      sheet=IM.stand;col=0;lift=16+Math.sin(time*3)*2;
+      lean=dir===1?.1:dir===3?-.1:0;
     }else if(P.moving&&!ghost){
       sheet=IM.walk;col=Math.floor(P.walk*1.6)%4;
       if(P.gong)lean=.07*(mirror?-1:dir===1?1:0);
@@ -9895,11 +9904,12 @@ window.PJ_SPR={stand:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYA
     if(!ghost&&time-(P.lastHurt??-99)<.25)lean=-.08*(mirror?-1:dir===1?1:0)||-.04;
     if(!ok(sheet))return false;
     const k=(INT?94/80:1)*HERO_H/SPR_H,s=CELL*k,fl=floatH();
-    const y=sy-fl-(P.gong&&P.moving?6:0);
+    const y=sy-fl-(fly?lift*(INT?94/80:1):P.gong&&P.moving?6:0);
     ctx.save();
     if(ghost){ctx.globalAlpha=Math.min(.6,ghost);ctx.filter='brightness(.4)';}
-    else{ctx.fillStyle='rgba(28,24,16,.29)';ctx.beginPath();ctx.ellipse(sx+4,sy,18,5.5,.1,0,7);ctx.fill();}
-    ctx.translate(sx,y);if(lean)ctx.rotate(lean);if(mirror)ctx.scale(-1,1);
+    else{const sh=fly?.7:1;ctx.fillStyle=`rgba(28,24,16,${(.29*sh).toFixed(3)})`;ctx.beginPath();ctx.ellipse(sx+4,sy,18*sh,5.5*sh,.1,0,7);ctx.fill();}
+    /* 공중에서는 발끝이 아래를 향하도록 몸을 발 쪽 기준이 아니라 허리 기준으로 기울인다 */
+    ctx.translate(sx,y);if(lean){const hy=-FOOT*k*.45;ctx.translate(0,hy);ctx.rotate(lean);ctx.translate(0,-hy);}if(mirror)ctx.scale(-1,1);
     ctx.drawImage(sheet,col*CELL,row*CELL,CELL,CELL,-CX*k,-FOOT*k,s,s);
     ctx.restore();
     return true;
