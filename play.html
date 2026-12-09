@@ -8482,7 +8482,9 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
   /* 이름 · 수치: 원래 무공 이름에 성격(속공/균형/강공)을 붙이고, 타수로 위력을 나눠 초당 피해를 맞춘다 */
   const SUFFIX={spd:'속공',bal:'균형',pow:'강공'};
   /* 같은 계열 · 같은 단계면 초당 피해 · 사거리 · 범위가 모두 같다. 속공은 빠르고 약하게, 강공은 느리고 세게 (사용자 2026-12-08) */
-  const KS={spd:.76,bal:1,pow:1.28},KP=KS;
+  /* 사용자 2026-12-09: 한 대에 한 동작이 보이도록 모든 공격을 두 배 느리게(대신 한 대가 두 배 세다 · 초당 피해 같음),
+     속공과 강공의 차이를 크게 (속공은 강공보다 2.3배 빠르다) */
+  const KS={spd:.7,bal:1,pow:1.4},KP=KS,F=window.ATK_F=3;
   for(const line of LINE_ORDER){
     const L=LINES[line];
     for(const g of martialList(line)){
@@ -8495,14 +8497,24 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
       g.name=src[0]+' · '+SUFFIX[kind];
       g.hits=Math.max(1,Math.min(3,o.hits||1));
       const base=L.pow*[1,2.45,3.5][g.tier-1];
-      g.spd=+(L.spd*KS[kind]).toFixed(3);
-      g.pow=base*KP[kind]/g.hits;
+      g.spd=+(L.spd*KS[kind]*F).toFixed(3);
+      g.pow=base*KP[kind]*F/g.hits;
       g.rng=L.rng+[0,15,25][g.tier-1];
       g.arc=L.arc;
       const book=ITEMS['bk_'+g.id];
       if(book)book.name='「'+g.name+'」 비급';
     }
   }
+  /* 공속 성장 폭을 좁힌다: 원기가 올라도 휘두르는 빠르기는 0.85배 → 1.3배까지만.
+     원래 공속이 오르던 몫은 한 대의 위력과 수련도로 옮겨, 초당 피해 · 초당 수련은 예전과 똑같다 */
+  const oldAspd=aspdMul;
+  aspdMul=function(g){const o=oldAspd(g);return .85+.45*Math.max(0,Math.min(1,(o-.44)/1.29));};
+  const aRatio=g=>g?oldAspd(g)/aspdMul(g):1;
+  window.aspdRatio=aRatio;
+  const prevCalc=calc;
+  calc=function(a,d,mult){if(a===P&&hitByBasic&&MG[hitByBasic])mult*=aRatio(MG[hitByBasic]);return prevCalc(a,d,mult);};
+  const prevGain=mastGain;
+  mastGain=function(g,e){return prevGain(g,e)*aRatio(g);};
   /* 프레임 끝수 이월: 빠른 무공이 화면 갱신 간격 때문에 손해 보지 않게 */
   const prevBasic=basicAttack;
   basicAttack=function(...a){const c=P.atkCd;const r=prevBasic(...a);if(c<0&&c>-.1)P.atkCd+=c;return r;};
@@ -9766,15 +9778,60 @@ window.GPT_SET_IMG={
     showTitle(`${g.name} · ${ULT.name}`,'필살기');ULTFX={t:0,x:px,y:py};shake=6;
     for(let k=0;k<30;k++){const a=Math.random()*7,d=Math.sqrt(Math.random())*RR,x=px+Math.cos(a)*d,y=py+Math.sin(a)*d;
       later(.75+Math.random()*.7,()=>{fx.push({k:'dark',x,y,r:170+Math.random()*130,t:.7,max:.7});burst(x,y,16,'#3a0a3a',520);destroyTerrain(x,y,3);craters.push({x,y,r:90+Math.random()*70});if(craters.length>120)craters.shift();shake=Math.max(shake,20);});}
-    for(const [delay,m] of [[.8,30],[1.4,30]])later(delay,()=>{for(const e of mobs){if(e.dead||e.dummy||needDuel(e))continue;if(Math.hypot(e.x-px,e.y-py)<RR)hitEnemy(e,m*g.pow,900);}});
+    for(const [delay,m] of [[.8,30],[1.4,30]])later(delay,()=>{for(const e of mobs){if(e.dead||e.dummy||needDuel(e))continue;if(Math.hypot(e.x-px,e.y-py)<RR)hitEnemy(e,m*g.pow/(window.ATK_F||1),900);}});
   };
-  const showUlt=()=>{if(skEls.ult?.root){skEls.ult.root.hidden=false;const n=skEls.ult.root.querySelector('.n');if(n&&!n.dataset.ul){n.dataset.ul=1;}}};
+  /* 궁극기 버튼이 화면 가장자리에 붙어 잘리므로, 숨긴 기술(베기) 자리로 옮긴다 (PC · 모바일) */
+  /* 게임의 배치 코드가 위치를 계속 덮어쓰므로 스타일 규칙(!important)으로 고정한다 */
+  const st=document.createElement('style');document.head.append(st);
+  const pos=ref=>{if(!ref)return null;const s=getComputedStyle(ref);return s.right!=='auto'&&s.bottom!=='auto'?`left:auto!important;top:auto!important;right:${s.right}!important;bottom:${s.bottom}!important;inset:auto ${s.right} ${s.bottom} auto!important;`:null;};
+  const showUlt=()=>{let css='';
+    if(skEls.ult?.root){skEls.ult.root.hidden=false;skEls.ult.root.classList.add('ultmv');const p=pos(skEls[1]?.root);if(p)css+=`#skills .ultmv{${p}}`;}
+    const mu=document.querySelector('#mact [data-p="58,160,30"]'),p2=pos(document.querySelector('#mact [data-p="58,82,68"]'));if(mu&&p2){mu.classList.add('ultmv2');css+=`#mact .ultmv2{${p2}}`;}
+    if(css&&st.textContent!==css)st.textContent=css;};
+  setTimeout(showUlt,1500);setInterval(showUlt,3000);window.addEventListener('resize',()=>setTimeout(showUlt,80));
   const oldBar=buildSkillBar;
   buildSkillBar=function(){oldBar();showUlt();};
   showUlt();
   const css=document.createElement('style');
   css.textContent='body.mob #mact [data-p="58,160,30"]{display:flex!important;}body.mob.mwin #mact [data-p="58,160,30"],body.mob.cson #mact [data-p="58,160,30"]{display:none!important;}';
   document.head.append(css);
+}
+
+/* ===== Claude: 22_chardel ===== */
+/* 캐릭터 지우기 (사용자 2026-12-09): 첫 화면의 「이어하기 · 이름」마다 ✕ 버튼. 누르면 정말 지울지 묻고(확인 · 취소), 확인하면 그 캐릭터의 저장을 없앤다 */
+{
+  const entriesNow=()=>{
+    const out=[],current=characterSave(SAVEKEY),currentId=current&&storedCharacterId(current);
+    if(current&&(RELEASE_TEST_BUILD||!current.test&&!current.Q.publicTestProfile))out.push({key:SAVEKEY,saved:current});
+    try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!key?.startsWith(CHARACTER_SAVE_PREFIX))continue;const saved=characterSave(key);
+      if(saved&&storedCharacterId(saved)!==currentId&&(RELEASE_TEST_BUILD||!saved.test&&!saved.Q.publicTestProfile))out.push({key,saved});}}catch(_){}
+    return out;
+  };
+  const wipe=(key,saved)=>{
+    const id=storedCharacterId(saved);
+    if(key===SAVEKEY){localStorage.removeItem(SAVEKEY);localStorage.removeItem(SAVEKEY+'_prev');}
+    else localStorage.removeItem(key);
+    if(id)localStorage.removeItem(CHARACTER_SAVE_PREFIX+id);
+  };
+  const prevRefresh=refreshCharacterSaves;
+  refreshCharacterSaves=function(...a){
+    const r=prevRefresh(...a);
+    const list=$('character-saves');if(!list)return r;
+    const btns=[...list.querySelectorAll(':scope > button')],ents=entriesNow();
+    btns.forEach((b,i)=>{const e=ents[i];if(!e)return;
+      const x=document.createElement('button');x.className='ghost';x.textContent='✕';x.title='캐릭터 지우기';
+      x.style.cssText='min-width:0;padding:4px 9px;color:#e08a7a;border-color:rgba(224,138,122,.5)';
+      x.onclick=ev=>{ev.stopPropagation();if(running)return;
+        const nm=e.saved.name||'무명';
+        if(!confirm(`정말 「${nm}」 캐릭터를 삭제하시겠습니까?\n\n삭제하면 되돌릴 수 없습니다.`))return;
+        try{wipe(e.key,e.saved);}catch(_){}
+        if(typeof toast==='function')toast(`「${nm}」 캐릭터를 지웠습니다`,'#e0b0a0');
+        refreshCharacterSaves();};
+      const wrap=document.createElement('span');wrap.style.cssText='display:inline-flex;gap:3px;align-items:center';
+      b.replaceWith(wrap);wrap.append(b,x);});
+    return r;
+  };
+  refreshCharacterSaves();
 }
 
 requestAnimationFrame(frame);
