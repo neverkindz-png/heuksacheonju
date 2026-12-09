@@ -9834,6 +9834,20 @@ window.GPT_SET_IMG={
   refreshCharacterSaves();
 }
 
+/* ===== Claude: 24_speed ===== */
+/* 24_speed.js — 이동 속도를 약 20% 느리게 (사용자 2026-12-09: 천년 느낌, "조금만")
+   걷기 285→228, 경공 620→496. 몬스터·보스·NPC 무사도 같은 비율(0.8)로 느리게 해서 쫓고 쫓기는 관계는 그대로 둔다.
+   공격 속도는 바꾸지 않는다(02_martial.js). */
+{
+  const K=.8;
+  P.spd=Math.round(285*K);P.gongSpd=Math.round(620*K);
+  const slow=()=>{if(typeof mobs==='undefined'||!mobs)return;for(const e of mobs){if(e&&!e._spdK&&e.spd>0){e.spd*=K;e._spdK=1;}}};
+  const prevUpdate=update;
+  update=function(dt,...a){slow();return prevUpdate(dt,...a);};
+  const prevStart=start;
+  start=function(...a){P.spd=Math.round(285*K);P.gongSpd=Math.round(620*K);const r=prevStart(...a);P.spd=Math.round(285*K);P.gongSpd=Math.round(620*K);return r;};
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
