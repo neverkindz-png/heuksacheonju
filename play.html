@@ -9868,6 +9868,7 @@ window.PJ_SPR={stand:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYA
     if(!window.pjSpriteOn)return false;
     if(!P.alive&&!ghost)return false;
     if(typeof pqPlain==='function'&&pqPlain())return false;
+    if(Q&&Q.pjLook)return true;                // 옷 고르기에서 「풍진 세트」를 골랐다
     const lv=typeof wornSetLv==='function'?wornSetLv():null;
     if(lv===0)return true;
     return lv==null&&!heroLookKey();
@@ -9903,6 +9904,42 @@ window.PJ_SPR={stand:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYA
     ctx.restore();
     return true;
   }
+
+  /* 정면 서 있는 그림 한 장 (몸만 잘라낸 캔버스): 옷 고르기 칸 · 소지품 인물 그림에 쓴다 */
+  let frontCv=null;
+  function front(){
+    if(frontCv)return frontCv;if(!ok(IM.stand))return null;
+    const c=document.createElement('canvas');c.width=CELL;c.height=CELL;const g=c.getContext('2d');g.drawImage(IM.stand,0,0,CELL,CELL,0,0,CELL,CELL);
+    const d=g.getImageData(0,0,CELL,CELL).data;let x0=CELL,x1=0,y0=CELL,y1=0;
+    for(let y=0;y<CELL;y++)for(let x=0;x<CELL;x++)if(d[(y*CELL+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+    if(x1<x0)return null;const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+    return frontCv=o;
+  }
+  window.pjFront=front;
+
+  /* 소지품 · 인물 정보의 큰 그림도 풍진으로 */
+  const prevStage=heroStageArt;
+  heroStageArt=function(){try{if(useMe(0)){const f=front();if(f)return f;}}catch(e){}return prevStage();};
+
+  /* 옷 고르기에 「풍진 세트」 칸을 더한다. 다른 모습을 고르면 풍진은 풀린다 */
+  const prevSetLook=setLook;
+  setLook=function(v){if(Q)Q.pjLook=false;return prevSetLook(v);};
+  const prevPanel=clPanel;
+  clPanel=function(det){
+    prevPanel(det);
+    try{
+      const grid=[...det.querySelectorAll('div')].find(d=>/flex-wrap/.test(d.style.cssText));if(!grid)return;
+      const on=!!(Q&&Q.pjLook);
+      if(on)for(const b of grid.querySelectorAll('button')){b.style.borderColor='';b.style.color='';}
+      const b=document.createElement('button');b.className='sm';
+      b.style.cssText='display:flex;flex-direction:column;align-items:center;gap:3px;width:96px;min-height:118px;padding:6px 4px;white-space:normal;line-height:1.25;'+(on?'border-color:#ffd36a;color:#ffd36a;':'');
+      const f=front();if(f){const c=document.createElement('canvas');c.width=60;c.height=76;const x=c.getContext('2d');x.imageSmoothingQuality='high';const s=Math.min(58/f.width,74/f.height);x.drawImage(f,(60-f.width*s)/2,76-f.height*s,f.width*s,f.height*s);b.appendChild(c);}
+      const t=document.createElement('span');t.textContent='풍진 세트';b.appendChild(t);
+      const sm=document.createElement('small');sm.textContent='떠돌이 낭인';sm.style.color='#a3957c';b.appendChild(sm);
+      b.onclick=()=>{Q.pjLook=true;if(typeof drawPortrait==='function')drawPortrait();save();if(ui.inv)renderInv();toast('모습: 풍진 세트');};
+      grid.insertBefore(b,grid.children[1]||null);
+    }catch(e){console.warn('pj panel',e);}
+  };
 }
 
 requestAnimationFrame(frame);
