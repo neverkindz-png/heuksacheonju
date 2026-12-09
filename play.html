@@ -9955,6 +9955,90 @@ window.PJ_SPR={stand:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYA
   };
 }
 
+/* ===== Claude: 26_test_home ===== */
+/* 시험 올극: 인트로·1장 퀘스트 없이 흑사천 본진에서 바로 시작 */
+{
+  const prevIntro=realIntro2;
+  realIntro2=function(...a){if(TEST_MODE)return;return prevIntro(...a);};
+  const prevStart=start;
+  start=function(cont,test,...a){
+    const r=prevStart(cont,test,...a);
+    if(TEST_MODE&&(!cont&&test||cont&&Q.publicTestProfile)&&!(Q.step>0)){
+      if(DLG)closeDlg();
+      P.x=HOME[0];P.y=HOME[1];P.vx=P.vy=0;P.moveTo=null;P.target=null;P.route=null;cwx=P.x;cwy=P.y;curTown=null;
+      save();
+    }
+    return r;
+  };
+  let qh=false;
+  const prevUpdate=update;
+  update=function(...a){
+    const want=!!(TEST_MODE&&Q.publicTestProfile&&Q.step===0);
+    if(want!==qh){qh=want;const q=document.getElementById('quest');if(q)q.hidden=want;}
+    return prevUpdate(...a);
+  };
+}
+
+/* ===== Claude: 27_mg_name ===== */
+/* 무공 창: 다섯 글자 무공 이름(혈룡멸천창 · 속공 등)이 칸에서 잘리지 않게 자간을 살짝 좁힌다 */
+{
+  const st=document.createElement('style');
+  st.textContent='.mgi small{letter-spacing:-.45px}';
+  document.head.appendChild(st);
+}
+
+/* ===== Claude: 28_basic_fx ===== */
+/* 기본 공격 이펙트: 주변을 크게 가르는 부채꼴·원·기운 선을 없앤다.
+   그 무공이 극(99.99)일 때만, 무기가 지나간 길을 따라 아주 옅은 빛줄기 하나를 그린다. */
+{
+  const KINDS={arc:1,ring:1,qi:1};
+  const near=(f)=>Math.hypot(f.x-P.x,f.y-P.y)<20; /* 24_speed가 한 발 내딛기를 되돌려서 이펙트 자리는 12px 앞이다 */
+  const mark=()=>{
+    if(typeof CS!=='undefined'&&CS)return;
+    let g=null;try{g=curMG();}catch(e){return;}
+    if(!g)return;
+    const kuk=(P.mast[g.id]||0)>=99.99;
+    for(const f of fx){
+      if(f._pb)continue;f._pb=1;
+      if(!KINDS[f.k]||f.max-f.t>.06||!near(f))continue;
+      const own=(f.k==='arc'&&f.r===g.rng&&f.spread===g.arc)||(f.k==='ring'&&f.r1===g.rng)||f.k==='qi';
+      if(!own)continue;
+      if(!kuk){f.t=0;continue;}
+      f.pk=f.k;f.k='pjtrail';
+      if(f.pk==='ring'){f.spread=Math.PI*2;f.r=f.r1;f.a=P.face||0;}
+      if(f.pk==='qi'){f.spread=.5;}
+      f.t=f.max=.22;
+    }
+  };
+  const prevUpdate=update;
+  update=function(...a){const r=prevUpdate(...a);mark();return r;};
+  const prevBasic=basicAttack;
+  basicAttack=function(...a){const r=prevBasic(...a);mark();return r;};
+
+  const drawTrail=(f)=>{
+    const p=1-f.t/f.max;
+    const head=Math.min(1,p*2.2),tail=Math.max(0,head-.55);
+    const a0=f.a-f.spread/2,R=f.r*.78,n=16,al=.34*(1-p*.5);
+    ctx.save();ctx.translate(0,-34);ctx.globalCompositeOperation='lighter';
+    ctx.lineCap='round';
+    for(let i=0;i<n;i++){
+      const u0=tail+(head-tail)*i/n,u1=tail+(head-tail)*(i+1)/n;
+      const b0=a0+f.spread*u0,b1=a0+f.spread*u1;
+      const s0=toS(f.x+Math.cos(b0)*R,f.y+Math.sin(b0)*R),s1=toS(f.x+Math.cos(b1)*R,f.y+Math.sin(b1)*R);
+      const w=(i+1)/n;
+      ctx.strokeStyle=`rgba(${f.col||'230,230,255'},${al*w})`;ctx.lineWidth=1.5+2.5*w;
+      ctx.beginPath();ctx.moveTo(s0[0],s0[1]);ctx.lineTo(s1[0],s1[1]);ctx.stroke();
+    }
+    ctx.restore();
+  };
+  const prevTop=drawFxTop;
+  drawFxTop=function(...a){
+    const r=prevTop(...a);
+    for(const f of fx)if(f.k==='pjtrail')drawTrail(f);
+    return r;
+  };
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
