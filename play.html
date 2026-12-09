@@ -9901,7 +9901,12 @@ window.PJ_SPR2={kick:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYA
       /* 권: 연타 순서(P.anim.alt)에 따라 주먹 지르기와 뒤돌려차기를 번갈아 */
       if(PL.weapon==='fist'&&P.anim.alt===1&&ok(IM.kick))sheet=IM.kick;
     }else if(fly){
-      sheet=IM.stand;col=0;lift=16+Math.sin(time*3)*2;
+      /* 서 있는 모습 그대로 떠 간다 (사용자 2026-12-10): 무기 든 서기(숨쉬기) → 없으면 거두기 칸 → 맨손 서기 */
+      const iw=IM['idle_'+PL.weapon];
+      if(ok(iw)){sheet=iw;col=Math.floor(time*2)%4;}
+      else if(ok(IM[PL.weapon])){sheet=IM[PL.weapon];col=3;}
+      else{sheet=IM.stand;col=0;}
+      lift=16+Math.sin(time*3)*2;
       lean=dir===1?.1:dir===3?-.1:0;
     }else if(P.moving&&!ghost){
       sheet=IM.walk;col=Math.floor(P.walk*1.6)%4;
