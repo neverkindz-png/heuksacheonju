@@ -9834,38 +9834,6 @@ window.GPT_SET_IMG={
   refreshCharacterSaves();
 }
 
-/* ===== Claude: 23_1000y ===== */
-// 23_1000y.js — 「천년풍」 화면 시안 (코드만으로: 그림 추가 없음)
-// 픽셀화(PIX) + 제한 색수(포스터화) + 흙빛 색감 + 굴림체 + 각진 버튼. F8로 켜고 끈다(기억함).
-(function(){
-  const KEY='gj_1000y';
-  let on=true; try{ const v=localStorage.getItem(KEY); if(v!==null) on=v==='1'; }catch(e){}
-  const ns='http://www.w3.org/2000/svg', sv=document.createElementNS(ns,'svg');
-  sv.setAttribute('width','0'); sv.setAttribute('height','0'); sv.style.position='absolute';
-  sv.innerHTML='<filter id="ky1000" color-interpolation-filters="sRGB">'
-   +'<feColorMatrix type="matrix" values="0.92 0.10 0 0 0.02  0.04 0.98 0.04 0 0.02  0.02 0.10 0.70 0 0  0 0 0 1 0"/>'
-   +'<feComponentTransfer>'
-   +'<feFuncR type="discrete" tableValues="0.04 0.18 0.32 0.46 0.6 0.74 0.88 1"/>'
-   +'<feFuncG type="discrete" tableValues="0.04 0.17 0.3 0.43 0.56 0.7 0.84 0.97"/>'
-   +'<feFuncB type="discrete" tableValues="0.05 0.16 0.28 0.4 0.53 0.66 0.8"/>'
-   +'</feComponentTransfer></filter>';
-  document.body.appendChild(sv);
-  const st=document.createElement('style');
-  st.textContent='body.ky1000 *{font-family:"Gulim","굴림","Dotum","돋움",monospace!important;-webkit-font-smoothing:none!important}'
-   +'body.ky1000 canvas#game{filter:url(#ky1000) contrast(1.05) brightness(1.08);image-rendering:pixelated}'
-   +'body.ky1000 button{border-radius:0!important;background:linear-gradient(#5a4c38,#3a3024)!important;border:2px outset #9c8a66!important;color:#f0e2c0!important;box-shadow:none!important}'
-   +'body.ky1000 button:active{border-style:inset!important}';
-  document.head.appendChild(st);
-  function apply(){
-    document.body.classList.toggle('ky1000',on);
-    PIX=on;
-    try{ localStorage.setItem(KEY,on?'1':'0'); }catch(e){}
-  }
-  window.toggle1000y=function(v){ on=v===undefined?!on:!!v; apply(); return on; };
-  addEventListener('keydown',e=>{ if(e.key==='F8'){ e.preventDefault(); toggle1000y(); } });
-  apply();
-})();
-
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
