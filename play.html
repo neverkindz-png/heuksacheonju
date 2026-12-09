@@ -9872,6 +9872,39 @@ window.PJ_SPR2={kick:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYA
   /* CX-019 추가분: kick(권 뒤돌려차기) · idle_sword/idle_saber/idle_axe/idle_fist(무기 든 서기). 창 서기는 다시 받는 중 */
   for(const k in (window.PJ_SPR2||{})){const im=new Image();im.src=PJ_SPR2[k];IM[k]=im;}
   const ok=im=>im&&im.complete&&im.naturalWidth>0;
+  /* 무기 든 걷기 (사용자 2026-12-10 "그 정도는 니가 직접"): GPT 걷기 시트는 맨손이라 Claude가 합친다.
+     허리(y<112) 위는 무기 든 서기 첫 칸, 아래는 걷기 시트의 다리(가운데 띠)만 쓰고,
+     띠 밖으로 늘어진 무기·손과 강철색 칼날은 서기 그림에서 가져온다. 작은 조각은 지운다. 무기마다 한 번만 만든다. */
+  const WALKW={};
+  function walkSheet(w){
+    if(WALKW[w]!==undefined)return WALKW[w];
+    const up=ok(IM['idle_'+w])?IM['idle_'+w]:ok(IM[w])?IM[w]:null,uc=ok(IM['idle_'+w])?0:3;
+    if(!up||!ok(IM.walk))return null;
+    try{
+      const W=CELL*4,H=CELL*3,grab=im=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0);return g.getImageData(0,0,W,H).data;};
+      const a=grab(IM.walk),b=grab(up),out=new ImageData(W,H),o=out.data;
+      const SP=112,BAND=[34,42,34],LOW=168;
+      const steel=i=>{const r=b[i],g=b[i+1],bl=b[i+2],mx=Math.max(r,g,bl),mn=Math.min(r,g,bl);return b[i+3]>100&&mx-mn<30&&(r+g+bl)/3>105;};
+      for(let r=0;r<3;r++)for(let c=0;c<4;c++)for(let y=0;y<CELL;y++)for(let x=0;x<CELL;x++){
+        const di=((r*CELL+y)*W+c*CELL+x)*4,ui=((r*CELL+y)*W+uc*CELL+x)*4;let s=null,si=0;
+        if(y<SP){if(b[ui+3]>0){s=b;si=ui;}}
+        else if(steel(ui)){s=b;si=ui;}
+        else if(Math.abs(x-CX)<=BAND[r]){if(a[di+3]>0){s=a;si=di;}}
+        else if(b[ui+3]>0&&y<LOW){s=b;si=ui;}
+        if(s){o[di]=s[si];o[di+1]=s[si+1];o[di+2]=s[si+2];o[di+3]=s[si+3];}
+      }
+      /* 칸마다 80px 미만 조각 지우기 */
+      const seen=new Uint8Array(W*H),q=new Int32Array(W*H);
+      for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x0=c*CELL,y0=r*CELL;
+        for(let y=y0;y<y0+CELL;y++)for(let x=x0;x<x0+CELL;x++){const p=y*W+x;if(seen[p]||o[p*4+3]<40)continue;
+          let h=0,t=0;q[t++]=p;seen[p]=1;
+          while(h<t){const cur=q[h++],cx=cur%W,cy=(cur/W)|0;
+            for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=cx+dx,ny=cy+dy;if(nx<x0||nx>=x0+CELL||ny<y0||ny>=y0+CELL)continue;const np=ny*W+nx;if(seen[np]||o[np*4+3]<40)continue;seen[np]=1;q[t++]=np;}}
+          if(t<80)for(let k=0;k<t;k++)o[q[k]*4+3]=0;}}
+      const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').putImageData(out,0,0);
+      return WALKW[w]=cv;
+    }catch(e){console.warn('pj walk',e);return WALKW[w]=null;}
+  }
   const ROW={0:0,1:1,2:2,3:1};               // faceDir의 dir → 시트 행 (3=왼쪽은 오른쪽 뒤집기)
   window.pjSpriteOn=true;                    // 문제가 생기면 콘솔에서 false로 끈다
   function useMe(ghost){
@@ -9909,7 +9942,7 @@ window.PJ_SPR2={kick:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYA
       lift=16+Math.sin(time*3)*2;
       lean=dir===1?.1:dir===3?-.1:0;
     }else if(P.moving&&!ghost){
-      sheet=IM.walk;col=Math.floor(P.walk*1.6)%4;
+      sheet=walkSheet(PL.weapon)||IM.walk;col=Math.floor(P.walk*1.6)%4;
       if(P.gong)lean=.07*(mirror?-1:dir===1?1:0);
     }else if(!ghost&&ok(IM['idle_'+PL.weapon])){
       /* 무기 든 서기(CX-019): 숨쉬기 4프레임 */
@@ -9921,7 +9954,7 @@ window.PJ_SPR2={kick:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAYA
       sheet=IM.stand;col=Math.floor(time*2)%4;
     }
     if(!ghost&&time-(P.lastHurt??-99)<.25)lean=-.08*(mirror?-1:dir===1?1:0)||-.04;
-    if(!ok(sheet))return false;
+    if(!(sheet instanceof HTMLCanvasElement)&&!ok(sheet))return false;
     const k=(INT?94/80:1)*HERO_H/SPR_H,s=CELL*k,fl=floatH();
     const y=sy-fl-(fly?lift*(INT?94/80:1):P.gong&&P.moving?6:0);
     ctx.save();
