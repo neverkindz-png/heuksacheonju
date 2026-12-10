@@ -9278,7 +9278,7 @@ window.GPT_SET_IMG={
   };
   function mine(sx,sy,ghost,gface){
     if(!P.alive&&!ghost)return prevPack(sx,sy,ghost,gface);
-    const lv=wornSetLv(),wp=PACK_WPN[PL.weapon]||'heroSword',look=lv==null?heroLookKey():null;
+    const lv=visualSetLv(),wp=PACK_WPN[PL.weapon]||'heroSword',look=lv==null?heroLookKey():null;
     const [angle,dir]=faceDir(gface??P.face),prog=P.anim?clamp2(1-P.anim.t/P.anim.max,0,1):0;
     const attack=!ghost&&P.anim&&GM[PL.weapon]&&GM[PL.weapon].every(ready);
     let pal=null;
@@ -9330,7 +9330,7 @@ window.GPT_SET_IMG={
 
   /* 인물 정보 · 소지품의 얼굴 그림도 세트 빛깔로 */
   const prevStage=heroStageArt;
-  heroStageArt=function(){const lv=wornSetLv();if(lv==null)return prevStage();const gi=GI[PAL[lv].img];if(gi&&ready(gi.f))return gi.f;const src=ART[(PACK_WPN[PL.weapon]||'heroSword')+'0_0'];return src?dye(src,Object.assign({worn:true,tear:lv<=1?1:lv<=3?.5:0},PAL[lv]),'set'+lv):prevStage();};
+  heroStageArt=function(){const lv=visualSetLv();if(lv==null)return prevStage();const gi=GI[PAL[lv].img];if(gi&&ready(gi.f))return gi.f;const src=ART[(PACK_WPN[PL.weapon]||'heroSword')+'0_0'];return src?dye(src,Object.assign({worn:true,tear:lv<=1?1:lv<=3?.5:0},PAL[lv]),'set'+lv):prevStage();};
   window.setOutfitPal=PAL;
   window.__outfitDbg={dye,GM,samplePal,drawSetHat};
 }
@@ -9940,7 +9940,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(!P.alive&&!ghost)return null;
     if(typeof pqPlain==='function'&&pqPlain())return null;
     if(Q&&Q.pjLook)return IM;                // 옷 고르기에서 「풍진 세트」를 골랐다
-    const lv=typeof wornSetLv==='function'?wornSetLv():null;
+    const lv=visualSetLv();
     if(lv===2){loadHanwol();return Object.values(hanwol).every(ok)?hanwol:null;}
     if(lv===0||(lv==null&&!heroLookKey()))return IM;
     return null;
@@ -10014,25 +10014,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   const prevStage=heroStageArt;
   heroStageArt=function(){try{const set=spriteSet(0);if(set){const f=front(set);if(f)return f;}}catch(e){}return prevStage();};
 
-  /* 옷 고르기에 「풍진 세트」 칸을 더한다. 다른 모습을 고르면 풍진은 풀린다 */
   const prevSetLook=setLook;
   setLook=function(v){if(Q)Q.pjLook=false;return prevSetLook(v);};
-  const prevPanel=clPanel;
-  clPanel=function(det){
-    prevPanel(det);
-    try{
-      const grid=[...det.querySelectorAll('div')].find(d=>/flex-wrap/.test(d.style.cssText));if(!grid)return;
-      const on=!!(Q&&Q.pjLook);
-      if(on)for(const b of grid.querySelectorAll('button')){b.style.borderColor='';b.style.color='';}
-      const b=document.createElement('button');b.className='sm';
-      b.style.cssText='display:flex;flex-direction:column;align-items:center;gap:3px;width:96px;min-height:118px;padding:6px 4px;white-space:normal;line-height:1.25;'+(on?'border-color:#ffd36a;color:#ffd36a;':'');
-      const f=front();if(f){const c=document.createElement('canvas');c.width=60;c.height=76;const x=c.getContext('2d');x.imageSmoothingQuality='high';const s=Math.min(58/f.width,74/f.height);x.drawImage(f,(60-f.width*s)/2,76-f.height*s,f.width*s,f.height*s);b.appendChild(c);}
-      const t=document.createElement('span');t.textContent='풍진 세트';b.appendChild(t);
-      const sm=document.createElement('small');sm.textContent='떠돌이 낭인';sm.style.color='#a3957c';b.appendChild(sm);
-      b.onclick=()=>{Q.pjLook=true;if(typeof drawPortrait==='function')drawPortrait();save();if(ui.inv)renderInv();toast('모습: 풍진 세트');};
-      grid.insertBefore(b,grid.children[1]||null);
-    }catch(e){console.warn('pj panel',e);}
-  };
 }
 
 /* ===== Claude: 26_test_home ===== */
@@ -10298,6 +10281,121 @@ function finishQueuedMartial(){
   onGear=function(...args){const result=nextGear(...args);refreshSlots();return result;};
   const nextMastery=autoNextMG;
   autoNextMG=function(...args){const result=nextMastery(...args);refreshSlots();return result;};
+}
+
+/* ===== Claude: 30_wardrobe ===== */
+/* 획득한 세트 외형과 실제 장비는 따로 저장한다. */
+{
+  const field=[
+    ['pungjin','풍진'],['seokrin','석린'],['hanwol','한월'],
+    ['noejeong','뇌정'],['jeokha','적하'],['cheonwon','천원']
+  ];
+  const craft=[
+    ['taeheo','태허','L_','legendV2'],['geongon','건곤','U_','ascendV2'],
+    ['muryang','무량','Z_','crimsonV2'],['heukcheon','흑천','T_','trueBlackV2']
+  ];
+  const names=new Map([...field,...craft].map(([key,name])=>[key,name]));
+  const looks=new Map(craft.map(([key,, ,look])=>[key,look]));
+  function itemLook(id){
+    if(!ITEMS[id])return null;
+    return field[ITEMS[id].gset]?.[0]??craft.find(([, ,prefix])=>id.startsWith(prefix))?.[0]??null;
+  }
+  function ownedLooks(state,equip,bag,store,legacy){
+    const owned=new Set(Array.isArray(state.ownedLooks)?state.ownedLooks.filter(key=>names.has(key)):[]);
+    for(const id of [...Object.values(equip||{}),...(bag||[]),...(store||[]),...(state.cl||[])]){
+      const key=itemLook(id);
+      if(key)owned.add(key);
+    }
+    if(state.pjLook)owned.add('pungjin');
+    if(legacy){
+      const worn=field.findIndex(([key])=>key===itemLook(equip?.armor));
+      const cleared=(state.bossDead||[]).map(id=>GDUN[id.replace(/^d_/,'')]??-1);
+      const passed=Math.max(worn,...cleared);
+      for(const [key] of field.slice(0,passed+1))owned.add(key);
+    }
+    return [...owned];
+  }
+  function chosen(){
+    if(pqPlain())return null;
+    if(Q.pjLook)return 'pungjin';
+    if(names.has(Q.transmog)&&Q.ownedLooks?.includes(Q.transmog))return Q.transmog;
+    if(Q.transmog==='auto')return itemLook(P.equip.armor);
+    return null;
+  }
+  window.visualSetLv=function(){
+    const key=chosen();
+    const lv=field.findIndex(([id])=>id===key);
+    if(lv>=0)return lv;
+    return key?null:wornSetLv();
+  };
+  const oldLook=heroLookKey;
+  heroLookKey=function(){
+    const key=chosen();
+    if(key)return looks.get(key)??null;
+    return oldLook();
+  };
+  const oldSave=save;
+  save=function(...args){
+    if(running)Q.ownedLooks=ownedLooks(Q,P.equip,P.bag,P.store,false);
+    return oldSave(...args);
+  };
+  const oldStart=start;
+  start=function(cont,...args){
+    if(running)return;
+    const previous=cont?loadSave():null;
+    const history=previous?.Q?ownedLooks(previous.Q,previous.equip,previous.bag,previous.store,
+      !Array.isArray(previous.Q.ownedLooks)):[];
+    if(!cont){delete Q.transmog;delete Q.ownedLooks;delete Q.pjLook;}
+    const result=oldStart(cont,...args);
+    if(running){
+      Q.ownedLooks=[...new Set([...(Q.ownedLooks||[]),...history])];
+      if(Q.transmog==null&&Q.look==null&&!Q.pjLook)Q.transmog='auto';
+      save();
+    }
+    return result;
+  };
+  const selectLegacy=setLook;
+  setLook=function(value){
+    delete Q.transmog;
+    return selectLegacy(value);
+  };
+  const oldPanel=clPanel;
+  clPanel=function(detail){
+    oldPanel(detail);
+    const classic=[...detail.children].find(node=>node.style.flexWrap==='wrap');
+    classic?.firstElementChild?.remove();
+    const heading=document.createElement('b');
+    heading.textContent='형상변환';
+    const grid=document.createElement('div');
+    grid.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px';
+    const options=[['auto','자동'],...[...names].filter(([key])=>Q.ownedLooks?.includes(key))];
+    for(const [key,name] of options){
+      const button=document.createElement('button');
+      button.className='sm';
+      button.textContent=name;
+      const selected=Q.transmog===key||Q.pjLook&&key==='pungjin';
+      button.setAttribute('aria-pressed',String(selected));
+      if(selected)button.style.borderColor='#ffd36a';
+      button.onclick=()=>{
+        Q.pjLook=false;
+        Q.look=null;
+        Q.transmog=key;
+        drawPortrait();
+        save();
+        if(ui.inv)renderInv();
+        toast(`형상변환 · ${name}`);
+      };
+      grid.appendChild(button);
+    }
+    detail.prepend(heading,grid);
+  };
+  const oldInventory=renderInv;
+  renderInv=function(...args){
+    const result=oldInventory(...args);
+    const trigger=[...$('bag').children].find(node=>node.tagName==='BUTTON'&&node.textContent.includes('모습 고르기'));
+    if(trigger)trigger.textContent='형상변환';
+    return result;
+  };
 }
 
 requestAnimationFrame(frame);
