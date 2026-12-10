@@ -10524,6 +10524,125 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
   };
 }
 
+/* ===== Claude: 33_training ===== */
+/* 은자로 단련하고, 생사경 단련을 마치면 환골탈태를 연다. */
+{
+  const disciplines=[
+    ['acc','안력','적중',.65],['crit','점혈','치명타 확률',.65],
+    ['atk','경력','공격력',4],['def','금강','방어도',3],
+    ['eva','신법','회피',.65],['hp','기혈','최대 체력',40]
+  ];
+  const rewards=new Map(disciplines.map(([key,,,gain])=>[key,gain]));
+  const baseRank=REALMS.indexOf('생사경');
+  const baseLimit=(baseRank+1)*5;
+  const breakthroughCost=180000;
+  const level=key=>Math.max(0,Math.min(80,Math.floor(Number(Q.training?.levels?.[key])||0)));
+  const rank=()=>Math.max(0,P.realmCap||0);
+  const limit=()=>5*(1+(Q.training?.reborn?rank():Math.min(rank(),baseRank)));
+  const cost=step=>Math.round(100+45*step+20*step**2*(1+Math.floor(step/5)*.13));
+  const canBreak=()=>rank()>baseRank&&disciplines.every(([key])=>level(key)>=baseLimit);
+  function training(){
+    Q.training??={levels:{},reborn:false};
+    return Q.training;
+  }
+  const previousGear=gear;
+  gear=function(key){
+    return previousGear(key)+(rewards.has(key)?level(key)*rewards.get(key):0);
+  };
+  const startGame=start;
+  start=function(cont,...args){
+    if(!running&&!cont)delete Q.training;
+    return startGame(cont,...args);
+  };
+
+  const section=document.createElement('details');
+  section.id='training-panel';
+  section.style.cssText='background:#241910;border:1px solid #785d37;border-radius:6px;padding:9px 12px';
+  const heading=document.createElement('summary');
+  heading.textContent='단련 (L)';
+  heading.style.cssText='cursor:pointer;color:#edcc88;font-weight:bold';
+  const body=document.createElement('div');
+  section.append(heading,body);
+  const setupChar=charSetup;
+  charSetup=function(...args){
+    const result=setupChar(...args);
+    $('ccards').after(section);
+    return result;
+  };
+
+  function renderTraining(){
+    const capacity=limit();
+    const silver=document.createElement('p');
+    silver.textContent=`은자 ${P.silver.toLocaleString()} · 항목별 한도 ${capacity}단계`;
+    const grid=document.createElement('div');
+    grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:6px';
+    for(const [key,name,stat,gain] of disciplines){
+      const current=level(key),price=cost(current);
+      const item=document.createElement('div');
+      item.style.cssText='display:grid;gap:4px;padding:6px;border:1px solid #513f2b;border-radius:4px';
+      const title=document.createElement('b');
+      title.textContent=`${name} ${current}/${capacity}`;
+      const effect=document.createElement('small');
+      const unit=key==='crit'?'%p':'';
+      effect.textContent=`${stat} +${+(current*gain).toFixed(2)}${unit} · 다음 +${gain}${unit}`;
+      const buy=document.createElement('button');
+      buy.className='sm';
+      buy.dataset.training=key;
+      buy.textContent=current>=capacity?'한도 도달':`${price.toLocaleString()} 은자`;
+      buy.disabled=current>=capacity||P.silver<price;
+      buy.onclick=()=>{
+        const before=level(key),amount=cost(before);
+        if(before>=limit()||P.silver<amount)return;
+        P.silver-=amount;
+        training().levels[key]=before+1;
+        save();
+        renderChar();
+        body.querySelector(`[data-training="${key}"]:not(:disabled)`)?.focus();
+      };
+      item.append(title,effect,buy);
+      grid.appendChild(item);
+    }
+    const breakLine=document.createElement('p');
+    if(Q.training?.reborn){
+      breakLine.textContent='환골탈태 완료 · 경지에 따라 단련 한도가 늘어납니다.';
+    }else{
+      breakLine.textContent=`환골탈태 · 기천경 초입 이상, 여섯 항목 ${baseLimit}단계`;
+      const rebirth=document.createElement('button');
+      rebirth.className='sm';
+      rebirth.id='training-rebirth';
+      rebirth.style.marginLeft='8px';
+      rebirth.textContent=`${breakthroughCost.toLocaleString()} 은자`;
+      rebirth.disabled=!canBreak()||P.silver<breakthroughCost;
+      rebirth.onclick=()=>{
+        if(Q.training?.reborn||!canBreak()||P.silver<breakthroughCost)return;
+        P.silver-=breakthroughCost;
+        training().reborn=true;
+        save();
+        fade(()=>showTitle('환골탈태','단련의 새 한도가 열렸다'));
+        renderChar();
+      };
+      breakLine.appendChild(rebirth);
+    }
+    body.replaceChildren(silver,grid,breakLine);
+  }
+  const oldRender=renderChar;
+  renderChar=function(...args){
+    const result=oldRender(...args);
+    if(section.open)renderTraining();
+    return result;
+  };
+  section.addEventListener('toggle',()=>{if(section.open)renderTraining();});
+  addEventListener('keydown',event=>{
+    if(event.code!=='KeyL'||event.repeat||event.ctrlKey||event.altKey||event.metaKey||
+        !running||hardPause()||event.target.closest?.('input,textarea,select,[contenteditable]'))return;
+    if(!ui.char)toggleChar();
+    section.open=true;
+    renderTraining();
+    section.scrollIntoView({block:'nearest'});
+    event.preventDefault();
+  });
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
