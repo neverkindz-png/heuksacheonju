@@ -1426,7 +1426,7 @@ function useSkill(i){const S=skillOf(i),g=S.g,L=LINES[g.line];if(!P.alive||P.cds
    case 'quake':P.anim={type:'chop',t:.35,max:.35};for(let k=1;k<=5;k++)later(k*.08,()=>{const x=P.x+c*k*90,y=P.y+s*k*90;hitCircle(x,y,95,mult,300);fx.push({k:'ring',x,y,r0:10,r1:100,t:.25,max:.25,col:L.col,w:6});shake=Math.max(shake,6);});break;
    case 'combo':for(let k=0;k<4;k++)later(k*.1,()=>{P.anim={type:'kick',t:.1,max:.1,alt:k%2};hitByBasic=g.id;hitArc(P.x,P.y,P.aim,2.4,g.rng*1.3,mult,200);hitByBasic=null;fx.push({k:'arc',x:P.x,y:P.y,a:P.aim,spread:2.4,r:g.rng*1.3,t:.12,max:.12,col:L.col});});break;}
   hitByBasic=null;}
-// ----- 궁극기 (5): 화면 전체를 암흑으로 폭발시킨다. 나무와 바위가 부서지고 땅이 패인다 -----
+// ----- 궁극기 (U): 화면 전체를 암흑으로 폭발시킨다. 나무와 바위가 부서지고 땅이 패인다 -----
 const ULT={name:'흑사멸천',mp:200,cd:30};let ULTFX=null;const craters=[],broken=new Set();
 function destroyTerrain(x,y,rt){if(M!==WORLD)return;const cx=Math.floor(x/T),cy=Math.floor(y/T);for(let ty=cy-rt;ty<=cy+rt;ty++)for(let tx=cx-rt;tx<=cx+rt;tx++){if(tx<1||ty<1||tx>=N-1||ty>=N-1||(tx-cx)**2+(ty-cy)**2>rt*rt)continue;const i=ty*N+tx;
   if(tiles[i]===TL.TREE){tiles[i]=TL.GROUND;burst((tx+.5)*T,(ty+.5)*T,6,'#3a2a1a',260);}broken.add(i);}}
@@ -1919,7 +1919,7 @@ addEventListener('keydown',e=>{keys[e.code]=true;if(!running)return;
  if(!DLG&&(e.code==='Equal'||e.code==='NumpadAdd')){setRealm(1);return;}if(!DLG&&(e.code==='Minus'||e.code==='NumpadSubtract')){setRealm(-1);return;}
  if(e.code==='Escape'){closeOthers();return;}
  if(paused())return;
- if(e.code==='Digit2')useSkill(0);if(e.code==='Digit3')useSkill(1);if(e.code==='Digit4')useSkill(2);if(e.code==='Digit5')useUlt();
+ if(e.code==='Digit2')useSkill(0);if(e.code==='Digit3')useSkill(1);if(e.code==='Digit4')useSkill(2);if(e.code==='KeyU')useUlt();
  if(e.code==='KeyQ'){P.gongToggle=!P.gongToggle;toast(P.gongToggle?'경공 상시 켜짐':'경공 상시 꺼짐','#bcd4f4');}
  if(e.code==='KeyR'){if(duelable(P.sel))declareDuel(P.sel);else toast('결투할 현경 이상의 고수를 먼저 클릭하라 (현경 미만은 그냥 공격하면 된다)');}
  if(e.code==='KeyH')startRecall();if(e.code==='KeyZ')toggleAuto();
@@ -1968,7 +1968,7 @@ function updPlayer(dt){
  if(P.dashT>0){const st=Math.min(dt,P.dashT);P.dashT-=st;moveEnt(P,P.dvx*st,P.dvy*st,true);P.vx=P.dvx*.25;P.vy=P.dvy*.25;trail.push({x:P.x,y:P.y,t:.25,face:P.face});
    if(P.dashMult>0)for(const e of mobs){if(!e.dead&&!P.dashHit.has(e)&&Math.hypot(e.x-P.x,e.y-P.y)<e.r+P.r+40){P.dashHit.add(e);hitByBasic=curMG().id;hitEnemy(e,P.dashMult,380);hitByBasic=null;}}return;}
  if(P.auto)autoHunt();
- if(k('Digit1')&&!INT&&P.atkCd<=0&&canFight()){P.aimT=.3;const t=[P.target,hoverMob].find(e=>e&&!e.dead&&dist(e,P)<330);basicAttack(t?Math.atan2(t.y-P.y,t.x-P.x):P.aim);}
+ if((k('Digit1')||k('KeyX'))&&!INT&&P.atkCd<=0&&canFight()){P.aimT=.3;const t=[P.target,hoverMob].find(e=>e&&!e.dead&&dist(e,P)<330);basicAttack(t?Math.atan2(t.y-P.y,t.x-P.x):P.aim);}
  if(P.anim||isStaggered(P)){stopAttackMovement();return;}
  let ix=0,iy=0;if(k('KeyW')||k('ArrowUp')){ix-=1;iy-=1;}if(k('KeyS')||k('ArrowDown')){ix+=1;iy+=1;}if(k('KeyA')||k('ArrowLeft')){ix-=1;iy+=1;}if(k('KeyD')||k('ArrowRight')){ix+=1;iy-=1;}if(MJ.on){ix+=MJ.x+MJ.y;iy+=MJ.y-MJ.x;}
  const l=Math.hypot(ix,iy),gongOn=!INT&&(k('ShiftLeft')||k('ShiftRight')||P.gongToggle||!!P.route);
@@ -2732,9 +2732,9 @@ function drawHud(){if(!running)return;hudT++;
 const skEls=[];
 function buildSkillBar(){const box=$('skills');box.innerHTML='';
  const mgd=document.createElement('div');mgd.className='sk wide';mgd.title='무공 고르기 (K)';mgd.innerHTML='<span class="k">K</span><span class="n"></span>';mgd.onclick=()=>{if(running&&!DLG)toggleMG();};box.appendChild(mgd);skEls.mg=mgd;
- {const d=document.createElement('div');d.className='sk';d.title='기본 공격 · 누르고 있으면 계속 친다';d.innerHTML='<span class="k">1</span><span class="n">기본<br>공격</span>';box.appendChild(d);}
+ {const d=document.createElement('div');d.className='sk';d.title='기본 공격 · 누르고 있으면 계속 친다';d.innerHTML='<span class="k">X</span><span class="n">기본<br>공격</span>';box.appendChild(d);}
  ['#d8e8ff','#ffd8a8','#ff8a6a'].forEach((col,i)=>{const d=document.createElement('div');d.className='sk';d.innerHTML=`<span class="k">${i+2}</span><span class="gl" style="background:radial-gradient(circle,${col},transparent 70%)"></span><span class="n"></span><span class="cd"></span>`;d.onclick=()=>{if(running&&!paused())useSkill(i);};box.appendChild(d);skEls.push({root:d,cd:d.querySelector('.cd'),n:d.querySelector('.n')});});
- {const d=document.createElement('div');d.className='sk';d.style.borderColor='rgba(160,90,255,.7)';d.title=`궁극기 ${ULT.name} · 내공 ${ULT.mp} · 재사용 ${ULT.cd}초`;d.innerHTML=`<span class="k">5</span><span class="gl" style="background:radial-gradient(circle,#8a3aff,transparent 70%)"></span><span class="n">${ULT.name}<br><span style="color:var(--muted);font-size:10px">궁극기</span></span><span class="cd"></span>`;d.onclick=()=>{if(running&&!paused())useUlt();};box.appendChild(d);skEls.ult={root:d,cd:d.querySelector('.cd')};}
+ {const d=document.createElement('div');d.className='sk';d.style.borderColor='rgba(160,90,255,.7)';d.title=`궁극기 ${ULT.name} · 내공 ${ULT.mp} · 재사용 ${ULT.cd}초`;d.innerHTML=`<span class="k">U</span><span class="gl" style="background:radial-gradient(circle,#8a3aff,transparent 70%)"></span><span class="n">${ULT.name}<br><span style="color:var(--muted);font-size:10px">궁극기</span></span><span class="cd"></span>`;d.onclick=()=>{if(running&&!paused())useUlt();};box.appendChild(d);skEls.ult={root:d,cd:d.querySelector('.cd')};}
  [['Z','자동','auto'],['Q','경공','gong'],['R','결투'],['Space','유풍보'],['F','환단'],['H','귀환']].forEach(([k,n,id])=>{const d=document.createElement('div');d.className='sk';d.innerHTML=`<span class="k">${k}</span><span class="n">${n}</span>`;box.appendChild(d);if(id)skEls[id]=d;});}
 function drawPortrait(){const c=$('portrait').getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#231b16';c.fillRect(0,0,116,116);const portrait=playerSetPortrait()||ART.portrait;if(portrait){c.drawImage(portrait,0,0,116,116);return;}drawFig(c,58,232,Object.assign({},PL,{s:2.6}),{face:.45});}
 
@@ -8719,7 +8719,8 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     const base={g:S.g,price:S.price,gset:lv,uniq:0};
     const note=`${S.n} 세트 · ${S.from}에서 나온다.`+(lv===5?' 같은 부위 셋을 합치면 태허(전설)가 된다.':'');
     ITEMS[gsetId(lv,'armor')]=Object.assign({slot:'armor',name:`${S.n} 갑의`,def:[3,4,6,7,9,11][lv],kind:'gap',robe:S.robe,trim:S.trim,desc:note+' 갑의는 던전 보스만 떨군다.'},extra(1),base);
-    ITEMS[gsetId(lv,'hat')]=Object.assign({slot:'hat',name:`${S.n} ${lv===2?'두건':'삿갓'}`,def:[1,2,3,3,4,5][lv],kind:'satgat',desc:note},extra(.6),base);
+    const headwear=lv===2?{name:'두건',kind:'hood'}:lv===3?{name:'머리띠',kind:'band',col:'#3c4862'}:{name:'삿갓',kind:'satgat'};
+    ITEMS[gsetId(lv,'hat')]=Object.assign({slot:'hat',...headwear,name:`${S.n} ${headwear.name}`,def:[1,2,3,3,4,5][lv],desc:note},extra(.6),base);
     ITEMS[gsetId(lv,'pants')]=Object.assign({slot:'pants',name:`${S.n} 바지`,def:[2,3,4,5,6,8][lv],pant:S.pant,desc:note},extra(.8),base);
     ITEMS[gsetId(lv,'shoes')]=Object.assign({slot:'shoes',name:`${S.n} 신`,spd:[3,5,7,9,11,13][lv],def:[0,1,1,2,2,3][lv]||undefined,boot:S.boot,desc:note},extra(.6),base);
     const atk=[4,6,8,10,12,14][lv];
@@ -9060,7 +9061,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     for(let lv=1;lv<GSETS.length;lv++){
       const ids=Object.keys(GDUN).filter(d=>GDUN[d]===lv&&DUNGEONS[d]);
       L.insertAdjacentHTML('beforeend',`<div style="margin:8px 0 2px;font-weight:800;color:${col(lv)}">${GSETS[lv].n} · 던전</div>`);
-      for(const id of ids){const d=DUNGEONS[id];row(`<b>${d.name}</b> <span class="st">${d.floors>1?d.floors+'층 · ':''}${id==='hanwol'?'두건':'삿갓'} · 바지 · 신 · 무기 · 장신구</span><div class="st">갑의: ${d.boss.name} 처치 시 드물게</div>`,(d.x+.5)*T,(d.y+1.2)*T);}
+      for(const id of ids){const d=DUNGEONS[id];row(`<b>${d.name}</b> <span class="st">${d.floors>1?d.floors+'층 · ':''}${id==='hanwol'?'두건':id==='noejeong'?'머리띠':'삿갓'} · 바지 · 신 · 무기 · 장신구</span><div class="st">갑의: ${d.boss.name} 처치 시 드물게</div>`,(d.x+.5)*T,(d.y+1.2)*T);}
     }
     L.insertAdjacentHTML('beforeend','<div class="st" style="margin-top:8px">같은 부위 3개를 합치면 다음 단계: 천원(장신구는 은) → 태허 → 건곤 → 무량 → 흑천. 검성 옷은 무량과 흑천 사이.</div>');
     if(typeof fixTextIn==='function')fixTextIn($('dropw'));
@@ -10170,118 +10171,173 @@ function finishQueuedMartial(){
 
   const style=document.createElement('style');
   style.textContent=`
-    #martial-slots{position:fixed;z-index:8;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(490px,calc(100vw - 20px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+    #martial-slots{position:fixed;z-index:8;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(540px,calc(100vw - 20px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
     #martial-slots[hidden],body.cson #martial-slots,body.mwin #martial-slots{display:none!important}
-    #martial-slots div{display:flex;min-width:0;overflow:hidden;border:1px solid #80693d;border-radius:6px;background:#211913}
-    #martial-slots button{border:0;border-radius:0;padding:3px;min-width:0;color:#efe4cc;background:transparent;cursor:pointer}
-    #martial-slots .martial-use{flex:1;min-height:40px;font-size:11px;line-height:1.1;overflow-wrap:anywhere}
-    #martial-slots .martial-edit{border-left:1px solid #665333;min-width:24px;color:#d6aa4f}
-    #martial-slots div:has([aria-pressed=true]){border-color:#f1c46c;background:#382820}
+    body:has(#inv:not([hidden])) #martial-slots,body:has(#charw:not([hidden])) #martial-slots,body:has(#mgw:not([hidden])) #martial-slots,body:has(#dropw:not([hidden])) #martial-slots{display:none!important}
+    #martial-slots .martial-cell{display:flex;min-width:0;overflow:hidden;border:1px solid var(--tier,#87643a);border-radius:5px;background:linear-gradient(155deg,#4a2820,#211510 82%);box-shadow:inset 0 0 0 1px #8d603838}
+    #martial-slots .martial-cell:has([aria-pressed=true]){border-color:#f1c46c;background:linear-gradient(155deg,#70462a,#342016)}
+    #martial-slots button{position:relative;border:0;border-radius:0;padding:3px;min-width:0;color:#efe4cc;background:transparent;cursor:pointer}
+    #martial-slots .martial-use{display:grid;grid-template-columns:19px minmax(0,1fr);align-items:center;flex:1;min-height:36px;text-align:left}
+    #martial-slots .martial-use:disabled{opacity:.4;cursor:default}
+    #martial-slots .martial-glyph{font:700 12px serif;color:#211510;background:#c3995e;border-radius:3px;text-align:center;line-height:19px}
+    #martial-slots .martial-label{line-height:1.15;min-width:0;padding-left:3px;overflow-wrap:anywhere;font-size:10px}
+    #martial-slots .martial-label small{display:block;font-size:9px;color:#c5a985}
+    #martial-slots .martial-use::after{content:'';position:absolute;inset:auto 0 0;height:var(--cooldown,0%);background:#100a0980;pointer-events:none}
+    #martial-slots .martial-edit{border-left:1px solid #80603b66;min-width:18px;color:#d6aa4f}
+    #martial-slots .martial-changed{animation:martial-border .55s ease-out}
+    @keyframes martial-border{from{border-color:#ecc079}to{border-color:var(--tier,#87643a)}}
     #martial-choose{color:#efe4cc;background:#211913;border:1px solid #a38048;border-radius:8px;width:min(360px,calc(100vw - 32px));padding:16px}
     #martial-choose::backdrop{background:#0008}
     #martial-choose form{display:grid;gap:12px}
     #martial-choose select{width:100%;min-height:40px;background:#2b2119;color:#efe4cc;border:1px solid #80693d}
-    #martial-choose footer{display:flex;justify-content:flex-end;gap:8px}
-    body.mob #martial-slots{width:min(420px,calc(100vw - 20px));bottom:calc(3px + var(--sb,0px))}
-    body.mob #mact{bottom:calc(54px + var(--sb))}
-    body.mob #mjoy{bottom:calc(68px + var(--sb))}
-    body.mob.mph #mjoy{bottom:calc(58px + var(--sb))}
-    @media(max-width:420px){#martial-slots .martial-edit{min-width:18px}#martial-slots .martial-use{font-size:10px}}
+    #martial-choose footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+    body:not(.mob) #martial-slots{left:calc((100vw - 260px)/2);width:min(540px,calc(100vw - 280px))}
+    body:not(.mob) #skills .sk.wide{bottom:112px!important;right:14px!important;}
+    body.mob #martial-slots{left:calc(50% - 8px);width:min(420px,calc(100vw - 16px));bottom:calc(3px + var(--sb,0px))}
+    body.mob #mact{bottom:calc(88px + var(--sb));width:138px!important;height:auto!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:36px;gap:3px;z-index:7}
+    body.mob #mact [data-p],body.mob #mact #mautoh{position:relative!important;inset:auto!important;width:100%!important;min-width:0!important;height:36px!important;min-height:36px!important;margin:0!important;transform:none!important;border-radius:5px}
+    body.mob #mact [data-p] svg{top:10%;height:45%}
+    body.mob #mact [data-p] s{bottom:8%;font-size:8px}
+    body.mob #mact #mautoh{font-size:9px;padding:0}
+    body.mob #mjoy{bottom:calc(98px + var(--sb))}
+    body.mob.mph #mjoy{bottom:calc(90px + var(--sb))}
+    #qbar button,#skills .sk,#mact div[data-p],body.mob #mautoh{border-color:#906b44;background:linear-gradient(145deg,#533027,#261711 78%);color:#f2ddba;box-shadow:inset 0 0 0 1px #9f73473b}
+    #qbar button{font-weight:700;letter-spacing:0}
+    #qbar button:hover,#skills .sk:hover,#mact div[data-p]:hover{border-color:#d6a963}
+    @media(max-width:430px){#martial-slots .martial-use{grid-template-columns:14px minmax(0,1fr)}#martial-slots .martial-glyph{font-size:10px}#martial-slots .martial-edit{min-width:14px}#martial-slots .martial-label{padding-left:2px}}
   `;
   document.head.appendChild(style);
   const bar=document.createElement('div');
   bar.id='martial-slots';
   bar.hidden=true;
-  bar.setAttribute('aria-label','주 무공');
+  bar.setAttribute('aria-label','주 무공 · 첫 줄 속도, 둘째 줄 위력');
   document.body.appendChild(bar);
   const picker=document.createElement('dialog');
   picker.id='martial-choose';
   picker.innerHTML=`<form method="dialog">
-    <label for="martial-pick">지정할 무공</label>
-    <select id="martial-pick"></select>
-    <footer><button class="sm" value="cancel">취소</button><button class="sm" value="save">저장</button></footer>
+    <label for="martial-pick">지정할 무공</label><select id="martial-pick"></select>
+    <footer><button class="sm" value="cancel">취소</button><button class="sm" value="auto">자동으로 되돌리기</button><button class="sm" value="save">수동 저장</button></footer>
   </form>`;
   document.body.appendChild(picker);
   const select=picker.querySelector('select');
+  const lane=index=>LINE_ORDER[index%5];
+  const glyph=['拳','劍','刀','槍','斧'];
+  const colors=['#94794f','#a94a80','#9974c9'];
+  const speed=g=>g.spd/aspdMul(g);
+  const power=g=>g.pow*(.68+.32*Math.min(99.99,P.mast[g.id]||0)/99.99)*(window.aspdRatio?.(g)??1);
+  const autoPick=(index,skills)=>skills.reduce((best,g)=>{
+    if(!best)return g;
+    const delta=index<5?speed(best)-speed(g):power(g)-power(best);
+    return delta>1e-9||Math.abs(delta)<=1e-9&&g.tier>best.tier?g:best;
+  },null)?.id??null;
   let editIndex=0;
   function choose(index){
     if(!running||paused()||picker.open)return;
     editIndex=index;
     picker.returnValue='';
-    select.replaceChildren(new Option('비우기',''));
-    for(const line of LINE_ORDER){
-      const group=document.createElement('optgroup');
-      group.label=LINES[line].n;
-      for(const g of martialList(line))if(known(g.id))group.appendChild(new Option(g.name,g.id));
-      select.appendChild(group);
-    }
-    select.value=Q.martialSlots[index]||'';
+    select.replaceChildren();
+    for(const g of martialList(lane(index)))if(known(g.id))select.appendChild(new Option(g.name,g.id));
+    select.value=Q.martialSlots[index].id||'';
     picker.showModal();
     select.focus();
   }
   picker.addEventListener('close',()=>{
-    if(picker.returnValue!=='save')return;
-    const id=known(select.value)?select.value:null;
-    Q.martialSlots=Q.martialSlots.map((entry,index)=>index===editIndex?id:entry===id?null:entry);
-    save();
+    if(picker.returnValue==='auto')Q.martialSlots[editIndex]={mode:'auto',id:null};
+    else if(picker.returnValue==='save'&&known(select.value))Q.martialSlots[editIndex]={mode:'manual',id:select.value};
+    else return;
     refreshSlots();
+    save();
   });
   const pause=hardPause;
   hardPause=function(...args){return picker.open||pause(...args);};
-
-  const buttons=Array.from({length:5},(_,index)=>{
+  function activate(index){
+    if(!running||paused()||picker.open||!P.alive)return;
+    const id=Q.martialSlots[index]?.id;
+    if(!id)return;
+    if(P.anim?.t>0){queuedMartial=id;toast('공격 후 무공을 바꿉니다');return;}
+    useMG(id);
+  }
+  const buttons=Array.from({length:10},(_,index)=>{
     const cell=document.createElement('div');
+    cell.className='martial-cell';
     const use=document.createElement('button');
-    use.type='button';
-    use.className='martial-use';
-    use.onclick=()=>{
-      if(!running||paused()||!P.alive)return;
-      const id=Q.martialSlots[index];
-      if(!id){choose(index);return;}
-      if(P.anim?.t>0){queuedMartial=id;toast('공격 후 무공을 바꿉니다');return;}
-      useMG(id);
-    };
+    use.type='button';use.className='martial-use';use.onclick=()=>activate(index);
+    const icon=document.createElement('span');
+    icon.className='martial-glyph';icon.textContent=glyph[index%5];icon.setAttribute('aria-hidden','true');
+    const label=document.createElement('span');
+    label.className='martial-label';
+    const name=document.createElement('span'),kind=document.createElement('small');
+    label.append(name,kind);use.append(icon,label);
     const edit=document.createElement('button');
-    edit.type='button';
-    edit.className='martial-edit';
-    edit.textContent='⋯';
-    edit.title=`${index+1}번 무공 지정`;
-    edit.setAttribute('aria-label',edit.title);
-    edit.onclick=()=>choose(index);
-    cell.append(use,edit);
-    bar.appendChild(cell);
-    return use;
+    edit.type='button';edit.className='martial-edit';edit.textContent='⋯';
+    edit.title=`${LINES[lane(index)].n} ${index<5?'속도':'위력'} 지정`;
+    edit.setAttribute('aria-label',edit.title);edit.onclick=()=>choose(index);
+    cell.append(use,edit);bar.appendChild(cell);
+    return {cell,use,name,kind};
   });
   function refreshSlots(){
-    if(!running)return;
+    if(!running||Q.martialSlots?.length!==10)return;
     const current=curMG()?.id;
-    for(const [index,button] of buttons.entries()){
-      const id=Q.martialSlots?.[index], g=MG[id];
-      const label=g?g.name.split(' · ')[0]:'+ 지정';
-      if(button.textContent!==label)button.textContent=label;
-      button.title=g?g.name:`${index+1}번 무공 지정`;
-      button.setAttribute('aria-pressed',String(!!id&&id===current));
+    const skills=LINE_ORDER.map(line=>martialList(line).filter(g=>known(g.id)));
+    for(const [index,{cell,use,name,kind}] of buttons.entries()){
+      const entry=Q.martialSlots[index],oldId=entry.id;
+      if(entry.mode==='auto')entry.id=autoPick(index,skills[index%5]);
+      const g=MG[entry.id];
+      const [title,variant]=(g?.name||'미습득').split(' · ');
+      if(name.textContent!==title)name.textContent=title;
+      const note=entry.mode==='manual'?'수동':index<5?'속도':'위력';
+      const subtitle=variant?`${variant} · ${note}`:note;
+      if(kind.textContent!==subtitle)kind.textContent=subtitle;
+      use.disabled=!g;
+      use.title=`${g?.name||'미습득'} · ${index<5?index+1:'Shift+'+(index-4)}`;
+      use.setAttribute('aria-pressed',String(!!g&&g.id===current));
+      cell.style.setProperty('--tier',g?colors[g.tier-1]:'#755b3d');
+      if(oldId&&oldId!==entry.id){cell.classList.remove('martial-changed');void cell.offsetWidth;cell.classList.add('martial-changed');}
     }
   }
+  function migrate(saved){
+    const slots=Array.from({length:10},()=>({mode:'auto',id:null}));
+    for(const [index,value] of (saved||[]).entries()){
+      const id=typeof value==='string'?value:value?.id;
+      if(!known(id))continue;
+      const column=LINE_ORDER.indexOf(MG[id].line);
+      const target=typeof value==='string'?[column,column+5].find(i=>slots[i].mode==='auto'):index;
+      if(target==null||target>=10||lane(target)!==MG[id].line)continue;
+      if(typeof value==='string'||value.mode==='manual')slots[target]={mode:'manual',id};
+    }
+    return slots;
+  }
+  addEventListener('keydown',event=>{
+    if(!running||paused()||picker.open||event.ctrlKey||event.altKey||event.metaKey||event.target.closest?.('input,select,textarea,[contenteditable]'))return;
+    const slot=/^Digit([1-5])$/.exec(event.code);
+    if(!slot)return;
+    event.stopImmediatePropagation();event.preventDefault();
+    if(!event.repeat)activate(+slot[1]-1+(event.shiftKey?5:0));
+  },true);
   const buildBar=buildSkillBar;
   buildSkillBar=function(...args){const result=buildBar(...args);refreshSlots();return result;};
   const startGame=start;
   start=function(cont,...args){
     if(running)return;
     const result=startGame(cont,...args);
-    if(running){
-      const saved=cont&&Array.isArray(Q.martialSlots)?Q.martialSlots:[curMG()?.id];
-      Q.martialSlots=Array.from({length:5},(_,i)=>known(saved[i])?saved[i]:null);
-      bar.hidden=false;
+    if(running){Q.martialSlots=migrate(cont?Q.martialSlots:[]);bar.hidden=false;refreshSlots();save();}
+    return result;
+  };
+  const tick=update;
+  let refreshAt=0;
+  update=function(...args){
+    const result=tick(...args);
+    if(time>=refreshAt){
+      refreshAt=time+.2;
       refreshSlots();
-      save();
+      const current=curMG();
+      for(const {use} of buttons){
+        const value=use.getAttribute('aria-pressed')==='true'?Math.max(0,Math.min(100,P.atkCd/(current?speed(current):1)*100)):0;
+        use.style.setProperty('--cooldown',value+'%');
+      }
     }
     return result;
   };
-  const nextGear=onGear;
-  onGear=function(...args){const result=nextGear(...args);refreshSlots();return result;};
-  const nextMastery=autoNextMG;
-  autoNextMG=function(...args){const result=nextMastery(...args);refreshSlots();return result;};
 }
 
 /* ===== Claude: 30_wardrobe ===== */
