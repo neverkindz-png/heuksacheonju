@@ -1409,7 +1409,7 @@ function basicAttack(a){const g=curMG(),L=LINES[g.line],m=P.mast[g.id];P.combo=P
   const strike=()=>{hitByBasic=g.id;
     basicStrike(g,a,mult,kb);
     hitByBasic=null;if(g.line==='axe')shake=Math.max(shake,4);};
-  strike();for(let h=1;h<g.hits;h++)later(sp*.3*h,strike);}
+  const animation=P.anim;strike();for(let h=1;h<g.hits;h++)later(sp*.3*h,()=>{if(P.alive&&!animation.cancelled)strike();});}
 function skillOf(i){const g=curMG(),s=LSK[g.line][i];return {g,name:`${g.name} ${s[0]}`,short:s[0],type:s[1],mp:s[2],cd:s[3],mul:s[4]};}
 function useSkill(i){const S=skillOf(i),g=S.g,L=LINES[g.line];if(!P.alive||P.cds[i]>0)return;if(!canFight())return;if(P.mp<S.mp){toast('내공이 부족하다');return;}
   P.mp-=S.mp;P.cds[i]=S.cd;const focus=[P.target,hoverMob].find(e=>e&&!e.dead&&dist(e,P)<780);const a=focus?Math.atan2(focus.y-P.y,focus.x-P.x):P.aim;P.face=a;P.aimT=.4;P.moveTo=null;P.recall=0;const mult=S.mul*g.pow*(.68+.32*P.mast[g.id]/99.99),c=Math.cos(a),s=Math.sin(a);
@@ -1961,7 +1961,7 @@ function updPlayer(dt){
  P.atkCd-=dt;P.dashCd-=dt;P.inv-=dt;P.comboT-=dt;P.potCd-=dt;P.aimT-=dt;P.salgi-=dt;P.gangsin-=dt;for(let i=0;i<3;i++)P.cds[i]-=dt;P.ultCd=(P.ultCd||0)-dt;
  if(P.anim){P.anim.t-=dt;if(P.anim.t<=0)P.anim=null;}
  const mh=pMaxHp(),mm=pMaxMp();P.mp=Math.min(mm,P.mp+26*(1+tb().mpr)*dt);if(time-P.lastHurt>5)P.hp=Math.min(mh,P.hp+mh*.025*dt);
- if(P.anim){stopAttackMovement();return;}
+ if(P.anim||isStaggered(P)){stopAttackMovement();return;}
  finishQueuedMartial();
  if(P.recall>0){P.recall-=dt;if(P.recall<=0){P.recall=0;doRecall();}}
  const [mx,my]=toW(mouse.x/Z,mouse.y/Z);P.aim=Math.atan2(my-P.y,mx-P.x);
@@ -1969,7 +1969,7 @@ function updPlayer(dt){
    if(P.dashMult>0)for(const e of mobs){if(!e.dead&&!P.dashHit.has(e)&&Math.hypot(e.x-P.x,e.y-P.y)<e.r+P.r+40){P.dashHit.add(e);hitByBasic=curMG().id;hitEnemy(e,P.dashMult,380);hitByBasic=null;}}return;}
  if(P.auto)autoHunt();
  if(k('Digit1')&&!INT&&P.atkCd<=0&&canFight()){P.aimT=.3;const t=[P.target,hoverMob].find(e=>e&&!e.dead&&dist(e,P)<330);basicAttack(t?Math.atan2(t.y-P.y,t.x-P.x):P.aim);}
- if(P.anim){stopAttackMovement();return;}
+ if(P.anim||isStaggered(P)){stopAttackMovement();return;}
  let ix=0,iy=0;if(k('KeyW')||k('ArrowUp')){ix-=1;iy-=1;}if(k('KeyS')||k('ArrowDown')){ix+=1;iy+=1;}if(k('KeyA')||k('ArrowLeft')){ix-=1;iy+=1;}if(k('KeyD')||k('ArrowRight')){ix+=1;iy-=1;}if(MJ.on){ix+=MJ.x+MJ.y;iy+=MJ.y-MJ.x;}
  const l=Math.hypot(ix,iy),gongOn=!INT&&(k('ShiftLeft')||k('ShiftRight')||P.gongToggle||!!P.route);
  const sp=INT?P.spd*.75:(gongOn?P.gongSpd:P.spd)*Math.min(1.3,pSpdMul())*mvMul();let tvx=0,tvy=0,wantFace=null;
@@ -1981,7 +1981,7 @@ function updPlayer(dt){
      else{wantFace=Math.atan2(t.y-P.y,t.x-P.x);if(P.atkCd<=0){if(canFight())basicAttack(wantFace);else P.target=null;}}}}
  else if(P.talkTo){const n=P.talkTo,d=dist(n,P);if(n.dead||n.away)P.talkTo=null;else if(d>95){const a=steerTo(n.x,n.y,n,400000);if(a===null){P.talkTo=null;toast('그 사람에게 다가갈 길이 없다','#ffb0a0');}else{tvx=Math.cos(a)*sp;tvy=Math.sin(a)*sp;}}else{P.talkTo=null;talkTo(n);}}
  else if(P.moveTo){const dx=P.moveTo[0]-P.x,dy=P.moveTo[1]-P.y,d=Math.hypot(dx,dy);if(d<10&&!mouse.down)P.moveTo=null;else if(d>=10){const f=Math.max(.3,Math.min(1,d/60)),a=steerTo(P.moveTo[0],P.moveTo[1],'mv',400000);if(a===null){if(!mouse.down){P.moveTo=null;P.enterTo=null;P.enterDun=null;P.wantRest=false;toast('그곳으로 가는 길이 없다','#ffb0a0');}}else{tvx=Math.cos(a)*sp*f;tvy=Math.sin(a)*sp*f;}}}
- if(P.anim){stopAttackMovement();return;}
+ if(P.anim||isStaggered(P)){stopAttackMovement();return;}
  if(P.enterTo&&Math.hypot(P.x-P.enterTo.doorX*T,P.y-P.enterTo.doorY*T)<60){const b=P.enterTo;P.enterTo=null;enterBuilding(b);}
  if(P.enterDun){const dg=DUNGEONS[P.enterDun];if(Math.hypot(P.x-(dg.x+.5)*T,P.y-(dg.y+.5)*T)<90)enterDungeon(P.enterDun,1);}
  const acc=1-Math.exp(-dt*(tvx||tvy?8:12));P.vx+=(tvx-P.vx)*acc;P.vy+=(tvy-P.vy)*acc;
@@ -8764,14 +8764,6 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     if(a===P&&d&&d!==P){const acc=gear('acc');if(acc>0&&d.def){const def=d.def;d.def=def*(1-Math.min(.6,acc/100));try{return oldCalc(a,d,mult);}finally{d.def=def;}}}
     return oldCalc(a,d,mult);
   };
-  const oldHurt=hurtPlayer;
-  hurtPlayer=function(src,mult){
-    if(P.inv>0||!P.alive)return;
-    const eva=Math.min(35,gear('eva'));
-    if(eva>0&&Math.random()*100<eva){floats.push({x:P.x,y:P.y,z:70,v:'회피',col:'#bfe0ff',size:14,t:.7,max:.7});return;}
-    return oldHurt(src,mult);
-  };
-
   /* 드랍: 필드는 풍진 · 철/은, 던전은 그 던전의 세트. 갑의는 던전 보스만 */
   window.GDUN={mandok:1,gobun:2,bingok:3,hyeolma:4};
   let ctx=null;
@@ -9971,7 +9963,9 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     }else{
       sheet=set.stand;col=Math.floor(time*2)%4;
     }
-    if(!ghost&&time-(P.lastHurt??-99)<.25)lean=-.08*(mirror?-1:dir===1?1:0)||-.04;
+    if(!ghost&&isStaggered(P))lean=mirror?.2:-.2;
+    else if(!ghost&&time-(P.lastDodge??-99)<.18)lean=mirror?-.12:.12;
+    else if(!ghost&&time-(P.lastHurt??-99)<.25)lean=-.08*(mirror?-1:dir===1?1:0)||-.04;
     if(!(sheet instanceof HTMLCanvasElement)&&!ok(sheet))return false;
     const k=(INT?94/80:1)*HERO_H/SPR_H,s=CELL*k,fl=floatH();
     const y=sy-fl-(fly?lift*(INT?94/80:1):P.gong&&P.moving?6:0);
@@ -10430,13 +10424,103 @@ function dungeonMobLimit(floor){
   };
   const stepRoute=routeStep;
   routeStep=function(...args){
-    if(P.anim?.t>0)return;
+    if(P.anim?.t>0||isStaggered(P))return;
     return stepRoute(...args);
   };
   const stepChapter=chapter8Step;
   chapter8Step=function(actor,...args){
-    if(actor===P&&P.anim?.t>0)return;
+    if(actor===P&&(P.anim?.t>0||isStaggered(P)))return;
     return stepChapter(actor,...args);
+  };
+}
+
+/* ===== Claude: 32_hit_and_stagger ===== */
+/* 적중, 회피, 문파 무림인 전용 꺾임. 값 차이가 클수록 확률을 연속으로 조정한다. */
+const isStaggered=entity=>(entity.staggerUntil||0)>time;
+const combatAccuracy=entity=>Math.round((entity.realm||0)*2+
+  (entity===P?gear('acc'):entity.acc??(entity.boss?8:entity.elite?3:0)));
+const combatEvasion=entity=>Math.round((entity.realm||0)*2+
+  (entity===P?gear('eva'):entity.eva??(entity.boss?6:entity.elite?2:0)));
+const combatHitChance=(attacker,defender,bonus=0)=>Math.max(.35,Math.min(.99,
+  .90+(combatAccuracy(attacker)-combatEvasion(defender))*.008+bonus));
+const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.chapter8Enemy||
+  entity.human&&!['trav','merc','gwb'].includes(entity.type));
+{
+  const tell=(entity,label,color)=>floater(entity.x,entity.y,label,color,15);
+  function tryStagger(attacker,defender,severe){
+    if((defender.staggerImmuneUntil||0)>time)return;
+    const chance=Math.max(.05,Math.min(.9,.5-(combatEvasion(defender)-combatAccuracy(attacker))*.012));
+    if(Math.random()>=chance)return;
+    const duration=severe?.34:.26;
+    defender.staggerUntil=time+duration;
+    defender.staggerImmuneUntil=time+duration+.4;
+    if(defender===P){
+      if(P.anim)P.anim.cancelled=true;
+      P.anim=null;
+      P.dashT=0;
+      stopAttackMovement();
+    }else{
+      defender.state='chase';
+      defender.charging=false;
+      defender.kx=defender.ky=0;
+      defender.mvx=defender.mvy=0;
+      for(const telegraph of defender.attackTelegraphs||[])telegraph.done=null;
+    }
+    tell(defender,'꺾임','#f0d3a0');
+  }
+  const oldHit=hitEnemy;
+  hitEnemy=function(enemy,mult,kb){
+    if(enemy.dead||needDuel(enemy))return;
+    if(!enemy.dummy&&Math.random()>=combatHitChance(P,enemy,ULTFX&&!hitByBasic ? .07 : 0)){
+      tell(enemy,'빗나감','#c6c9cd');
+      return;
+    }
+    const hp=enemy.hp;
+    const result=oldHit(enemy,mult,kb);
+    if(!enemy.dead&&enemy.hp<hp&&martialOpponent(enemy))tryStagger(P,enemy,hp-enemy.hp>enemy.maxHp*.12);
+    return result;
+  };
+  const oldHurt=hurtPlayer;
+  hurtPlayer=function(source,mult){
+    if(P.inv>0||!P.alive||!source)return;
+    if(Math.random()>=combatHitChance(source,P)){
+      P.lastDodge=time;
+      tell(P,'회피','#b6dbf2');
+      return;
+    }
+    const hp=P.hp;
+    const result=oldHurt(source,mult);
+    if(P.alive&&P.hp<hp&&martialOpponent(source))tryStagger(source,P,source.boss);
+    return result;
+  };
+  const attack=basicAttack;
+  basicAttack=function(...args){if(!isStaggered(P))return attack(...args);};
+  const ultimate=useUlt;
+  useUlt=function(...args){if(!isStaggered(P)&&!P.anim)return ultimate(...args);};
+  const dashMove=dash;
+  dash=function(...args){if(!isStaggered(P))return dashMove(...args);};
+  const mobTick=updMob;
+  updMob=function(enemy,...args){if(!isStaggered(enemy))return mobTick(enemy,...args);};
+  const bossTick=updBoss;
+  updBoss=function(enemy,...args){
+    if(isStaggered(enemy))return;
+    if(!martialOpponent(enemy))return bossTick(enemy,...args);
+    const before=fx.length;
+    const result=bossTick(enemy,...args);
+    const added=fx.slice(before).filter(effect=>effect.k==='tele'&&effect.done);
+    if(added.length)enemy.attackTelegraphs=added;
+    return result;
+  };
+  const previous=renderChar;
+  renderChar=function(...args){
+    const result=previous(...args);
+    for(const [label,value] of [['적중',combatAccuracy(P)],['회피',combatEvasion(P)]]){
+      const card=document.createElement('div');
+      card.className='card';
+      card.innerHTML=`<div><b>${value}</b><small>${label}</small></div>`;
+      $('ccards').appendChild(card);
+    }
+    return result;
   };
 }
 
