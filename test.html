@@ -7274,7 +7274,7 @@ function releaseRepurchase(receipt,count=1){
   const old=setButtons;
   setButtons=function(box){
     old(box);
-    if(heroLookKey()!=='sageV2'&&CLT[clIdx()].p!=='R_'&&!(Q.look===6&&clHas(6)))return;
+    if(heroLookKey()!=='sageV2')return;
     const toggle=[...box.querySelectorAll('button')].find(b=>/^삿갓 (쓰기|벗기)$/.test(b.textContent));
     if(toggle){
       toggle.disabled=true;toggle.onclick=null;
@@ -8719,7 +8719,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     const base={g:S.g,price:S.price,gset:lv,uniq:0};
     const note=`${S.n} 세트 · ${S.from}에서 나온다.`+(lv===5?' 같은 부위 셋을 합치면 태허(전설)가 된다.':'');
     ITEMS[gsetId(lv,'armor')]=Object.assign({slot:'armor',name:`${S.n} 갑의`,def:[3,4,6,7,9,11][lv],kind:'gap',robe:S.robe,trim:S.trim,desc:note+' 갑의는 던전 보스만 떨군다.'},extra(1),base);
-    ITEMS[gsetId(lv,'hat')]=Object.assign({slot:'hat',name:`${S.n} 삿갓`,def:[1,2,3,3,4,5][lv],kind:'satgat',desc:note},extra(.6),base);
+    ITEMS[gsetId(lv,'hat')]=Object.assign({slot:'hat',name:`${S.n} ${lv===2?'두건':'삿갓'}`,def:[1,2,3,3,4,5][lv],kind:'satgat',desc:note},extra(.6),base);
     ITEMS[gsetId(lv,'pants')]=Object.assign({slot:'pants',name:`${S.n} 바지`,def:[2,3,4,5,6,8][lv],pant:S.pant,desc:note},extra(.8),base);
     ITEMS[gsetId(lv,'shoes')]=Object.assign({slot:'shoes',name:`${S.n} 신`,spd:[3,5,7,9,11,13][lv],def:[0,1,1,2,2,3][lv]||undefined,boot:S.boot,desc:note},extra(.6),base);
     const atk=[4,6,8,10,12,14][lv];
@@ -9060,7 +9060,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     for(let lv=1;lv<GSETS.length;lv++){
       const ids=Object.keys(GDUN).filter(d=>GDUN[d]===lv&&DUNGEONS[d]);
       L.insertAdjacentHTML('beforeend',`<div style="margin:8px 0 2px;font-weight:800;color:${col(lv)}">${GSETS[lv].n} · 던전</div>`);
-      for(const id of ids){const d=DUNGEONS[id];row(`<b>${d.name}</b> <span class="st">${d.floors>1?d.floors+'층 · ':''}삿갓 · 바지 · 신 · 무기 · 장신구</span><div class="st">갑의: ${d.boss.name} 처치 시 드물게</div>`,(d.x+.5)*T,(d.y+1.2)*T);}
+      for(const id of ids){const d=DUNGEONS[id];row(`<b>${d.name}</b> <span class="st">${d.floors>1?d.floors+'층 · ':''}${id==='hanwol'?'두건':'삿갓'} · 바지 · 신 · 무기 · 장신구</span><div class="st">갑의: ${d.boss.name} 처치 시 드물게</div>`,(d.x+.5)*T,(d.y+1.2)*T);}
     }
     L.insertAdjacentHTML('beforeend','<div class="st" style="margin-top:8px">같은 부위 3개를 합치면 다음 단계: 천원(장신구는 은) → 태허 → 건곤 → 무량 → 흑천. 검성 옷은 무량과 흑천 사이.</div>');
     if(typeof fixTextIn==='function')fixTextIn($('dropw'));
@@ -9867,16 +9867,19 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   for(const k in (window.PJ_SPR2||{})){const im=new Image();im.src=PJ_SPR2[k];IM[k]=im;}
   /* idle_spear: CX-021 합격 창 서기(다리 모은 자세). 창 서기와 경공 비행에 쓴다. 예전 CX-020 시안(fly_spear)은 사람이 달라 보여 버림 */
   for(const k in (window.PJ_SPR3||{})){const im=new Image();im.src=PJ_SPR3[k];IM[k]=im;}
-  const hanwol={};
-  function loadHanwol(){
-    if(hanwol.walk)return;
+  const externalSets=new Map();
+  function loadSet(name,extras=[]){
+    if(externalSets.has(name))return externalSets.get(name);
+    const sheets={};
     for(const key of ['walk','kick','sword','saber','spear','axe','fist',
-      'idle_sword','idle_saber','idle_spear','idle_axe','idle_fist']){
+      'idle_sword','idle_saber','idle_spear','idle_axe','idle_fist',...extras]){
       const im=new Image();
-      im.src=patchArtUrl('hanwol/'+key+'.png');
-      hanwol[key]=im;
+      im.src=patchArtUrl(name+'/'+key+'.png');
+      sheets[key]=im;
     }
-    hanwol.stand=hanwol.idle_fist;
+    sheets.stand=sheets.idle_unarmed||sheets.idle_fist;
+    externalSets.set(name,sheets);
+    return sheets;
   }
   const ok=im=>im&&im.complete&&im.naturalWidth>0;
   /* 무기 든 걷기 (사용자 2026-12-10 "그 정도는 니가 직접"): GPT 걷기 시트는 맨손이라 Claude가 합친다.
@@ -9920,7 +9923,10 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(typeof pqPlain==='function'&&pqPlain())return null;
     if(Q&&Q.pjLook)return IM;                // 옷 고르기에서 「풍진 세트」를 골랐다
     const lv=visualSetLv();
-    if(lv===2){loadHanwol();return Object.values(hanwol).every(ok)?hanwol:null;}
+    if(lv===2||lv===3){
+      const sheets=lv===2?loadSet('hanwol'):loadSet('noejeong',['idle_unarmed','hurt']);
+      return Object.values(sheets).every(ok)?sheets:null;
+    }
     if(lv===0||(lv==null&&!heroLookKey()))return IM;
     return null;
   }
@@ -9936,7 +9942,12 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     const atk=!ghost&&P.anim&&set[PL.weapon];
     /* 경공 극(유풍보 99.99): 다리를 움직이지 않고 공중에 뜬 채 그대로 날아간다 */
     const fly=!ghost&&!atk&&P.moving&&P.gong&&((P.mast&&P.mast.bobeop)||0)>=99.99;
-    if(atk){
+    const hurt=!ghost&&isStaggered(P)&&ok(set.hurt);
+    if(hurt){
+      sheet=set.hurt;
+      const progress=(time-P.staggerStarted)/(P.staggerUntil-P.staggerStarted);
+      col=Math.min(3,Math.max(0,Math.floor(progress*4)));
+    }else if(atk){
       const prog=Math.min(1,Math.max(0,1-P.anim.t/P.anim.max));
       sheet=set[PL.weapon];col=Math.min(3,Math.floor(prog*4));
       /* 권: 연타 순서(P.anim.alt)에 따라 주먹 지르기와 뒤돌려차기를 번갈아 */
@@ -9963,7 +9974,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     }else{
       sheet=set.stand;col=Math.floor(time*2)%4;
     }
-    if(!ghost&&isStaggered(P))lean=mirror?.2:-.2;
+    if(!ghost&&isStaggered(P)&&!hurt)lean=mirror?.2:-.2;
     else if(!ghost&&time-(P.lastDodge??-99)<.18)lean=mirror?-.12:.12;
     else if(!ghost&&time-(P.lastHurt??-99)<.25)lean=-.08*(mirror?-1:dir===1?1:0)||-.04;
     if(!(sheet instanceof HTMLCanvasElement)&&!ok(sheet))return false;
@@ -10288,7 +10299,7 @@ function finishQueuedMartial(){
   const looks=new Map(craft.map(([key,, ,look])=>[key,look]));
   function canUse(key){
     return key==='auto'||Q.ownedLooks?.includes(key)||
-      RELEASE_TEST_BUILD&&TEST_MODE&&(key==='pungjin'||key==='hanwol');
+      RELEASE_TEST_BUILD&&TEST_MODE&&['pungjin','hanwol','noejeong'].includes(key);
   }
   function itemLook(id){
     if(!ITEMS[id])return null;
@@ -10358,6 +10369,9 @@ function finishQueuedMartial(){
     oldPanel(detail);
     const classic=[...detail.children].find(node=>node.style.flexWrap==='wrap');
     classic?.firstElementChild?.remove();
+    const current=detail.querySelector('b');
+    const wornName=names.get(chosen()??field[wornSetLv()]?.[0]);
+    if(current&&wornName)current.textContent='옷 · '+wornName;
     const heading=document.createElement('b');
     heading.textContent='형상변환';
     const grid=document.createElement('div');
@@ -10461,6 +10475,7 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
     const chance=Math.max(.05,Math.min(.9,.5-(combatEvasion(defender)-combatAccuracy(attacker))*.012));
     if(Math.random()>=chance)return;
     const duration=severe?.34:.26;
+    defender.staggerStarted=time;
     defender.staggerUntil=time+duration;
     defender.staggerImmuneUntil=time+duration+.4;
     if(defender===P){
