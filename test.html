@@ -1492,7 +1492,7 @@ function manageSpawns(){if(M!==WORLD)return;
   const hz=HUNTS.find(z=>Math.hypot(P.x/T-z.x,P.y/T-z.y)<z.r+8);
   if(hz){spawnT=.2;const inZ=mobs.filter(e=>!e.boss&&!e.fixed&&Math.hypot(e.x/T-hz.x,e.y/T-hz.y)<hz.r+4).length;
     for(let n=0;n<Math.min(3,Math.ceil(hz.dens*.55)-inZ);n++)for(let tries=0;tries<10;tries++){const a=Math.random()*7,d=Math.sqrt(Math.random())*hz.r*T,x=(hz.x+.5)*T+Math.cos(a)*d,y=(hz.y+.5)*T+Math.sin(a)*d;
-      if(!canStand(x,y,14,false)||Math.hypot(x-P.x,y-P.y)<320||!fieldPackClear(x,y))continue;const m=makeMob(pickW(hz.mobs),x,y);m.tm='h';mobs.push(m);break;}return;}
+      if(!canStand(x,y,14,false)||Math.hypot(x-P.x,y-P.y)<320||!fieldPackClear(x,y))continue;const m=makeMob(pickW(hz.mobs),x,y);m.habitat=hz.id;m.tm='h';mobs.push(m);break;}return;}
   const r=regionAt(P.x,P.y),want=Math.ceil((DENS[r]||0)*.65),have=mobs.filter(e=>!e.boss&&!e.fixed).length;
   for(let n=0;n<Math.min(5,Math.ceil((want-have)/3));n++){
     for(let tries=0;tries<12;tries++){const a=Math.random()*7,d=650+Math.random()*750,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;
@@ -10641,6 +10641,137 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
     section.scrollIntoView({block:'nearest'});
     event.preventDefault();
   });
+}
+
+/* ===== Claude: 34_habitats ===== */
+/* 서식지별 야생종과 캐릭터 수준에 맞는 반복 사냥 의뢰. */
+{
+  const layout={
+    wolf:[[385,865],[750,320]],boar:[[404,850],[670,453]],
+    fox:[[352,855],[450,310]],snake:[[510,510],[307,646]],
+    spider:[[511,292],[426,647]],centipede:[[530,547],[630,330]],
+    tiger:['h_tiger',[725,157]],bear:['h_bear',[360,253]],
+    lion:['h_lion',[513,661]],golem:['h_golem',[220,295]],
+    golemK:[[285,183],[558,621]],iwolf:[[337,118],[662,187]],
+    jiang:[[298,610],[589,722]],bjiang:[[248,773],[587,590]],
+    ghoul:[[460,753],[243,449]],shadow:['h_shadow',[590,528]],
+    shadowG:[[260,747],[565,829]]
+  };
+  for(const region of Object.keys(SPAWN)){
+    const people=SPAWN[region].filter(([type])=>!layout[type]);
+    if(people.length)SPAWN[region]=people;
+    else delete SPAWN[region];
+  }
+  const makeWorld=genWorld;
+  genWorld=function(...args){
+    const result=makeWorld(...args);
+    for(const [type,locations] of Object.entries(layout))for(const [index,location] of locations.entries()){
+      const old=typeof location==='string'?HUNTS.find(site=>site.id===location):null;
+      const [x,y]=old?[old.x,old.y]:location;
+      const pos=c7Open(x,y,0,28,(wx,wy)=>!townAt(wx,wy,4));
+      const id=old?.id??`habitat_${type}_${index+1}`;
+      const site=old??HUNTS.find(entry=>entry.id===id);
+      const values={id,type,x:pos?Math.floor(pos[0]/T):x,y:pos?Math.floor(pos[1]/T):y,
+        name:`${ET[type].name} 서식지${index?' · 외곽':''}`,r:old?.r??12,dens:old?.dens??18,mobs:[[type,1]]};
+      if(site)Object.assign(site,values);
+      else HUNTS.push(values);
+    }
+    return result;
+  };
+
+  const distance=(site,x,y)=>Math.hypot((site.x+.5)*T-x,(site.y+.5)*T-y);
+  function recommendations(x,y){
+    const mastery=(P.mast[curMG().id]||0)/99.99;
+    const level=Math.min(3,(P.realmCap||0)*.52+mastery*.55);
+    return HUNTS.filter(site=>site.type&&!HOSTREG(reg[site.y*N+site.x]))
+      .map(site=>({site,score:distance(site,x,y)/T+Math.abs((ET[site.type].realm||0)-level)*100}))
+      .sort((left,right)=>left.score-right.score).map(({site})=>site);
+  }
+  function travel(site){
+    const x=(site.x+.5)*T,y=(site.y+.5)*T;
+    if(distance(site,P.x,P.y)<180){startHunt(site.type);return true;}
+    return routeTo2({x,y,hunt:site.type},site.name);
+  }
+  function huntAction(){
+    if(!running||paused()||!P.alive)return;
+    if(INT||M!==WORLD){toast('강호로 나간 뒤 사냥 의뢰를 진행하세요');return;}
+    const active=Q.habitatQuest;
+    if(active?.kills>=active?.goal){
+      P.silver+=active.reward;
+      Q.habitatQuest=null;
+      toast(`사냥 의뢰 완료 · 은자 ${active.reward.toLocaleString()}`,'#ffd08a');
+      save();
+      return;
+    }
+    if(active){
+      const site=HUNTS.find(entry=>entry.id===active.site);
+      if(site)travel(site);
+      else{Q.habitatQuest=null;save();}
+      return;
+    }
+    for(const site of recommendations(P.x,P.y).slice(0,6)){
+      if(!travel(site))continue;
+      const goal=6+Math.round((ET[site.type].realm||0)*3);
+      Q.habitatQuest={site:site.id,type:site.type,kills:0,goal,reward:120+goal*45};
+      save();
+      return;
+    }
+    toast('지금은 갈 수 있는 서식지가 없습니다');
+  }
+  const quest=questText;
+  questText=function(...args){
+    const html=quest(...args);
+    if(!running||INT||M!==WORLD||(!TEST_MODE&&pqOn()))return html;
+    const active=Q.habitatQuest;
+    let label='수준별 사냥 의뢰';
+    if(active&&ET[active.type])label=active.kills>=active.goal?'사냥 의뢰 보상 받기':
+      `${ET[active.type].name} 사냥 · ${active.kills}/${active.goal} · 길 안내`;
+    return html+`<button class="sm qbtn" data-habitat-quest>${label}</button>`;
+  };
+  $('quest').addEventListener('click',event=>{
+    if(!event.target.closest?.('[data-habitat-quest]'))return;
+    event.stopImmediatePropagation();
+    huntAction();
+    $('quest').innerHTML=questText();
+  },true);
+  const kill=killEnemy;
+  killEnemy=function(enemy,...args){
+    const result=kill(enemy,...args);
+    const active=Q.habitatQuest;
+    if(M===WORLD&&active&&enemy.habitat===active.site&&enemy.type===active.type&&active.kills<active.goal){
+      active.kills++;
+      save();
+    }
+    return result;
+  };
+  const originalGuide=renderDrops2;
+  renderDrops2=function(...args){
+    const result=originalGuide(...args);
+    const list=$('dropwlist');
+    const old=[...list.children].find(node=>node.textContent.startsWith('추천 사냥 · '));
+    old?.remove();
+    const box=document.createElement('section');
+    box.className='it';
+    box.append(estateButton('수준별 사냥 의뢰',()=>{
+      $('dropw').hidden=true;
+      huntAction();
+    },M!==WORLD||!!INT));
+    for(const site of recommendations(P.x,P.y).slice(0,4)){
+      const row=document.createElement('div');
+      row.style.cssText='display:flex;align-items:center;gap:8px;margin:4px 0';
+      row.append(site.name,estateButton('길 안내',()=>{
+        $('dropw').hidden=true;
+        travel(site);
+      },M!==WORLD||!!INT));
+      box.appendChild(row);
+    }
+    list.prepend(box);
+    return result;
+  };
+  const masteryReward=giveMastery;
+  giveMastery=function(points,...args){
+    return masteryReward(points*(P.realmCap<5 ? .25 : 1),...args);
+  };
 }
 
 requestAnimationFrame(frame);
