@@ -10217,13 +10217,18 @@ function finishQueuedMartial(){
     #martial-choose select{width:100%;min-height:40px;background:#2b2119;color:#efe4cc;border:1px solid #80693d}
     #martial-choose footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
     body:not(.mob) #martial-slots{left:calc((100vw - 260px)/2);width:min(540px,calc(100vw - 280px))}
-    body:not(.mob) #skills .sk.wide{bottom:112px!important;right:14px!important;}
+    body:not(.mob) #skills .sk.wide{display:none!important}
     body.mob #martial-slots{left:calc(50% - 8px);width:min(420px,calc(100vw - 16px));bottom:calc(3px + var(--sb,0px))}
-    body.mob #mact{bottom:calc(88px + var(--sb));width:138px!important;height:auto!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:36px;gap:3px;z-index:7}
+    body.mob #mact{bottom:calc(88px + var(--sb));width:174px!important;height:auto!important;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:36px;gap:3px;z-index:7}
     body.mob #mact [data-p],body.mob #mact #mautoh{position:relative!important;inset:auto!important;width:100%!important;min-width:0!important;height:36px!important;min-height:36px!important;margin:0!important;transform:none!important;border-radius:5px}
     body.mob #mact [data-p] svg{top:10%;height:45%}
     body.mob #mact [data-p] s{bottom:8%;font-size:8px}
     body.mob #mact #mautoh{font-size:9px;padding:0}
+    body.mob #mact [data-p="84,2,2"]{grid-column:4 / 6;grid-row:1 / 3;height:75px!important;border-radius:50%!important}
+    body.mob #mact [data-p="84,2,2"] s{font-size:11px}
+    body.mob #martial-slots .martial-use{min-height:32px}
+    body.mob #martial-slots .martial-label small{display:none}
+    body.mob #martial-slots .martial-label>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     body.mob #mjoy{bottom:calc(98px + var(--sb))}
     body.mob.mph #mjoy{bottom:calc(90px + var(--sb))}
     #qbar button,#skills .sk,#mact div[data-p],body.mob #mautoh{border-color:#906b44;background:linear-gradient(145deg,#533027,#261711 78%);color:#f2ddba;box-shadow:inset 0 0 0 1px #9f73473b}
@@ -10413,6 +10418,13 @@ function finishQueuedMartial(){
     const lv=field.findIndex(([id])=>id===key);
     if(lv>=0)return lv;
     return key?null:wornSetLv();
+  };
+  const previousSetButtons=setButtons;
+  setButtons=function(box){
+    previousSetButtons(box);
+    if(![2,3].includes(visualSetLv())&&ITEMS[P.equip.hat]?.kind==='satgat')return;
+    const hatButton=[...box.querySelectorAll('button')].find(button=>/^삿갓 (쓰기|벗기)$/.test(button.textContent));
+    hatButton?.remove();
   };
   const oldLook=heroLookKey;
   heroLookKey=function(){
