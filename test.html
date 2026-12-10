@@ -10296,6 +10296,10 @@ function finishQueuedMartial(){
   ];
   const names=new Map([...field,...craft].map(([key,name])=>[key,name]));
   const looks=new Map(craft.map(([key,, ,look])=>[key,look]));
+  function canUse(key){
+    return key==='auto'||Q.ownedLooks?.includes(key)||
+      RELEASE_TEST_BUILD&&TEST_MODE&&(key==='pungjin'||key==='hanwol');
+  }
   function itemLook(id){
     if(!ITEMS[id])return null;
     return field[ITEMS[id].gset]?.[0]??craft.find(([, ,prefix])=>id.startsWith(prefix))?.[0]??null;
@@ -10318,7 +10322,7 @@ function finishQueuedMartial(){
   function chosen(){
     if(pqPlain())return null;
     if(Q.pjLook)return 'pungjin';
-    if(names.has(Q.transmog)&&Q.ownedLooks?.includes(Q.transmog))return Q.transmog;
+    if(names.has(Q.transmog)&&canUse(Q.transmog))return Q.transmog;
     if(Q.transmog==='auto')return itemLook(P.equip.armor);
     return null;
   }
@@ -10367,12 +10371,15 @@ function finishQueuedMartial(){
     const heading=document.createElement('b');
     heading.textContent='형상변환';
     const grid=document.createElement('div');
-    grid.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px';
-    const options=[['auto','자동'],...[...names].filter(([key])=>Q.ownedLooks?.includes(key))];
+    grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;margin:8px 0 12px';
+    const options=[['auto','자동'],...names];
     for(const [key,name] of options){
       const button=document.createElement('button');
       button.className='sm';
-      button.textContent=name;
+      button.style.cssText='min-height:42px;white-space:normal';
+      button.disabled=!canUse(key);
+      button.textContent=button.disabled?name+' · 미획득':name;
+      if(button.disabled)button.title=name+' 장비를 얻으면 외형이 열립니다';
       const selected=Q.transmog===key||Q.pjLook&&key==='pungjin';
       button.setAttribute('aria-pressed',String(selected));
       if(selected)button.style.borderColor='#ffd36a';
