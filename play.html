@@ -9288,7 +9288,7 @@ window.GPT_SET_IMG={
     ctx.drawImage(im,-w*anchor,-h,w,h);
     if(!ghost){
       const hatIt=ITEMS[P.equip.hat];
-      if(hatIt&&!Q.hatOff){const hd=headOf(im),hk=INT?94/80:1;
+      if(hatIt&&!Q.hatOff&&lv!==0&&lv!==2&&lv!==3){const hd=headOf(im),hk=INT?94/80:1;
         if(lv!=null){const hat=hatIt.gset!=null&&PAL[hatIt.gset]?PAL[hatIt.gset].hat:PAL[lv].hat;drawSetHat(hat,(hd[0]-anchor)*w,(hd[1]-1)*h,attack?.1:0,hk);}
         else drawHatAt((hd[0]-anchor)*w,(hd[1]-1)*h,.1);}
     }
@@ -9303,7 +9303,7 @@ window.GPT_SET_IMG={
     if(ghost){ctx.globalAlpha=Math.min(.6,ghost);ctx.filter='brightness(.4)';}else{ctx.fillStyle='rgba(28,24,16,.29)';ctx.beginPath();ctx.ellipse(sx+5,sy,19,6,.1,0,7);ctx.fill();}
     ctx.translate(sx,y);if(P.moving)ctx.rotate(Math.sin(P.walk*Math.PI)*.03);
     ctx.drawImage(im,-w*anchor,-h,w,h);
-    if(!ghost&&dir===2&&ITEMS[P.equip.hat]&&!Q.hatOff){const hd=headOf(im);drawSetHat(PAL[lv].hat,(hd[0]-anchor)*w,(hd[1]-1)*h,0,INT?94/80:1);}
+    if(!ghost&&dir===2&&ITEMS[P.equip.hat]&&!Q.hatOff&&lv!==0&&lv!==2&&lv!==3){const hd=headOf(im);drawSetHat(PAL[lv].hat,(hd[0]-anchor)*w,(hd[1]-1)*h,0,INT?94/80:1);}
     ctx.restore();return true;
   }
 
@@ -9867,6 +9867,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   for(const k in (window.PJ_SPR2||{})){const im=new Image();im.src=PJ_SPR2[k];IM[k]=im;}
   /* idle_spear: CX-021 합격 창 서기(다리 모은 자세). 창 서기와 경공 비행에 쓴다. 예전 CX-020 시안(fly_spear)은 사람이 달라 보여 버림 */
   for(const k in (window.PJ_SPR3||{})){const im=new Image();im.src=PJ_SPR3[k];IM[k]=im;}
+  IM.hurt=new Image();
+  IM.hurt.src=patchArtUrl('pungjin/hurt.png');
   const externalSets=new Map();
   function loadSet(name,extras=[]){
     if(externalSets.has(name))return externalSets.get(name);
@@ -9924,10 +9926,16 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(Q&&Q.pjLook)return IM;                // 옷 고르기에서 「풍진 세트」를 골랐다
     const lv=visualSetLv();
     if(lv===2||lv===3){
-      const sheets=lv===2?loadSet('hanwol'):loadSet('noejeong',['idle_unarmed','hurt']);
+      const sheets=levelSheets(lv);
       return Object.values(sheets).every(ok)?sheets:null;
     }
     if(lv===0||(lv==null&&!heroLookKey()))return IM;
+    return null;
+  }
+  function levelSheets(lv){
+    if(lv===0)return IM;
+    if(lv===2)return loadSet('hanwol',['hurt']);
+    if(lv===3)return loadSet('noejeong',['idle_unarmed','hurt']);
     return null;
   }
   const prevPack=packHero;
@@ -10005,6 +10013,23 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     fronts.set(sheet,o);return o;
   }
   window.pjFront=front;
+  window.setSpritePreview=function(lv,weapon){
+    const set=levelSheets(lv);
+    if(!set)return null;
+    const canvas=mkCanvas(46,62);
+    const paint=()=>{
+      const image=front(set,weapon);
+      if(!image)return;
+      const factor=Math.min(44/image.width,60/image.height);
+      const g=canvas.getContext('2d');
+      g.clearRect(0,0,46,62);
+      g.drawImage(image,(46-image.width*factor)/2,62-image.height*factor,image.width*factor,image.height*factor);
+    };
+    const idle=set['idle_'+weapon]||set.stand;
+    if(ok(idle))paint();
+    else idle?.addEventListener('load',paint,{once:true});
+    return canvas;
+  };
   const spritePortraits=new WeakSet();
   const previousStageHat=drawStageHat;
   drawStageHat=function(g,image,...args){
@@ -10438,6 +10463,14 @@ function finishQueuedMartial(){
       button.style.cssText='min-height:42px;white-space:normal';
       button.disabled=!canUse(key);
       button.textContent=button.disabled?name+' · 미획득':name;
+      if(!button.disabled){
+        const preview=window.setSpritePreview?.(field.findIndex(([id])=>id===key),PL.weapon);
+        if(preview){
+          preview.style.cssText='display:block;margin:auto';
+          preview.setAttribute('aria-hidden','true');
+          button.prepend(preview);
+        }
+      }
       if(button.disabled)button.title=name+' 장비를 얻으면 외형이 열립니다';
       const selected=Q.transmog===key||Q.pjLook&&key==='pungjin';
       button.setAttribute('aria-pressed',String(selected));
