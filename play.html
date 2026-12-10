@@ -1964,12 +1964,15 @@ function updPlayer(dt){
  P.atkCd-=dt;P.dashCd-=dt;P.inv-=dt;P.comboT-=dt;P.potCd-=dt;P.aimT-=dt;P.salgi-=dt;P.gangsin-=dt;for(let i=0;i<3;i++)P.cds[i]-=dt;P.ultCd=(P.ultCd||0)-dt;
  if(P.anim){P.anim.t-=dt;if(P.anim.t<=0)P.anim=null;}
  const mh=pMaxHp(),mm=pMaxMp();P.mp=Math.min(mm,P.mp+26*(1+tb().mpr)*dt);if(time-P.lastHurt>5)P.hp=Math.min(mh,P.hp+mh*.025*dt);
+ if(P.anim){stopAttackMovement();return;}
+ finishQueuedMartial();
  if(P.recall>0){P.recall-=dt;if(P.recall<=0){P.recall=0;doRecall();}}
  const [mx,my]=toW(mouse.x/Z,mouse.y/Z);P.aim=Math.atan2(my-P.y,mx-P.x);
  if(P.dashT>0){const st=Math.min(dt,P.dashT);P.dashT-=st;moveEnt(P,P.dvx*st,P.dvy*st,true);P.vx=P.dvx*.25;P.vy=P.dvy*.25;trail.push({x:P.x,y:P.y,t:.25,face:P.face});
    if(P.dashMult>0)for(const e of mobs){if(!e.dead&&!P.dashHit.has(e)&&Math.hypot(e.x-P.x,e.y-P.y)<e.r+P.r+40){P.dashHit.add(e);hitByBasic=curMG().id;hitEnemy(e,P.dashMult,380);hitByBasic=null;}}return;}
  if(P.auto)autoHunt();
  if(k('Digit1')&&!INT&&P.atkCd<=0&&canFight()){P.aimT=.3;const t=[P.target,hoverMob].find(e=>e&&!e.dead&&dist(e,P)<330);basicAttack(t?Math.atan2(t.y-P.y,t.x-P.x):P.aim);}
+ if(P.anim){stopAttackMovement();return;}
  let ix=0,iy=0;if(k('KeyW')||k('ArrowUp')){ix-=1;iy-=1;}if(k('KeyS')||k('ArrowDown')){ix+=1;iy+=1;}if(k('KeyA')||k('ArrowLeft')){ix-=1;iy+=1;}if(k('KeyD')||k('ArrowRight')){ix+=1;iy-=1;}if(MJ.on){ix+=MJ.x+MJ.y;iy+=MJ.y-MJ.x;}
  const l=Math.hypot(ix,iy),gongOn=!INT&&(k('ShiftLeft')||k('ShiftRight')||P.gongToggle||!!P.route);
  const sp=INT?P.spd*.75:(gongOn?P.gongSpd:P.spd)*Math.min(1.3,pSpdMul())*mvMul();let tvx=0,tvy=0,wantFace=null;
@@ -1981,6 +1984,7 @@ function updPlayer(dt){
      else{wantFace=Math.atan2(t.y-P.y,t.x-P.x);if(P.atkCd<=0){if(canFight())basicAttack(wantFace);else P.target=null;}}}}
  else if(P.talkTo){const n=P.talkTo,d=dist(n,P);if(n.dead||n.away)P.talkTo=null;else if(d>95){const a=steerTo(n.x,n.y,n,400000);if(a===null){P.talkTo=null;toast('그 사람에게 다가갈 길이 없다','#ffb0a0');}else{tvx=Math.cos(a)*sp;tvy=Math.sin(a)*sp;}}else{P.talkTo=null;talkTo(n);}}
  else if(P.moveTo){const dx=P.moveTo[0]-P.x,dy=P.moveTo[1]-P.y,d=Math.hypot(dx,dy);if(d<10&&!mouse.down)P.moveTo=null;else if(d>=10){const f=Math.max(.3,Math.min(1,d/60)),a=steerTo(P.moveTo[0],P.moveTo[1],'mv',400000);if(a===null){if(!mouse.down){P.moveTo=null;P.enterTo=null;P.enterDun=null;P.wantRest=false;toast('그곳으로 가는 길이 없다','#ffb0a0');}}else{tvx=Math.cos(a)*sp*f;tvy=Math.sin(a)*sp*f;}}}
+ if(P.anim){stopAttackMovement();return;}
  if(P.enterTo&&Math.hypot(P.x-P.enterTo.doorX*T,P.y-P.enterTo.doorY*T)<60){const b=P.enterTo;P.enterTo=null;enterBuilding(b);}
  if(P.enterDun){const dg=DUNGEONS[P.enterDun];if(Math.hypot(P.x-(dg.x+.5)*T,P.y-(dg.y+.5)*T)<90)enterDungeon(P.enterDun,1);}
  const acc=1-Math.exp(-dt*(tvx||tvy?8:12));P.vx+=(tvx-P.vx)*acc;P.vy+=(tvy-P.vy)*acc;
@@ -4995,7 +4999,7 @@ const SYNC=(function(){const G=k=>{try{return localStorage.getItem(k);}catch(e){
  const wait=setInterval(()=>{if(worldReady){clearInterval(wait);init();}},300);
  return{open,close,state:()=>({st,ready,busy,note,meta,cloud}),push,rec};})();
 /* ================= 창을 열어도 게임은 계속된다 (paused는 조작 막기, hardPause만 시간을 멈춘다) ================= */
-const hardPause=()=>!!DLG||!$('end').hidden||GUIDE||SYNCOPEN;
+let hardPause=()=>!!DLG||!$('end').hidden||GUIDE||SYNCOPEN;
 (function(){const st=document.createElement('style');st.textContent='#inv,#charw,#mgw,#wm,#shop{background:rgba(6,5,4,.38)}#dialog,body.mob #dialog{z-index:45}#title,#toasts{z-index:46;pointer-events:none}';document.head.appendChild(st);mobUnits();})();
 let lwBag=null,lwSil=null,lwT=0,lwDown=false;addEventListener('pointerdown',()=>{lwDown=true;},true);for(const k of ['pointerup','pointercancel','blur'])addEventListener(k,()=>{setTimeout(()=>{lwDown=false;},0);},true);
 function lwKeep(root,f){const L=[root,...root.querySelectorAll('*')].filter(e=>e.scrollTop).map(e=>[e,e.id||e.className,e.scrollTop]);f();for(const [e,k,t] of L){const x=e.isConnected?e:[...root.querySelectorAll('*')].find(q=>k&&(q.id||q.className)===k);if(x)x.scrollTop=t;}}
@@ -8428,7 +8432,7 @@ function drawTrueBlackWeapon(angle,dir,moving,w,h,anchor,progress){
 }
 /* ===== Claude: 00_art_path ===== */
 /* 패치 이미지의 공개판 및 공용 폴더 경로. */
-const patchArtBase=new URL(location.pathname.endsWith('/play.html')
+const patchArtBase=new URL(/\/(play|test)\.html$/.test(location.pathname)
   ? './art/' : './클로드패치/art/',location.href);
 const patchArtUrl=file=>new URL(file,patchArtBase).href;
 
@@ -10112,6 +10116,187 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     for(const f of fx)if(f.k==='pjtrail')drawTrail(f);
     return r;
   };
+}
+
+/* ===== Claude: 29_martial_bar ===== */
+/* 공격이 끝나면 예약한 무공으로 바꾸고, 이동 입력을 다시 받는다. */
+let queuedMartial=null;
+function stopAttackMovement(){
+  P.vx=P.vy=0;
+  P.moving=P.gong=false;
+}
+function finishQueuedMartial(){
+  if(!queuedMartial)return;
+  const id=queuedMartial;
+  queuedMartial=null;
+  useMG(id);
+}
+{
+  const attack=basicAttack;
+  basicAttack=function(...args){
+    if(P.anim?.t>0||P.dashT>0)return;
+    stopAttackMovement();
+    return attack(...args);
+  };
+  const moveDash=dash;
+  dash=function(...args){
+    if(P.anim?.t>0)return;
+    return moveDash(...args);
+  };
+  const die=playerDie;
+  playerDie=function(){
+    queuedMartial=null;
+    P.anim=null;
+    return die();
+  };
+
+  const known=id=>!!MG[id]&&(MG[id].tier===1||P.learned.includes(id));
+  weaponFor=function(line){
+    let best=null;
+    for(const id of [P.equip.weapon,...P.bag]){
+      const item=ITEMS[id];
+      if(!item||item.slot!=='weapon'||item.weapon!==line)continue;
+      const previous=ITEMS[best];
+      if(!previous||item.g>previous.g||item.g===previous.g&&gearScore(item)>gearScore(previous))best=id;
+    }
+    return best;
+  };
+  useMG=function(id){
+    if(!known(id)||P.anim?.t>0)return false;
+    const g=MG[id], weapon=weaponFor(g.line);
+    if(!weapon&&g.line!=='fist'){
+      toast(`가방에 ${WPNAME[g.line]}이(가) 없다`);
+      return false;
+    }
+    P.mg[g.line]=id;
+    let message=`${LINES[g.line].n} · ${g.name}`;
+    if(weapon!==P.equip.weapon){
+      if(weapon)P.bag.splice(P.bag.indexOf(weapon),1);
+      if(P.equip.weapon)P.bag.push(P.equip.weapon);
+      P.equip.weapon=weapon;
+      onGear();
+      message+=weapon?` · ${ITEMS[weapon].name}`:' · 맨손';
+    }
+    buildSkillBar();
+    toast(message,'#ffd08a');
+    save();
+    return true;
+  };
+
+  const style=document.createElement('style');
+  style.textContent=`
+    #martial-slots{position:fixed;z-index:8;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(490px,calc(100vw - 20px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+    #martial-slots[hidden],body.cson #martial-slots,body.mwin #martial-slots{display:none!important}
+    #martial-slots div{display:flex;min-width:0;overflow:hidden;border:1px solid #80693d;border-radius:6px;background:#211913}
+    #martial-slots button{border:0;border-radius:0;padding:3px;min-width:0;color:#efe4cc;background:transparent;cursor:pointer}
+    #martial-slots .martial-use{flex:1;min-height:40px;font-size:11px;line-height:1.1;overflow-wrap:anywhere}
+    #martial-slots .martial-edit{border-left:1px solid #665333;min-width:24px;color:#d6aa4f}
+    #martial-slots div:has([aria-pressed=true]){border-color:#f1c46c;background:#382820}
+    #martial-choose{color:#efe4cc;background:#211913;border:1px solid #a38048;border-radius:8px;width:min(360px,calc(100vw - 32px));padding:16px}
+    #martial-choose::backdrop{background:#0008}
+    #martial-choose form{display:grid;gap:12px}
+    #martial-choose select{width:100%;min-height:40px;background:#2b2119;color:#efe4cc;border:1px solid #80693d}
+    #martial-choose footer{display:flex;justify-content:flex-end;gap:8px}
+    body.mob #martial-slots{width:min(420px,calc(100vw - 20px));bottom:calc(3px + var(--sb,0px))}
+    body.mob #mact{bottom:calc(54px + var(--sb))}
+    body.mob #mjoy{bottom:calc(68px + var(--sb))}
+    body.mob.mph #mjoy{bottom:calc(58px + var(--sb))}
+    @media(max-width:420px){#martial-slots .martial-edit{min-width:18px}#martial-slots .martial-use{font-size:10px}}
+  `;
+  document.head.appendChild(style);
+  const bar=document.createElement('div');
+  bar.id='martial-slots';
+  bar.hidden=true;
+  bar.setAttribute('aria-label','주 무공');
+  document.body.appendChild(bar);
+  const picker=document.createElement('dialog');
+  picker.id='martial-choose';
+  picker.innerHTML=`<form method="dialog">
+    <label for="martial-pick">지정할 무공</label>
+    <select id="martial-pick"></select>
+    <footer><button class="sm" value="cancel">취소</button><button class="sm" value="save">저장</button></footer>
+  </form>`;
+  document.body.appendChild(picker);
+  const select=picker.querySelector('select');
+  let editIndex=0;
+  function choose(index){
+    if(!running||paused()||picker.open)return;
+    editIndex=index;
+    picker.returnValue='';
+    select.replaceChildren(new Option('비우기',''));
+    for(const line of LINE_ORDER){
+      const group=document.createElement('optgroup');
+      group.label=LINES[line].n;
+      for(const g of martialList(line))if(known(g.id))group.appendChild(new Option(g.name,g.id));
+      select.appendChild(group);
+    }
+    select.value=Q.martialSlots[index]||'';
+    picker.showModal();
+    select.focus();
+  }
+  picker.addEventListener('close',()=>{
+    if(picker.returnValue!=='save')return;
+    const id=known(select.value)?select.value:null;
+    Q.martialSlots=Q.martialSlots.map((entry,index)=>index===editIndex?id:entry===id?null:entry);
+    save();
+    refreshSlots();
+  });
+  const pause=hardPause;
+  hardPause=function(...args){return picker.open||pause(...args);};
+
+  const buttons=Array.from({length:5},(_,index)=>{
+    const cell=document.createElement('div');
+    const use=document.createElement('button');
+    use.type='button';
+    use.className='martial-use';
+    use.onclick=()=>{
+      if(!running||paused()||!P.alive)return;
+      const id=Q.martialSlots[index];
+      if(!id){choose(index);return;}
+      if(P.anim?.t>0){queuedMartial=id;toast('공격 후 무공을 바꿉니다');return;}
+      useMG(id);
+    };
+    const edit=document.createElement('button');
+    edit.type='button';
+    edit.className='martial-edit';
+    edit.textContent='⋯';
+    edit.title=`${index+1}번 무공 지정`;
+    edit.setAttribute('aria-label',edit.title);
+    edit.onclick=()=>choose(index);
+    cell.append(use,edit);
+    bar.appendChild(cell);
+    return use;
+  });
+  function refreshSlots(){
+    if(!running)return;
+    const current=curMG()?.id;
+    for(const [index,button] of buttons.entries()){
+      const id=Q.martialSlots?.[index], g=MG[id];
+      const label=g?g.name.split(' · ')[0]:'+ 지정';
+      if(button.textContent!==label)button.textContent=label;
+      button.title=g?g.name:`${index+1}번 무공 지정`;
+      button.setAttribute('aria-pressed',String(!!id&&id===current));
+    }
+  }
+  const buildBar=buildSkillBar;
+  buildSkillBar=function(...args){const result=buildBar(...args);refreshSlots();return result;};
+  const startGame=start;
+  start=function(cont,...args){
+    if(running)return;
+    const result=startGame(cont,...args);
+    if(running){
+      const saved=cont&&Array.isArray(Q.martialSlots)?Q.martialSlots:[curMG()?.id];
+      Q.martialSlots=Array.from({length:5},(_,i)=>known(saved[i])?saved[i]:null);
+      bar.hidden=false;
+      refreshSlots();
+      save();
+    }
+    return result;
+  };
+  const nextGear=onGear;
+  onGear=function(...args){const result=nextGear(...args);refreshSlots();return result;};
+  const nextMastery=autoNextMG;
+  autoNextMG=function(...args){const result=nextMastery(...args);refreshSlots();return result;};
 }
 
 requestAnimationFrame(frame);
