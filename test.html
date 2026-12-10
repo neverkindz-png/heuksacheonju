@@ -1386,7 +1386,7 @@ let hitByBasic=null;
 function hitEnemy(e,mult,kb){if(e.dead||needDuel(e))return;const {v,crit}=calc(P,e,mult);e.hp-=v;e.hitT=.12;P.recall=0;
   if(hitByBasic)gainMastery(hitByBasic,e);
   if(e.dummy){e.hp=e.maxHp;e.wob=.35;floater(e.x,e.y,v,crit?'#ffd36a':'#e8e0d0',crit?20:14);combo++;comboT=3;return;}
-  if(!e.aggro2){e.aggro2=true;if(e.tm==='n')for(const m of mobs)if(m.type===e.type&&!m.dead&&dist(m,e)<380)m.aggro2=true;}
+  if(!e.aggro2){e.aggro2=true;if(e.tm==='n')for(const m of mobs)if(m.type===e.type&&!m.dead&&dist(m,e)<155)m.aggro2=true;}
   if(!e.boss){const a=Math.atan2(e.y-P.y,e.x-P.x);e.kx=Math.cos(a)*(kb||260);e.ky=Math.sin(a)*(kb||260);}
   if(e.boss&&!e.awake)wakeBoss(e);
   floater(e.x,e.y,v,crit?'#ffd36a':'#ffffff',crit?24:16);burst(e.x,e.y,crit?10:5,'#b8322a',180);
@@ -1407,10 +1407,7 @@ function basicAttack(a){const g=curMG(),L=LINES[g.line],m=P.mast[g.id];P.combo=P
   const mult=g.pow*(.68+.32*m/99.99)*(P.combo===3?1.3:1),kb=g.line==='axe'?520:g.line==='fist'?180:300;
   moveEnt(P,Math.cos(a)*12,Math.sin(a)*12,true);
   const strike=()=>{hitByBasic=g.id;
-    if(psOn('paljin')){const R=Math.max(g.rng,150)*1.25;hitCircle(P.x,P.y,R,mult*.85,kb,engagedOnly);for(let k=0;k<8;k++)fx.push({k:'qi',x:P.x,y:P.y,a:k*Math.PI/4+a,r:R,t:.24,max:.24,col:L.col});}
-    else if(psOn('osun')){const ts=mobs.filter(e=>!e.dead&&!needDuel(e)&&engagedOnly(e)&&dist(e,P)<g.rng*1.7+e.r).sort((p,q)=>dist(p,P)-dist(q,P)).slice(0,5);
-      for(const e of ts){hitEnemy(e,mult,kb);fx.push({k:'line',x1:P.x,y1:P.y,x2:e.x,y2:e.y,t:.18,max:.18});}fx.push({k:'arc',x:P.x,y:P.y,a,spread:g.arc,r:g.rng,t:.18,max:.18,col:L.col});}
-    else{hitArc(P.x,P.y,a,g.arc,g.rng,mult,kb);if(g.arc>6)fx.push({k:'ring',x:P.x,y:P.y,r0:20,r1:g.rng,t:.2,max:.2,col:L.col});else fx.push({k:'arc',x:P.x,y:P.y,a,spread:g.arc,r:g.rng,t:.18,max:.18,col:L.col});}
+    basicStrike(g,a,mult,kb);
     hitByBasic=null;if(g.line==='axe')shake=Math.max(shake,4);};
   strike();for(let h=1;h<g.hits;h++)later(sp*.3*h,strike);}
 function skillOf(i){const g=curMG(),s=LSK[g.line][i];return {g,name:`${g.name} ${s[0]}`,short:s[0],type:s[1],mp:s[2],cd:s[3],mul:s[4]};}
@@ -1494,13 +1491,13 @@ function manageSpawns(){if(M!==WORLD)return;
   mobs=mobs.filter(e=>e.boss||e.fixed||e.keep||Math.hypot(e.x-P.x,e.y-P.y)<2800);
   const hz=HUNTS.find(z=>Math.hypot(P.x/T-z.x,P.y/T-z.y)<z.r+8);
   if(hz){spawnT=.2;const inZ=mobs.filter(e=>!e.boss&&!e.fixed&&Math.hypot(e.x/T-hz.x,e.y/T-hz.y)<hz.r+4).length;
-    for(let n=0;n<Math.min(6,hz.dens-inZ);n++)for(let tries=0;tries<10;tries++){const a=Math.random()*7,d=Math.sqrt(Math.random())*hz.r*T,x=(hz.x+.5)*T+Math.cos(a)*d,y=(hz.y+.5)*T+Math.sin(a)*d;
-      if(!canStand(x,y,14,false)||Math.hypot(x-P.x,y-P.y)<320)continue;const m=makeMob(pickW(hz.mobs),x,y);m.tm='h';mobs.push(m);break;}return;}
-  const r=regionAt(P.x,P.y),want=DENS[r]||0,have=mobs.filter(e=>!e.boss&&!e.fixed).length;
-  for(let n=0;n<Math.min(14,want-have);n++){
+    for(let n=0;n<Math.min(3,Math.ceil(hz.dens*.55)-inZ);n++)for(let tries=0;tries<10;tries++){const a=Math.random()*7,d=Math.sqrt(Math.random())*hz.r*T,x=(hz.x+.5)*T+Math.cos(a)*d,y=(hz.y+.5)*T+Math.sin(a)*d;
+      if(!canStand(x,y,14,false)||Math.hypot(x-P.x,y-P.y)<320||!fieldPackClear(x,y))continue;const m=makeMob(pickW(hz.mobs),x,y);m.tm='h';mobs.push(m);break;}return;}
+  const r=regionAt(P.x,P.y),want=Math.ceil((DENS[r]||0)*.65),have=mobs.filter(e=>!e.boss&&!e.fixed).length;
+  for(let n=0;n<Math.min(5,Math.ceil((want-have)/3));n++){
     for(let tries=0;tries<12;tries++){const a=Math.random()*7,d=650+Math.random()*750,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;
-      if(!canStand(x,y,12,false)||townAt(x,y,5))continue;const rr=regionAt(x,y),tbl=SPAWN[rr];if(!tbl)break;
-      const type=pickW(tbl);const pack=ET[type].beast==='wolf'?4:ET[type].elite?1:ET[type].human?1+Math.floor(Math.random()*2):2+Math.floor(Math.random()*3);
+      if(!canStand(x,y,12,false)||townAt(x,y,5)||!fieldPackClear(x,y))continue;const rr=regionAt(x,y),tbl=SPAWN[rr];if(!tbl)break;
+      const type=pickW(tbl);const pack=ET[type].elite?1:2+Math.floor(Math.random()*2);
       for(let k=0;k<pack;k++){const ox=x+(Math.random()-.5)*120,oy=y+(Math.random()-.5)*120;if(canStand(ox,oy,12,false))mobs.push(makeMob(type,ox,oy));}
       break;}}
 }
@@ -1599,7 +1596,7 @@ function onBossDeath(b){if(b.npc){npcDuelWon(b);return;}engagedBoss=null;shake=1
 function enterDungeon(id,fl){P.enterDun=null;fade(()=>{if(M===WORLD){const d=DUNGEONS[id];WST={mobs,loot,folk,ex:(d.x+.5)*T,ey:(d.y+2.5)*T};}
   M=genDungeon(id,fl);mobs=[];loot=[];projs=[];engagedBoss=null;P.target=null;P.sel=null;
   P.x=(M.start%M.n+.5)*T;P.y=((M.start/M.n|0)+.5)*T;P.vx=P.vy=0;cwx=P.x;cwy=P.y;
-  const D=DUNGEONS[id],cnt=war8()?Math.max(30+fl*10,Math.ceil(npcs.filter(n=>chapter8Defender(n,chapter8Ids.indexOf(id))).length/3)):30+fl*10;let tries=0;
+  const D=DUNGEONS[id],cnt=war8()?Math.max(30+fl*10,Math.ceil(npcs.filter(n=>chapter8Defender(n,chapter8Ids.indexOf(id))).length/3)):dungeonMobLimit(fl);let tries=0;
   while(mobs.length<cnt&&tries<5000){tries++;const i=Math.floor(Math.random()*M.n*M.n);if(M.tiles[i]!==TL.GROUND||M.dist[i]<10)continue;
     const e=makeMob(pickW(D.mobs),(i%M.n+.5)*T,((i/M.n|0)+.5)*T);const f=fl-1;e.hp=e.maxHp=Math.round(e.hp*(1+f*.6)*2.2);e.atk=Math.round(e.atk*(1+f*.3)*1.8);e.realm=Math.min(4,e.realm+f*.5);e.tm='h';mobs.push(e);}
   if(fl===D.floors){const bb=makeBoss(Object.assign({},D.boss,{id:'d_'+id,x:M.end%M.n,y:(M.end/M.n)|0}));bb.hp=bb.maxHp=bb.hp*3;bb.atk=Math.round(bb.atk*2);mobs.push(bb);}
@@ -5323,7 +5320,7 @@ function dunMobSpawn(){const D=DUNGEONS[M.id];for(let k=0;k<60;k++){const i=Math
 {const _ud=update;update=function(dt){_ud(dt);if(M===WORLD||INT||!P.alive||!DUNGEONS[M.id])return;const D=DUNGEONS[M.id];
  if(war8())return;
  if(M.bossT>0){M.bossT-=dt;if(M.bossT<=0&&M.fl===D.floors&&!mobs.some(e=>e.boss&&!e.dead))dunBossSpawn();}
- M.reT=(M.reT||0)-dt;if(M.reT<=0){M.reT=1.6;if(mobs.filter(e=>!e.dead&&!e.boss).length<30+M.fl*10)dunMobSpawn();}};}
+ M.reT=(M.reT||0)-dt;if(M.reT<=0){M.reT=1.6;if(mobs.filter(e=>!e.dead&&!e.boss).length<dungeonMobLimit(M.fl))dunMobSpawn();}};}
 /* 자동 사냥은 가까이 나온 던전 보스를 먼저 노린다 */
 {const _ah=autoHunt;autoHunt=function(){if(M!==WORLD&&P.alive&&P.autoHome&&!(P.target&&P.target.boss&&!P.target.dead)){const h=P.autoHome,b=mobs.find(e=>e.boss&&!e.dead&&Math.hypot(e.x-h[0],e.y-h[1])<autoRange()+150);if(b)P.target=b;}_ah();};}
 /* ================= v70 성장 속도 · 지역 수준 · 던전 수련 (사용자 2026-12-04) ================= */
@@ -8496,6 +8493,7 @@ const patchArtUrl=file=>new URL(file,patchArtBase).href;
   /* 사용자 2026-12-09: 한 대에 한 동작이 보이도록 모든 공격을 두 배 느리게(대신 한 대가 두 배 세다 · 초당 피해 같음),
      속공과 강공의 차이를 크게 (속공은 강공보다 2.3배 빠르다) */
   const KS={spd:.7,bal:1,pow:1.4},KP=KS,F=window.ATK_F=3;
+  const MELEE={fist:[48,1.25],sword:[62,1.2],saber:[60,1.35],spear:[85,.55],axe:[58,1.4]};
   for(const line of LINE_ORDER){
     const L=LINES[line];
     for(const g of martialList(line)){
@@ -8510,8 +8508,7 @@ const patchArtUrl=file=>new URL(file,patchArtBase).href;
       const base=L.pow*[1,2.45,3.5][g.tier-1];
       g.spd=+(L.spd*KS[kind]*F).toFixed(3);
       g.pow=base*KP[kind]*F/g.hits;
-      g.rng=L.rng+[0,15,25][g.tier-1];
-      g.arc=L.arc;
+      [g.rng,g.arc]=MELEE[line];
       const book=ITEMS['bk_'+g.id];
       if(book)book.name='「'+g.name+'」 비급';
     }
@@ -9032,17 +9029,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     if(D&&D.pw&&D.pw!==1){e.hp=e.maxHp=Math.round(e.hp*D.pw);e.atk=Math.round(e.atk*(1+(D.pw-1)*.6));}
     return e;
   };
-  const prevEnter=enterDungeon;
-  enterDungeon=function(id,fl){
-    const r=prevEnter(id,fl),D=DUNGEONS[id];
-    if(D&&D.lay){const want=70;let k=0;const top=()=>{if(M===WORLD||M.id!==id){if(k++<40)setTimeout(top,100);return;}for(let i=0;i<want-40&&i<400;i++)dunMobSpawnAny();};setTimeout(top,100);}
-    return r;
-  };
-  function dunMobSpawnAny(){const D=DUNGEONS[M.id];for(let k=0;k<80;k++){const i=Math.floor(Math.random()*M.n*M.n);if(M.tiles[i]!==G||M.dist[i]<10)continue;const x=(i%M.n+.5)*T,y=((i/M.n|0)+.5)*T;if(Math.hypot(x-P.x,y-P.y)<560)continue;const e=makeMob(pickW(D.mobs),x,y);e.hp=e.maxHp=Math.round(e.hp*2.2);e.atk=Math.round(e.atk*1.8);e.tm='h';mobs.push(e);return;}}
-  /* 넓은 던전은 70마리까지 차오른다 */
-  const prevUpd=update;
-  update=function(dt){prevUpd(dt);if(M===WORLD||INT||!P.alive)return;const D=DUNGEONS[M.id];if(!D||!D.lay||war8())return;
-    M.reT2=(M.reT2||0)-dt;if(M.reT2<=0){M.reT2=1.2;if(mobs.filter(e=>!e.dead&&!e.boss).length<70)dunMobSpawnAny();}};
+
 }
 
 /* ===== Claude: 12_guide ===== */
@@ -10402,6 +10389,54 @@ function finishQueuedMartial(){
     const trigger=[...$('bag').children].find(node=>node.tagName==='BUTTON'&&node.textContent.includes('모습 고르기'));
     if(trigger)trigger.textContent='형상변환';
     return result;
+  };
+}
+
+/* ===== Claude: 31_melee ===== */
+/* 기본 공격은 정면 근접 범위의 적부터 맞힌다. */
+function basicStrike(g,a,mult,kb){
+  const paljin=psOn('paljin'),osun=psOn('osun');
+  const limit=paljin?5:g.tier+1+(osun?1:0);
+  const targets=[];
+  for(const enemy of mobs){
+    if(enemy.dead||needDuel(enemy)||!engagedOnly(enemy))continue;
+    const dx=enemy.x-P.x,dy=enemy.y-P.y,distance=Math.hypot(dx,dy);
+    if(distance>g.rng+enemy.r)continue;
+    if(distance>enemy.r&&adiff(Math.atan2(dy,dx),a)>g.arc/2+Math.asin(enemy.r/distance))continue;
+    targets.push({enemy,distance});
+  }
+  targets.sort((left,right)=>left.distance-right.distance);
+  for(const {enemy} of targets.slice(0,limit))hitEnemy(enemy,mult*(paljin?.85:1),kb);
+  fx.push({k:'arc',x:P.x,y:P.y,a,spread:g.arc,r:g.rng,t:.18,max:.18,col:LINES[g.line].col});
+}
+
+function fieldPackClear(x,y){
+  return !mobs.some(e=>!e.dead&&!e.fixed&&!e.boss&&Math.hypot(e.x-x,e.y-y)<330);
+}
+function dungeonMobLimit(floor){
+  return Math.min(34,20+floor*4);
+}
+{
+  PASS.find(skill=>skill.id==='paljin').d='기본 공격이 정면의 적을 최대 5명까지 친다. 대상마다 위력은 85%다.';
+  PASS.find(skill=>skill.id==='osun').d='기본 공격이 정면에서 적을 한 명 더 친다.';
+  const spawn=makeMob;
+  makeMob=function(...args){
+    const mob=spawn(...args);
+    if(!mob.fixed&&!mob.dummy&&!mob.boss&&mob.type!=='warfoe'&&mob.type!=='sjinf'){
+      mob.aggro=Math.round(mob.aggro*.63);
+      mob.range=Math.max(mob.range,mob.look?.weapon==='spear'?88:72);
+    }
+    return mob;
+  };
+  const stepRoute=routeStep;
+  routeStep=function(...args){
+    if(P.anim?.t>0)return;
+    return stepRoute(...args);
+  };
+  const stepChapter=chapter8Step;
+  chapter8Step=function(actor,...args){
+    if(actor===P&&P.anim?.t>0)return;
+    return stepChapter(actor,...args);
   };
 }
 
