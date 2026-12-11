@@ -9760,32 +9760,41 @@ window.GPT_SET_IMG={
 }
 
 /* ===== Claude: 20_ult ===== */
-/* 흑사멸천은 가장 강한 무공의 일격을 기준으로 검은 불을 내린다. */
+/* 흑사멸천의 검은 원과 지형 연출은 공격 대상 범위와 별도로 처리한다. */
 function strongestMartialStrike(){
   return Object.values(MG).filter(g=>activeMartial(g)&&(g.tier===1||P.learned.includes(g.id)))
     .reduce((best,g)=>Math.max(best,g.pow*(.68+.32*(P.mast[g.id]||0)/99.99)),0);
 }
 {
-  const burns=new Map(),falling=[];
+  const burns=new Map();
   useUlt=function(){
     if(!P.alive||(P.ultCd||0)>0)return;
     if(!TEST_MODE&&!ultOK2()){toast('흑사멸천은 상승 무공 4개를 극으로 올려야 펼칠 수 있다','#ffb0a0');return;}
     if(!canFight())return;if(P.mp<ULT.mp){toast('내공이 부족하다');return;}
     P.mp-=ULT.mp;P.ultCd=ULT.cd;P.inv=1.8;P.anim={type:'spin',t:1.2,max:1.2};
-    const map=M,actor=P,mult=strongestMartialStrike();
-    showTitle(ULT.name,'필살기');shake=6;
+    const map=M,actor=P,mult=strongestMartialStrike(),px=P.x,py=P.y,range=1150;
+    showTitle(ULT.name,'필살기');ULTFX={t:0,x:px,y:py,gfxOnly:true};shake=6;
+    for(let i=0;i<30;i++){
+      const angle=Math.random()*Math.PI*2,distance=Math.sqrt(Math.random())*range;
+      const x=px+Math.cos(angle)*distance,y=py+Math.sin(angle)*distance;
+      later(.75+Math.random()*.7,()=>{
+        if(M!==map||P!==actor)return;
+        fx.push({k:'dark',x,y,r:170+Math.random()*130,t:.7,max:.7});
+        burst(x,y,16,'#3a0a3a',520);
+        destroyTerrain(x,y,3);
+        craters.push({x,y,r:90+Math.random()*70});
+        if(craters.length>120)craters.shift();
+        shake=Math.max(shake,20);
+      });
+    }
     for(const enemy of mobs){
       if(enemy.dead||enemy.dummy||needDuel(enemy))continue;
-      const delay=.65+Math.random()*.4;
-      falling.push({enemy,map,actor,start:time,end:time+delay});
+      const delay=.8+Math.random()*.6;
       later(delay,()=>{
         if(M!==map||P!==actor||enemy.dead||!mobs.includes(enemy))return;
         const before=enemy.hp;
         hitEnemy(enemy,mult*2,220);
-        if(enemy.hp<before){
-          fx.push({k:'dark',x:enemy.x,y:enemy.y,r:45,t:.32,max:.32});
-          if(!enemy.dead)burns.set(enemy,{actor,map,next:time+1,left:10,damage:(before-enemy.hp)*.05});
-        }
+        if(!enemy.dead&&enemy.hp<before)burns.set(enemy,{actor,map,next:time+1,left:10,damage:(before-enemy.hp)*.05});
       });
     }
   };
@@ -9802,27 +9811,6 @@ function strongestMartialStrike(){
       if(--burn.left===0||enemy.dead)burns.delete(enemy);
     }
     return result;
-  };
-  const drawTop=drawFxTop;
-  drawFxTop=function(){
-    drawTop();
-    const flame=(x,y,size)=>{
-      ctx.fillStyle='#28141b';ctx.beginPath();ctx.ellipse(x,y,size*.55,size,0,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle='#6c302e';ctx.beginPath();ctx.ellipse(x,y+size*.2,size*.3,size*.55,0,0,Math.PI*2);ctx.fill();
-    };
-    ctx.save();
-    for(let i=falling.length-1;i>=0;i--){
-      const {enemy,map,actor,start,end}=falling[i];
-      if(time>=end||M!==map||P!==actor||enemy.dead){falling.splice(i,1);continue;}
-      const [x,y]=toS(enemy.x,enemy.y),progress=(time-start)/(end-start);
-      flame(x,y-28-250*(1-progress*progress),12);
-    }
-    for(const [enemy,burn] of burns){
-      if(M!==burn.map||P!==burn.actor||enemy.dead)continue;
-      const [x,y]=toS(enemy.x,enemy.y);
-      flame(x,y-54+Math.sin(time*7)*3,6);
-    }
-    ctx.restore();
   };
   /* 궁극기 버튼이 화면 가장자리에 붙어 잘리므로, 숨긴 기술(베기) 자리로 옮긴다 (PC · 모바일) */
   /* 게임의 배치 코드가 위치를 계속 덮어쓰므로 스타일 규칙(!important)으로 고정한다 */
@@ -10742,7 +10730,7 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
   const oldHit=hitEnemy;
   hitEnemy=function(enemy,mult,kb){
     if(enemy.dead||needDuel(enemy))return;
-    if(!enemy.dummy&&Math.random()>=combatHitChance(P,enemy,ULTFX&&!hitByBasic ? .07 : 0)){
+    if(!enemy.dummy&&Math.random()>=combatHitChance(P,enemy,ULTFX&&!ULTFX.gfxOnly&&!hitByBasic ? .07 : 0)){
       tell(enemy,'빗나감','#c6c9cd');
       return;
     }
@@ -11209,7 +11197,7 @@ const secretArts={
   gale:{name:'선풍',seconds:25,description:'주변 적에게 매초 회오리 피해를 준다.'},
   realm:{name:'월경진기',seconds:20,description:'전투 중 경지가 두 단계 오른다. 높은 경지의 상대에게 효과가 크다.'},
   reach:{name:'장권',seconds:25,description:'공격 사거리가 1.85배 넓어진다.'},
-  extinction:{name:'천지진멸',seconds:15,description:'맵에 출현한 적에게 최강 무공의 500% 피해를 준다.'}
+  extinction:{name:'천지진멸',seconds:15,description:'화면에 보이는 모든 적에게 최강 무공의 500% 피해를 준다.'}
 };
 {
   const ids=Object.keys(secretArts),book=id=>'secret_'+id;
@@ -11218,7 +11206,7 @@ const secretArts={
     ITEMS[key]={id:key,name:'「'+art.name+'」 비급',slot:'book',g:4,price:0,secret:id,desc:art.description};
   }
   const learned=()=>Q.secretArts||[];
-  let active=null,extinctionPulse=null;
+  let active=null,extinctionCrack=null;
   const enabled=id=>active?.actor===P&&active.id===id&&time<active.until;
   const previousKill=killEnemy;
   killEnemy=function(enemy,...args){
@@ -11248,17 +11236,43 @@ const secretArts={
     active={id,actor:P,until:time+art.seconds,pulse:time+1};
     Q.secretReadyAt=Date.now()+300000;
     showTitle(art.name,'비전 무공');
-    if(id==='extinction'){
-      const spots=[],power=strongestMartialStrike()*5;
-      for(const enemy of mobs){
-        if(enemy.dead||enemy.dummy||needDuel(enemy))continue;
-        const before=enemy.hp;
-        hitEnemy(enemy,power,220);
-        if(enemy.hp<before)spots.push([enemy.x,enemy.y]);
-      }
-      extinctionPulse={actor:P,map:M,started:time,spots};
-    }
+    if(id==='extinction')castExtinction();
     save();
+  }
+  function castExtinction(){
+    const actor=P,map=M,power=strongestMartialStrike()*5;
+    P.anim={type:'palm',t:.64,max:.64};
+    later(.38,()=>{
+      if(P!==actor||M!==map||!P.alive)return;
+      const [sx,sy]=toS(P.x,P.y);
+      const extent=Math.hypot(Math.max(sx,VW-sx),Math.max(sy,VH-sy))*1.08;
+      const paths=[],debris=[];
+      for(let i=0;i<7;i++){
+        const angle=(i+(Math.random()-.5)*.68)*2*Math.PI/7;
+        const reach=extent*(.72+Math.random()*.32);
+        const points=[[0,0]];
+        for(let j=1;j<=6;j++){
+          const length=reach*j/6,turn=angle+(Math.random()-.5)*.43;
+          points.push([Math.cos(turn)*length,Math.sin(turn)*length]);
+        }
+        paths.push({points,start:0,width:7+Math.random()*4});
+        for(let j=1;j<=3;j++){
+          const point=points[j],turn=angle+(j%2===0?1:-1)*(.32+Math.random()*.58);
+          const length=extent*(.09+Math.random()*.17);
+          const tip=[point[0]+Math.cos(turn)*length,point[1]+Math.sin(turn)*length];
+          paths.push({points:[point,[(point[0]+tip[0])*.5+9,(point[1]+tip[1])*.5-11],tip],start:j/6,width:2+Math.random()*2});
+          debris.push({x:point[0],y:point[1],size:3+Math.random()*6,rise:15+Math.random()*28});
+        }
+      }
+      extinctionCrack={actor,map,x:P.x,y:P.y,started:time,paths,debris};
+      shake=Math.max(shake,7);
+      for(const enemy of mobs){
+        if(enemy.dead||enemy.dummy||needDuel(enemy)||enemy.ally||enemy.friendly||
+            enemy.follower||enemy.tm==='a'||enemy.tm==='p')continue;
+        const [x,y]=toS(enemy.x,enemy.y);
+        if(x>=0&&x<VW&&y-24>=0&&y-24<VH)hitEnemy(enemy,power,220);
+      }
+    });
   }
   const previousHurt=hurtPlayer;
   hurtPlayer=function(source,...args){
@@ -11338,21 +11352,34 @@ const secretArts={
   const previousEffects=drawFxTop;
   drawFxTop=function(){
     previousEffects();
-    if(extinctionPulse){
-      const pulse=extinctionPulse,age=(time-pulse.started)/.72;
-      if(age>=1||pulse.actor!==P||pulse.map!==M)extinctionPulse=null;
+    if(extinctionCrack){
+      const crack=extinctionCrack,age=time-crack.started;
+      if(age>=1.65||crack.actor!==P||crack.map!==M)extinctionCrack=null;
       else{
-        ctx.save();
-        ctx.strokeStyle='#b5aa83';
-        ctx.lineWidth=1.25;
-        for(const [wx,wy] of pulse.spots){
-          const [x,y]=toS(wx,wy);
-          if(x<-45||x>VW+45||y<-45||y>VH+45)continue;
-          const radius=8+age*37;
-          ctx.globalAlpha=.54*(1-age);
-          ctx.beginPath();ctx.ellipse(x,y-5,radius,radius*.42,0,0,Math.PI*2);ctx.stroke();
-          ctx.globalAlpha*=.58;
-          ctx.beginPath();ctx.ellipse(x,y-9,radius*.65,radius*.27,0,0,Math.PI*2);ctx.stroke();
+        const [x,y]=toS(crack.x,crack.y),growth=Math.min(1,age/.42);
+        ctx.save();ctx.translate(x,y);ctx.lineJoin='bevel';
+        ctx.globalAlpha=Math.min(1,(1.65-age)/.55);
+        for(const {points,start,width} of crack.paths){
+          if(growth<=start)continue;
+          const p=Math.min(points.length-1,(growth-start)/(1-start)*(points.length-1)),index=Math.floor(p);
+          ctx.beginPath();ctx.moveTo(...points[0]);
+          for(let j=1;j<=index;j++)ctx.lineTo(...points[j]);
+          if(index<points.length-1){
+            const [ax,ay]=points[index],[bx,by]=points[index+1],ratio=p-index;
+            ctx.lineTo(ax+(bx-ax)*ratio,ay+(by-ay)*ratio);
+          }
+          ctx.lineWidth=width+3;ctx.strokeStyle='#170e10';ctx.stroke();
+          ctx.lineWidth=width*.58;ctx.strokeStyle='#3d1c22';ctx.stroke();
+        }
+        for(const piece of crack.debris){
+          const t=(age-.05)/.56;
+          if(t<=0||t>=1)continue;
+          const lift=piece.rise*4*t*(1-t),s=piece.size;
+          const rx=piece.x*(1+t*.09),ry=piece.y*(1+t*.09)-lift;
+          ctx.globalAlpha=(1-t)*.34;ctx.fillStyle='#8b6453';
+          ctx.beginPath();ctx.ellipse(rx,ry+s,s*(1+t*2),s*(.6+t),0,0,Math.PI*2);ctx.fill();
+          ctx.globalAlpha=(1-t)*.82;ctx.fillStyle='#302322';
+          ctx.beginPath();ctx.moveTo(rx-s,ry+s);ctx.lineTo(rx-s*.4,ry-s);ctx.lineTo(rx+s,ry-s*.45);ctx.lineTo(rx+s*.54,ry+s*.6);ctx.closePath();ctx.fill();
         }
         ctx.restore();
       }
