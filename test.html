@@ -5293,7 +5293,7 @@ const clOwn=id=>(Q.cl||[]).includes(id);
 function clHas(i){return clStage()>=i||(CLT[i].p==='R_'?CLS.every(s=>clOwn('R_'+s)):!!CLT[i].p&&clOwn(CLT[i].p+'armor'));}
 function clTop(){for(let i=CLT.length-1;i>0;i--)if(clHas(i))return i;return 0;}
 function clIdx(){return Q.look!=null&&CLT[Q.look]&&clHas(Q.look)?Q.look:clTop();}
-function clBest(sl){const st=clStage(),r=P.realmCap||0;let best='C'+Math.min(2,r)+'_'+sl,bs=gearScore(ITEMS[best]);const c=[];for(let i=1;i<=st;i++)c.push(CLT[i].p+sl);for(const id of Q.cl||[])if(ITEMS[id]&&ITEMS[id].slot===sl)c.push(id);for(const id of c){const v=ITEMS[id]?gearScore(ITEMS[id]):-1;if(ITEMS[id]&&(ITEMS[id].g>ITEMS[best].g||(ITEMS[id].g===ITEMS[best].g&&v>bs))){bs=v;best=id;}}return best;}
+function clBest(sl){const st=clStage(),r=P.realmCap||0;let best='C0_'+sl,bs=gearScore(ITEMS[best]);const c=[];for(let i=1;i<=st;i++)c.push(CLT[i].p+sl);for(const id of Q.cl||[])if(ITEMS[id]&&ITEMS[id].slot===sl)c.push(id);for(const id of c){const v=ITEMS[id]?gearScore(ITEMS[id]):-1;if(ITEMS[id]&&(ITEMS[id].g>ITEMS[best].g||(ITEMS[id].g===ITEMS[best].g&&v>bs))){bs=v;best=id;}}return best;}
 let clSeen=-1;
 /* 가방 · 보관함의 옷은 옷장으로 들어가고, 몸에는 언제나 가장 강한 능력치가 남는다 */
 function clothSweep(quiet){if(!Q.cl)Q.cl=[];let pay=0;const keep=id=>{const it=ITEMS[id];if((it.g>=3||it.leg||it.relic)&&!it.cloth){if(!Q.cl.includes(id)){Q.cl.push(id);return true;}}return false;};
@@ -8855,7 +8855,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
   isCl=id=>/^C\d_/.test(id||'');
   const baseCl=id=>/^C\d_/.test(id||'');
   clBest=function(sl){
-    const r=P.realmCap||0;let best='C'+Math.min(2,r)+'_'+sl;
+    let best='C0_'+sl;
     const c=[...(Q.cl||[]).filter(id=>ITEMS[id]&&ITEMS[id].slot===sl)];
     const ri=CLT.findIndex(x=>x.p==='R_');if(ri>0&&clStage()>=ri&&ITEMS['R_'+sl])c.push('R_'+sl);
     let bs=gearScore(ITEMS[best]);
@@ -12454,6 +12454,22 @@ for(const id in ITEMS){
   const item=ITEMS[id];
   if(item.slot==='armor'||item.slot==='pants')for(const key of ['atk','crit','aspd','acc'])delete item[key];
   if(item.crit)item.crit=Math.round(item.crit*366/83)/10;
+}
+
+/* ===== Claude: 51_starter_clothes ===== */
+/* R48: migrate upgraded starter garments back to their original item IDs. */
+{
+  const starterId=id=>typeof id==='string'?id.replace(/^C[12]_(armor|pants|shoes|hat)$/,'C0_$1'):id;
+  const previousLoad=loadSave;
+  loadSave=function(...args){
+    const saved=previousLoad(...args);
+    if(!saved)return saved;
+    for(const slot of CLS)if(saved.equip) saved.equip[slot]=starterId(saved.equip[slot]);
+    if(Array.isArray(saved.bag))saved.bag=saved.bag.map(starterId);
+    if(Array.isArray(saved.store))saved.store=saved.store.map(starterId);
+    if(Array.isArray(saved.Q?.cl))saved.Q.cl=saved.Q.cl.map(starterId);
+    return saved;
+  };
 }
 
 requestAnimationFrame(frame);
