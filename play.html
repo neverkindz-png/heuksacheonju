@@ -12081,6 +12081,40 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
   rankList=function(){try{grow();rankBuild();}catch(e){console.error('[44_era]',e);}return prevList();};
 }
 
+/* ===== Claude: 45_test_wardrobe ===== */
+/* 올극 시험판은 풍진 ~ 천원 · 태허의 모든 부위를 소지품에 넣는다. 기본 옷은 부위 이름으로 부른다 (사용자 2026-12-11). */
+{
+  const slotName={hat:'무명 삿갓',armor:'무명 도복',pants:'무명 바지',shoes:'무명 신'};
+  const rename=()=>{
+    const child=typeof pqPlain==='function'&&pqPlain();
+    for(let i=0;i<3;i++)for(const slot of CLS){
+      const item=ITEMS['C'+i+'_'+slot];
+      if(item&&slotName[slot])item.name=child?slotName[slot].replace('무명','수련'):slotName[slot];
+    }
+  };
+  const previousName=pqClName;
+  pqClName=function(...args){const result=previousName(...args);rename();return result;};
+
+  const grant=()=>{
+    const ids=[];
+    for(let level=0;level<GSETS.length;level++)for(const part of GSET_PARTS)ids.push(gsetId(level,part));
+    for(const part of [...GSET_PARTS,'neck','ring','acc'])ids.push('L_'+part);
+    for(const id of ids){
+      if(!ITEMS[id])continue;
+      const need=id==='L_ring'?2:1;
+      let have=[...P.bag,...Object.values(P.equip),...(P.store||[])].filter(x=>x===id).length;
+      for(;have<need;have++)P.bag.push(id);
+    }
+  };
+  const previousStart=start;
+  start=function(cont,test){
+    const session=previousStart(cont,test);
+    rename();
+    if(RELEASE_TEST_BUILD&&Q.publicTestProfile){grant();save();}
+    return session;
+  };
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
