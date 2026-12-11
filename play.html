@@ -1495,7 +1495,7 @@ function manageSpawns(){if(M!==WORLD)return;
       if(!canStand(x,y,14,false)||Math.hypot(x-P.x,y-P.y)<320||!fieldPackClear(x,y))continue;const m=makeMob(pickW(hz.mobs),x,y);m.habitat=hz.id;m.tm='h';mobs.push(m);break;}return;}
   const r=regionAt(P.x,P.y),want=Math.ceil((DENS[r]||0)*.65),have=mobs.filter(e=>!e.boss&&!e.fixed).length;
   for(let n=0;n<Math.min(5,Math.ceil((want-have)/3));n++){
-    for(let tries=0;tries<12;tries++){const a=Math.random()*7,d=480+Math.random()*780,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;
+    for(let tries=0;tries<12;tries++){const a=Math.random()*7,d=fieldSpawnDistance(),x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;
       if(!canStand(x,y,12,false)||townAt(x,y,5)||!fieldPackClear(x,y))continue;const rr=regionAt(x,y),tbl=SPAWN[rr];if(!tbl)break;
       const type=pickW(tbl);const pack=ET[type].elite?1:2+Math.floor(Math.random()*2);
       for(let k=0;k<pack;k++){const ox=x+(Math.random()-.5)*120,oy=y+(Math.random()-.5)*120;if(canStand(ox,oy,12,false))mobs.push(makeMob(type,ox,oy));}
@@ -10588,6 +10588,10 @@ function basicStrike(g,a,mult,kb){
 function fieldPackClear(x,y){
   return !mobs.some(e=>!e.dead&&!e.fixed&&!e.boss&&Math.hypot(e.x-x,e.y-y)<330);
 }
+function fieldSpawnDistance(){
+  const count=mobs.filter(enemy=>!enemy.dead&&!enemy.fixed&&!enemy.boss&&!enemy.human&&dist(enemy,P)<500).length;
+  return count<3?450+Math.random()*40:500+Math.random()*400;
+}
 function dungeonMobLimit(floor){
   return Math.min(34,20+floor*4);
 }
@@ -10948,6 +10952,40 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
   const masteryReward=giveMastery;
   giveMastery=function(points,...args){
     return masteryReward(points*(P.realmCap<5 ? .25 : 1),...args);
+  };
+}
+
+/* ===== Claude: 35_pc_menu ===== */
+/* PC 오른쪽 조작 메뉴. 버튼 위치와 동작은 기존 sideCol을 유지한다. */
+{
+  const marks={brec:'歸',bautor:'圍',bauto:'自',bql:'書',bforge:'鍛',btn_tn:'武',bbase2:'門'};
+  const style=document.createElement('style');
+  style.textContent=`
+    body:not(.mob) #sidecol button{
+      display:flex;align-items:center;gap:6px;min-height:30px;
+      padding:3px 5px;color:#f0ddba;text-align:left;
+      border-color:#916d45;border-radius:4px;
+      background:linear-gradient(150deg,#513027,#271711 78%);
+      box-shadow:inset 0 0 0 1px #aa7a453d;
+    }
+    body:not(.mob) #sidecol button[data-menu-mark]::before{
+      content:attr(data-menu-mark);flex:0 0 19px;height:19px;
+      font:700 12px/19px serif;text-align:center;border-radius:3px;
+      background:#c39659;color:#281711;
+    }
+    body:not(.mob) #sidecol button:hover{border-color:#d3a362}
+    body:not(.mob) #sidecol button[hidden]{display:none}
+    body:not(.mob) #sidecol button:disabled{opacity:.55}
+    body:not(.mob) #sidecol button:focus-visible{outline:2px solid #e5bc78;outline-offset:2px}
+  `;
+  document.head.appendChild(style);
+  const placeMenu=sideCol;
+  sideCol=function(...args){
+    const result=placeMenu(...args);
+    if(!MOB)for(const button of $('sidecol')?.querySelectorAll('button:not([data-menu-mark])')||[]){
+      if(marks[button.id])button.dataset.menuMark=marks[button.id];
+    }
+    return result;
   };
 }
 
