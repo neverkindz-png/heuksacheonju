@@ -11070,6 +11070,17 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
     return result;
   };
 
+  /* 모바일: ☰ 메뉴의 제련·던전 옆에 단련을 넣는다. */
+  const hudBeforeTraining=drawHud;
+  drawHud=function(...args){
+    const result=hudBeforeTraining(...args);
+    if(MOB&&!trainingButton.isConnected){
+      const forge=$('bforge');
+      if(forge){trainingButton.textContent='단련';trainingButton.className=forge.className;forge.after(trainingButton);}
+    }
+    return result;
+  };
+
   function renderTraining(){
     const capacity=limit();
     const silver=document.createElement('p');
@@ -11803,7 +11814,7 @@ let resetTestSecret=null;
   dialog.addEventListener('keyup',event=>{keys[event.code]=false;event.stopPropagation();});
   document.body.append(dialog);
   function openMenu(){
-    if(MOB||!running||hardPause()||dialog.open)return;
+    if(!running||hardPause()||dialog.open)return;
     closeOthers();renderMenu();dialog.showModal();
   }
   secretUIControl.openMenu=openMenu;
@@ -11976,6 +11987,44 @@ function storyEquipmentReward(id){
 
 /* ===== Claude: 42_taeheo_anchors ===== */
 const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34],[100,13],[92,28],[101,25],[92,30],[108,63],[98,25]],"fist":[[96,16],[99,17],[125,16],[96,16],[97,16],[101,16],[104,16],[99,15],[102,17],[104,18],[102,19],[75,14]],"idle_axe":[[98,16],[96,16],[94,16],[92,14],[85,14],[85,14],[85,14],[86,14],[100,14],[99,14],[99,14],[100,14]],"idle_fist":[[96,14],[97,15],[97,15],[97,14],[72,14],[93,15],[70,15],[72,14],[100,14],[100,14],[101,14],[99,14]],"idle_saber":[[95,14],[96,13],[96,14],[97,14],[90,14],[91,14],[92,14],[91,14],[101,14],[99,14],[99,14],[100,14]],"idle_spear":[[103,31],[105,31],[103,30],[103,30],[81,24],[82,25],[81,24],[79,25],[93,29],[90,29],[91,29],[92,30]],"idle_sword":[[97,14],[97,14],[96,14],[97,15],[85,14],[85,14],[85,15],[84,16],[99,14],[100,14],[100,14],[100,14]],"idle_unarmed":[[96,14],[95,15],[95,15],[95,15],[92,13],[90,15],[90,14],[90,14],[100,14],[98,13],[98,13],[100,14]],"kick":[[127,12],[124,12],[119,13],[140,12],[93,23],[110,30],[109,23],[99,25],[65,14],[59,13],[69,19],[107,19]],"saber":[[92,28],[98,29],[114,45],[96,27],[94,30],[89,32],[119,50],[95,30],[100,28],[129,17],[81,50],[101,28]],"spear":[[100,41],[101,43],[99,57],[96,43],[93,41],[101,48],[104,60],[93,42],[104,37],[158,38],[104,56],[100,36]],"sword":[[115,23],[87,23],[97,39],[114,21],[91,20],[90,22],[102,35],[102,21],[98,24],[92,23],[107,43],[102,24]],"walk":[[95,9],[89,10],[91,10],[93,10],[96,19],[93,20],[89,19],[94,20],[100,6],[100,7],[99,7],[100,7]]};
+/* ===== Claude: 43_mobile_update ===== */
+/* 모바일: 비전 무공 버튼과 고르기 버튼을 전투 버튼 묶음(#mact)에 넣는다. */
+{
+  const style=document.createElement('style');
+  style.textContent=`
+    body.mob #secret-martial{display:none!important}
+    #mact>.msecret{position:relative;height:36px;border:1px solid #ab8a65;border-radius:5px;background:#302019ee;
+      color:#f0d7a1;font-size:11px;line-height:1.15;padding:0 2px;pointer-events:auto;touch-action:manipulation;white-space:nowrap;overflow:hidden}
+    #mact>#msecret-use{grid-column:span 3}
+    #mact>#msecret-pick{grid-column:span 2}
+    #mact>#msecret-use[data-wait]{background:#1b120be8;color:#ffe3a0}
+  `;
+  document.head.append(style);
+  const use=document.createElement('button'),pick=document.createElement('button');
+  use.type=pick.type='button';
+  use.id='msecret-use';pick.id='msecret-pick';use.className=pick.className='msecret';
+  pick.textContent='비전 고르기';
+  pick.onclick=()=>secretUIControl.openMenu?.();
+  use.onclick=()=>{
+    if(!secretUIControl.selected())secretUIControl.openMenu?.();
+    else secretUIControl.activate();
+  };
+  const previousHud=drawHud;
+  drawHud=function(...args){
+    const result=previousHud(...args);
+    if(!MOB||!running)return result;
+    const box=$('mact');
+    if(!box)return result;
+    if(use.parentNode!==box)box.append(use,pick);
+    const id=secretUIControl.selected(),left=secretUIControl.remaining(),wait=secretUIControl.cooldown();
+    const text=!id?'비전':left>0?secretArts[id].name+' '+Math.ceil(left)+'초':
+      wait>0?'대기 '+Math.ceil(wait)+'초':secretArts[id].name;
+    if(use.textContent!==text)use.textContent=text;
+    use.toggleAttribute('data-wait',!!id&&left<=0&&wait>0);
+    return result;
+  };
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
