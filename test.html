@@ -11208,7 +11208,7 @@ const secretArts={
   echo:{name:'삼영분신',seconds:20,description:'분신 둘이 같은 기본 공격을 한다.'},
   evade:{name:'허영보',seconds:20,description:'들어오는 공격을 90% 확률로 피한다.'},
   gale:{name:'선풍',seconds:25,description:'주변 적에게 매초 회오리 피해를 준다.'},
-  realm:{name:'월경진기',seconds:20,description:'전투 중 경지가 두 단계 오른다.'},
+  realm:{name:'월경진기',seconds:20,description:'전투 중 경지가 두 단계 오른다. 높은 경지의 상대에게 효과가 크다.'},
   reach:{name:'장권',seconds:25,description:'공격 사거리가 1.85배 넓어진다.'},
   extinction:{name:'천지진멸',seconds:15,description:'맵에 출현한 적에게 최강 무공의 500% 피해를 준다.'}
 };
@@ -11219,7 +11219,7 @@ const secretArts={
     ITEMS[key]={id:key,name:'「'+art.name+'」 비급',slot:'book',g:4,price:0,secret:id,desc:art.description};
   }
   const learned=()=>Q.secretArts||[];
-  let active=null;
+  let active=null,extinctionPulse=null;
   const enabled=id=>active?.actor===P&&active.id===id&&time<active.until;
   const previousKill=killEnemy;
   killEnemy=function(enemy,...args){
@@ -11250,7 +11250,14 @@ const secretArts={
     Q.secretReadyAt=Date.now()+300000;
     showTitle(art.name,'비전 무공');
     if(id==='extinction'){
-      for(const enemy of mobs)if(!enemy.dead&&!enemy.dummy&&!needDuel(enemy))hitEnemy(enemy,strongestMartialStrike()*5,220);
+      const spots=[],power=strongestMartialStrike()*5;
+      for(const enemy of mobs){
+        if(enemy.dead||enemy.dummy||needDuel(enemy))continue;
+        const before=enemy.hp;
+        hitEnemy(enemy,power,220);
+        if(enemy.hp<before)spots.push([enemy.x,enemy.y]);
+      }
+      extinctionPulse={actor:P,map:M,started:time,spots};
     }
     save();
   }
@@ -11332,6 +11339,25 @@ const secretArts={
   const previousEffects=drawFxTop;
   drawFxTop=function(){
     previousEffects();
+    if(extinctionPulse){
+      const pulse=extinctionPulse,age=(time-pulse.started)/.72;
+      if(age>=1||pulse.actor!==P||pulse.map!==M)extinctionPulse=null;
+      else{
+        ctx.save();
+        ctx.strokeStyle='#b5aa83';
+        ctx.lineWidth=1.25;
+        for(const [wx,wy] of pulse.spots){
+          const [x,y]=toS(wx,wy);
+          if(x<-45||x>VW+45||y<-45||y>VH+45)continue;
+          const radius=8+age*37;
+          ctx.globalAlpha=.54*(1-age);
+          ctx.beginPath();ctx.ellipse(x,y-5,radius,radius*.42,0,0,Math.PI*2);ctx.stroke();
+          ctx.globalAlpha*=.58;
+          ctx.beginPath();ctx.ellipse(x,y-9,radius*.65,radius*.27,0,0,Math.PI*2);ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
     if(!enabled('gale'))return;
     const [x,y]=toS(P.x,P.y);
     ctx.save();ctx.translate(x,y-18);
