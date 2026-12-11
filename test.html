@@ -1395,7 +1395,7 @@ function hitEnemy(e,mult,kb){if(e.dead||needDuel(e))return;const {v,crit}=calc(P
 function gainMastery(id,e){const m=P.mast[id];if(m>=99.99)return;const g=MG[id];const add=mastGain(g,e);
   P.mast[id]=Math.min(99.99,+(m+add*(1+P.base.hall*.1)).toFixed(4));if(P.mast[id]>=99.99){P.mast[id]=99.99;showTitle(`${g.name} 극`,`${LINES[g.line].n} · 무혼이 차오른다`);autoNextMG(g);if(calcRealm()){later(2.2,()=>showTitle(`경지 상승 · ${currentRealmName()}`,'새 경지에 올랐다'));}save();}
   else if(Math.floor(m)!==Math.floor(P.mast[id]))calcRealm();}
-function hurtPlayer(src,mult){if(P.inv>0||!P.alive)return;const {v}=calc(src,P,mult);P.hp-=v;P.lastHurt=time;if(P.mast.gangsin<99.99){P.mast.gangsin=Math.min(99.99,P.mast.gangsin+.09);if(P.mast.gangsin>=99.99)showTitle('철맥 극','맞고 버티며 몸이 단단해졌다 · K 특수 무공에서 켜라');}shake=Math.max(shake,v>80?9:3);
+function hurtPlayer(src,mult){if(P.inv>0||!P.alive)return;const {v}=calc(src,P,mult);P.hp-=v;P.lastHurt=time;if(P.mast.gangsin<99.99){P.mast.gangsin=Math.min(99.99,P.mast.gangsin+.009);if(P.mast.gangsin>=99.99)showTitle('철맥 극','맞고 버티며 몸이 단단해졌다 · K 특수 무공에서 켜라');}shake=Math.max(shake,v>80?9:3);
   if(P.recall>0){P.recall=0;toast('귀환이 끊겼다');}
   floater(P.x,P.y,v,'#ff6b5a',17);burst(P.x,P.y,4,'#7a0f0a',140);if(P.hp<=0){P.hp=0;playerDie();}}
 function hitArc(x,y,a,spread,R,mult,kb){for(const e of mobs){if(e.dead)continue;const dx=e.x-x,dy=e.y-y,d=Math.hypot(dx,dy);if(d>R+e.r)continue;
@@ -1971,8 +1971,8 @@ function updPlayer(dt){
  if(!manual&&(k('Digit1')||k('KeyX'))&&!INT&&P.atkCd<=0&&canFight()){P.aimT=.3;const t=[P.target,hoverMob].find(e=>e&&!e.dead&&dist(e,P)<330);basicAttack(t?Math.atan2(t.y-P.y,t.x-P.x):P.aim);}
  if(P.anim||isStaggered(P)){stopAttackMovement();return;}
  let ix=0,iy=0;if(k('KeyW')||k('ArrowUp')){ix-=1;iy-=1;}if(k('KeyS')||k('ArrowDown')){ix+=1;iy+=1;}if(k('KeyA')||k('ArrowLeft')){ix-=1;iy+=1;}if(k('KeyD')||k('ArrowRight')){ix+=1;iy-=1;}if(MJ.on){ix+=MJ.x+MJ.y;iy+=MJ.y-MJ.x;}
- const l=Math.hypot(ix,iy),gongOn=!INT&&(k('ShiftLeft')||k('ShiftRight')||P.gongToggle||!!P.route);
- const sp=INT?P.spd*.75:(gongOn?P.gongSpd:P.spd)*Math.min(1.3,pSpdMul())*mvMul();let tvx=0,tvy=0,wantFace=null;
+ const l=Math.hypot(ix,iy),gongOn=!INT&&(k('ShiftLeft')||k('ShiftRight')||P.gongToggle);
+ const sp=INT?P.spd*.75:(gongOn?P.gongSpd*((P.mast.bobeop||0)>=99.99?1.25:1):P.spd)*Math.min(1.3,pSpdMul())*mvMul();let tvx=0,tvy=0,wantFace=null;
  if(mouse.down&&P.moveTo&&!P.target&&!P.talkTo&&!P.enterTo&&!P.enterDun&&!P.wantRest)P.moveTo=[mx,my];
  if(l>0&&P.auto)P.autoHome=[P.x,P.y];
  if(l>0){if(P.route||P.qa){P.route=null;P.qa=null;P.huntType=null;toast('자동 진행을 멈췄다');}P.moveTo=null;P.target=null;P.talkTo=null;P.enterTo=null;P.enterDun=null;P.wantRest=false;tvx=ix/l*sp;tvy=iy/l*sp;if(P.recall>0){P.recall=0;toast('귀환이 끊겼다');}}
@@ -1988,8 +1988,8 @@ function updPlayer(dt){
  const ox=P.x,oy=P.y;moveEnt(P,P.vx*dt,P.vy*dt,true);
  const moved=Math.hypot(P.x-ox,P.y-oy),exp=Math.hypot(P.vx,P.vy)*dt;
  if(l===0&&exp>1&&moved<exp*.4){const base=Math.atan2(P.vy,P.vx);for(const off of [.75,-.75,1.5,-1.5]){const bx=P.x,by=P.y;moveEnt(P,Math.cos(base+off)*exp,Math.sin(base+off)*exp,true);if(Math.hypot(P.x-bx,P.y-by)>exp*.5)break;}}
- const spd=Math.hypot(P.vx,P.vy);P.moving=spd>35;P.gong=gongOn&&moved>0.3;
- if(P.moving){P.walk+=moved/(P.gong?49:35);P.moveDir=Math.atan2(P.vy,P.vx);if(P.gong&&Math.random()<dt*6)trail.push({x:P.x,y:P.y,t:.3,face:P.face});}
+ const spd=Math.hypot(P.vx,P.vy);P.moving=spd>35;P.hurry=gongOn&&moved>0.3&&(P.mast.bobeop||0)<79.99;P.gong=gongOn&&moved>0.3&&!P.hurry;
+ if(P.moving){P.walk+=moved/(P.gong?49:P.hurry?22:35);P.moveDir=Math.atan2(P.vy,P.vx);if(P.gong&&Math.random()<dt*6)trail.push({x:P.x,y:P.y,t:.3,face:P.face});}
  if(P.anim||wantFace!=null)P.face=wantFace??P.face;
  else if(l>0)P.face=Math.atan2(iy,ix);
  else if((tvx||tvy)&&P.moving)P.face=Math.atan2(tvy,tvx);
@@ -2003,7 +2003,7 @@ function updFolk(f,dt){if(Math.abs(f.x-P.x)+Math.abs(f.y-P.y)>2600)return;f.wt-=
 function playerDie(){P.alive=false;deadT=2.2;$('death').hidden=false;combo=0;P.target=null;P.moveTo=null;P.recall=0;}
 function respawn(){P.alive=true;INT=null;if(M!==WORLD)restoreWorld();P.x=HOME[0];P.y=HOME[1];P.vx=P.vy=0;cwx=P.x;cwy=P.y;P.hp=pMaxHp();P.mp=pMaxMp();$('death').hidden=true;for(const e of mobs)if(e.npc)e.npc.away=false;mobs=mobs.filter(e=>(e.boss&&!e.npc)||e.fixed);for(const b of mobs){if(!b.boss)continue;b.hp=b.maxHp;b.awake=false;b.duel=false;b.met=false;b.x=b.hx;b.y=b.hy;b.p2=b.p3=false;}engagedBoss=null;P.sel=null;}
 function update(dt){
- time+=dt;stepWatch();routeStep(dt);updPlayer(dt);if(P.moving&&P.mast.bobeop<99.99){P.mast.bobeop=Math.min(99.99,P.mast.bobeop+Math.hypot(P.vx,P.vy)*dt*.00007);if(P.mast.bobeop>=99.99)showTitle('경공 극','걸을수록 몸이 가벼워졌다 · K 특수 무공에서 켜라');}
+ time+=dt;stepWatch();routeStep(dt);updPlayer(dt);if(P.moving&&P.mast.bobeop<99.99){P.mast.bobeop=Math.min(99.99,P.mast.bobeop+Math.hypot(P.vx,P.vy)*dt*.00035);if(P.mast.bobeop>=99.99)showTitle('경공 극','걸을수록 몸이 가벼워졌다 · K 특수 무공에서 켜라');}
  cwx+=(P.x+P.vx*.18-cwx)*Math.min(1,dt*7);cwy+=(P.y+P.vy*.18-cwy)*Math.min(1,dt*7);
  for(let i=timers.length-1;i>=0;i--){timers[i].t-=dt;if(timers[i].t<=0){const f=timers[i].f;timers.splice(i,1);f();}}
  if(ULTFX){ULTFX.t+=dt;if(ULTFX.t>2.4)ULTFX=null;}
@@ -8802,7 +8802,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     if(!ctx)return oldPick(g);
     const lv=ctx.dun!=null?GDUN[ctx.dun]:0;
     if(lv==null)return oldPick(g);
-    if(ctx.dun==null&&!ctx.boss&&Math.random()<.45)return null;          /* 필드는 드랍을 줄인다 */
+    if(ctx.dun==null&&!ctx.boss&&Math.random()<.75)return null;          /* 필드는 드랍을 줄인다 */
     if(ctx.dun==null&&!ctx.boss&&ctx.type){const k=fjOf(ctx.type);
       if(k==='acc')return accDrop(g>=1);
       if(k==='weapon')return gsetId(0,Math.random()<.5?weaponLine():pick(LINE_ORDER));
@@ -8874,7 +8874,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
   const DNAME=lv=>Object.keys(GDUN).filter(d=>GDUN[d]===lv).map(d=>DUNGEONS[d]?.name).filter(Boolean).join(' · ');
   const oldSrc=sourceOf2;
   sourceOf2=function(it){
-    if(it&&it.gset!=null){const lv=it.gset,where=lv===0?(it.slot==='armor'?'필드 보스':'필드의 '+(FJ_PART[it.slot]||FJ_PART.weapon).filter(t=>ET[t]).map(t=>ET[t].name).join(' · ')+' · 필드 보스 (도감 「세트」에서 길 안내)'):(DNAME(lv)||GSETS[lv].from);return [it.slot==='armor'&&lv>0?where+' 보스':where];}
+    if(it&&it.gset!=null){const lv=it.gset,where=lv===0?(it.slot==='armor'?'필드 보스':'필드의 몹 · 필드 보스 (아직 없는 부위가 먼저 나온다)'):(DNAME(lv)||GSETS[lv].from);return [it.slot==='armor'&&lv>0?where+' 보스':where];}
     if(it&&it.gacc)return ['필드 몹 · 던전 몹'+(it.gacc==='A2'?' (조금 드묾)':'')];
     if(it&&/^T_(hat|pants|shoes)$/.test(it.id))return ['무량 '+GSET_PN[it.slot]+' 3개 합성'];
     if(it&&it.starter)return ['처음 받는 기본 무기 · 잃으면 잡몹에게서 다시 나온다'];
@@ -10027,7 +10027,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     let sheet,col,lean=0,lift=0;
     const atk=!ghost&&P.anim&&set[PL.weapon];
     /* 경공 극(유풍보 99.99): 다리를 움직이지 않고 공중에 뜬 채 그대로 날아간다 */
-    const fly=!ghost&&!atk&&P.moving&&P.gong&&((P.mast&&P.mast.bobeop)||0)>=99.99;
+    const fly=!ghost&&!atk&&P.moving&&P.gong;
     const hurt=!ghost&&isStaggered(P)&&ok(set.hurt);
     if(hurt){
       sheet=set.hurt;
@@ -10907,7 +10907,8 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
   const disciplines=[
     ['acc','안력','적중',.65],['crit','점혈','치명타 확률',.65],
     ['atk','경력','공격력',4],['def','금강','방어도',3],
-    ['eva','신법','회피',.65],['hp','기혈','최대 체력',40]
+    ['eva','신법','회피',.65],['hp','기혈','최대 체력',40],
+    ['drain','흡정','적중 때 준 피해만큼 체력 회복',.1]
   ];
   const rewards=new Map(disciplines.map(([key,,,gain])=>[key,gain]));
   const baseRank=REALMS.indexOf('생사경');
@@ -10917,11 +10918,24 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
   const rank=()=>Math.max(0,P.realmCap||0);
   const limit=()=>5*(1+(Q.training?.reborn?rank():Math.min(rank(),baseRank)));
   const cost=step=>Math.round(100+45*step+20*step**2*(1+Math.floor(step/5)*.13));
-  const canBreak=()=>rank()>baseRank&&disciplines.every(([key])=>level(key)>=baseLimit);
+  /* 흡정은 5단계 0.5%, 많아야 20단계 2%. 환골탈태로 한도가 늘지 않고, 환골탈태 조건에도 들지 않는다. */
+  const keyLimit=key=>key==='drain'?Math.min(20,5*(1+Math.min(rank(),baseRank))):limit();
+  const six=disciplines.filter(([key])=>key!=='drain');
+  const canBreak=()=>rank()>baseRank&&six.every(([key])=>level(key)>=baseLimit);
   function training(){
     Q.training??={levels:{},reborn:false};
     return Q.training;
   }
+  const previousHit=hitEnemy;
+  hitEnemy=function(enemy,...args){
+    const before=enemy?.hp,steps=level('drain');
+    const result=previousHit(enemy,...args);
+    if(steps&&enemy&&!enemy.dummy&&P.alive){
+      const dealt=before-Math.max(0,enemy.hp);
+      if(dealt>0)P.hp=Math.min(pMaxHp(),P.hp+dealt*Math.min(20,steps)*.001);
+    }
+    return result;
+  };
   const previousGear=gear;
   let excludeTraining=false;
   gear=function(key){
@@ -10940,7 +10954,7 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
     let spent=0;
     for(const key of stats){
       let step=level(key);
-      const maximum=Math.min(limit(),all?Infinity:step+1);
+      const maximum=Math.min(keyLimit(key),all?Infinity:step+1);
       while(step<maximum&&P.silver>=cost(step)){
         const amount=cost(step++);
         P.silver-=amount;spent+=amount;
@@ -10970,6 +10984,7 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
   }
 
   const illustrations={
+    drain:'<path d="M24 6c8 11 12 17 12 24a12 12 0 0 1-24 0c0-7 4-13 12-24Z"/><path d="M24 24v12m-6-6h12"/>',
     acc:'<path d="M4 24c6-8 13-11 20-11s14 3 20 11c-6 8-13 11-20 11S10 32 4 24Z"/><circle cx="24" cy="24" r="7"/><path d="M24 20v8M22 24h4M8 15l4 3m28-3-4 3"/>',
     crit:'<path d="M9 32c4-2 6-2 9-5l11-14 4 2-7 10 9-7 4 4-13 11-1 8H12l-3-9Z"/><path d="m14 31 4 3m14-22 3-5m3 8 6-2"/><circle cx="38" cy="10" r="1.5"/>',
     atk:'<path d="m10 23 1-7 6-5 3 2 5-4 5 2 4-1 6 4-1 12-6 9-1 5H15l-1-5-6-7Z"/><path d="m17 12 1 8m7-10 1 9m7-8 1 8M12 27l10-4 6 5-5 5-6-1"/>',
@@ -11058,7 +11073,7 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
     const grid=document.createElement('div');
     grid.className='tr-grid';
     for(const [key,name,stat,gain] of disciplines){
-      const current=level(key),price=cost(current);
+      const current=level(key),price=cost(current),capacity=keyLimit(key);
       const item=document.createElement('div');
       item.className='tr-card';
       const icon=document.createElement('div');
@@ -11076,7 +11091,7 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
       meter.append(progress);
       const effect=document.createElement('small');
       effect.className='tr-effect';
-      const unit=key==='crit'?'%p':'';
+      const unit=key==='crit'?'%p':key==='drain'?'%':'';
       const bonus=step=>`+${+(step*gain).toFixed(2)}${unit}`;
       effect.textContent=current>=capacity?`현재 ${bonus(current)} · 최대`:`현재 ${bonus(current)} → 다음 ${bonus(current+1)}`;
       const buy=document.createElement('button');
@@ -11103,7 +11118,7 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
     if(Q.training?.reborn){
       breakLine.textContent='환골탈태 완료 · 경지에 따라 단련 한도가 늘어납니다.';
     }else{
-      const ready=disciplines.filter(([key])=>level(key)>=baseLimit).length;
+      const ready=six.filter(([key])=>level(key)>=baseLimit).length;
       breakLine.textContent=`환골탈태 · 기천경 초입 이상 · 여섯 항목 ${baseLimit}단계 (${ready}/6)`;
       const rebirth=document.createElement('button');
       rebirth.className='sm';
@@ -11126,8 +11141,8 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
       const tools=document.createElement('div');
       tools.className='tr-tools';
       const buyAll=document.createElement('button'),reset=document.createElement('button'),status=document.createElement('output');
-      buyAll.id='training-buy-all';buyAll.textContent='여섯 항목 모두 한 번에';
-      buyAll.disabled=disciplines.every(([key])=>level(key)>=capacity||P.silver<cost(level(key)));
+      buyAll.id='training-buy-all';buyAll.textContent='모든 항목 한 번에';
+      buyAll.disabled=disciplines.every(([key])=>level(key)>=keyLimit(key)||P.silver<cost(level(key)));
       buyAll.onclick=()=>{buyTraining(disciplines.map(([key])=>key),true);close.focus();};
       reset.id='training-reset';reset.textContent='단련 0으로 되돌리기';
       reset.onclick=()=>{delete Q.training;trainingMessage='단련을 초기화했습니다.';save();renderTraining();close.focus();};
@@ -11867,14 +11882,31 @@ function replacementSetReward(id,level){
   const part=item.slot==='weapon'?item.weapon:item.slot;
   return GSET_PARTS.includes(part)?gsetId(Math.max(0,Math.min(GSETS.length-1,level)),part):null;
 }
+/* 필드에서는 풍진만 나온다. 이미 지닌 부위는 아직 없는 부위로 바뀌고, 다 있으면 열에 아홉은 나오지 않는다.
+   천원은 같은 부위 셋을 합쳐야 하므로 그대로 둔다. */
+function balancedSetDrop(id){
+  const item=ITEMS[id];
+  if(!item||item.gset==null||item.gset>=5)return id;
+  const level=item.gset,part=item.slot==='weapon'?item.weapon:item.slot;
+  const have=new Set([...P.bag,...Object.values(P.equip),...(P.store||[]),...loot.filter(drop=>!drop.got).map(drop=>drop.id)]);
+  if(!have.has(id))return id;
+  const wanted=['hat','pants','shoes',weaponLine(),...(part==='armor'?['armor']:[])].filter(p=>!have.has(gsetId(level,p)));
+  if(wanted.length)return gsetId(level,pick(wanted));
+  return Math.random()<.1?id:null;
+}
+function fieldLevelItem(id){
+  const item=ITEMS[id];
+  if(M!==WORLD||!item||!item.gset)return id;
+  return gsetId(0,item.slot==='weapon'?item.weapon:item.slot);
+}
 function equipmentShopStock(shop){
   const original=shop.id==='smith'?smithStock(shop):shop.shop||[];
   const weapons=shop.id==='smith'||original.some(id=>ITEMS[id]?.slot==='weapon')?basicMerchantWeapons:[];
   return [...new Set([...original.filter(id=>ITEMS[id]&&!EQS2.includes(ITEMS[id].slot)),...weapons])];
 }
 function storyEquipmentReward(id){
-  const level=Math.max(0,Math.min(5,Math.floor((P.realmCap||0)/2)));
-  return replacementSetReward(id,level)||(ITEMS[id]?gsetId(level,'armor'):null);
+  const item=replacementSetReward(id,0)||(ITEMS[id]?gsetId(0,'armor'):null);
+  return item&&(balancedSetDrop(item)||item);
 }
 {
   for(const id of basicMerchantWeapons)ITEMS[id].price= id==='w_gsb'?75:60;
@@ -11886,7 +11918,7 @@ function storyEquipmentReward(id){
   }
   for(let i=RELICS.length-1;i>=0;i--)if(!allowedNewReward(RELICS[i]))RELICS.splice(i,1);
   for(const boss of BOSSES)if(boss.drop&&!allowedNewReward(boss.drop)){
-    const level=Math.max(0,Math.min(5,Math.floor(boss.realm/2)||0));
+    const level=0;
     boss.drop=replacementSetReward(boss.drop,level)||gsetId(level,'armor');
   }
   for(const [id,dungeon] of Object.entries(DUNGEONS)){
@@ -11897,8 +11929,9 @@ function storyEquipmentReward(id){
   }
   const drop=dropItem;
   dropItem=function(x,y,id,...args){
-    const level=GDUN[M?.id]??Math.min(5,ITEMS[id]?.g||0);
-    const item=replacementSetReward(id,level);
+    const level=M===WORLD?0:GDUN[M?.id]??Math.min(5,ITEMS[id]?.g||0);
+    let item=replacementSetReward(id,level);
+    if(item)item=balancedSetDrop(fieldLevelItem(item));
     if(item)return drop(x,y,item,...args);
   };
   const previousPick=pickGear;
@@ -12216,6 +12249,102 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
     const item=ITEMS[tier+'_'+part];
     if(item)for(const [key,value] of Object.entries(stats))item[key]=Math.max(item[key]||0,value);
   }
+}
+
+/* ===== Claude: 49_user_fixes ===== */
+/* 사용자 수정 (2026-12-12): 수련 옷 수치 고정 · 첫 풀세트 전 무명 형상 · 철맥 조정 · 복귀 길의 몹 지나치기. */
+
+/* 1) 무혼이 올라도 수련(무명) 옷의 수치는 오르지 않는다: 세 단계 모두 첫 단계 수치. 겉모습은 그대로. */
+{
+  const fixed={armor:{def:2},pants:{def:1},shoes:{spd:3},hat:{def:1}};
+  for(let tier=0;tier<3;tier++)for(const [slot,stats] of Object.entries(fixed)){
+    const item=ITEMS['C'+tier+'_'+slot];if(!item)continue;
+    for(const [key] of STATK)delete item[key];
+    Object.assign(item,stats);item.desc='수련할 때 입는 옷. 수치는 오르지 않는다.';
+  }
+}
+
+/* 2) 세트의 옷 네 부위(삿갓·갑의·바지·신)를 한 번 다 모으기 전에는 무명 형상 그대로이고 형상변환을 못 한다. */
+{
+  const parts=['hat','armor','pants','shoes'];
+  const owned=id=>P.bag.includes(id)||Object.values(P.equip).includes(id)||(P.store||[]).includes(id);
+  const fullSet=()=>{
+    if(!Q)return false;
+    if(Q.firstFullSet)return true;
+    if(!GSETS.some((set,level)=>parts.every(part=>owned(gsetId(level,part)))))return false;
+    Q.firstFullSet=true;
+    return true;
+  };
+  window.formUnlocked=fullSet;
+  const previousLook=playerLook;
+  playerLook=function(){
+    if(fullSet())return previousLook();
+    const keep={...P.equip},look=Q.look;
+    for(const slot of parts)if(P.equip[slot])P.equip[slot]='C0_'+slot;
+    delete Q.look;
+    try{return previousLook();}
+    finally{Object.assign(P.equip,keep);if(look!==undefined)Q.look=look;}
+  };
+  for(const name of ['wornSetLv','visualSetLv']){
+    const previous=window[name];
+    if(previous)window[name]=function(...args){return fullSet()?previous(...args):null;};
+  }
+  const previousLookKey=heroLookKey;
+  heroLookKey=function(){return fullSet()?previousLookKey():null;};
+  const previousInventory=renderInv;
+  renderInv=function(...args){
+    const result=previousInventory(...args);
+    if(!fullSet())for(const button of $('bag').querySelectorAll('button'))if(/형상변환|모습 고르기/.test(button.textContent)){
+      button.disabled=true;button.textContent='형상변환 · 세트 옷 네 부위를 다 모으면 열림';
+    }
+    return result;
+  };
+  let was=null;
+  setInterval(()=>{
+    if(typeof running==='undefined'||!running)return;
+    const now=fullSet();
+    if(was===false&&now){PL=playerLook();LOOKBY[ME]=PL;drawPortrait();save();showTitle('첫 세트 완성','이제 세트 형상이 보이고 형상변환을 쓸 수 있다');}
+    was=now;
+  },1500);
+}
+
+/* 3) 철맥이 너무 빨리 올랐다: 이미 극인 저장은 한 번만 1성(10%)으로 내린다. 올극 시험판은 그대로 둔다. */
+{
+  const previousStart=start;
+  start=function(cont,test){
+    const result=previousStart(cont,test);
+    if(running&&!Q.gangsinReset2){
+      Q.gangsinReset2=true;
+      if(cont&&!Q.publicTestProfile&&!TEST_MODE&&(P.mast.gangsin||0)>=99.99){
+        P.mast.gangsin=10;onGear();later(3,()=>toast('철맥 수련이 다시 조정되었다 · 극 → 1성','#d6c08a'));
+      }
+      save();
+    }
+    return result;
+  };
+}
+
+/* 4) 퀘스트를 마치고 사람에게 돌아가는 길에는, 내가 때려 다친 몹만 마저 잡고 나머지는 지나친다. */
+{
+  const previousHit=hitEnemy;
+  hitEnemy=function(enemy,...args){
+    const before=enemy?.hp;
+    const result=previousHit(enemy,...args);
+    if(enemy&&enemy.hp<before)enemy.struckByPlayer=true;
+    return result;
+  };
+  const previousGuard=qaGuard;
+  qaGuard=function(){
+    if(!P.rgoal?.npc)return previousGuard();
+    if(!realWorld()||!P.alive||P.target||!P.route||DLG)return;
+    let best=null,nearest=420;
+    for(const enemy of mobs){
+      if(enemy.dead||enemy.dummy||!enemy.struckByPlayer||enemy.unreach>time||needDuel(enemy))continue;
+      const distance=dist(enemy,P);
+      if(distance<nearest){nearest=distance;best=enemy;}
+    }
+    if(best)P.target=best;
+  };
 }
 
 requestAnimationFrame(frame);
