@@ -10669,21 +10669,24 @@ function finishQueuedMartial(){
 }
 
 /* ===== Claude: 31_melee ===== */
-/* 기본 공격은 정면 근접 범위의 적부터 맞힌다. */
+/* 기본 공격은 정면 근접 범위의 적부터 맞힌다.
+   전방쇄진: 앞쪽 반원, 사거리 1.4배, 최소 다섯. 천지휩쓸기: 둘레 전체, 사거리 1.8배, 닿는 적 모두. */
 function basicStrike(g,a,mult,kb){
-  const paljin=psOn('paljin'),osun=psOn('osun');
-  const limit=paljin?5:g.tier+1+(osun?1:0);
+  const paljin=psOn('paljin'),osun=!paljin&&psOn('osun');
+  const reach=g.rng*(paljin?1.8:osun?1.4:1);
+  const spread=paljin?Math.PI*2:osun?Math.max(Math.PI,g.arc):g.arc;
+  const limit=paljin?Infinity:osun?Math.max(5,g.tier+3):g.tier+1;
   const targets=[];
   for(const enemy of mobs){
     if(enemy.dead||needDuel(enemy)||!engagedOnly(enemy))continue;
     const dx=enemy.x-P.x,dy=enemy.y-P.y,distance=Math.hypot(dx,dy);
-    if(distance>g.rng+enemy.r)continue;
-    if(distance>enemy.r&&adiff(Math.atan2(dy,dx),a)>g.arc/2+Math.asin(enemy.r/distance))continue;
+    if(distance>reach+enemy.r)continue;
+    if(!paljin&&distance>enemy.r&&adiff(Math.atan2(dy,dx),a)>spread/2+Math.asin(enemy.r/distance))continue;
     targets.push({enemy,distance});
   }
   targets.sort((left,right)=>left.distance-right.distance);
-  for(const {enemy} of targets.slice(0,limit))hitEnemy(enemy,mult*(paljin?.85:1),kb);
-  fx.push({k:'arc',x:P.x,y:P.y,a,spread:g.arc,r:g.rng,t:.18,max:.18,col:LINES[g.line].col});
+  for(const {enemy} of targets.slice(0,limit))hitEnemy(enemy,mult,kb);
+  fx.push({k:'arc',x:P.x,y:P.y,a,spread,r:reach,t:.18,max:.18,col:LINES[g.line].col});
 }
 
 function fieldPackClear(x,y){
@@ -10780,8 +10783,8 @@ function dungeonPackTiles(count){
     const [x,y]=P.cpath[P.cpi];
     return Math.atan2(y-P.y,x-P.x);
   };
-  PASS.find(skill=>skill.id==='paljin').d='기본 공격이 정면의 적을 최대 5명까지 친다. 대상마다 위력은 85%다.';
-  PASS.find(skill=>skill.id==='osun').d='기본 공격이 정면에서 적을 한 명 더 친다.';
+  PASS.find(skill=>skill.id==='paljin').d='켜 두면 기본 공격이 둘레의 적 모두를 친다. 닿는 거리 1.8배. 전방쇄진 극자만 익힌다.';
+  PASS.find(skill=>skill.id==='osun').d='켜 두면 기본 공격이 앞쪽 반원의 적 다섯 이상을 함께 친다. 닿는 거리 1.4배.';
   const spawn=makeMob;
   makeMob=function(...args){
     const mob=spawn(...args);
