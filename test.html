@@ -9975,30 +9975,31 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(lv===0||(lv==null&&!heroLookKey()))return IM;
     return null;
   }
-  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha']]);
+  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha'],[5,'cheonwon']]);
+  const variants=new Map([[4,'jeokhaHatOff'],[5,'cheonwonHatOff']]);
   window.hasSetSprites=lv=>lv===0||setFolders.has(lv);
-  window.canToggleSetHat=lv=>lv===4;
-  window.setHatIsOff=()=>!!Q.jeokhaHatOff;
-  let displayedJeokha=null;
-  let repaintOnLoad=null;
+  window.canToggleSetHat=lv=>variants.has(lv);
+  window.setHatIsOff=lv=>!!Q[variants.get(lv)];
+  window.toggleSetHat=lv=>{if(variants.has(lv))Q[variants.get(lv)]=!window.setHatIsOff(lv);};
+  const displayed=new Map(),repaintOnLoad=new Map();
   function levelSheets(lv){
     if(lv===0)return IM;
     const folder=setFolders.get(lv);
     if(!folder)return null;
     const extras=lv===2?['hurt']:['idle_unarmed','hurt'];
     const covered=loadSet(folder,extras);
-    if(lv!==4)return covered;
-    const uncovered=loadSet('jeokhaoff',extras);
-    const desired=window.setHatIsOff()?uncovered:covered;
-    if(Object.values(desired).every(ok))return displayedJeokha=desired;
-    if(repaintOnLoad!==desired){
-      repaintOnLoad=desired;
+    if(!variants.has(lv))return covered;
+    const uncovered=loadSet(folder+'off',extras);
+    const desired=window.setHatIsOff(lv)?uncovered:covered;
+    if(Object.values(desired).every(ok)){displayed.set(lv,desired);return desired;}
+    if(repaintOnLoad.get(lv)!==desired){
+      repaintOnLoad.set(lv,desired);
       for(const image of new Set(Object.values(desired))){
         if(ok(image))continue;
         image.addEventListener('load',()=>{
-          if(repaintOnLoad!==desired||!Object.values(desired).every(ok))return;
-          repaintOnLoad=null;
-          if(visualSetLv()===4){
+          if(repaintOnLoad.get(lv)!==desired||!Object.values(desired).every(ok))return;
+          repaintOnLoad.delete(lv);
+          if(visualSetLv()===lv){
             drawPortrait();
             if(ui.inv)renderInv();
             if(ui.char)renderChar();
@@ -10006,7 +10007,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
         },{once:true});
       }
     }
-    return displayedJeokha||covered;
+    return displayed.get(lv)||covered;
   }
   const prevPack=packHero;
   packHero=function(sx,sy,ghost,gface){
@@ -10553,9 +10554,10 @@ function finishQueuedMartial(){
     if(window.canToggleSetHat?.(level)){
       const toggle=document.createElement('button');
       toggle.type='button';
-      toggle.textContent=window.setHatIsOff()?'적하 모자 쓰기':'적하 모자 벗기';
+      const label=level===4?'적하 모자':'천원 갓';
+      toggle.textContent=label+(window.setHatIsOff(level)?' 쓰기':' 벗기');
       toggle.onclick=()=>{
-        Q.jeokhaHatOff=!window.setHatIsOff();
+        window.toggleSetHat(level);
         drawPortrait();renderInv();save();
       };
       box.append(toggle);
