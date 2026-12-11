@@ -10863,14 +10863,51 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
     return Q.training;
   }
   const previousGear=gear;
+  let excludeTraining=false;
   gear=function(key){
-    return previousGear(key)+(rewards.has(key)?level(key)*rewards.get(key):0);
+    return previousGear(key)+(!excludeTraining&&rewards.has(key)?level(key)*rewards.get(key):0);
   };
+  const testProfile=()=>RELEASE_TEST_BUILD&&(TEST_MODE||Q.publicTestProfile);
   const startGame=start;
   start=function(cont,...args){
     if(!running&&!cont)delete Q.training;
-    return startGame(cont,...args);
+    const result=startGame(cont,...args);
+    if(running&&testProfile()&&P.silver<1000000000){P.silver=1000000000;save();}
+    return result;
   };
+  let trainingMessage='';
+  function buyTraining(stats,all=false){
+    let spent=0;
+    for(const key of stats){
+      let step=level(key);
+      const maximum=Math.min(limit(),all?Infinity:step+1);
+      while(step<maximum&&P.silver>=cost(step)){
+        const amount=cost(step++);
+        P.silver-=amount;spent+=amount;
+        training().levels[key]=step;
+      }
+    }
+    if(all)trainingMessage=`사용한 은자 ${spent.toLocaleString()}`;
+    if(spent)save();
+    renderTraining();
+  }
+  function trainingTotals(){
+    const measure=()=>[combatAccuracy(P),Math.round(pCrit()*100),Math.round(pAtk()),pDef(),combatEvasion(P),pMaxHp()];
+    const current=measure();
+    excludeTraining=true;
+    let baseline;
+    try{baseline=measure();}finally{excludeTraining=false;}
+    const summary=document.createElement('table');
+    summary.className='tr-results';
+    summary.innerHTML='<caption>단련으로 오른 수치</caption><thead><tr><th scope="col">항목</th><th scope="col">단련 전</th><th scope="col">현재</th><th scope="col">단련분</th></tr></thead>';
+    const rows=summary.createTBody();
+    for(const [i,label] of ['적중','치명타','공격','방어','회피','최대 체력'].entries()){
+      const row=rows.insertRow(),delta=current[i]-baseline[i];
+      const unit=i===1?'%':'';
+      for(const value of [label,baseline[i]+unit,current[i]+unit,`+${delta}${i===1?'%p':''}`])row.insertCell().textContent=value;
+    }
+    return summary;
+  }
 
   const illustrations={
     acc:'<path d="M4 24c6-8 13-11 20-11s14 3 20 11c-6 8-13 11-20 11S10 32 4 24Z"/><circle cx="24" cy="24" r="7"/><path d="M24 20v8M22 24h4M8 15l4 3m28-3-4 3"/>',
@@ -10905,6 +10942,11 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
     .tr-card>button:disabled,.tr-break button:disabled{opacity:.58}
     .tr-break{display:flex;justify-content:space-between;align-items:center;gap:12px;
       margin:13px 0 0;padding:10px;border-top:1px solid #79573a;color:#e8cd9a}
+    .tr-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+    .tr-results{border-collapse:collapse;width:100%;color:#e8cd9a;text-align:right}
+    .tr-results caption,.tr-results :is(th,td):first-child{text-align:left}
+    .tr-results caption{font-weight:bold;padding:5px 0}
+    .tr-results :is(th,td){padding:3px 7px;border-bottom:1px solid #573c28}
   `;
   document.head.append(style);
   const section=document.createElement('dialog');
@@ -10925,7 +10967,7 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
   section.addEventListener('keyup',event=>{keys[event.code]=false;event.stopPropagation();});
   function openTraining(){
     if(!running||hardPause()||section.open)return;
-    closeOthers();renderTraining();section.showModal();
+    closeOthers();trainingMessage='';renderTraining();section.showModal();
   }
   const trainingButton=document.createElement('button');
   trainingButton.type='button';trainingButton.id='btraining';trainingButton.textContent='단련 L';
@@ -10973,15 +11015,16 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
         (P.silver<price?` · ${(price-P.silver).toLocaleString()} 부족`:'');
       buy.disabled=current>=capacity||P.silver<price;
       buy.onclick=()=>{
-        const before=level(key),amount=cost(before);
-        if(before>=limit()||P.silver<amount)return;
-        P.silver-=amount;
-        training().levels[key]=before+1;
-        save();
-        renderTraining();
+        buyTraining([key]);
         (body.querySelector(`[data-training="${key}"]:not(:disabled)`)||close).focus();
       };
       item.append(icon,title,label,meter,effect,buy);
+      if(testProfile()){
+        const bulk=document.createElement('button');
+        bulk.textContent='한 번에';bulk.dataset.trainingBulk=key;bulk.disabled=buy.disabled;
+        bulk.onclick=()=>{buyTraining([key],true);close.focus();};
+        item.append(bulk);
+      }
       grid.appendChild(item);
     }
     const breakLine=document.createElement('p');
@@ -11008,6 +11051,19 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
       breakLine.appendChild(rebirth);
     }
     body.replaceChildren(silver,grid,breakLine);
+    if(testProfile()){
+      const tools=document.createElement('div');
+      tools.className='tr-tools';
+      const buyAll=document.createElement('button'),reset=document.createElement('button'),status=document.createElement('output');
+      buyAll.id='training-buy-all';buyAll.textContent='여섯 항목 모두 한 번에';
+      buyAll.disabled=disciplines.every(([key])=>level(key)>=capacity||P.silver<cost(level(key)));
+      buyAll.onclick=()=>{buyTraining(disciplines.map(([key])=>key),true);close.focus();};
+      reset.id='training-reset';reset.textContent='단련 0으로 되돌리기';
+      reset.onclick=()=>{delete Q.training;trainingMessage='단련을 초기화했습니다.';save();renderTraining();close.focus();};
+      status.textContent=trainingMessage;
+      tools.append(buyAll,reset,status);silver.after(tools);
+    }
+    body.append(trainingTotals());
   }
   addEventListener('keydown',event=>{
     if(event.code!=='KeyL'||event.repeat||event.ctrlKey||event.altKey||event.metaKey||
