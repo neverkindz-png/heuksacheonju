@@ -9947,6 +9947,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
       const im=new Image();
       const revision=name==='cheonwon'||name==='cheonwonoff'?'?rev=51':'';
       im.src=patchArtUrl(name+'/'+key+'.png'+revision);
+      im.spriteKey=key;
       sheets[key]=im;
     }
     sheets.stand=sheets.idle_unarmed||sheets.idle_fist;
@@ -10002,8 +10003,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(lv===0||(lv==null&&!heroLookKey()))return IM;
     return null;
   }
-  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha'],[5,'cheonwon']]);
-  const variants=new Map([[4,'jeokhaHatOff'],[5,'cheonwonHatOff']]);
+  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha'],[5,'cheonwon'],[6,'taeheo']]);
+  const variants=new Map([[4,'jeokhaHatOff'],[5,'cheonwonHatOff'],[6,'taeheoHatOff']]);
   window.hasSetSprites=lv=>lv===0||setFolders.has(lv);
   window.canToggleSetHat=lv=>variants.has(lv);
   window.setHatIsOff=lv=>!!Q[variants.get(lv)];
@@ -10013,6 +10014,11 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(lv===0)return IM;
     const folder=setFolders.get(lv);
     if(!folder)return null;
+    if(lv===6){
+      const body=loadSet(folder,['idle_unarmed']);
+      if(!body.guan){body.guan=new Image();body.guan.src=patchArtUrl('taeheo/guan.png');}
+      return body;
+    }
     const extras=lv===2?['hurt']:['idle_unarmed','hurt'];
     const covered=loadSet(folder,extras);
     if(!variants.has(lv))return covered;
@@ -10085,38 +10091,50 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     else if(!ghost&&time-(P.lastHurt??-99)<.25)lean=-.08*(mirror?-1:dir===1?1:0)||-.04;
     if(!(sheet instanceof HTMLCanvasElement)&&!ok(sheet))return false;
     const k=(INT?94/80:1)*HERO_H/SPR_H,s=CELL*k,fl=floatH();
-    const y=sy-fl-(fly?lift*(INT?94/80:1):P.gong&&P.moving?6:0);
+    const steady=!!set.guan&&sheet.spriteKey?.startsWith('idle_');
+    if(steady)col=0;
+    const breathing=steady&&!ghost&&!fly?Math.sin(time*3)*.7:0;
+    const y=sy-fl-(fly?lift*(INT?94/80:1):P.gong&&P.moving?6:0)+breathing;
     ctx.save();
     if(ghost){ctx.globalAlpha=Math.min(.6,ghost);ctx.filter='brightness(.4)';}
     else{const sh=fly?.7:1;ctx.fillStyle=`rgba(28,24,16,${(.29*sh).toFixed(3)})`;ctx.beginPath();ctx.ellipse(sx+4,sy,18*sh,5.5*sh,.1,0,7);ctx.fill();}
     /* 공중에서는 발끝이 아래를 향하도록 몸을 발 쪽 기준이 아니라 허리 기준으로 기울인다 */
     ctx.translate(sx,y);if(lean){const hy=-FOOT*k*.45;ctx.translate(0,hy);ctx.rotate(lean);ctx.translate(0,-hy);}if(mirror)ctx.scale(-1,1);
     ctx.drawImage(sheet,col*CELL,row*CELL,CELL,CELL,-CX*k,-FOOT*k,s,s);
+    if(set.guan&&!window.setHatIsOff(6))drawGuan(ctx,set,sheet,col,row,-CX*k,-FOOT*k,k);
     ctx.restore();
     return true;
   }
 
   /* 정면 서 있는 그림 한 장 (몸만 잘라낸 캔버스): 옷 고르기 칸 · 소지품 인물 그림에 쓴다 */
-  const fronts=new WeakMap();
+  const fronts=new WeakMap(),coveredFronts=new WeakMap();
+  function drawGuan(g,set,sheet,col,row,x,y,scale){
+    const anchor=taeheoHeadAnchors[sheet.spriteKey]?.[row*4+col];
+    if(!anchor||!ok(set.guan))return;
+    g.drawImage(set.guan,row*18,0,18,14,x+(anchor[0]-9)*scale,y+anchor[1]*scale,18*scale,14*scale);
+  }
   function front(set=IM,weapon=null){
     const idle=set['idle_'+weapon], attack=set[weapon];
     const sheet=ok(idle)?idle:ok(attack)?attack:set.stand;
     if(!ok(sheet))return null;
     const col=sheet===attack?3:0;
-    if(fronts.has(sheet))return fronts.get(sheet);
+    const covered=!!set.guan&&!window.setHatIsOff(6);
+    const cache=covered?coveredFronts:fronts;
+    if(cache.has(sheet))return cache.get(sheet);
     const c=document.createElement('canvas');c.width=CELL;c.height=CELL;const g=c.getContext('2d');g.drawImage(sheet,col*CELL,0,CELL,CELL,0,0,CELL,CELL);
+    if(covered)drawGuan(g,set,sheet,col,0,0,0,1);
     let d;
     try{d=g.getImageData(0,0,CELL,CELL).data;}
     catch(error){
       if(error.name!=='SecurityError')throw error;
       // Local files may draw external sprites, but browsers prohibit reading their pixels.
-      fronts.set(sheet,c);
+      cache.set(sheet,c);
       return c;
     }
     let x0=CELL,x1=0,y0=CELL,y1=0;
     for(let y=0;y<CELL;y++)for(let x=0;x<CELL;x++)if(d[(y*CELL+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
     if(x1<x0)return null;const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
-    fronts.set(sheet,o);return o;
+    cache.set(sheet,o);return o;
   }
   window.pjFront=front;
   window.setSpritePreview=function(lv,weapon){
@@ -10491,7 +10509,9 @@ function finishQueuedMartial(){
     ['muryang','무량','Z_','crimsonV2'],['heukcheon','흑천','T_','trueBlackV2']
   ];
   const names=new Map([['sage','검성'],...[...field,...craft].map(([key,name])=>[key,name])]);
-  const ready=new Set(['sage',...field.filter((_,level)=>window.hasSetSprites(level)).map(([key])=>key)]);
+  const spriteLevels=new Map([...field,...craft].map(([key],level)=>[key,level]));
+  const ready=new Set(['sage',...[...spriteLevels].filter(([,level])=>window.hasSetSprites(level)).map(([key])=>key)]);
+  const hatNames=new Map([[4,'적하 모자'],[5,'천원 갓'],[6,'태허 도관']]);
   const retired=new Set(['R_armor','R_hat','R_pants','R_shoes']);
   const sageTier=CLT.find(tier=>tier.p==='R_');
   if(sageTier)sageTier.r=Infinity;
@@ -10562,13 +10582,12 @@ function finishQueuedMartial(){
     if(names.has(Q.transmog)&&canUse(Q.transmog))return Q.transmog;
     const equipped=itemLook(P.equip.armor);
     if(!equipped)return 'pungjin';
-    const index=field.findIndex(([key])=>key===equipped);
-    return (index<0?field:field.slice(0,index+1)).filter(([key])=>ready.has(key)).at(-1)?.[0]??'pungjin';
+    const level=spriteLevels.get(equipped);
+    return [...spriteLevels].filter(([key,index])=>index<=level&&ready.has(key)).at(-1)?.[0]??'pungjin';
   }
   window.visualSetLv=function(){
     const key=chosen();
-    const lv=field.findIndex(([id])=>id===key);
-    if(lv>=0)return lv;
+    if(spriteLevels.has(key))return spriteLevels.get(key);
     return key?null:wornSetLv();
   };
   const previousSetButtons=setButtons;
@@ -10578,10 +10597,10 @@ function finishQueuedMartial(){
     if(!window.hasSetSprites?.(level)&&ITEMS[P.equip.hat]?.kind==='satgat')return;
     const hatButton=[...box.querySelectorAll('button')].find(button=>/^삿갓 (쓰기|벗기)$|^검성 외형의 삿갓/.test(button.textContent));
     hatButton?.remove();
-    if(window.canToggleSetHat?.(level)){
+    if(window.canToggleSetHat?.(level)&&hatNames.has(level)){
       const toggle=document.createElement('button');
       toggle.type='button';
-      const label=level===4?'적하 모자':'천원 갓';
+      const label=hatNames.get(level);
       toggle.textContent=label+(window.setHatIsOff(level)?' 쓰기':' 벗기');
       toggle.onclick=()=>{
         window.toggleSetHat(level);
@@ -10638,7 +10657,7 @@ function finishQueuedMartial(){
       button.textContent=button.disabled?name+(ready.has(key)?' · 미획득':' · 준비 중'):name;
       if(ready.has(key)){
         let preview;
-        try{preview=key==='sage'?sagePreview():window.setSpritePreview?.(field.findIndex(([id])=>id===key),PL.weapon);}
+        try{preview=key==='sage'?sagePreview():window.setSpritePreview?.(spriteLevels.get(key),PL.weapon);}
         catch(error){console.warn('형상변환 미리보기',key,error);}
         if(preview){
           preview.style.cssText='display:block;margin:auto';
@@ -11702,6 +11721,8 @@ const secretArts={
   };
 }
 
+/* ===== Claude: 42_taeheo_anchors ===== */
+const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34],[100,13],[92,28],[101,25],[92,30],[108,63],[98,25]],"fist":[[96,16],[99,17],[125,16],[96,16],[97,16],[101,16],[104,16],[99,15],[102,17],[104,18],[102,19],[75,14]],"idle_axe":[[98,16],[96,16],[94,16],[92,14],[85,14],[85,14],[85,14],[86,14],[100,14],[99,14],[99,14],[100,14]],"idle_fist":[[96,14],[97,15],[97,15],[97,14],[72,14],[93,15],[70,15],[72,14],[100,14],[100,14],[101,14],[99,14]],"idle_saber":[[95,14],[96,13],[96,14],[97,14],[90,14],[91,14],[92,14],[91,14],[101,14],[99,14],[99,14],[100,14]],"idle_spear":[[103,31],[105,31],[103,30],[103,30],[81,24],[82,25],[81,24],[79,25],[93,29],[90,29],[91,29],[92,30]],"idle_sword":[[97,14],[97,14],[96,14],[97,15],[85,14],[85,14],[85,15],[84,16],[99,14],[100,14],[100,14],[100,14]],"idle_unarmed":[[96,14],[95,15],[95,15],[95,15],[92,13],[90,15],[90,14],[90,14],[100,14],[98,13],[98,13],[100,14]],"kick":[[127,12],[124,12],[119,13],[140,12],[93,23],[110,30],[109,23],[99,25],[65,14],[59,13],[69,19],[107,19]],"saber":[[92,28],[98,29],[114,45],[96,27],[94,30],[89,32],[119,50],[95,30],[100,28],[129,17],[81,50],[101,28]],"spear":[[100,41],[101,43],[99,57],[96,43],[93,41],[101,48],[104,60],[93,42],[104,37],[158,38],[104,56],[100,36]],"sword":[[115,23],[87,23],[97,39],[114,21],[91,20],[90,22],[102,35],[102,21],[98,24],[92,23],[107,43],[102,24]],"walk":[[95,9],[89,10],[91,10],[93,10],[96,19],[93,20],[89,19],[94,20],[100,6],[100,7],[99,7],[100,7]]};
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
