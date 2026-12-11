@@ -9760,19 +9760,69 @@ window.GPT_SET_IMG={
 }
 
 /* ===== Claude: 20_ult ===== */
-/* 필살기 되돌림 (사용자 2026-12-08): 무기 절기는 너무 약하다 → 예전의 맵 전체를 쓸어 버리는 필살기 「흑사멸천」을 되살린다.
-   다른 기술(2·3·4번)은 그대로 없앤다. PC 5번 키 · 모바일 궁극기 버튼.
-   예전 그대로: 반경 1150 안의 모든 적에게 두 번 큰 피해 · 내공 200 · 재사용 30초 · 상승 무공 4개를 극으로 올려야 열린다 */
+/* 흑사멸천은 가장 강한 무공의 일격을 기준으로 검은 불을 내린다. */
+function strongestMartialStrike(){
+  return Object.values(MG).filter(g=>activeMartial(g)&&(g.tier===1||P.learned.includes(g.id)))
+    .reduce((best,g)=>Math.max(best,g.pow*(.68+.32*(P.mast[g.id]||0)/99.99)),0);
+}
 {
+  const burns=new Map(),falling=[];
   useUlt=function(){
     if(!P.alive||(P.ultCd||0)>0)return;
     if(!TEST_MODE&&!ultOK2()){toast('흑사멸천은 상승 무공 4개를 극으로 올려야 펼칠 수 있다','#ffb0a0');return;}
     if(!canFight())return;if(P.mp<ULT.mp){toast('내공이 부족하다');return;}
-    P.mp-=ULT.mp;P.ultCd=ULT.cd;P.inv=1.8;P.anim={type:'spin',t:1.2,max:1.2};const g=curMG(),px=P.x,py=P.y,RR=1150;
-    showTitle(`${g.name} · ${ULT.name}`,'필살기');ULTFX={t:0,x:px,y:py};shake=6;
-    for(let k=0;k<30;k++){const a=Math.random()*7,d=Math.sqrt(Math.random())*RR,x=px+Math.cos(a)*d,y=py+Math.sin(a)*d;
-      later(.75+Math.random()*.7,()=>{fx.push({k:'dark',x,y,r:170+Math.random()*130,t:.7,max:.7});burst(x,y,16,'#3a0a3a',520);destroyTerrain(x,y,3);craters.push({x,y,r:90+Math.random()*70});if(craters.length>120)craters.shift();shake=Math.max(shake,20);});}
-    for(const [delay,m] of [[.8,30],[1.4,30]])later(delay,()=>{for(const e of mobs){if(e.dead||e.dummy||needDuel(e))continue;if(Math.hypot(e.x-px,e.y-py)<RR)hitEnemy(e,m*g.pow/(window.ATK_F||1),900);}});
+    P.mp-=ULT.mp;P.ultCd=ULT.cd;P.inv=1.8;P.anim={type:'spin',t:1.2,max:1.2};
+    const map=M,actor=P,mult=strongestMartialStrike();
+    showTitle(ULT.name,'필살기');shake=6;
+    for(const enemy of mobs){
+      if(enemy.dead||enemy.dummy||needDuel(enemy))continue;
+      const delay=.65+Math.random()*.4;
+      falling.push({enemy,map,actor,start:time,end:time+delay});
+      later(delay,()=>{
+        if(M!==map||P!==actor||enemy.dead||!mobs.includes(enemy))return;
+        const before=enemy.hp;
+        hitEnemy(enemy,mult*2,220);
+        if(enemy.hp<before){
+          fx.push({k:'dark',x:enemy.x,y:enemy.y,r:45,t:.32,max:.32});
+          if(!enemy.dead)burns.set(enemy,{actor,map,next:time+1,left:10,damage:(before-enemy.hp)*.05});
+        }
+      });
+    }
+  };
+  const step=update;
+  update=function(...args){
+    const result=step(...args);
+    for(const [enemy,burn] of burns){
+      if(P!==burn.actor||M!==burn.map||enemy.dead||!mobs.includes(enemy)){burns.delete(enemy);continue;}
+      if(time<burn.next)continue;
+      burn.next++;
+      enemy.hp-=burn.damage;
+      floater(enemy.x,enemy.y,Math.max(1,Math.round(burn.damage)),'#9f6151',13);
+      if(enemy.hp<=0)killEnemy(enemy);
+      if(--burn.left===0||enemy.dead)burns.delete(enemy);
+    }
+    return result;
+  };
+  const drawTop=drawFxTop;
+  drawFxTop=function(){
+    drawTop();
+    const flame=(x,y,size)=>{
+      ctx.fillStyle='#28141b';ctx.beginPath();ctx.ellipse(x,y,size*.55,size,0,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#6c302e';ctx.beginPath();ctx.ellipse(x,y+size*.2,size*.3,size*.55,0,0,Math.PI*2);ctx.fill();
+    };
+    ctx.save();
+    for(let i=falling.length-1;i>=0;i--){
+      const {enemy,map,actor,start,end}=falling[i];
+      if(time>=end||M!==map||P!==actor||enemy.dead){falling.splice(i,1);continue;}
+      const [x,y]=toS(enemy.x,enemy.y),progress=(time-start)/(end-start);
+      flame(x,y-28-250*(1-progress*progress),12);
+    }
+    for(const [enemy,burn] of burns){
+      if(M!==burn.map||P!==burn.actor||enemy.dead)continue;
+      const [x,y]=toS(enemy.x,enemy.y);
+      flame(x,y-54+Math.sin(time*7)*3,6);
+    }
+    ctx.restore();
   };
   /* 궁극기 버튼이 화면 가장자리에 붙어 잘리므로, 숨긴 기술(베기) 자리로 옮긴다 (PC · 모바일) */
   /* 게임의 배치 코드가 위치를 계속 덮어쓰므로 스타일 규칙(!important)으로 고정한다 */
