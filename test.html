@@ -11288,17 +11288,23 @@ const secretArts={
         const angle=(i+(Math.random()-.5)*.68)*2*Math.PI/7;
         const reach=extent*(.72+Math.random()*.32);
         const points=[[0,0]];
-        for(let j=1;j<=6;j++){
-          const length=reach*j/6,turn=angle+(Math.random()-.5)*.43;
+        for(let j=1;j<=20;j++){
+          const length=reach*j/20,turn=angle+(Math.random()-.5)*.26;
           points.push([Math.cos(turn)*length,Math.sin(turn)*length]);
         }
         paths.push({points,start:0,width:7+Math.random()*4});
         for(let j=1;j<=3;j++){
-          const point=points[j],turn=angle+(j%2===0?1:-1)*(.32+Math.random()*.58);
+          const branchIndex=j*4;
+          const point=points[branchIndex],turn=angle+(j%2===0?1:-1)*(.32+Math.random()*.58);
           const length=extent*(.09+Math.random()*.17);
-          const tip=[point[0]+Math.cos(turn)*length,point[1]+Math.sin(turn)*length];
-          paths.push({points:[point,[(point[0]+tip[0])*.5+9,(point[1]+tip[1])*.5-11],tip],start:j/6,width:2+Math.random()*2});
-          debris.push({x:point[0],y:point[1],size:3+Math.random()*6,rise:15+Math.random()*28});
+          const branch=[point];
+          for(let k=1;k<=6;k++){
+            const a=turn+(Math.random()-.5)*.37,distance=length*k/6;
+            branch.push([point[0]+Math.cos(a)*distance,point[1]+Math.sin(a)*distance]);
+          }
+          paths.push({points:branch,start:branchIndex/20,width:3+Math.random()*3});
+          debris.push({x:point[0],y:point[1],size:9+Math.random()*12,rise:24+Math.random()*43});
+          debris.push({x:point[0]+12,y:point[1]-9,size:8+Math.random()*10,rise:18+Math.random()*40});
         }
       }
       extinctionCrack={actor,map,x:P.x,y:P.y,started:time,paths,debris};
@@ -11386,9 +11392,9 @@ const secretArts={
     }
     return result;
   };
-  const previousEffects=drawFxTop;
-  drawFxTop=function(){
-    previousEffects();
+  const previousGroundEffects=drawFx;
+  drawFx=function(){
+    previousGroundEffects();
     if(extinctionCrack){
       const crack=extinctionCrack,age=time-crack.started;
       if(age>=1.65||crack.actor!==P||crack.map!==M)extinctionCrack=null;
@@ -11399,28 +11405,49 @@ const secretArts={
         for(const {points,start,width} of crack.paths){
           if(growth<=start)continue;
           const p=Math.min(points.length-1,(growth-start)/(1-start)*(points.length-1)),index=Math.floor(p);
-          ctx.beginPath();ctx.moveTo(...points[0]);
-          for(let j=1;j<=index;j++)ctx.lineTo(...points[j]);
+          const current=points.slice(0,index+1);
           if(index<points.length-1){
             const [ax,ay]=points[index],[bx,by]=points[index+1],ratio=p-index;
-            ctx.lineTo(ax+(bx-ax)*ratio,ay+(by-ay)*ratio);
+            if(ratio>0)current.push([ax+(bx-ax)*ratio,ay+(by-ay)*ratio]);
           }
-          ctx.lineWidth=width+3;ctx.strokeStyle='#170e10';ctx.stroke();
-          ctx.lineWidth=width*.58;ctx.strokeStyle='#3d1c22';ctx.stroke();
+          if(current.length<2)continue;
+          const edges=current.map(([px,py],j)=>{
+            const [ax,ay]=current[Math.max(0,j-1)],[bx,by]=current[Math.min(current.length-1,j+1)];
+            const length=Math.hypot(bx-ax,by-ay)||1;
+            const taper=j===current.length-1?0:width*(1-j/(points.length-1));
+            return [px,py,-(by-ay)*taper/length,(bx-ax)*taper/length];
+          });
+          for(const [scale,color] of [[1.2,'#9e7652'],[.64,'#160c0e']]){
+            ctx.fillStyle=color;ctx.beginPath();
+            for(let j=0;j<edges.length;j++){
+              const [px,py,nx,ny]=edges[j];
+              if(j===0)ctx.moveTo(px+nx*scale,py+ny*scale);
+              else ctx.lineTo(px+nx*scale,py+ny*scale);
+            }
+            for(let j=edges.length-1;j>=0;j--){
+              const [px,py,nx,ny]=edges[j];
+              ctx.lineTo(px-nx*scale,py-ny*scale);
+            }
+            ctx.closePath();ctx.fill();
+          }
         }
         for(const piece of crack.debris){
           const t=(age-.05)/.56;
           if(t<=0||t>=1)continue;
           const lift=piece.rise*4*t*(1-t),s=piece.size;
           const rx=piece.x*(1+t*.09),ry=piece.y*(1+t*.09)-lift;
-          ctx.globalAlpha=(1-t)*.34;ctx.fillStyle='#8b6453';
+          ctx.globalAlpha=(1-t)*.62;ctx.fillStyle='#c59b6e';
           ctx.beginPath();ctx.ellipse(rx,ry+s,s*(1+t*2),s*(.6+t),0,0,Math.PI*2);ctx.fill();
-          ctx.globalAlpha=(1-t)*.82;ctx.fillStyle='#302322';
+          ctx.globalAlpha=(1-t)*.84;ctx.fillStyle='#886344';
           ctx.beginPath();ctx.moveTo(rx-s,ry+s);ctx.lineTo(rx-s*.4,ry-s);ctx.lineTo(rx+s,ry-s*.45);ctx.lineTo(rx+s*.54,ry+s*.6);ctx.closePath();ctx.fill();
         }
         ctx.restore();
       }
     }
+  };
+  const previousEffects=drawFxTop;
+  drawFxTop=function(){
+    previousEffects();
     if(!enabled('gale'))return;
     const [x,y]=toS(P.x,P.y);
     ctx.save();ctx.translate(x,y-18);
