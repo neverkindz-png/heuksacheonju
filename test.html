@@ -4525,7 +4525,7 @@ function forgePay(c){const m=mats();for(const k in c)if((k==='silver'?P.silver:m
 const costTxt=c=>Object.entries(c).map(([k,v])=>k==='silver'?`은자 ${v.toLocaleString()}`:`${k==='core'?'요왕의 핵':MATS[k].n} ${v}`).join(' · ');
 const FSLOT=['weapon','hat','armor','pants','shoes','acc'],FSN={weapon:'무기',hat:'삿갓',armor:'갑옷',pants:'바지',shoes:'신',acc:'패'};
 const sufOf=s=>s==='weapon'?weaponLine():s;
-function forgeRows(){const R=[];for(const d in MATS){const D=DRAG[MATS[d].d];R.push({t:`신품 장비 하나 (무작위)`,c:{[d]:60},f:()=>pickGear(3)});for(const s of FSLOT)R.push({t:`${D.n} ${FSN[s]}`,id:()=>'D'+MATS[d].d+'_'+sufOf(s),c:{[d]:120,silver:8000},f:()=>'D'+MATS[d].d+'_'+sufOf(s),sub:1});R.push({t:`${ITEMS[MATS[d].R].name}`,c:{[d]:400,core:12},once:MATS[d].R,f:()=>MATS[d].R});}
+function forgeRows(){const R=[];for(const d in MATS){const D=DRAG[MATS[d].d];R.push({t:`신품 장비 하나 (무작위)`,c:{[d]:60},f:()=>pickGear(3)});for(const s of FSLOT)R.push({t:`${D.n} ${FSN[s]}`,id:()=>'D'+MATS[d].d+'_'+sufOf(s),c:{[d]:120,silver:8000},f:()=>'D'+MATS[d].d+'_'+sufOf(s),sub:1});if(ITEMS[MATS[d].R])R.push({t:`${ITEMS[MATS[d].R].name}`,c:{[d]:400,core:12},once:MATS[d].R,f:()=>MATS[d].R});}
 
  for(const s of FSLOT)R.push({t:`전설 ${FSN[s]}`,c:{mandok:50,gobun:50,bingok:50,hyeolma:50,core:3,silver:30000},f:()=>'L_'+sufOf(s)});
  for(const s of FSLOT)R.push({t:`상승전설 ${FSN[s]}`,c:{mandok:120,gobun:120,bingok:120,hyeolma:120,core:6,silver:80000},need:()=>'L_'+sufOf(s),f:()=>'U_'+sufOf(s)});
@@ -10381,11 +10381,51 @@ function finishQueuedMartial(){
     ['taeheo','태허','L_','legendV2'],['geongon','건곤','U_','ascendV2'],
     ['muryang','무량','Z_','crimsonV2'],['heukcheon','흑천','T_','trueBlackV2']
   ];
-  const names=new Map([...field,...craft].map(([key,name])=>[key,name]));
-  const looks=new Map(craft.map(([key,, ,look])=>[key,look]));
+  const names=new Map([['sage','검성'],...[...field,...craft].map(([key,name])=>[key,name])]);
+  const ready=new Set(['sage','pungjin','hanwol','noejeong']);
+  const retired=new Set(['R_armor','R_hat','R_pants','R_shoes']);
+  const sageTier=CLT.find(tier=>tier.p==='R_');
+  if(sageTier)sageTier.r=Infinity;
+  for(const id of retired)delete ITEMS[id];
+  for(const pool of [RELICS,DROP0,DROP1,DROP2]){
+    for(let i=pool.length-1;i>=0;i--)if(retired.has(pool[i]))pool.splice(i,1);
+  }
+  const previousDrop=dropItem;
+  dropItem=function(x,y,id,...args){
+    if(!retired.has(id))return previousDrop(x,y,id,...args);
+  };
+  const previousLoad=loadSave;
+  loadSave=function(...args){
+    const saved=previousLoad(...args);
+    if(!saved?.Q)return saved;
+    const state=saved.Q;
+    const owned=[...Object.values(saved.equip||{}),...(saved.bag||[]),...(saved.store||[]),...(state.cl||[])];
+    const hasClothes=owned.some(id=>retired.has(id));
+    if(hasClothes||state.gsWon){
+      state.ownedLooks=[...new Set([...ownedLooks(state,saved.equip,saved.bag,saved.store,
+        !Array.isArray(state.ownedLooks)),'sage'])];
+    }
+    if(hasClothes){
+      saved.bag=(saved.bag||[]).filter(id=>!retired.has(id));
+      saved.store=(saved.store||[]).filter(id=>!retired.has(id));
+      state.cl=(state.cl||[]).filter(id=>!retired.has(id));
+      for(const slot of CLS){
+        if(!retired.has(saved.equip?.[slot]))continue;
+        const best=saved.bag.reduce((index,id,i)=>{
+          const item=ITEMS[id],other=ITEMS[saved.bag[index]];
+          if(item?.slot!==slot)return index;
+          return !other||item.g>other.g||item.g===other.g&&gearScore(item)>gearScore(other)?i:index;
+        },-1);
+        saved.equip[slot]=best<0?null:saved.bag.splice(best,1)[0];
+      }
+      state.sageClothesNotice=true;
+    }
+    if(state.look!=null){delete state.look;if(!state.transmog)state.transmog='auto';}
+    return saved;
+  };
   function canUse(key){
-    return key==='auto'||Q.ownedLooks?.includes(key)||
-      RELEASE_TEST_BUILD&&TEST_MODE&&['pungjin','hanwol','noejeong'].includes(key);
+    return key==='auto'||ready.has(key)&&(Q.ownedLooks?.includes(key)||
+      RELEASE_TEST_BUILD&&TEST_MODE&&key!=='sage');
   }
   function itemLook(id){
     if(!ITEMS[id])return null;
@@ -10398,6 +10438,7 @@ function finishQueuedMartial(){
       if(key)owned.add(key);
     }
     if(state.pjLook)owned.add('pungjin');
+    if(state.gsWon)owned.add('sage');
     if(legacy){
       const worn=field.findIndex(([key])=>key===itemLook(equip?.armor));
       const cleared=(state.bossDead||[]).map(id=>GDUN[id.replace(/^d_/,'')]??-1);
@@ -10410,8 +10451,10 @@ function finishQueuedMartial(){
     if(pqPlain())return null;
     if(Q.pjLook)return 'pungjin';
     if(names.has(Q.transmog)&&canUse(Q.transmog))return Q.transmog;
-    if(Q.transmog==='auto')return itemLook(P.equip.armor);
-    return null;
+    const equipped=itemLook(P.equip.armor);
+    if(!equipped)return 'pungjin';
+    const index=field.findIndex(([key])=>key===equipped);
+    return (index<0?field:field.slice(0,index+1)).filter(([key])=>ready.has(key)).at(-1)?.[0]??'pungjin';
   }
   window.visualSetLv=function(){
     const key=chosen();
@@ -10423,13 +10466,13 @@ function finishQueuedMartial(){
   setButtons=function(box){
     previousSetButtons(box);
     if(![2,3].includes(visualSetLv())&&ITEMS[P.equip.hat]?.kind==='satgat')return;
-    const hatButton=[...box.querySelectorAll('button')].find(button=>/^삿갓 (쓰기|벗기)$/.test(button.textContent));
+    const hatButton=[...box.querySelectorAll('button')].find(button=>/^삿갓 (쓰기|벗기)$|^검성 외형의 삿갓/.test(button.textContent));
     hatButton?.remove();
   };
   const oldLook=heroLookKey;
   heroLookKey=function(){
     const key=chosen();
-    if(key)return looks.get(key)??null;
+    if(key)return key==='sage'?'sageV2':null;
     return oldLook();
   };
   const oldSave=save;
@@ -10448,6 +10491,8 @@ function finishQueuedMartial(){
     if(running){
       Q.ownedLooks=[...new Set([...(Q.ownedLooks||[]),...history])];
       if(Q.transmog==null&&Q.look==null&&!Q.pjLook)Q.transmog='auto';
+      if(Q.transmog!=='auto'&&!canUse(Q.transmog))Q.transmog='auto';
+      if(Q.sageClothesNotice){delete Q.sageClothesNotice;toast('검성 유품 옷이 형상변환으로 옮겨졌습니다');}
       save();
     }
     return result;
@@ -10457,25 +10502,19 @@ function finishQueuedMartial(){
     delete Q.transmog;
     return selectLegacy(value);
   };
-  const oldPanel=clPanel;
   clPanel=function(detail){
-    oldPanel(detail);
-    const classic=[...detail.children].find(node=>node.style.flexWrap==='wrap');
-    classic?.firstElementChild?.remove();
-    const current=detail.querySelector('b');
-    const wornName=names.get(chosen()??field[wornSetLv()]?.[0]);
-    if(current&&wornName)current.textContent='옷 · '+wornName;
+    detail.replaceChildren();
     const heading=document.createElement('b');
-    heading.textContent='형상변환';
+    heading.textContent='형상변환 · '+(names.get(chosen())||'자동');
     const grid=document.createElement('div');
     grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;margin:8px 0 12px';
-    const options=[['auto','자동'],...names];
+    const options=[['sage','검성'],['auto','자동'],...[...names].slice(1)];
     for(const [key,name] of options){
       const button=document.createElement('button');
       button.className='sm';
       button.style.cssText='min-height:42px;white-space:normal';
       button.disabled=!canUse(key);
-      button.textContent=button.disabled?name+' · 미획득':name;
+      button.textContent=button.disabled?name+(ready.has(key)?' · 미획득':' · 준비 중'):name;
       if(!button.disabled){
         const preview=window.setSpritePreview?.(field.findIndex(([id])=>id===key),PL.weapon);
         if(preview){
@@ -10484,7 +10523,7 @@ function finishQueuedMartial(){
           button.prepend(preview);
         }
       }
-      if(button.disabled)button.title=name+' 장비를 얻으면 외형이 열립니다';
+      if(button.disabled)button.title=ready.has(key)?name+' 외형 획득 필요':'스프라이트 준비 중';
       const selected=Q.transmog===key||Q.pjLook&&key==='pungjin';
       button.setAttribute('aria-pressed',String(selected));
       if(selected)button.style.borderColor='#ffd36a';
@@ -10501,6 +10540,9 @@ function finishQueuedMartial(){
     }
     detail.prepend(heading,grid);
   };
+  const titleStyle=document.createElement('style');
+  titleStyle.textContent='body:has(#inv:not([hidden])) #title{visibility:hidden}';
+  document.head.appendChild(titleStyle);
   const oldInventory=renderInv;
   renderInv=function(...args){
     const result=oldInventory(...args);
