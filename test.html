@@ -9245,7 +9245,7 @@ window.GPT_SET_IMG={
   packHero=function(sx,sy,ghost,gface){
     /* 서막(어린 모습)에서는 원래처럼 줄이고 물빛을 입힌다 */
     if(typeof pqPlain==='function'&&pqPlain()){
-      if(wornSetLv()==null&&!(P.anim&&!ghost))return prevPack(sx,sy,ghost,gface);
+      if(visualSetLv()==null)return prevPack(sx,sy,ghost,gface);
       const k=pqAge();ctx.save();ctx.translate(sx,sy);ctx.scale(k,k);ctx.translate(-sx,-sy);ctx.filter=PQ_FILTER;
       try{return mine(sx,sy,ghost,gface);}finally{ctx.restore();}
     }
@@ -9256,7 +9256,8 @@ window.GPT_SET_IMG={
     const visual=visualSetLv(),lv=PAL[visual]?visual:null;
     const wp=PACK_WPN[PL.weapon]||'heroSword',look=lv==null?heroLookKey():null;
     const [angle,dir]=faceDir(gface??P.face),prog=P.anim?clamp2(1-P.anim.t/P.anim.max,0,1):0;
-    const attack=!ghost&&P.anim&&GM[PL.weapon]&&GM[PL.weapon].every(ready);
+    /* 세트를 입지 않았으면 공용 동작 그림을 쓰지 않는다: 공격할 때 다른 사람이 보였다 (사용자 2026-12-11) */
+    const attack=lv!=null&&!ghost&&P.anim&&GM[PL.weapon]&&GM[PL.weapon].every(ready);
     let pal=null;
     const gi=lv!=null&&GI[PAL[lv].img]&&ready(GI[PAL[lv].img].f)&&ready(GI[PAL[lv].img].b)?GI[PAL[lv].img]:null;
     if(gi&&!attack)return drawGI(gi,sx,sy,ghost,angle,dir,lv);
@@ -12013,6 +12014,28 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
     return result;
   };
   window.addEventListener('resize',()=>setTimeout(place,200));
+
+  /* 무공 창 맨 위에 비전 무공의 효과를 읽을 수 있게 늘어놓는다. */
+  style.textContent+=`
+    #mg-secrets{grid-column:1/-1;flex:0 0 100%;box-sizing:border-box;margin:0 0 10px;padding:8px 10px;border:1px solid #8a6a48;
+      border-radius:8px;background:#1f1610;color:#eadcc0;text-align:left}
+    #mg-secrets h3{margin:0 0 6px;font-size:14px;color:#f0d9a0}
+    #mg-secrets p{margin:0;padding:5px 0;border-top:1px solid #4a3a2a;font-size:12px;line-height:1.45}
+    #mg-secrets small{display:block;color:#b8a584;font-size:11px}
+  `;
+  const previousMartial=renderMG;
+  renderMG=function(...args){
+    const result=previousMartial(...args);
+    const list=$('mglist');
+    if(!list)return result;
+    $('mg-secrets')?.remove();
+    const owned=secretUIControl.learned(),box=document.createElement('section');
+    box.id='mg-secrets';
+    box.innerHTML='<h3>비전 무공</h3>'+Object.entries(secretArts).map(([id,art])=>
+      `<p><b>${art.name}</b> · ${art.description}<small>지속 ${art.seconds}초 · 쓴 뒤 재사용 5분 · ${owned.includes(id)?'익힘':'아직 못 익힘 (이계에서 비급을 얻는다)'}</small></p>`).join('');
+    list.prepend(box);
+    return result;
+  };
 }
 
 /* ===== Claude: 44_era_growth ===== */
