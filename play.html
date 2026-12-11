@@ -9967,6 +9967,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(!window.pjSpriteOn)return null;
     if(!P.alive&&!ghost)return null;
     if(typeof pqPlain==='function'&&pqPlain())return null;
+    /* 첫 풀세트를 갖추기 전에는 어른이 되어도 무명 형상 그대로 (사용자 2026-12-12) */
+    if(window.formUnlocked&&!window.formUnlocked())return null;
     if(Q&&Q.pjLook)return IM;                // 옷 고르기에서 「풍진 세트」를 골랐다
     const lv=visualSetLv();
     if(lv>0&&setFolders.has(lv)){
