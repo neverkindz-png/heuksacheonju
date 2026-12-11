@@ -2003,7 +2003,7 @@ function updFolk(f,dt){if(Math.abs(f.x-P.x)+Math.abs(f.y-P.y)>2600)return;f.wt-=
 function playerDie(){P.alive=false;deadT=2.2;$('death').hidden=false;combo=0;P.target=null;P.moveTo=null;P.recall=0;}
 function respawn(){P.alive=true;INT=null;if(M!==WORLD)restoreWorld();P.x=HOME[0];P.y=HOME[1];P.vx=P.vy=0;cwx=P.x;cwy=P.y;P.hp=pMaxHp();P.mp=pMaxMp();$('death').hidden=true;for(const e of mobs)if(e.npc)e.npc.away=false;mobs=mobs.filter(e=>(e.boss&&!e.npc)||e.fixed);for(const b of mobs){if(!b.boss)continue;b.hp=b.maxHp;b.awake=false;b.duel=false;b.met=false;b.x=b.hx;b.y=b.hy;b.p2=b.p3=false;}engagedBoss=null;P.sel=null;}
 function update(dt){
- time+=dt;stepWatch();routeStep(dt);updPlayer(dt);if(P.moving&&P.mast.bobeop<99.99){P.mast.bobeop=Math.min(99.99,P.mast.bobeop+Math.hypot(P.vx,P.vy)*dt*.00007);if(P.mast.bobeop>=99.99)showTitle('유풍보 극','걸을수록 몸이 가벼워졌다 · K 특수 무공에서 켜라');}
+ time+=dt;stepWatch();routeStep(dt);updPlayer(dt);if(P.moving&&P.mast.bobeop<99.99){P.mast.bobeop=Math.min(99.99,P.mast.bobeop+Math.hypot(P.vx,P.vy)*dt*.00007);if(P.mast.bobeop>=99.99)showTitle('경공 극','걸을수록 몸이 가벼워졌다 · K 특수 무공에서 켜라');}
  cwx+=(P.x+P.vx*.18-cwx)*Math.min(1,dt*7);cwy+=(P.y+P.vy*.18-cwy)*Math.min(1,dt*7);
  for(let i=timers.length-1;i>=0;i--){timers[i].t-=dt;if(timers[i].t<=0){const f=timers[i].f;timers.splice(i,1);f();}}
  if(ULTFX){ULTFX.t+=dt;if(ULTFX.t>2.4)ULTFX=null;}
@@ -5502,7 +5502,7 @@ mainGateOk=(_mg=>function(){return !pqOn()&&_mg();})(mainGateOk);
 {const _ri=realIntro2;realIntro2=function(){if(!pqOn())return _ri();say([['','북쪽 왕궁의 검이던 사내가 이름을 내려놓고 강호 서쪽 골짜기에 흙벽 집을 지었다.'],['','사람들은 그를 검성이라 불렀다. 천하제일검이라고도.'],['','그해 겨울, 그는 길에서 아이 하나를 주웠다. 어디서 왔느냐 물으면 길을 가리키고, 어디로 가느냐 물어도 길을 가리키던 아이.'],['검성','이름은.'],[ME,'…'+ME+'.'],['검성','배고프냐.'],['','(아이가 고개를 끄덕였다.)'],['검성','그럼 들어와라. 밥값은 물을 길어서 내고.'],['','열다섯. 훗날 흑사천주라 불릴 아이의 뜰살이가 시작되었다.'],['',MOB?'(검성에게 말을 걸어 이야기를 잇는다 · 자동 진행 버튼으로 퀘스트를 따라간다 · 서막의 심부름과 수련을 마치면 뜰을 나선다)':'(검성에게 말을 걸어 이야기를 잇는다 · T 이야기 자동 진행 · 서막의 심부름과 수련을 마치면 뜰을 나선다)']],()=>showTitle('서막 · 검성의 뜰','검성의 첫째 제자'));};}
 {const _st=start;start=function(c,t){_st(c,t);if(!c&&!t){Q.pq=1;Q.pqDone=false;Q.pqOut=0;Q.arc={};pqPlace();pqHomeSet();P.x=HOME[0];P.y=HOME[1];cwx=P.x;cwy=P.y;PL=playerLook();LOOKBY[ME]=PL;drawPortrait();$('quest').innerHTML=questText();save();}else{pqPlace();pqHomeSet();PL=playerLook();LOOKBY[ME]=PL;drawPortrait();}};}
 /* 경공 상시: 저장되고 새 게임은 켜진 채 시작 (유풍보 수련용) */
-{const _st=start;start=function(c,t){_st(c,t);if(Q.gongOn==null)Q.gongOn=true;P.gongToggle=!!Q.gongOn;if(P.gongToggle)later(2.6,()=>toast('경공 상시 켜짐 · 걸을수록 유풍보이 오른다 (Q로 끄고 켠다)','#bcd4f4'));};}
+{const _st=start;start=function(c,t){_st(c,t);if(Q.gongOn==null)Q.gongOn=true;P.gongToggle=!!Q.gongOn;if(P.gongToggle)later(2.6,()=>toast('경공 상시 켜짐 · 걸을수록 경공 수련이 오른다 (Q로 끄고 켠다)','#bcd4f4'));};}
 {const _u=update;update=function(dt){_u(dt);if(running&&Q.gongOn!==P.gongToggle){Q.gongOn=P.gongToggle;save();}};}
 /* 허수아비는 허수아비 이야기를 받았을 때만 자동으로 친다 */
 function dummyQ(){const a=arcCur();if(!a)return false;const s=arcSt(a.id),q=a.q[s.i];return !!(q&&s.on&&q.k==='dummy'&&!arcOk(a));}
@@ -12017,27 +12017,47 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
   };
   window.addEventListener('resize',()=>setTimeout(place,200));
 
-  /* 무공 창 맨 위에 비전 무공의 효과를 읽을 수 있게 늘어놓는다. */
+  /* 비전 설명은 「비전」 탭에서만 보인다. 다른 무공 탭은 원래 모습 그대로 둔다. */
   style.textContent+=`
-    #mg-secrets{grid-column:1/-1;flex:0 0 100%;box-sizing:border-box;margin:0 0 10px;padding:8px 10px;border:1px solid #8a6a48;
+    #mg-secrets{grid-column:1/-1;flex:0 0 100%;box-sizing:border-box;margin:0;padding:8px 10px;border:1px solid #8a6a48;
       border-radius:8px;background:#1f1610;color:#eadcc0;text-align:left}
-    #mg-secrets h3{margin:0 0 6px;font-size:14px;color:#f0d9a0}
-    #mg-secrets p{margin:0;padding:5px 0;border-top:1px solid #4a3a2a;font-size:12px;line-height:1.45}
+    #mg-secrets p{margin:0;padding:6px 0;border-top:1px solid #4a3a2a;font-size:12.5px;line-height:1.45}
+    #mg-secrets p:first-child{border-top:0}
     #mg-secrets small{display:block;color:#b8a584;font-size:11px}
   `;
+  let secretTab=false;
   const previousMartial=renderMG;
   renderMG=function(...args){
     const result=previousMartial(...args);
-    const list=$('mglist');
-    if(!list)return result;
-    $('mg-secrets')?.remove();
+    const list=$('mglist'),special=[...$('mgw').querySelectorAll('button')].find(b=>b.textContent.trim().startsWith('특수'));
+    if(!list||!special)return result;
+    const bar=special.parentElement;
+    if(!bar.dataset.secretTab){
+      bar.dataset.secretTab='1';
+      bar.addEventListener('click',e=>{
+        const button=e.target.closest('button');
+        if(button&&button.id!=='mg-secret-tab')secretTab=false;
+      },true);
+    }
+    $('mg-secret-tab')?.remove();
+    const tab=document.createElement('button');
+    tab.type='button';tab.id='mg-secret-tab';tab.textContent='비전';tab.className=special.className;
+    tab.classList.remove('on','sel','active');
+    tab.onclick=()=>{secretTab=true;renderMG();};
+    special.after(tab);
+    if(!secretTab){tab.style.cssText='';return result;}
+    for(const button of bar.querySelectorAll('button'))button.classList.remove('on','sel','active');
+    tab.style.cssText='background:#7a4a1f;border-color:#ffe08a;color:#ffe9bd';
     const owned=secretUIControl.learned(),box=document.createElement('section');
     box.id='mg-secrets';
-    box.innerHTML='<h3>비전 무공</h3>'+Object.entries(secretArts).map(([id,art])=>
+    box.innerHTML=Object.entries(secretArts).map(([id,art])=>
       `<p><b>${art.name}</b> · ${art.description}<small>지속 ${art.seconds}초 · 쓴 뒤 재사용 5분 · ${owned.includes(id)?'익힘':'아직 못 익힘 (이계에서 비급을 얻는다)'}</small></p>`).join('');
-    list.prepend(box);
+    list.replaceChildren(box);
     return result;
   };
+
+  /* 특수 무공의 이 항목은 실제로 경공 수련이다 (Space 순보의 이름 「유풍보」와 구분). */
+  PASS.find(skill=>skill.id==='bobeop').name='경공';
 }
 
 /* ===== Claude: 44_era_growth ===== */
@@ -12119,14 +12139,14 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
 }
 
 /* ===== Claude: 46_set_colors ===== */
-/* 세트의 표시 색 (사용자 2026-12-11): 풍진 ~ 뇌정 파랑, 적하 ~ 태허 보라, 건곤 · 무량 · 검성 · 흑천은 그대로.
+/* 세트의 표시 색 (사용자 2026-12-11): 풍진 ~ 뇌정 파랑, 적하 · 천원 보라,
+   태허(전설) · 건곤(상승전설) · 무량(절세전설) · 검성 · 흑천은 원래 등급 색 그대로.
    능력과 합성에 쓰는 등급 g 는 건드리지 않고 색 번호 cg 만 둔다 (build.ps1 이 색을 cg 우선으로 읽게 바꾼다). */
 {
   const BLUE=2,PURPLE=3;
   GSETS.forEach((set,level)=>{
     for(const part of GSET_PARTS){const item=ITEMS[gsetId(level,part)];if(item)item.cg=level<4?BLUE:PURPLE;}
   });
-  for(const [id,item] of Object.entries(ITEMS))if(id.startsWith('L_'))item.cg=PURPLE;
 }
 
 requestAnimationFrame(frame);
