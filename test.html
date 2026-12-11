@@ -9781,7 +9781,13 @@ window.GPT_SET_IMG={
 }
 
 /* ===== Claude: 20_ult ===== */
-/* 흑사멸천의 검은 원과 지형 연출은 공격 대상 범위와 별도로 처리한다. */
+/* 화면에 보이는 적을 대상으로 하는 궁극기와 비전 판정. */
+function visibleEnemy(enemy){
+  if(enemy.dead||enemy.dummy||needDuel(enemy)||enemy.ally||enemy.friendly||
+      enemy.follower||enemy.tm==='a'||enemy.tm==='p')return false;
+  const [x,y]=toS(enemy.x,enemy.y);
+  return x>=0&&x<VW&&y-24>=0&&y-24<VH;
+}
 function strongestMartialStrike(){
   return Object.values(MG).filter(g=>activeMartial(g)&&(g.tier===1||P.learned.includes(g.id)))
     .reduce((best,g)=>Math.max(best,g.pow*(.68+.32*(P.mast[g.id]||0)/99.99)),0);
@@ -9793,11 +9799,11 @@ function strongestMartialStrike(){
     if(!TEST_MODE&&!ultOK2()){toast('흑사멸천은 상승 무공 4개를 극으로 올려야 펼칠 수 있다','#ffb0a0');return;}
     if(!canFight())return;if(P.mp<ULT.mp){toast('내공이 부족하다');return;}
     P.mp-=ULT.mp;P.ultCd=ULT.cd;P.inv=1.8;P.anim={type:'spin',t:1.2,max:1.2};
-    const map=M,actor=P,mult=strongestMartialStrike(),px=P.x,py=P.y,range=1150;
+    const map=M,actor=P,mult=strongestMartialStrike(),px=P.x,py=P.y;
+    const targets=mobs.filter(visibleEnemy);
     showTitle(ULT.name,'필살기');ULTFX={t:0,x:px,y:py,gfxOnly:true};shake=6;
     for(let i=0;i<30;i++){
-      const angle=Math.random()*Math.PI*2,distance=Math.sqrt(Math.random())*range;
-      const x=px+Math.cos(angle)*distance,y=py+Math.sin(angle)*distance;
+      const [x,y]=toW(VW*(.08+Math.random()*.84),VH*(.08+Math.random()*.84));
       later(.75+Math.random()*.7,()=>{
         if(M!==map||P!==actor)return;
         fx.push({k:'dark',x,y,r:170+Math.random()*130,t:.7,max:.7});
@@ -9808,8 +9814,7 @@ function strongestMartialStrike(){
         shake=Math.max(shake,20);
       });
     }
-    for(const enemy of mobs){
-      if(enemy.dead||enemy.dummy||needDuel(enemy))continue;
+    for(const enemy of targets){
       const delay=.8+Math.random()*.6;
       later(delay,()=>{
         if(M!==map||P!==actor||enemy.dead||!mobs.includes(enemy))return;
@@ -9838,7 +9843,9 @@ function strongestMartialStrike(){
   const st=document.createElement('style');document.head.append(st);
   const pos=ref=>{if(!ref)return null;const s=getComputedStyle(ref);return s.right!=='auto'&&s.bottom!=='auto'?`left:auto!important;top:auto!important;right:${s.right}!important;bottom:${s.bottom}!important;inset:auto ${s.right} ${s.bottom} auto!important;`:null;};
   const showUlt=()=>{let css='';
-    if(skEls.ult?.root){skEls.ult.root.hidden=false;skEls.ult.root.classList.add('ultmv');const p=pos(skEls[1]?.root);if(p)css+=`#skills .ultmv{${p}}`;}
+    if(skEls.ult?.root){skEls.ult.root.hidden=false;skEls.ult.root.classList.add('ultmv');
+      skEls.ult.root.title='흑사멸천 · 화면에 보이는 적을 공격하고 10초간 지속 피해를 줍니다';
+      const p=pos(skEls[1]?.root);if(p)css+=`#skills .ultmv{${p}}`;}
     const mu=document.querySelector('#mact [data-p="58,160,30"]'),p2=pos(document.querySelector('#mact [data-p="58,82,68"]'));if(mu&&p2){mu.classList.add('ultmv2');css+=`#mact .ultmv2{${p2}}`;}
     if(css&&st.textContent!==css)st.textContent=css;};
   setTimeout(showUlt,1500);setInterval(showUlt,3000);window.addEventListener('resize',()=>setTimeout(showUlt,80));
@@ -11506,12 +11513,7 @@ const secretArts={
       }
       extinctionCrack={actor,map,x:P.x,y:P.y,started:time,paths,debris};
       shake=Math.max(shake,7);
-      for(const enemy of mobs){
-        if(enemy.dead||enemy.dummy||needDuel(enemy)||enemy.ally||enemy.friendly||
-            enemy.follower||enemy.tm==='a'||enemy.tm==='p')continue;
-        const [x,y]=toS(enemy.x,enemy.y);
-        if(x>=0&&x<VW&&y-24>=0&&y-24<VH)hitEnemy(enemy,power,220);
-      }
+      for(const enemy of mobs)if(visibleEnemy(enemy))hitEnemy(enemy,power,220);
     });
   }
   const previousHurt=hurtPlayer;
@@ -11678,8 +11680,10 @@ const secretArts={
   const style=document.createElement('style');
   style.textContent=`
     body:not(.mob) #skills .pc-cooldown[hidden]{display:none}
-    body:not(.mob) #skills .pc-cooldown{background:#1b120ba6;color:#ffe3a0;font-size:17px;z-index:4}
-    body:not(.mob) #skills .pc-wait .n{opacity:.62}
+    body:not(.mob) #skills .pc-cooldown:not([hidden]){position:absolute;inset:0;display:grid;
+      place-items:center;width:auto;height:auto;border-radius:50%;overflow:hidden;line-height:1;margin:0;
+      background:#1b120be8;color:#ffe3a0;font-size:22px;z-index:4;pointer-events:none}
+    body:not(.mob) #skills .pc-wait :is(.n,.k){visibility:hidden}
   `;
   document.head.appendChild(style);
   const refresh=drawHud;
