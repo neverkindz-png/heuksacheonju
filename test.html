@@ -9946,7 +9946,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     for(const key of ['walk','kick','sword','saber','spear','axe','fist',
       'idle_sword','idle_saber','idle_spear','idle_axe','idle_fist',...extras]){
       const im=new Image();
-      im.src=patchArtUrl(name+'/'+key+'.png');
+      const revision=name==='cheonwon'||name==='cheonwonoff'?'?rev=51':'';
+      im.src=patchArtUrl(name+'/'+key+'.png'+revision);
       sheets[key]=im;
     }
     sheets.stand=sheets.idle_unarmed||sheets.idle_fist;
