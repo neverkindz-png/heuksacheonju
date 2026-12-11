@@ -1597,7 +1597,7 @@ function enterDungeon(id,fl){P.enterDun=null;fade(()=>{if(M===WORLD){const d=DUN
   M=genDungeon(id,fl);mobs=[];loot=[];projs=[];engagedBoss=null;P.target=null;P.sel=null;
   P.x=(M.start%M.n+.5)*T;P.y=((M.start/M.n|0)+.5)*T;P.vx=P.vy=0;cwx=P.x;cwy=P.y;
   const D=DUNGEONS[id],cnt=war8()?Math.max(30+fl*10,Math.ceil(npcs.filter(n=>chapter8Defender(n,chapter8Ids.indexOf(id))).length/3)):dungeonMobLimit(fl);let tries=0;
-  while(mobs.length<cnt&&tries<5000){tries++;const i=Math.floor(Math.random()*M.n*M.n);if(M.tiles[i]!==TL.GROUND||M.dist[i]<10)continue;
+  const packTiles=war8()?null:dungeonPackTiles(cnt);while(mobs.length<cnt&&tries<(packTiles?.length??5000)){const i=packTiles?packTiles[tries++]:Math.floor(Math.random()*M.n*M.n);if(!packTiles){tries++;if(M.tiles[i]!==TL.GROUND||M.dist[i]<10)continue;}
     const e=makeMob(pickW(D.mobs),(i%M.n+.5)*T,((i/M.n|0)+.5)*T);const f=fl-1;e.hp=e.maxHp=Math.round(e.hp*(1+f*.6)*2.2);e.atk=Math.round(e.atk*(1+f*.3)*1.8);if(!e.otherworldType)e.realm=Math.min(4,e.realm+f*.5);e.tm='h';mobs.push(e);}
   if(fl===D.floors){const bb=makeBoss(Object.assign({},D.boss,{id:'d_'+id,x:M.end%M.n,y:(M.end/M.n)|0}));bb.hp=bb.maxHp=bb.hp*3;bb.atk=Math.round(bb.atk*2);mobs.push(bb);}
   if(war8())populateChapter8();showTitle(D.name,`${fl}층 / ${D.floors}층${fl===D.floors?' · 가장 깊은 곳':''}`);});}
@@ -10725,9 +10725,71 @@ function fieldProjection(){
   return {count,point};
 }
 function dungeonMobLimit(floor){
-  return Math.min(34,20+floor*4);
+  return Math.min(100,80+floor*4);
+}
+function dungeonPackTiles(count){
+  const n=M.n,entry=M.start,sx=entry%n,sy=Math.floor(entry/n);
+  const near=[],far=[];
+  for(let i=0;i<M.tiles.length;i++){
+    if(M.tiles[i]!==TL.GROUND||M.dist[i]<=0)continue;
+    const distance=Math.hypot(i%n-sx,Math.floor(i/n)-sy)*T;
+    if(distance>250)(distance<=760?near:far).push(i);
+  }
+  const chosen=[],used=new Set();
+  function populate(pool,quota){
+    const centers=[];
+    while(quota>0){
+      const remaining=pool.filter(i=>!used.has(i));
+      if(!remaining.length)return;
+      const separated=remaining.filter(i=>centers.every(j=>Math.hypot(i%n-j%n,Math.floor(i/n)-Math.floor(j/n))>=5));
+      const seed=pick(separated.length?separated:remaining);
+      centers.push(seed);
+      const pack=remaining.map(i=>[i,Math.hypot(i%n-seed%n,Math.floor(i/n)-Math.floor(seed/n))])
+        .filter(([,d])=>d<=3).sort((a,b)=>a[1]-b[1]).slice(0,Math.min(quota,2+Math.floor(Math.random()*3)));
+      for(const [i] of pack){used.add(i);chosen.push(i);quota--;}
+    }
+  }
+  populate(near,8);populate(far,count-chosen.length);
+  return chosen;
 }
 {
+  const previousHunt=autoHunt,previousChase=chaseAngle;
+  let lastScan=-Infinity,scanMap=null,scanRange=0;
+  autoHunt=function(){
+    if(M===WORLD||INT||war8())return previousHunt();
+    if(!P.alive||DLG)return;
+    const radius=autoRange();
+    if(scanMap===M&&scanRange===radius&&P.target&&!P.target.dead&&mobs.includes(P.target)&&!(P.target.unreach>time))return;
+    if(scanMap===M&&scanRange===radius&&time-lastScan<.35)return;
+    scanMap=M;scanRange=radius;lastScan=time;
+    const candidates=mobs.filter(e=>!e.dead&&!e.dummy&&!needDuel(e)&&!(e.unreach>time))
+      .map(e=>({e,d:dist(e,P)})).sort((a,b)=>(a.d>radius)-(b.d>radius)||a.d-b.d);
+    P.target=null;
+    let best=null;
+    for(const {e,d} of candidates.slice(0,12)){
+      const inside=d<=radius;
+      if(best?.inside&&!inside)break;
+      const path=lineOk(P.x,P.y,e.x,e.y)?[]:findPath(P.x,P.y,e.x,e.y);
+      if(!path)continue;
+      let length=0,x=P.x,y=P.y;
+      for(const [nx,ny] of path){length+=Math.hypot(nx-x,ny-y);x=nx;y=ny;}
+      length+=Math.hypot(e.x-x,e.y-y);
+      if(!best||length<best.length)best={e,path,length,inside};
+    }
+    if(!best)return;
+    P.target=best.e;P.moveTo=null;P.cpath=best.path;P.cpathTgt=best.e;P.cpathT=time+.8;P.cpi=0;
+  };
+  chaseAngle=function(target){
+    if(!P.auto||M===WORLD||INT||war8())return previousChase(target);
+    if(lineOk(P.x,P.y,target.x,target.y))return Math.atan2(target.y-P.y,target.x-P.x);
+    if(!P.cpath?.length||P.cpathTgt!==target||P.cpathT<time){
+      P.cpath=findPath(P.x,P.y,target.x,target.y);P.cpathTgt=target;P.cpathT=time+.8;P.cpi=0;
+    }
+    if(!P.cpath?.length){target.unreach=time+1.4;P.target=null;return P.face;}
+    while(P.cpi<P.cpath.length-1&&Math.hypot(P.cpath[P.cpi][0]-P.x,P.cpath[P.cpi][1]-P.y)<35)P.cpi++;
+    const [x,y]=P.cpath[P.cpi];
+    return Math.atan2(y-P.y,x-P.x);
+  };
   PASS.find(skill=>skill.id==='paljin').d='기본 공격이 정면의 적을 최대 5명까지 친다. 대상마다 위력은 85%다.';
   PASS.find(skill=>skill.id==='osun').d='기본 공격이 정면에서 적을 한 명 더 친다.';
   const spawn=makeMob;
