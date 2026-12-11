@@ -10347,20 +10347,10 @@ function finishQueuedMartial(){
     #martial-choose footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
     body:not(.mob) #martial-slots{left:calc((100vw - 260px)/2);width:min(540px,calc(100vw - 280px))}
     body:not(.mob) #skills .sk.wide{display:none!important}
-    body.mob:not(.mbar) #martial-slots{display:none!important}
     body.mob #martial-slots{left:calc(50% - 8px);width:min(420px,calc(100vw - 16px));bottom:calc(3px + var(--sb,0px))}
-    body.mob.mbar #mact{bottom:calc(88px + var(--sb));width:174px!important;height:auto!important;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:36px;gap:3px;z-index:7}
-    body.mob.mbar #mact [data-p],body.mob.mbar #mact #mautoh{position:relative!important;inset:auto!important;width:100%!important;min-width:0!important;height:36px!important;min-height:36px!important;margin:0!important;transform:none!important;border-radius:5px}
-    body.mob.mbar #mact [data-p] svg{top:10%;height:45%}
-    body.mob.mbar #mact [data-p] s{bottom:8%;font-size:8px}
-    body.mob.mbar #mact #mautoh{font-size:9px;padding:0}
-    body.mob.mbar #mact [data-p="84,2,2"]{grid-column:4 / 6;grid-row:1 / 3;height:75px!important;border-radius:50%!important}
-    body.mob.mbar #mact [data-p="84,2,2"] s{font-size:11px}
     body.mob #martial-slots .martial-use{min-height:32px}
     body.mob #martial-slots .martial-label small{display:none}
     body.mob #martial-slots .martial-label>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    body.mob.mbar #mjoy{bottom:calc(98px + var(--sb))}
-    body.mob.mbar.mph #mjoy{bottom:calc(90px + var(--sb))}
     #qbar button,#skills .sk,#mact div[data-p],body.mob #mautoh{border-color:#906b44;background:linear-gradient(145deg,#533027,#261711 78%);color:#f2ddba;box-shadow:inset 0 0 0 1px #9f73473b}
     #qbar button{font-weight:700;letter-spacing:0}
     #qbar button:hover,#skills .sk:hover,#mact div[data-p]:hover{border-color:#d6a963}
@@ -11483,7 +11473,7 @@ let resetTestSecret=null;
   }
   const learned=()=>RELEASE_TEST_BUILD?ids:Q.secretArts||[];
   let active=null,extinctionCrack=null;
-  if(RELEASE_TEST_BUILD)resetTestSecret=()=>{active=null;extinctionCrack=null;Q.secretReadyAt=0;};
+  if(RELEASE_TEST_BUILD)resetTestSecret=()=>{active=null;extinctionCrack=null;Q.secretCooldowns={};};
   const enabled=id=>active?.actor===P&&active.id===id&&time<active.until;
   const previousKill=killEnemy;
   killEnemy=function(enemy,...args){
@@ -11506,24 +11496,26 @@ let resetTestSecret=null;
     showTitle(secretArts[id].name,'비전 무공을 익혔다');
     onGear();
   };
-  function activate(){
-    const id=selected(),art=secretArts[id];
-    if(!art||!learned().includes(id)||!running||!P.alive||!canFight()||
-        active?.actor===P&&time<active.until||(Q.secretReadyAt||0)>Date.now())return;
+  /* 비전마다 따로 쉰다. 하나를 쓰는 동안에는 다른 비전을 쓸 수 없고, 끝난 비전만 5분 쉰다. */
+  function activate(pickedId){
+    const id=typeof pickedId==='string'?pickedId:learned().find(key=>cooldown(key)<=0),art=secretArts[id];
+    if(!art||!learned().includes(id)||!running||!P.alive||!canFight()||remaining()>0||cooldown(id)>0)return;
     active={id,actor:P,until:time+art.seconds,pulse:time+1};
-    Q.secretReadyAt=Date.now()+300000;
+    Q.secretCooldowns={...(Q.secretCooldowns||{}),[id]:Date.now()+art.seconds*1000+300000};
     showTitle(art.name,'비전 무공');
     if(id==='extinction')castExtinction();
     save();
   }
   const selected=()=>learned().includes(Q.secretSelected)?Q.secretSelected:learned()[0];
   const remaining=()=>active?.actor===P?Math.max(0,active.until-time):0;
-  const cooldown=()=>Math.max(0,((Q.secretReadyAt||0)-Date.now())/1000);
+  const current=()=>remaining()>0?active.id:null;
+  const cooldown=(id=selected())=>current()===id?0:
+    Math.min(300,Math.max(0,((Q.secretCooldowns?.[id]||0)-Date.now())/1000));
   function select(id){
     if(!learned().includes(id)||remaining()>0)return;
     Q.secretSelected=id;save();
   }
-  Object.assign(secretUIControl,{learned,selected,remaining,cooldown,select,activate});
+  Object.assign(secretUIControl,{learned,selected,remaining,current,cooldown,select,activate});
   function castExtinction(){
     const actor=P,map=M,power=strongestMartialStrike()*5;
     P.anim={type:'palm',t:.64,max:.64};
@@ -11846,28 +11838,9 @@ let resetTestSecret=null;
     }
     body.replaceChildren(hint,grid);
   }
-  function placeButton(){
-    const ultimate=skEls.ult?.root,bar=$('skills');
-    if(MOB||!ultimate||!bar)return;
-    const computed=getComputedStyle(ultimate);
-    const right=parseFloat(computed.right),bottom=parseFloat(computed.bottom),height=parseFloat(computed.height);
-    if(!Number.isFinite(right)||!Number.isFinite(bottom))return;
-    if(artButton.parentNode!==bar)bar.append(artButton,picker);
-    const hull=bar.getBoundingClientRect(),u=ultimate.getBoundingClientRect();
-    const zoom=hull.width/bar.offsetWidth||1,size=46;
-    const occupied=[...bar.children].filter(node=>node!==artButton&&node!==picker)
-      .map(node=>node.getBoundingClientRect()).filter(rect=>rect.width&&rect.height);
-    const shifts=[[70,0],[72,-20],[66,-35],[69,25],[42,-61],[0,-70],[-55,-50],[-69,0],[0,70]];
-    const [dx,dy]=shifts.find(([x,y])=>{
-      const cx=(u.left+u.right)/2+x*zoom,cy=(u.top+u.bottom)/2+y*zoom,radius=size*zoom*.5;
-      return cx+radius<=innerWidth-3&&cy+radius<=innerHeight-3&&cy-radius>=3&&
-        occupied.every(r=>Math.hypot(cx-(r.left+r.right)/2,cy-(r.top+r.bottom)/2)>=radius+r.width*.5+2);
-    })||shifts[0];
-    const nextRight=right+parseFloat(computed.width)*.5-dx-size*.5;
-    const nextBottom=bottom+height*.5-dy-size*.5;
-    Object.assign(artButton.style,{right:nextRight+'px',bottom:nextBottom+'px',width:size+'px',height:size+'px'});
-    Object.assign(picker.style,{right:(nextRight-8)+'px',bottom:(nextBottom+34)+'px'});
-  }
+  secretUIControl.picture=picture;
+  /* 한 개짜리 원형 버튼은 쓰지 않는다. 43_mobile_update.js 가 한 줄 버튼을 그린다. */
+  function placeButton(){}
   const previousBar=buildSkillBar;
   buildSkillBar=function(...args){
     const result=previousBar(...args);placeButton();return result;
@@ -11877,8 +11850,7 @@ let resetTestSecret=null;
   const previousHud=drawHud;
   drawHud=function(...args){
     const result=previousHud(...args);
-    if(MOB||!running)return result;
-    if(!artButton.isConnected)placeButton();
+    if(!artButton.isConnected)return result;
     const id=secretUIControl.selected(),left=secretUIControl.remaining(),wait=secretUIControl.cooldown();
     if(lastId!==id||!symbol.childElementCount){lastId=id;symbol.innerHTML=picture(id);}
     artButton.toggleAttribute('data-locked',!id);
@@ -11989,72 +11961,87 @@ function storyEquipmentReward(id){
 /* ===== Claude: 42_taeheo_anchors ===== */
 const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34],[100,13],[92,28],[101,25],[92,30],[108,63],[98,25]],"fist":[[96,16],[99,17],[125,16],[96,16],[97,16],[101,16],[104,16],[99,15],[102,17],[104,18],[102,19],[75,14]],"idle_axe":[[98,16],[96,16],[94,16],[92,14],[85,14],[85,14],[85,14],[86,14],[100,14],[99,14],[99,14],[100,14]],"idle_fist":[[96,14],[97,15],[97,15],[97,14],[72,14],[93,15],[70,15],[72,14],[100,14],[100,14],[101,14],[99,14]],"idle_saber":[[95,14],[96,13],[96,14],[97,14],[90,14],[91,14],[92,14],[91,14],[101,14],[99,14],[99,14],[100,14]],"idle_spear":[[103,31],[105,31],[103,30],[103,30],[81,24],[82,25],[81,24],[79,25],[93,29],[90,29],[91,29],[92,30]],"idle_sword":[[97,14],[97,14],[96,14],[97,15],[85,14],[85,14],[85,15],[84,16],[99,14],[100,14],[100,14],[100,14]],"idle_unarmed":[[96,14],[95,15],[95,15],[95,15],[92,13],[90,15],[90,14],[90,14],[100,14],[98,13],[98,13],[100,14]],"kick":[[127,12],[124,12],[119,13],[140,12],[93,23],[110,30],[109,23],[99,25],[65,14],[59,13],[69,19],[107,19]],"saber":[[92,28],[98,29],[114,45],[96,27],[94,30],[89,32],[119,50],[95,30],[100,28],[129,17],[81,50],[101,28]],"spear":[[100,41],[101,43],[99,57],[96,43],[93,41],[101,48],[104,60],[93,42],[104,37],[158,38],[104,56],[100,36]],"sword":[[115,23],[87,23],[97,39],[114,21],[91,20],[90,22],[102,35],[102,21],[98,24],[92,23],[107,43],[102,24]],"walk":[[95,9],[89,10],[91,10],[93,10],[96,19],[93,20],[89,19],[94,20],[100,6],[100,7],[99,7],[100,7]]};
 /* ===== Claude: 43_mobile_update ===== */
-/* 모바일: 원래의 둥근 전투 버튼 배치를 쓰고, 비전 버튼과 무공 10칸 열기를 더한다. */
+/* 비전 무공: 익힌 것을 전투 버튼(환단·궁극기) 위에 한 줄로 놓고 누르면 바로 쓴다. PC·모바일 공용. */
 {
   const style=document.createElement('style');
   style.textContent=`
     body.mob #secret-martial{display:none!important}
-    #mact>.msecret{border:1px solid #906b44;background:linear-gradient(145deg,#533027,#261711 78%);color:#f2ddba;
-      font-size:10px;line-height:1.15;padding:0 2px;pointer-events:auto;touch-action:manipulation;overflow:hidden}
-    #mact>.msecret[data-wait]{background:#1b120be8;color:#ffe3a0}
-    body.mob:not(.mbar) #mact>.msecret{position:absolute;border-radius:50%}
-    body.mob.mbar #mact>.msecret{position:relative;height:36px;border-radius:5px;white-space:nowrap}
-    body.mob.mbar #mact>#msecret-use{grid-column:span 3}
-    body.mob.mbar #mact>#msecret-pick,body.mob.mbar #mact>#mbar-toggle{grid-column:span 1}
-    body.mob.mwin #mact>.msecret,body.mob.cson #mact>.msecret{display:none}
+    #secret-art-panel .sa-card button{display:none}
+    #secret-row{position:fixed;z-index:9;display:flex;gap:5px;pointer-events:none}
+    #secret-row[hidden],body.cson #secret-row,body.mwin #secret-row,
+    body:has(#inv:not([hidden])) #secret-row,body:has(#charw:not([hidden])) #secret-row,
+    body:has(#mgw:not([hidden])) #secret-row,body:has(#dropw:not([hidden])) #secret-row{display:none}
+    #secret-row button{position:relative;width:46px;height:46px;border-radius:50%;padding:0;pointer-events:auto;cursor:pointer;
+      border:1.5px solid #ab8a65;background:linear-gradient(145deg,#533027,#261711 78%);color:#f2ddba;touch-action:manipulation;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1;font-size:8.5px;white-space:nowrap}
+    #secret-row svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    #secret-row b{position:absolute;inset:0;border-radius:50%;display:none;place-items:center;font-size:15px;background:#1b120be0;color:#ffe3a0}
+    #secret-row button[data-state=cool] b{display:grid}
+    #secret-row button[data-state=wait]{opacity:.38}
+    #secret-row button[data-state=on]{border-color:#ffe08a;box-shadow:0 0 10px 3px #e0a83c;background:#7a4a1f}
+    body.mob:not(.mph) #secret-row button,body:not(.mob) #secret-row button{width:50px;height:50px;font-size:9px}
   `;
   document.head.append(style);
-  const make=(id,text)=>{
-    const b=document.createElement('button');
-    b.type='button';b.id=id;b.className='msecret';b.textContent=text;
-    return b;
-  };
-  const use=make('msecret-use','비전'),pick=make('msecret-pick','고르기'),bar=make('mbar-toggle','무공칸');
-  pick.onclick=()=>secretUIControl.openMenu?.();
-  use.onclick=()=>{
-    if(!secretUIControl.selected())secretUIControl.openMenu?.();
-    else secretUIControl.activate();
-  };
-  if(localStorage.getItem('geomje-mbar')==='1')document.body.classList.add('mbar');
-  bar.onclick=()=>{
-    const on=document.body.classList.toggle('mbar');
-    localStorage.setItem('geomje-mbar',on?'1':'0');
-    mobLayout();
-  };
-
-  /* 원래 배치에서 비어 있는 자리(첫째 기술 자리)를 비전이 쓰고, 그 왼쪽에 작은 버튼 둘을 둔다. */
-  function place(box){
-    if(document.body.classList.contains('mbar')){
-      for(const b of [use,pick,bar])b.removeAttribute('style');
-      return;
+  const row=document.createElement('div');
+  row.id='secret-row';row.hidden=true;
+  document.body.append(row);
+  const buttons=new Map();
+  let shown='';
+  function build(ids){
+    shown=ids.join(',');buttons.clear();row.replaceChildren();
+    for(const id of ids.length?ids:['']){
+      const b=document.createElement('button');
+      b.type='button';b.dataset.art=id;
+      b.title=id?secretArts[id].name:'비전 무공';
+      b.innerHTML=(secretUIControl.picture?.(id||undefined)||'')+'<span></span><b></b>';
+      b.querySelector('span').textContent=id?secretArts[id].name:'비전';
+      b.onclick=()=>{id?secretUIControl.activate(id):secretUIControl.openMenu?.();b.blur();};
+      row.append(b);buttons.set(id,b);
     }
-    const slot=box.querySelector('[data-p="58,94,4"]');
-    const size=parseFloat(slot?.style.width)||52,right=parseFloat(slot?.style.right),bottom=parseFloat(slot?.style.bottom);
-    if(!Number.isFinite(right)||!Number.isFinite(bottom))return;
-    const small=Math.round(size*.72);
-    const put=(b,d,r,y)=>{b.style.width=b.style.height=d+'px';b.style.right=r+'px';b.style.bottom=y+'px';};
-    put(use,size,right,bottom);
-    put(pick,small,right+size+6,bottom);
-    put(bar,small,right+size+small+12,bottom);
-    /* 궁극기는 경공과 겹치지 않게 비전 위, 왼쪽에 둔다. */
-    const ult=box.querySelector('.ultmv2');
-    if(ult)for(const [key,value] of [['right',right+22],['bottom',bottom+size+8]])ult.style.setProperty(key,value+'px','important');
   }
-
+  /* 전투 버튼 가운데 가장 높은 것의 바로 위, 오른쪽 끝에 맞춘다. */
+  function place(){
+    const cluster=MOB?$('mact'):$('skills');
+    if(!cluster)return;
+    if(MOB){
+      const slot=cluster.querySelector('[data-p="58,94,4"]'),ult=cluster.querySelector('.ultmv2');
+      if(slot&&ult&&slot.style.right)for(const key of ['right','bottom'])ult.style.setProperty(key,slot.style[key],'important');
+    }
+    let top=Infinity,right=0;
+    for(const node of cluster.children){
+      if(node.classList.contains('wide'))continue;
+      const r=node.getBoundingClientRect();
+      if(!r.width||!r.height||r.left<innerWidth*.5)continue;
+      top=Math.min(top,r.top);right=Math.max(right,r.right);
+    }
+    if(!Number.isFinite(top))return;
+    row.style.right=Math.max(6,innerWidth-right)+'px';
+    row.style.bottom=Math.max(6,innerHeight-top+7)+'px';
+  }
   const previousHud=drawHud;
+  let ticks=0;
   drawHud=function(...args){
     const result=previousHud(...args);
-    if(!MOB||!running)return result;
-    const box=$('mact');
-    if(!box)return result;
-    if(use.parentNode!==box)box.append(use,pick,bar);
-    place(box);
-    const id=secretUIControl.selected(),left=secretUIControl.remaining(),wait=secretUIControl.cooldown();
-    const text=!id?'비전':left>0?Math.ceil(left)+'초':wait>0?Math.ceil(wait)+'초':secretArts[id].name;
-    if(use.textContent!==text)use.textContent=text;
-    use.toggleAttribute('data-wait',!!id&&left<=0&&wait>0);
+    row.hidden=!running||!P.alive;
+    if(row.hidden)return result;
+    const ids=secretUIControl.learned();
+    if(!row.childElementCount||shown!==ids.join(','))build([...ids]);
+    if(ticks++%20===0)place();
+    const using=secretUIControl.current(),left=secretUIControl.remaining();
+    for(const [id,b] of buttons){
+      if(!id)continue;
+      const wait=secretUIControl.cooldown(id);
+      const state=using===id?'on':wait>0?'cool':using?'wait':'ready';
+      if(b.dataset.state!==state){b.dataset.state=state;b.setAttribute('aria-disabled',state!=='ready');}
+      const label=state==='on'?Math.ceil(left)+'초':secretArts[id].name;
+      const span=b.querySelector('span'),clock=b.querySelector('b');
+      if(span.textContent!==label)span.textContent=label;
+      const count=state==='cool'?String(Math.ceil(wait)):'';
+      if(clock.textContent!==count)clock.textContent=count;
+    }
     return result;
   };
+  window.addEventListener('resize',()=>setTimeout(place,200));
 }
 
 requestAnimationFrame(frame);
