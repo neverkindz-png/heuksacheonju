@@ -1,4 +1,4 @@
-<title>검성의 제자</title>
+<title>劍聖傳人 검성전인</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,7 +177,7 @@ button:disabled{opacity:.4;cursor:default}
 
 <div id="start" class="ovl">
   <div class="box">
-    <h1>검성의 제자</h1>
+    <h1>劍聖傳人 검성전인</h1>
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
@@ -4916,7 +4916,7 @@ function mobTick(){if(!MOB)return;const pz=running&&paused()||!!DLG||!running;do
 let mRs=0;const mobRe=()=>{clearTimeout(mRs);mRs=setTimeout(()=>{if(document.activeElement&&document.activeElement.tagName==='INPUT')return;mobLayout();},60);};addEventListener('resize',mobRe);addEventListener('orientationchange',mobRe);document.addEventListener('focusout',mobRe);
 /* 터치가 들어오면 그 자리에서 모바일 화면으로 (기기 판별이 막힌 틀 안에서도) */
 addEventListener('touchstart',()=>{if(!MOB&&!MOBPREF){MOB=true;mobLayout();}},{passive:true,capture:true});
-document.addEventListener('click',e=>{const t=e.target;if(!MOB||mobPhone()||document.fullscreenElement||!t.closest||!t.closest('#start button')||t.id==='mtog'||t.id==='mfull')return;try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:'hide'});if(p&&p.then)p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{});}catch(x){}}).catch(()=>{});}catch(x){}},true);
+document.addEventListener('click',e=>{const t=e.target;if(!MOB||mobPhone()||document.fullscreenElement||!t.closest||!t.closest('#start button')||t.id==='mtog'||t.id==='mfull'||t.id==='reload-game')return;try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:'hide'});if(p&&p.then)p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{});}catch(x){}}).catch(()=>{});}catch(x){}},true);
 (function mobInit(){mobBuild();mobLayout();const b=document.createElement('button');b.id='mtog';b.className='ghost';const tx=()=>b.textContent=MOB?'PC 화면으로 바꾸기':'모바일 화면으로 바꾸기';tx();b.onclick=()=>{MOB=!MOB;try{localStorage.setItem('hsj_mob2',MOBPREF=MOB?'1':'0');}catch(e){}if(!MOB){DPRMAX=2;Z=1;resize();document.body.classList.remove('mmenu','mwin');}mobLayout();tx();};document.querySelector('#start .box').appendChild(b);const f=document.createElement('button');f.className='ghost';f.id='mfull';f.textContent='전체 화면';f.style.cssText='margin:10px 0 0 8px;font-size:13px;padding:6px 16px';f.onclick=mobFull;document.querySelector('#start .box').appendChild(f);})();
 /* 대화 자동 넘김: 읽을 만큼 기다렸다가 저절로 넘어간다. 고르는 대화(결투)는 기다린다 */
 let DAUTO=true;try{DAUTO=localStorage.getItem('hsj_dauto')!=='0';}catch(e){}
@@ -7329,7 +7329,7 @@ document.addEventListener('click',e=>{
 }
 
 const releaseLanguages={
-  '검성의 제자':['Disciple of the Sword Saint','剑圣弟子'],
+  '검성의 제자':['Disciple of the Sword Saint','剑圣弟子'],'劍聖傳人 검성전인':['Heir of the Sword Saint','剑圣传人'],
   '새로 시작':['New Game','开始新游戏'],'이어 하기':['Continue','继续游戏'],'이어하기':['Continue','继续游戏'],
   '시작':['Start','开始'],'준비 중':['Loading','载入中'],'게임 메뉴':['Game Menu','游戏菜单'],'메뉴':['Menu','菜单'],
   '소지품':['Inventory','背包'],'보관함':['Storage','仓库'],'캐릭터 정보':['Character','角色信息'],'인물 정보':['Character','角色信息'],
@@ -7433,7 +7433,7 @@ for(const method of ['fillText','strokeText']){
 function releaseSetLanguage(lang){
   if(!['ko','en','zh'].includes(lang))return;
   releaseLang=lang;document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
-  document.title=releaseText('검성의 제자');
+  document.title=releaseText('劍聖傳人 검성전인');
   try{localStorage.setItem('sword-disciple-lang',lang);}catch(e){}
   releaseTranslateTree(document.body);
 }
@@ -7912,7 +7912,7 @@ playerTag=function(px,py){
 {
   let phoneFullscreenRequested=false;
   document.addEventListener('pointerup',event=>{
-    if(!event.isTrusted||!mobPhone()||phoneFullscreenRequested||event.target.closest?.('#mfull,#mtog,input,textarea,select'))return;
+    if(!event.isTrusted||!mobPhone()||phoneFullscreenRequested||event.target.closest?.('#mfull,#mtog,#reload-game,input,textarea,select'))return;
     phoneFullscreenRequested=true;
     const root=document.documentElement;
     const lock=()=>{try{screen.orientation?.lock?.('landscape')?.catch(()=>{});}catch(_){}};
@@ -12372,7 +12372,8 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
       try{if(location.protocol.startsWith('http'))await (await fetch(location.href,{cache:'reload'})).blob();}catch(_){}
       location.reload();
     };
-    list.after(button);
+    /* 캐릭터 줄 아래에 따로 놓는다 */
+    (list.parentElement&&list.parentElement.id!=='start'?list.parentElement:list).after(button);
   }
 }
 
