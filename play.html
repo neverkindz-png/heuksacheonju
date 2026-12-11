@@ -11460,14 +11460,17 @@ const secretArts={
   reach:{name:'장권',seconds:25,description:'공격 사거리가 1.85배 넓어진다.'},
   extinction:{name:'천지진멸',seconds:15,description:'화면에 보이는 모든 적에게 최강 무공의 500% 피해를 준다.'}
 };
+const secretUIControl={};
+let resetTestSecret=null;
 {
   const ids=Object.keys(secretArts),book=id=>'secret_'+id;
   for(const [id,art] of Object.entries(secretArts)){
     const key=book(id);
     ITEMS[key]={id:key,name:'「'+art.name+'」 비급',slot:'book',g:4,price:0,secret:id,desc:art.description};
   }
-  const learned=()=>Q.secretArts||[];
+  const learned=()=>RELEASE_TEST_BUILD?ids:Q.secretArts||[];
   let active=null,extinctionCrack=null;
+  if(RELEASE_TEST_BUILD)resetTestSecret=()=>{active=null;extinctionCrack=null;Q.secretReadyAt=0;};
   const enabled=id=>active?.actor===P&&active.id===id&&time<active.until;
   const previousKill=killEnemy;
   killEnemy=function(enemy,...args){
@@ -11491,7 +11494,7 @@ const secretArts={
     onGear();
   };
   function activate(){
-    const id=Q.secretSelected,art=secretArts[id];
+    const id=selected(),art=secretArts[id];
     if(!art||!learned().includes(id)||!running||!P.alive||!canFight()||
         active?.actor===P&&time<active.until||(Q.secretReadyAt||0)>Date.now())return;
     active={id,actor:P,until:time+art.seconds,pulse:time+1};
@@ -11500,6 +11503,14 @@ const secretArts={
     if(id==='extinction')castExtinction();
     save();
   }
+  const selected=()=>learned().includes(Q.secretSelected)?Q.secretSelected:learned()[0];
+  const remaining=()=>active?.actor===P?Math.max(0,active.until-time):0;
+  const cooldown=()=>Math.max(0,((Q.secretReadyAt||0)-Date.now())/1000);
+  function select(id){
+    if(!learned().includes(id)||remaining()>0)return;
+    Q.secretSelected=id;save();
+  }
+  Object.assign(secretUIControl,{learned,selected,remaining,cooldown,select,activate});
   function castExtinction(){
     const actor=P,map=M,power=strongestMartialStrike()*5;
     P.anim={type:'palm',t:.64,max:.64};
@@ -11581,12 +11592,15 @@ const secretArts={
   hud.id='secret-martial';
   hud.style.cssText='position:fixed;left:50%;bottom:102px;transform:translateX(-50%);z-index:19;gap:5px';
   selector.setAttribute('aria-label','비전 선택');button.type='button';
-  selector.onchange=()=>{Q.secretSelected=selector.value;save();};
+  selector.onchange=()=>select(selector.value);
   button.onclick=activate;
   hud.append(selector,button);document.body.append(hud);
   window.addEventListener('keydown',event=>{
     if(event.code==='KeyY'&&!event.repeat&&!event.altKey&&!event.ctrlKey&&
-       !event.target.closest?.('input,textarea,select,dialog,[contenteditable]'))activate();
+       !event.target.closest?.('input,textarea,select,dialog,[contenteditable]')){
+      if(!MOB&&!learned().length)secretUIControl.openMenu?.();
+      else activate();
+    }
   });
   let options='';
   const previousUpdate=update;
@@ -11596,16 +11610,15 @@ const secretArts={
       active.pulse++;
       hitCircle(P.x,P.y,140,strongestMartialStrike()*.3,90,e=>!e.dummy&&engagedOnly(e));
     }
-    const visible=running&&P.alive&&learned().length>0,nextOptions=learned().join(',');
+    const visible=MOB&&running&&P.alive&&learned().length>0,nextOptions=learned().join(',');
     hud.style.display=visible?'flex':'none';
     if(visible){
       if(nextOptions!==options){
         selector.replaceChildren(...learned().map(id=>new Option(secretArts[id].name,id)));
         options=nextOptions;
       }
-      selector.value=Q.secretSelected||learned()[0];
-      const left=active?.actor===P?Math.max(0,Math.ceil(active.until-time)):0;
-      const cool=Math.max(0,Math.ceil(((Q.secretReadyAt||0)-Date.now())/1000));
+      selector.value=selected();
+      const left=Math.ceil(remaining()),cool=Math.ceil(cooldown());
       selector.disabled=left>0;button.disabled=left>0||cool>0;
       button.textContent=left?'발동 '+left+'초':cool?'대기 '+cool+'초':'비전 (Y)';
     }
@@ -11718,6 +11731,150 @@ const secretArts={
       display.hidden=!wait;
       root.classList.toggle('pc-wait',wait);
     }
+    return result;
+  };
+}
+
+/* ===== Claude: 39_secret_ui ===== */
+/* PC 비전 버튼과 비급 선택 창. */
+{
+  const pictures={
+    echo:'<circle cx="24" cy="13" r="5"/><path d="M16 38v-8a8 8 0 0 1 16 0v8M9 16a4 4 0 0 1 0 8m30-8a4 4 0 0 0 0 8M5 38v-7l6-5m32 12v-7l-6-5"/>',
+    evade:'<path d="M8 36c5-14 13-22 32-24-6 9-16 14-26 23m1-6-9 3m24-7 11 1M12 40h15"/><path d="m13 15 4-3 3 2"/>',
+    gale:'<path d="M5 17c9-7 20-8 31-4 9 4 6 10-3 12H13c-7 0-8 7 0 9 7 2 15 1 21-1"/><path d="M10 22h22m-15 8h13"/>',
+    realm:'<path d="M5 39 17 23l7 8 9-12 10 20H5ZM17 17l7-7 7 7m-7-7v13"/><circle cx="34" cy="10" r="3"/>',
+    reach:'<path d="M4 34 39 13m-10 1 11-2-4 10M12 26l7 11M6 31l8 11m8-24 12-7"/>',
+    extinction:'<path d="m24 4-3 12 5 5-6 6 3 17m-3-17-8 3-3 10m16-19 9 3 7 12M21 16l-10-1-6-6m29 15 7-7"/>',
+    locked:'<rect x="12" y="20" width="24" height="20" rx="3"/><path d="M17 20v-5a7 7 0 1 1 14 0v5m-7 7v6"/>'
+  };
+  const picture=id=>`<svg viewBox="0 0 48 48" aria-hidden="true">${pictures[id||'locked']}</svg>`;
+  const style=document.createElement('style');
+  style.textContent=`
+    body.mob #skills .secret-art,body.mob #skills .secret-picker{display:none}
+    #skills .secret-art{display:grid;justify-items:center;align-content:center;gap:0;padding:1px;line-height:1;cursor:pointer;
+      border-color:#ab8a65;color:#f0d7a1;overflow:visible;background:#302019ee}
+    #skills .secret-art[data-locked]{border-color:#756652;background:#241b17;color:#b9a78c}
+    #skills .secret-art svg,#secret-art-panel svg{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    #skills .secret-art svg{width:21px;height:21px}
+    #skills .secret-art .secret-rim{position:absolute;inset:-2px;border-radius:50%;pointer-events:none;
+      background:conic-gradient(#d5ac62 var(--secret-angle,0deg),transparent 0);
+      mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0)}
+    #skills .secret-art small{font-size:8px;color:#e7c890}
+    #skills .secret-art[data-cooling] small{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;
+      background:#1b120be8;color:#ffe3a0;font-size:18px}
+    #skills .secret-art[data-cooling] :is(.secret-symbol,strong){visibility:hidden}
+    #skills .secret-art strong{font-size:9px;max-width:100%;overflow:hidden;white-space:nowrap}
+    #skills .secret-picker{position:absolute;border:1px solid #9d7749;border-radius:50%;background:#382318;
+      width:19px;height:19px;color:#f1d191;font-size:12px;padding:0;pointer-events:auto;cursor:pointer;z-index:1}
+    #secret-art-panel{box-sizing:border-box;width:min(790px,calc(100vw - 26px));max-height:calc(100vh - 24px);
+      overflow:auto;padding:0;color:#ead8b9;background:linear-gradient(160deg,#3c2118,#1a100d 72%);
+      border:1px solid #ba8b4d;border-radius:7px;box-shadow:0 20px 70px #000d}
+    #secret-art-panel::backdrop{background:#0b0706ba}
+    .sa-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;
+      background:linear-gradient(#6b3224,#3f1c15);border-bottom:1px solid #a97845}
+    .sa-heading h2{margin:0;color:#f0d597;letter-spacing:.15em;font-size:22px}
+    .sa-heading button,.sa-card button{color:#f5dfb4;border:1px solid #bc915a;background:#42281a;padding:5px 8px;border-radius:3px}
+    .sa-body{padding:14px 18px 18px}
+    .sa-body>p{margin:0 0 12px;color:#e5c57e}
+    .sa-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .sa-card{display:grid;grid-template-columns:44px 1fr;gap:7px;align-items:center;padding:10px;
+      border:1px solid #815c38;border-radius:4px;background:linear-gradient(145deg,#583729,#302016 65%)}
+    .sa-card svg{width:40px;height:40px;color:#dfbd7e}
+    .sa-card strong{color:#ffe0a6}
+    .sa-card p,.sa-card small,.sa-card button{grid-column:1/-1;margin:0}
+    .sa-card small{color:#d3bb95}
+    .sa-card button:disabled{opacity:.58}
+  `;
+  document.head.append(style);
+  const artButton=document.createElement('button'),picker=document.createElement('button');
+  artButton.type=picker.type='button';
+  artButton.id='secret-radial';artButton.className='sk secret-art';
+  picker.id='secret-picker';picker.className='secret-picker';picker.textContent='▤';picker.title='비전 무공 고르기';
+  picker.setAttribute('aria-label',picker.title);
+  artButton.innerHTML='<span class="secret-rim"></span><span class="secret-symbol"></span><strong></strong><small></small>';
+  const symbol=artButton.querySelector('.secret-symbol'),name=artButton.querySelector('strong'),clock=artButton.querySelector('small');
+  const dialog=document.createElement('dialog');
+  dialog.id='secret-art-panel';dialog.setAttribute('aria-labelledby','secret-art-title');
+  dialog.innerHTML='<header class="sa-heading"><h2 id="secret-art-title">비전 무공</h2><button type="button">닫기 (Esc)</button></header><div class="sa-body"></div>';
+  const close=dialog.querySelector('button'),body=dialog.querySelector('.sa-body');
+  close.onclick=()=>dialog.close();
+  dialog.addEventListener('keydown',event=>event.stopPropagation());
+  dialog.addEventListener('keyup',event=>{keys[event.code]=false;event.stopPropagation();});
+  document.body.append(dialog);
+  function openMenu(){
+    if(MOB||!running||hardPause()||dialog.open)return;
+    closeOthers();renderMenu();dialog.showModal();
+  }
+  secretUIControl.openMenu=openMenu;
+  picker.onclick=openMenu;
+  artButton.onclick=()=>{
+    if(!secretUIControl.selected())openMenu();
+    else secretUIControl.activate();
+  };
+  function renderMenu(){
+    const hint=document.createElement('p');
+    hint.textContent='회백계 사냥터의 회백 강시와 우두머리에게서 비급을 얻습니다.';
+    const grid=document.createElement('div');
+    grid.className='sa-grid';
+    for(const [id,art] of Object.entries(secretArts)){
+      const owned=secretUIControl.learned().includes(id),chosen=secretUIControl.selected()===id;
+      const card=document.createElement('article');
+      card.className='sa-card';
+      card.innerHTML=picture(id);
+      const title=document.createElement('strong'),effect=document.createElement('p'),status=document.createElement('small');
+      title.textContent=art.name;effect.textContent=art.description;
+      status.textContent=(owned?'습득 완료':'미습득')+' · '+art.seconds+'초 발동 · 재사용 300초';
+      const choose=document.createElement('button');
+      choose.type='button';choose.dataset.secretChoice=id;
+      choose.textContent=chosen?'장착 중':!owned?'비급 필요':'장착';
+      choose.disabled=!owned||chosen||secretUIControl.remaining()>0;
+      choose.onclick=()=>{secretUIControl.select(id);renderMenu();close.focus();};
+      card.append(title,effect,status,choose);grid.appendChild(card);
+    }
+    body.replaceChildren(hint,grid);
+  }
+  function placeButton(){
+    const ultimate=skEls.ult?.root,bar=$('skills');
+    if(MOB||!ultimate||!bar)return;
+    const computed=getComputedStyle(ultimate);
+    const right=parseFloat(computed.right),bottom=parseFloat(computed.bottom),height=parseFloat(computed.height);
+    if(!Number.isFinite(right)||!Number.isFinite(bottom))return;
+    if(artButton.parentNode!==bar)bar.append(artButton,picker);
+    const hull=bar.getBoundingClientRect(),u=ultimate.getBoundingClientRect();
+    const zoom=hull.width/bar.offsetWidth||1,size=46;
+    const occupied=[...bar.children].filter(node=>node!==artButton&&node!==picker)
+      .map(node=>node.getBoundingClientRect()).filter(rect=>rect.width&&rect.height);
+    const shifts=[[70,0],[72,-20],[66,-35],[69,25],[42,-61],[0,-70],[-55,-50],[-69,0],[0,70]];
+    const [dx,dy]=shifts.find(([x,y])=>{
+      const cx=(u.left+u.right)/2+x*zoom,cy=(u.top+u.bottom)/2+y*zoom,radius=size*zoom*.5;
+      return cx+radius<=innerWidth-3&&cy+radius<=innerHeight-3&&cy-radius>=3&&
+        occupied.every(r=>Math.hypot(cx-(r.left+r.right)/2,cy-(r.top+r.bottom)/2)>=radius+r.width*.5+2);
+    })||shifts[0];
+    const nextRight=right+parseFloat(computed.width)*.5-dx-size*.5;
+    const nextBottom=bottom+height*.5-dy-size*.5;
+    Object.assign(artButton.style,{right:nextRight+'px',bottom:nextBottom+'px',width:size+'px',height:size+'px'});
+    Object.assign(picker.style,{right:(nextRight-8)+'px',bottom:(nextBottom+34)+'px'});
+  }
+  const previousBar=buildSkillBar;
+  buildSkillBar=function(...args){
+    const result=previousBar(...args);placeButton();return result;
+  };
+  window.addEventListener('resize',()=>setTimeout(placeButton,140));
+  let lastId;
+  const previousHud=drawHud;
+  drawHud=function(...args){
+    const result=previousHud(...args);
+    if(MOB||!running)return result;
+    if(!artButton.isConnected)placeButton();
+    const id=secretUIControl.selected(),left=secretUIControl.remaining(),wait=secretUIControl.cooldown();
+    if(lastId!==id||!symbol.childElementCount){lastId=id;symbol.innerHTML=picture(id);}
+    artButton.toggleAttribute('data-locked',!id);
+    artButton.toggleAttribute('data-cooling',!!id&&left<=0&&wait>0);
+    name.textContent=id?secretArts[id].name:'비전';
+    clock.textContent=left>0?Math.ceil(left)+'초':wait>0?Math.ceil(wait)+'초':'Y';
+    const ratio=id?left>0?left/secretArts[id].seconds:1-wait/300:0;
+    artButton.style.setProperty('--secret-angle',Math.max(0,Math.min(1,ratio))*360+'deg');
+    artButton.title=id?secretArts[id].name+' (Y)':'비전 무공 · 회백계에서 비급 획득';
     return result;
   };
 }
