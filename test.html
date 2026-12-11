@@ -11202,6 +11202,163 @@ function drawOtherworldEnemy(enemy,sx,sy){
   };
 }
 
+/* ===== Claude: 37_secret_martial ===== */
+/* 이계에서 얻는 발동형 비전. 캐릭터별로 비급 습득과 재사용 시각을 보관한다. */
+const secretArts={
+  echo:{name:'삼영분신',seconds:20,description:'분신 둘이 같은 기본 공격을 한다.'},
+  evade:{name:'허영보',seconds:20,description:'들어오는 공격을 90% 확률로 피한다.'},
+  gale:{name:'선풍',seconds:25,description:'주변 적에게 매초 회오리 피해를 준다.'},
+  realm:{name:'월경진기',seconds:20,description:'전투 중 경지가 두 단계 오른다.'},
+  reach:{name:'장권',seconds:25,description:'공격 사거리가 1.85배 넓어진다.'},
+  extinction:{name:'천지진멸',seconds:15,description:'맵에 출현한 적에게 최강 무공의 500% 피해를 준다.'}
+};
+{
+  const ids=Object.keys(secretArts),book=id=>'secret_'+id;
+  for(const [id,art] of Object.entries(secretArts)){
+    const key=book(id);
+    ITEMS[key]={id:key,name:'「'+art.name+'」 비급',slot:'book',g:4,price:0,secret:id,desc:art.description};
+  }
+  const learned=()=>Q.secretArts||[];
+  let active=null;
+  const enabled=id=>active?.actor===P&&active.id===id&&time<active.until;
+  const previousKill=killEnemy;
+  killEnemy=function(enemy,...args){
+    const result=previousKill(enemy,...args);
+    if(enemy.otherworldType!=='ash'||!otherworldById.has(M.id)||Math.random()>=(enemy.boss?.001:.0002))return result;
+    const available=ids.filter(id=>!learned().includes(id)&&!P.bag.includes(book(id))&&!P.store.includes(book(id)));
+    if(!available.length)return result;
+    const id=pick(available);
+    dropItem(enemy.x,enemy.y,book(id));
+    toast('비전 비급 발견 · '+secretArts[id].name,'#f2bf76');
+    return result;
+  };
+  const previousUse=useItem;
+  useItem=function(index,...args){
+    const id=ITEMS[P.bag[index]]?.secret;
+    if(!id)return previousUse(index,...args);
+    if(learned().includes(id)){toast('이미 익힌 비전이다');return;}
+    Q.secretArts=[...learned(),id];Q.secretSelected=id;
+    P.bag.splice(index,1);
+    showTitle(secretArts[id].name,'비전 무공을 익혔다');
+    onGear();
+  };
+  function activate(){
+    const id=Q.secretSelected,art=secretArts[id];
+    if(!art||!learned().includes(id)||!running||!P.alive||!canFight()||
+        active?.actor===P&&time<active.until||(Q.secretReadyAt||0)>Date.now())return;
+    active={id,actor:P,until:time+art.seconds,pulse:time+1};
+    Q.secretReadyAt=Date.now()+300000;
+    showTitle(art.name,'비전 무공');
+    if(id==='extinction'){
+      for(const enemy of mobs)if(!enemy.dead&&!enemy.dummy&&!needDuel(enemy))hitEnemy(enemy,strongestMartialStrike()*5,220);
+    }
+    save();
+  }
+  const previousHurt=hurtPlayer;
+  hurtPlayer=function(source,...args){
+    if(enabled('evade')&&P.alive&&P.inv<=0&&Math.random()<.9){
+      floater(P.x,P.y,'허영보','#b6dbf2',15);return;
+    }
+    return previousHurt(source,...args);
+  };
+  const previousCalc=calc;
+  calc=function(actor,defender,...args){
+    if(!enabled('realm')||(actor!==P&&defender!==P))return previousCalc(actor,defender,...args);
+    const base=P.realm;
+    P.realm=base+2;
+    try{return previousCalc(actor,defender,...args);}finally{P.realm=base;}
+  };
+  const previousMartial=curMG;
+  curMG=function(){
+    const g=previousMartial();
+    return g&&enabled('reach')?{...g,rng:g.rng*1.85,arc:g.arc*1.18}:g;
+  };
+  const previousStrike=basicStrike;
+  basicStrike=function(g,angle,mult,kb){
+    const result=previousStrike(g,angle,mult,kb);
+    if(enabled('echo')){
+      const used=hitByBasic;
+      hitByBasic=null;
+      try{
+        previousStrike(g,angle-.08,mult,kb);
+        previousStrike(g,angle+.08,mult,kb);
+      }finally{hitByBasic=used;}
+    }
+    return result;
+  };
+  const previousHero=packHero;
+  packHero=function(x,y,ghost,face){
+    if(!ghost&&enabled('echo')){
+      ctx.save();ctx.globalAlpha*=.37;
+      previousHero(x-32,y+4,false,face);previousHero(x+32,y+4,false,face);
+      ctx.restore();
+    }
+    return previousHero(x,y,ghost,face);
+  };
+  const hud=document.createElement('div'),selector=document.createElement('select'),button=document.createElement('button');
+  hud.id='secret-martial';
+  hud.style.cssText='position:fixed;left:50%;bottom:102px;transform:translateX(-50%);z-index:19;gap:5px';
+  selector.setAttribute('aria-label','비전 선택');button.type='button';
+  selector.onchange=()=>{Q.secretSelected=selector.value;save();};
+  button.onclick=activate;
+  hud.append(selector,button);document.body.append(hud);
+  window.addEventListener('keydown',event=>{
+    if(event.code==='KeyY'&&!event.repeat&&!event.altKey&&!event.ctrlKey&&
+       !event.target.closest?.('input,textarea,select,dialog,[contenteditable]'))activate();
+  });
+  let options='';
+  const previousUpdate=update;
+  update=function(...args){
+    const result=previousUpdate(...args);
+    if(enabled('gale')&&time>=active.pulse){
+      active.pulse++;
+      hitCircle(P.x,P.y,140,strongestMartialStrike()*.3,90,e=>!e.dummy&&engagedOnly(e));
+    }
+    const visible=running&&P.alive&&learned().length>0,nextOptions=learned().join(',');
+    hud.style.display=visible?'flex':'none';
+    if(visible){
+      if(nextOptions!==options){
+        selector.replaceChildren(...learned().map(id=>new Option(secretArts[id].name,id)));
+        options=nextOptions;
+      }
+      selector.value=Q.secretSelected||learned()[0];
+      const left=active?.actor===P?Math.max(0,Math.ceil(active.until-time)):0;
+      const cool=Math.max(0,Math.ceil(((Q.secretReadyAt||0)-Date.now())/1000));
+      selector.disabled=left>0;button.disabled=left>0||cool>0;
+      button.textContent=left?'발동 '+left+'초':cool?'대기 '+cool+'초':'비전 (Y)';
+    }
+    return result;
+  };
+  const previousEffects=drawFxTop;
+  drawFxTop=function(){
+    previousEffects();
+    if(!enabled('gale'))return;
+    const [x,y]=toS(P.x,P.y);
+    ctx.save();ctx.translate(x,y-18);
+    ctx.strokeStyle='rgba(204,220,211,.36)';ctx.lineWidth=1.4;
+    for(let i=0;i<3;i++){
+      const a=time*3+i*Math.PI*2/3;
+      ctx.beginPath();ctx.ellipse(0,i*5,43+i*6,14+i*3,0,a,a+1.3);ctx.stroke();
+    }
+    ctx.restore();
+  };
+  const previousGuide=renderDrops2;
+  renderDrops2=function(...args){
+    const result=previousGuide(...args),section=document.createElement('section');
+    section.className='it';
+    const heading=document.createElement('b');
+    heading.textContent='비전 무공 · 회백계';
+    section.append(heading);
+    for(const [id,art] of Object.entries(secretArts)){
+      const row=document.createElement('div');
+      row.textContent=(learned().includes(id)?'습득 · ':'미습득 · ')+art.name+' · '+art.description;
+      section.append(row);
+    }
+    $('dropwlist').prepend(section);
+    return result;
+  };
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
