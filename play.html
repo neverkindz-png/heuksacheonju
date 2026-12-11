@@ -10686,7 +10686,10 @@ function basicStrike(g,a,mult,kb){
   }
   targets.sort((left,right)=>left.distance-right.distance);
   for(const {enemy} of targets.slice(0,limit))hitEnemy(enemy,mult,kb);
-  fx.push({k:'arc',x:P.x,y:P.y,a,spread,r:reach,t:.18,max:.18,col:LINES[g.line].col});
+  if(!paljin&&!osun){fx.push({k:'arc',x:P.x,y:P.y,a,spread:g.arc,r:g.rng,t:.18,max:.18,col:LINES[g.line].col});return;}
+  /* 두 무공의 표시는 가는 검기 몇 줄기만 (사용자: 화려한 효과 금지). _pb 는 궤적 효과로 바뀌지 않게 한다. */
+  const count=paljin?8:5;
+  for(let i=0;i<count;i++)fx.push({k:'qi',x:P.x,y:P.y,a:paljin?a+i*Math.PI*2/count:a+(i/(count-1)-.5)*spread*.8,r:reach,t:.2,max:.2,col:'225,232,245',_pb:1});
 }
 
 function fieldPackClear(x,y){
