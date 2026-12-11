@@ -1495,7 +1495,7 @@ function manageSpawns(){if(M!==WORLD)return;
       if(!canStand(x,y,14,false)||Math.hypot(x-P.x,y-P.y)<320||!fieldPackClear(x,y))continue;const m=makeMob(pickW(hz.mobs),x,y);m.habitat=hz.id;m.tm='h';mobs.push(m);break;}return;}
   const r=regionAt(P.x,P.y),want=Math.ceil((DENS[r]||0)*.65),have=mobs.filter(e=>!e.boss&&!e.fixed).length;
   for(let n=0;n<Math.min(5,Math.ceil((want-have)/3));n++){
-    for(let tries=0;tries<12;tries++){const a=Math.random()*7,d=650+Math.random()*750,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;
+    for(let tries=0;tries<12;tries++){const a=Math.random()*7,d=480+Math.random()*780,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;
       if(!canStand(x,y,12,false)||townAt(x,y,5)||!fieldPackClear(x,y))continue;const rr=regionAt(x,y),tbl=SPAWN[rr];if(!tbl)break;
       const type=pickW(tbl);const pack=ET[type].elite?1:2+Math.floor(Math.random()*2);
       for(let k=0;k<pack;k++){const ox=x+(Math.random()-.5)*120,oy=y+(Math.random()-.5)*120;if(canStand(ox,oy,12,false))mobs.push(makeMob(type,ox,oy));}
@@ -1967,14 +1967,14 @@ function updPlayer(dt){
  const [mx,my]=toW(mouse.x/Z,mouse.y/Z);P.aim=Math.atan2(my-P.y,mx-P.x);
  if(P.dashT>0){const st=Math.min(dt,P.dashT);P.dashT-=st;moveEnt(P,P.dvx*st,P.dvy*st,true);P.vx=P.dvx*.25;P.vy=P.dvy*.25;trail.push({x:P.x,y:P.y,t:.25,face:P.face});
    if(P.dashMult>0)for(const e of mobs){if(!e.dead&&!P.dashHit.has(e)&&Math.hypot(e.x-P.x,e.y-P.y)<e.r+P.r+40){P.dashHit.add(e);hitByBasic=curMG().id;hitEnemy(e,P.dashMult,380);hitByBasic=null;}}return;}
- if(P.auto)autoHunt();
- if((k('Digit1')||k('KeyX'))&&!INT&&P.atkCd<=0&&canFight()){P.aimT=.3;const t=[P.target,hoverMob].find(e=>e&&!e.dead&&dist(e,P)<330);basicAttack(t?Math.atan2(t.y-P.y,t.x-P.x):P.aim);}
+ const manual=manualMoveHeld(); if(P.auto&&!manual)autoHunt();
+ if(!manual&&(k('Digit1')||k('KeyX'))&&!INT&&P.atkCd<=0&&canFight()){P.aimT=.3;const t=[P.target,hoverMob].find(e=>e&&!e.dead&&dist(e,P)<330);basicAttack(t?Math.atan2(t.y-P.y,t.x-P.x):P.aim);}
  if(P.anim||isStaggered(P)){stopAttackMovement();return;}
  let ix=0,iy=0;if(k('KeyW')||k('ArrowUp')){ix-=1;iy-=1;}if(k('KeyS')||k('ArrowDown')){ix+=1;iy+=1;}if(k('KeyA')||k('ArrowLeft')){ix-=1;iy+=1;}if(k('KeyD')||k('ArrowRight')){ix+=1;iy-=1;}if(MJ.on){ix+=MJ.x+MJ.y;iy+=MJ.y-MJ.x;}
  const l=Math.hypot(ix,iy),gongOn=!INT&&(k('ShiftLeft')||k('ShiftRight')||P.gongToggle||!!P.route);
  const sp=INT?P.spd*.75:(gongOn?P.gongSpd:P.spd)*Math.min(1.3,pSpdMul())*mvMul();let tvx=0,tvy=0,wantFace=null;
  if(mouse.down&&P.moveTo&&!P.target&&!P.talkTo&&!P.enterTo&&!P.enterDun&&!P.wantRest)P.moveTo=[mx,my];
- if(l>0&&P.auto){P.auto=false;toast('자동 사냥 멈춤');}
+ if(l>0&&P.auto)P.autoHome=[P.x,P.y];
  if(l>0){if(P.route||P.qa){P.route=null;P.qa=null;P.huntType=null;toast('자동 진행을 멈췄다');}P.moveTo=null;P.target=null;P.talkTo=null;P.enterTo=null;P.enterDun=null;P.wantRest=false;tvx=ix/l*sp;tvy=iy/l*sp;if(P.recall>0){P.recall=0;toast('귀환이 끊겼다');}}
  else if(P.target){const t=P.target;if(t.dead||!mobs.includes(t)){P.target=null;}
    else{const g=curMG(),d=dist(t,P),reach=g.rng*.85+t.r;if(d>reach){if(t.unreach>time&&lineOk(P.x,P.y,t.x,t.y))t.unreach=0;const a=t.unreach>time||chaseStuck(t,dt)?null:steerTo(t.x,t.y,t,90000);if(a===null)markUnreach(t);else{tvx=Math.cos(a)*sp;tvy=Math.sin(a)*sp;}}
@@ -4514,7 +4514,7 @@ Object.assign(SETPRE,{db:'Db_',dr:'Dr_'});Object.assign(SETNM,{db:'흑룡',dr:'�
 for(const id in ITEMS)if(ITEMS[id].mpUp)ITEMS[id].price=0;
 {const _ui=useItem;useItem=function(i){const id=P.bag[i],it=ITEMS[id];if(it&&it.mpUp){const n=P.bag.filter(x=>x===id).length;P.bag=P.bag.filter(x=>x!==id);P.mpUp+=it.mpUp*n;P.mp+=it.mpUp*n;toast(`${it.name} ${n}개를 한 번에 복용했다 · 내공 최대치 +${it.mpUp*n}`,'#8fc0ff');invSel=null;onGear();return;}_ui(i);};}
 /* 6) 던전 재료와 제련 */
-const MATS={mandok:{n:'독정',d:'b',R:'R_neck'},gobun:{n:'묘옥',d:'b',R:'R_pants'},bingok:{n:'빙백석',d:'r',R:'R_ring'},hyeolma:{n:'혈정',d:'r',R:'R_ring2'}};
+const MATS={mandok:{n:'독정',d:'b',R:'R_neck'},gobun:{n:'묘옥',d:'b',R:'R_acc'},bingok:{n:'빙백석',d:'r',R:'R_ring'},hyeolma:{n:'혈정',d:'r',R:'R_ring2'}};
 function mats(){return Q.mats=Object.assign({mandok:0,gobun:0,bingok:0,hyeolma:0,core:0},Q.mats||{});}
 function addMat(k,n){mats()[k]+=n;floats.push({x:P.x,y:P.y,z:120,v:`+${n} ${k==='core'?'요왕의 핵':MATS[k].n}`,col:k==='core'?'#ffcf5a':'#9fe0c8',size:13,t:1.2,max:1.2});}
 {const _kf=killEnemy;killEnemy=function(e){const d=M!==WORLD&&M.id&&MATS[M.id]?M.id:null;_kf(e);if(!d||e.dummy)return;if(e.boss){addMat(d,20);addMat('core',1);}else if(Math.random()<(e.elite?.95:.38))addMat(d,e.elite?3:1);};}
@@ -4543,7 +4543,7 @@ function farmTick(dt){if(!P.farm||DLG||!P.alive||INT)return;if(['KeyW','KeyA','K
  if(b&&(bd<260||left.length>tot*.12)){P.target=b;P.moveTo=null;return;}const boss=mobs.find(e=>e.boss&&!e.dead);if(boss){boss.talked=true;if(dist(boss,P)<420){if(!boss.awake)wakeBoss(boss);P.target=boss;}else P.moveTo=[boss.x,boss.y];return;}
  if(M.tiles[M.end]===TL.DOWN){P.moveTo=[(M.end%M.n+.5)*T,((M.end/M.n|0)+.5)*T];return;}if(farmGo<=0){farmGo=5;const ls=loot.find(l=>!l.got&&Math.hypot(l.x-P.x,l.y-P.y)<420);if(ls){P.moveTo=[ls.x,ls.y];farmGo=1.2;return;}save();enterDungeon(P.farm,1);}}
 /* 7) 검성의 유품: 여러 곳에 흩어져 있다 */
-const RELSRC={R_armor:'패산군 남궁혁에게 전투로 이긴다',R_hat:'제2장을 끝낸다',R_shoes:'외전을 끝낸다',R_acc:'제4장을 끝낸다',R_pants:'천년고분의 묘주 · 제련',R_neck:'만독동의 만독지모 · 제련',R_ring:'빙옥동의 빙백요왕 · 제련',R_ring2:'혈마굴의 혈귀왕 · 제련',R_sword:'제6장을 끝낸다'};
+const RELSRC={R_armor:'패산군 남궁혁에게 전투로 이긴다',R_hat:'제2장을 끝낸다',R_shoes:'외전을 끝낸다',R_acc:'천년고분의 묘주 · 제련',R_pants:'천년고분의 묘주 · 제련',R_neck:'만독동의 만독지모 · 제련',R_ring:'빙옥동의 빙백요왕 · 제련',R_ring2:'혈마굴의 혈귀왕 · 제련',R_sword:'제6장을 끝낸다'};
 for(const w of ['fist','saber','spear','axe'])RELSRC['R_'+w]='패산군 남궁혁에게 다시 이긴다';
 nextRelic=function(){const own=[...Object.values(P.equip),...P.bag,...(P.store||[])];return ['R_armor','R_'+weaponLine(),'R_fist','R_saber','R_spear','R_axe'].filter(id=>id!=='R_sword'||weaponLine()==='sword').find(id=>!own.includes(id));};
 {const _so=sourceOf2;sourceOf2=function(it){if(it&&it.relic)return[RELSRC[it.id]||'강호 곳곳'];if(it&&it.drag){const d=Object.keys(MATS).filter(k=>MATS[k].d===it.drag);return[d.map(k=>DUNGEONS[k].name).join(' · ')+' 요왕 · 제련 · 요수왕'];}return _so(it);};}
@@ -5308,7 +5308,7 @@ function clStat(){const o={};for(const s of CLS){const it=ITEMS[P.equip[s]];for(
 function clPanel(det){const at=clIdx(),top=clTop();det.innerHTML='';const h=document.createElement('div');h.innerHTML=`<b style="color:#d6aa4f;font-size:15px">옷 · ${CLT[at].n}</b><div class="st2">${clStat()}</div><div class="st2">무혼이 오르면 옷이 저절로 좋아진다. 어떤 모습을 골라도 능력치는 가장 강한 것을 유지한다.</div>`;det.appendChild(h);
  const g=document.createElement('div');g.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:8px';det.appendChild(g);const add=(nm,k,v,ok,on,sub)=>{const b=document.createElement('button');b.className='sm';b.style.cssText='display:flex;flex-direction:column;align-items:center;gap:3px;width:96px;min-height:118px;padding:6px 4px;white-space:normal;line-height:1.25;'+(on?'border-color:#ffd36a;color:#ffd36a;':'')+(ok?'':'opacity:.45;');const im=k&&ART[k+'0_0']||ART.heroSword0_0;if(im){const c=mkCanvas(60,76),x=c.getContext('2d');x.imageSmoothingQuality='high';const s=Math.min(58/im.width,74/im.height);x.drawImage(im,(60-im.width*s)/2,76-im.height*s,im.width*s,im.height*s);if(!ok){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(8,6,5,.82)';x.fillRect(0,0,60,76);}b.appendChild(c);}const t=document.createElement('span');t.textContent=nm;b.appendChild(t);if(sub){const s=document.createElement('small');s.textContent=sub;s.style.color='#a3957c';b.appendChild(s);}b.disabled=!ok;b.onclick=()=>{setLook(v);toast(`모습: ${nm}`);};g.appendChild(b);};
  const art=c=>{const k=c.look;return k&&(ART[k.replace(/V2$/,'S')+'0_0']&&/^dragon/.test(k)?k.replace(/V2$/,'S'):k);};
- add('자동',art(CLT[top]),null,true,Q.look==null,'가장 높은 모습');CLT.forEach((c,i)=>{const ok=clHas(i);add(c.n,art(c),i,ok,Q.look===i,ok?'':c.p==='T_'?'진 검정 9종 수집':REALMS[c.r]+'부터');});}
+ add('자동',art(CLT[top]),null,true,Q.look==null,'가장 높은 모습');CLT.forEach((c,i)=>{const ok=clHas(i);add(c.n,art(c),i,ok,Q.look===i,ok?'':c.p==='T_'?'흑천 9종 수집':REALMS[c.r]+'부터');});}
 {const _r=renderInv;renderInv=function(){const cl=invSel&&invSel.from==='cl';_r();const D=$('pdoll');for(const s of ['pants','shoes','hat'])D.querySelectorAll('.s_'+s).forEach(e=>e.remove());const a=D.querySelector('.s_armor');if(a){const c=CLT[clIdx()];a.querySelector('small')&&(a.querySelector('small').textContent='옷 · '+c.n);a.dataset.item='';a.classList.toggle('sel',!!cl);a.onclick=()=>{invSel={from:'cl'};renderInv();const d=document.querySelector('#bag .idet');d&&d.scrollIntoView&&d.scrollIntoView({block:'nearest'});};}
  if(cl){const d=document.querySelector('#bag .idet');if(d){clPanel(d);d.parentNode.prepend(d);}}else{const b=document.createElement('button');b.className='sm';b.style.cssText='margin:0 6px 6px 0;border-color:#d6aa4f;color:#f0cf8a';b.textContent=`옷 · ${CLT[clIdx()].n} (모습 고르기)`;b.onclick=()=>{invSel={from:'cl'};renderInv();};$('bag').prepend(b);}};}
 
@@ -5350,7 +5350,7 @@ let bandR=-1,bandT=0;
  if(TEST_MODE)return;
  if((bandT-=dt)<=0){bandT=1;if(M===WORLD&&!INT&&P.alive){const r=regionAt(P.x,P.y);if(r!==bandR){bandR=r;const B=BAND[r];if(B&&B[0]>(P.realmCap||0)+.4)toast(`이 땅의 적은 ${REALMS[Math.floor(B[0])]} 수준이다 · 지금은 위험하다`,'#ff9a7a');}}
   /* 기천경 초입: 남은 성장 이야기를 접고 그 힘만 받는다 */if((P.realmCap||0)>=5&&!Q.gEnd&&!DLG&&!Q.jump){Q.gEnd=1;Q.st=Q.st||{};for(const a of ARCS)if(!arcDone(a.id))for(const k of ['atk','hp','def'])if(a.reward[k])Q.st[k]=(Q.st[k]||0)+a.reward[k];showTitle('기천경 초입','모든 봉인이 풀렸다 · 이제 본편이 시작된다');onGear();save();}
-  /* 이야기로 얻던 유품 */for(const [st,id] of [[11,'R_hat'],[21,'R_shoes'],[31,'R_acc']])if(Q.step>=st&&!Q.jump&&!ownsItem(id)){P.bag.push(id);showTitle('劍聖遺品',ITEMS[id].name);save();break;}
+  /* 이야기로 얻던 유품 */for(const [st,id] of [])if(Q.step>=st&&!Q.jump&&!ownsItem(id)){P.bag.push(id);showTitle('劍聖遺品',ITEMS[id].name);save();break;}
   if(P.qa&&P.qa.k==='train'&&!chMiss()&&!DLG){P.auto=false;P.huntType=null;P.target=null;P.qa={k:'main'};qaLater(goMain,1.2);}}};}
 /* 본편이 막히면: 기천경 심화 전에는 사냥터에서 수련, 그 뒤로는 던전에서 스스로 준비한다 */
 function trainGo(m){if((P.realmCap||0)>=6){P.qa=null;P.auto=false;toast(`다음 장은 ${gateText()} · 던전에서 무기와 장신구를 갖추며 무혼을 쌓자 (제련 · 던전)`,'#ffd08a');return;}const h=HUNTS.find(z=>z.id==='h_shadow'),x=(h.x+.5)*T,y=(h.y+.5)*T;toast(`다음 장은 ${gateText()} · ${h.name}에서 수련한다`,'#ffe0a0');if(Math.hypot(x-P.x,y-P.y)<360){startHunt('shadow');P.qa={k:'train'};}else{routeTo2({x,y,hunt:'shadow'},h.name+'(으)로 간다');P.qa={k:'train'};}}
@@ -5679,7 +5679,7 @@ function hscName(){const pl=!!(typeof pqPlain==='function'&&pqPlain());for(const
 {const _st=start;start=function(c,tm){_st(c,tm);hscName();if(Q.gsq>=1)gsOldAdd();};}
 /* 이야기로 받는 유품(옥패): 장 바로 가기로 시작한 저장도 그 장을 넘기면 받는다 */
 {const _ow=ownsItem;ownsItem=function(id){return id==='R_hat'||id==='R_shoes'||_ow(id);};}/* 삿갓 · 신발은 이제 옷 한 벌에 들어 있다: 따로 주지 않는다 */
-function storyRelics(){if(TEST_MODE||DLG||!P.alive)return;const st=Math.max(Q.step||0,Q.top||0);for(const [n,id] of [[31,'R_acc']])if(st>=n&&!ownsItem(id)){P.bag.push(id);showTitle('劍聖遺品',ITEMS[id].name);toast(`을(를) 얻었다 · 소지품을 본다`,'#fff4b0');onGear();save();break;}}
+function storyRelics(){if(TEST_MODE||DLG||!P.alive)return;const st=Math.max(Q.step||0,Q.top||0);for(const [n,id] of [])if(st>=n&&!ownsItem(id)){P.bag.push(id);showTitle('劍聖遺品',ITEMS[id].name);toast(`을(를) 얻었다 · 소지품을 본다`,'#fff4b0');onGear();save();break;}}
 {let t=0;const _u=update;update=function(dt){_u(dt);if(!running||!worldReady||(t-=dt)>0)return;t=1;storyRelics();};}
 window.addEventListener('resize',()=>{sideCol();chipsFix();});
 for(const ev of ['click','keydown'])document.addEventListener(ev,()=>setTimeout(sideCol,0),true);
@@ -6984,7 +6984,7 @@ questText=function(){
   return '<b>제8장 · 사방 연합의 진격</b><br>'+(M.fl===1?'1층 방어전 · 격파 '+(allianceCount-live.length)+'/'+allianceCount:'2층 왕좌전 · 남은 보스 '+live.length+'명')+'<br>연합군 '+chapter8Allies.filter(a=>!a.down).length+'명';
 };
 const trueWeaponGrade=GRADE.length;
-GRADE.push({n:'진 · 검정'});
+GRADE.push({n:'흑천'});
 GCOL.push('#bbb1d4');
 {
   const style=document.createElement('style');
@@ -7003,17 +7003,17 @@ function makeTrueWeapon(line){
   const indices=recipe.indices.slice(0,recipe.count);
   for(const i of indices.reverse())P.bag.splice(i,1);
   P.bag.push(result.id);onGear();save();
-  showTitle(result.name,'진 · 검정 무기 완성');shake=11;
+  showTitle(result.name,'흑천 무기 완성');shake=11;
   burst(P.x,P.y,72,'#a47aff',620);
   return true;
 }
 const normalTrueSynth=synthHTML;
 synthHTML=function(box){
   normalTrueSynth(box);
-  const section=estateSection(box,'진 · 검정 무기 합성','같은 계열 무기로 진 검정까지 바로 합성한다. 절세전설 3개, 상승전설 9개, 전설 27개 또는 신품 81개.');
+  const section=estateSection(box,'흑천 무기 합성','같은 계열 무기로 흑천까지 바로 합성한다. 절세전설 3개, 상승전설 9개, 전설 27개 또는 신품 81개.');
   for(const [line,label] of Object.entries(mobileWeaponNames)){
     const recipe=trueDirectRecipe(line);
-    const button=estateButton('진 · 검정 '+label+' · '+(recipe?GRADE[recipe.grade].n+' '+recipe.count+'개':'재료 장비 부족'),()=>{
+    const button=estateButton('흑천 '+label+' · '+(recipe?GRADE[recipe.grade].n+' '+recipe.count+'개':'재료 장비 부족'),()=>{
       if(makeTrueWeapon(line)){
         if($('forgew')&&!$('forgew').hidden)forgeMenu();
         else if(ui.shop)renderShop();
@@ -7028,7 +7028,7 @@ sourceOf2=function(it){
   if(it?.g===trueWeaponGrade)return ['같은 계열 절세전설 무기 3개 합성'];
   return previousTrueSource(it);
 };
-/* 진 · 검정 무기: 제작 조건과 흑철 외형 */
+/* 흑천 무기: 제작 조건과 흑철 외형 */
 const trueWeaponRealm=12,trueWeaponFee=5000;
 function trueWeaponChecks(line){
   return {
@@ -7054,7 +7054,7 @@ const normalTruePanel=synthHTML;
 synthHTML=function(box){
   normalTruePanel(box);
   const section=box.lastElementChild;
-  if(!section?.textContent.includes('진 · 검정 무기 합성'))return;
+  if(!section?.textContent.includes('흑천 무기 합성'))return;
   const c=trueWeaponChecks('sword'),owned=RWPN.filter(id=>ownsItem(id)).length;
   const requirements=document.createElement('p');
   requirements.style.color='#dbcaeb';
@@ -7338,7 +7338,7 @@ const releaseLanguages={
   '검성 외형의 삿갓은 고정됩니다.':['The Sword Saint outfit includes a fixed hat.','剑圣外观的斗笠不可摘下。'],
   '제련':['Forge','锻造'],'합성':['Combine','合成'],'장비 합성':['Equipment Fusion','装备合成'],'던전':['Dungeon','秘境'],
   '신품':['Exquisite','珍品'],'전설':['Legendary','传说'],'상승전설':['Ascendant Legend','升华传说'],'절세전설':['Peerless Legend','绝品传说'],
-  '검성유품':['Sword Saint Relic','剑圣遗物'],'진 · 검정':['True · Obsidian','真 · 玄黑'],
+  '검성유품':['Sword Saint Relic','剑圣遗物'],'흑천':['True · Obsidian','真 · 玄黑'],
   '본진':['Headquarters','总舵'],'본진 경영':['Headquarters','总舵经营'],'흑사천 경영':['Black Serpent Management','黑蛇天经营'],
   '병력':['Troops','兵力'],'의뢰소':['Contract Hall','委托所'],'영지 개척':['Land Development','领地开拓'],
   '본진 확장':['Expand Headquarters','扩建总舵'],'병력 육성':['Train Troops','培养兵员'],
@@ -8042,17 +8042,17 @@ for(const [key,name] of Object.entries(trueJewels)){
   const relic=ITEMS['R_'+key],id='T_'+key;
   ITEMS[id]={...relic,id,name:'진(眞) '+name,g:trueWeaponGrade,relic:0,uniq:1,
     atk:(relic.atk||0)+4,crit:(relic.crit||0)+1,hp:(relic.hp||0)+90,mp:(relic.mp||0)+20,
-    jewel:'#252630',gem:'#353641',jade:'#252630',desc:'검성의 유품보다 강한 진 검정 장신구.'};
+    jewel:'#252630',gem:'#353641',jade:'#252630',desc:'검성의 유품보다 강한 흑천 장신구.'};
 }
 ITEMS.T_armor={...ITEMS.R_armor,id:'T_armor',name:'진(眞) 흑천도포',g:trueWeaponGrade,relic:0,uniq:1,
   robe:'#14151c',trim:'#525765',def:(ITEMS.R_armor.def||0)+8,hp:(ITEMS.R_armor.hp||0)+220,
-  desc:'진 검정 무기 다섯 종과 장신구 네 종을 모으면 얻는 유광 흑색 도포.'};
+  desc:'흑천 무기 다섯 종과 장신구 네 종을 모으면 얻는 유광 흑색 도포.'};
 const trueCollection=[...Object.keys(trueWeaponNames),...Object.keys(trueJewels)].map(key=>'T_'+key);
 function trueBlackLook(){return CLT[clIdx()]?.p==='T_';}
 function grantTrueArmor(){
   if(ownsItem('T_armor')||!trueCollection.every(ownsItem))return;
   (Q.cl||=[]).push('T_armor');
-  toast('진 검정 장비 아홉 종 수집 · 흑천도포 획득');
+  toast('흑천 장비 아홉 종 수집 · 흑천도포 획득');
   save();
 }
 {
@@ -8082,14 +8082,14 @@ function grantTrueArmor(){
   };
   const oldSource=sourceOf2;
   sourceOf2=function(it){
-    if(it?.id==='T_armor')return ['진 검정 무기 5종과 장신구·옥패 4종 보유'];
+    if(it?.id==='T_armor')return ['흑천 무기 5종과 장신구·옥패 4종 보유'];
     if(it&&Object.hasOwn(trueJewels,it.id.slice(2))&&it.id.startsWith('T_'))return ['해당 검성 유품 보유 · 무극경 초월 · 해당 절세전설 장신구 3개'];
     return oldSource(it);
   };
   const oldSynth=synthHTML;
   synthHTML=function(box){
     oldSynth(box);
-    const section=estateSection(box,'진 · 검정 장신구 합성','해당 검성 유품 보유 · 무극경 초월 이상 · 같은 부위 절세전설 3개');
+    const section=estateSection(box,'흑천 장신구 합성','해당 검성 유품 보유 · 무극경 초월 이상 · 같은 부위 절세전설 3개');
     for(const key of Object.keys(trueJewels)){
       const id='Z_'+(key==='ring2'?'ring':key),result=ITEMS['T_'+key];
       const ready=()=>ownsItem('R_'+key)&&P.realmCap>=trueWeaponRealm&&P.bag.filter(item=>item===id).length>=3;
@@ -8734,7 +8734,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     if(s==='acc')it.jade=A.gem;else it.gem=A.gem;
     ITEMS[A.k+'_'+s]=it;
   }
-  /* 조합 세트 이름: 전설 → 태허 · 상승전설 → 건곤 · 절세전설 → 무량 · 진 검정 → 흑천 */
+  /* 조합 세트 이름: 전설 → 태허 · 상승전설 → 건곤 · 절세전설 → 무량 · 흑천 → 흑천 */
   const CR={L_:['태허',2,2,{fist:9,sword:9,spear:13}],U_:['건곤',3,3,{fist:12,sword:12,spear:16}],Z_:['무량',4,4,{fist:15,sword:15,spear:20}],R_:[null,4.5,4.5,{fist:16,sword:16,spear:22}],T_:['흑천',5,5,{fist:18,sword:18,spear:24}]};
   for(const p in CR){
     const [nm,eva,asp,wx]=CR[p];
@@ -8913,7 +8913,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
   };
 
   /* 합성 목록: 등급 이름 대신 세트 이름 (천원 · 은 → 태허 → 건곤 → 무량 → 흑천) */
-  const MAP={'전설':'태허','상승전설':'건곤','절세전설':'무량','진 · 검정':'흑천'};
+  const MAP={'전설':'태허','상승전설':'건곤','절세전설':'무량','흑천':'흑천'};
   const oldSynth=synthHTML;
   synthHTML=function(box){
     const r=oldSynth(box);
@@ -10131,6 +10131,10 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
 /* ===== Claude: 29_martial_bar ===== */
 /* 공격이 끝나면 예약한 무공으로 바꾸고, 이동 입력을 다시 받는다. */
 let queuedMartial=null;
+function manualMoveHeld(){
+  return MJ.on&&(Math.abs(MJ.x)+Math.abs(MJ.y)>.05)||
+    ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].some(k);
+}
 function stopAttackMovement(){
   P.vx=P.vy=0;
   P.moving=P.gong=false;
@@ -10514,13 +10518,15 @@ function finishQueuedMartial(){
       button.style.cssText='min-height:42px;white-space:normal';
       button.disabled=!canUse(key);
       button.textContent=button.disabled?name+(ready.has(key)?' · 미획득':' · 준비 중'):name;
-      if(!button.disabled){
-        const preview=window.setSpritePreview?.(field.findIndex(([id])=>id===key),PL.weapon);
+      if(ready.has(key)){
+        const preview=key==='sage'?sagePreview():window.setSpritePreview?.(field.findIndex(([id])=>id===key),PL.weapon);
         if(preview){
           preview.style.cssText='display:block;margin:auto';
+          if(button.disabled)preview.style.filter='brightness(.52)';
           preview.setAttribute('aria-hidden','true');
           button.prepend(preview);
         }
+        if(button.disabled){button.style.opacity='1';button.style.color='#d9c7a4';}
       }
       if(button.disabled)button.title=ready.has(key)?name+' 외형 획득 필요':'스프라이트 준비 중';
       const selected=Q.transmog===key||Q.pjLook&&key==='pungjin';
@@ -10539,6 +10545,14 @@ function finishQueuedMartial(){
     }
     detail.prepend(heading,grid);
   };
+  function sagePreview(){
+    const image=ART.sageV20_0;
+    if(!image?.width||!image.height)return null;
+    const canvas=mkCanvas(46,62);
+    const scale=Math.min(44/image.width,60/image.height);
+    canvas.getContext('2d').drawImage(image,(46-image.width*scale)/2,62-image.height*scale,image.width*scale,image.height*scale);
+    return canvas;
+  }
   const titleStyle=document.createElement('style');
   titleStyle.textContent='body:has(#inv:not([hidden])) #title{visibility:hidden}';
   document.head.appendChild(titleStyle);
@@ -10589,12 +10603,12 @@ function dungeonMobLimit(floor){
   };
   const stepRoute=routeStep;
   routeStep=function(...args){
-    if(P.anim?.t>0||isStaggered(P))return;
+    if(P.anim?.t>0||isStaggered(P)||manualMoveHeld())return;
     return stepRoute(...args);
   };
   const stepChapter=chapter8Step;
   chapter8Step=function(actor,...args){
-    if(actor===P&&(P.anim?.t>0||isStaggered(P)))return;
+    if(actor===P&&(P.anim?.t>0||isStaggered(P)||manualMoveHeld()))return;
     return stepChapter(actor,...args);
   };
 }
@@ -10823,11 +10837,6 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
     ghoul:[[460,753],[243,449]],shadow:['h_shadow',[590,528]],
     shadowG:[[260,747],[565,829]]
   };
-  for(const region of Object.keys(SPAWN)){
-    const people=SPAWN[region].filter(([type])=>!layout[type]);
-    if(people.length)SPAWN[region]=people;
-    else delete SPAWN[region];
-  }
   const makeWorld=genWorld;
   genWorld=function(...args){
     const result=makeWorld(...args);
