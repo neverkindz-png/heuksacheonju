@@ -9211,7 +9211,11 @@ window.GPT_SET_IMG={
   function samplePal(im,key){
     if(sampled.has(key))return sampled.get(key);
     if(!ready(im))return null;
-    const w=48,h=96,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0,w,h);const a=g.getImageData(0,0,w,h).data,L=[],P2=[];
+    const w=48,h=96,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0,w,h);
+    let a;
+    try{a=g.getImageData(0,0,w,h).data;}
+    catch(error){if(error.name!=='SecurityError')throw error;sampled.set(key,null);return null;}
+    const L=[],P2=[];
     for(let y=Math.floor(h*.25);y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(a[i+3]<200)continue;const [hh,s,l]=hsl(a[i],a[i+1],a[i+2]);if(l<.08)continue;if(hh>=8&&hh<=45&&s>.3&&y<h*.45)continue;(y>h*.62?P2:L).push([l,a[i],a[i+1],a[i+2]]);}
     if(L.length<40){sampled.set(key,null);return null;}
     L.sort((p,q)=>p[0]-q[0]);P2.sort((p,q)=>p[0]-q[0]);const at=(A,f)=>{const s=A.slice(Math.floor(A.length*f),Math.max(Math.floor(A.length*f)+1,Math.floor(A.length*(f+.2))));const n=s.length||1;return '#'+[1,2,3].map(k=>Math.round(s.reduce((t,v)=>t+v[k],0)/n).toString(16).padStart(2,'0')).join('');};
@@ -10010,7 +10014,15 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     const col=sheet===attack?3:0;
     if(fronts.has(sheet))return fronts.get(sheet);
     const c=document.createElement('canvas');c.width=CELL;c.height=CELL;const g=c.getContext('2d');g.drawImage(sheet,col*CELL,0,CELL,CELL,0,0,CELL,CELL);
-    const d=g.getImageData(0,0,CELL,CELL).data;let x0=CELL,x1=0,y0=CELL,y1=0;
+    let d;
+    try{d=g.getImageData(0,0,CELL,CELL).data;}
+    catch(error){
+      if(error.name!=='SecurityError')throw error;
+      // Local files may draw external sprites, but browsers prohibit reading their pixels.
+      fronts.set(sheet,c);
+      return c;
+    }
+    let x0=CELL,x1=0,y0=CELL,y1=0;
     for(let y=0;y<CELL;y++)for(let x=0;x<CELL;x++)if(d[(y*CELL+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
     if(x1<x0)return null;const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
     fronts.set(sheet,o);return o;
@@ -10471,7 +10483,7 @@ function finishQueuedMartial(){
   const previousSetButtons=setButtons;
   setButtons=function(box){
     previousSetButtons(box);
-    if(![1,2,3].includes(visualSetLv())&&ITEMS[P.equip.hat]?.kind==='satgat')return;
+    if(!window.hasSetSprites?.(visualSetLv())&&ITEMS[P.equip.hat]?.kind==='satgat')return;
     const hatButton=[...box.querySelectorAll('button')].find(button=>/^삿갓 (쓰기|벗기)$|^검성 외형의 삿갓/.test(button.textContent));
     hatButton?.remove();
   };
@@ -10522,7 +10534,9 @@ function finishQueuedMartial(){
       button.disabled=!canUse(key);
       button.textContent=button.disabled?name+(ready.has(key)?' · 미획득':' · 준비 중'):name;
       if(ready.has(key)){
-        const preview=key==='sage'?sagePreview():window.setSpritePreview?.(field.findIndex(([id])=>id===key),PL.weapon);
+        let preview;
+        try{preview=key==='sage'?sagePreview():window.setSpritePreview?.(field.findIndex(([id])=>id===key),PL.weapon);}
+        catch(error){console.warn('형상변환 미리보기',key,error);}
         if(preview){
           preview.style.cssText='display:block;margin:auto';
           if(button.disabled)preview.style.filter='brightness(.52)';
