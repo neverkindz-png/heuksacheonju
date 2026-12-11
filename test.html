@@ -1455,7 +1455,7 @@ function toggleRec(){if(REC){REC.mr.stop();return;}
   const v=$('recv');v.src=url;$('recname').textContent=`${name} · ${(blob.size/1048576).toFixed(1)}MB`;$('recbox').hidden=false;toast('녹화를 마쳤다. 영상을 저장한다','#ffe0a0');saveRec();};
  mr.start(1000);REC={mr,t0:performance.now()};chipKey='';toast('● 녹화 시작 · V를 다시 누르면 멈추고 저장','#ff8a80');}
 // ----- 자동 사냥 · 자동 수련 (Z): 켠 자리 주변에서 알아서 싸우고 기술을 쓰고 환단을 먹는다 -----
-function toggleAuto(){P.auto=!P.auto;if(P.auto){P.autoHome=[P.x,P.y];P.autoDummy=mobs.some(e=>e.dummy&&dist(e,P)<320);toast(MOB?'자동 사냥 시작 · 자동 버튼을 다시 누르거나 이동하면 멈춥니다.':'자동 사냥 시작 · 이 자리 주변에서 싸운다 (Z 또는 이동하면 멈춤)','#ffe0a0');}else{P.target=null;P.qa=null;P.huntType=null;toast('자동 사냥 멈춤');}}
+function toggleAuto(){P.auto=!P.auto;if(P.auto){P.autoHome=[P.x,P.y];P.autoDummy=mobs.some(e=>e.dummy&&dist(e,P)<320);toast(MOB?'자동 사냥 시작 · 자동 버튼을 다시 누르거나 이동하면 멈춥니다.':'자동 사냥 시작 · 이동 중 잠시 멈추고, 방향키를 놓으면 그 자리에서 재개 (Z로 끄기)','#ffe0a0');}else{P.target=null;P.qa=null;P.huntType=null;toast('자동 사냥 멈춤');}}
 function autoHunt(){if(!P.alive||DLG||INT)return;const home=P.autoHome;
  if(Math.hypot(P.x-home[0],P.y-home[1])>autoRange()+190){P.target=null;P.moveTo=[home[0],home[1]];return;}
  let t=P.target;if(!t||t.dead||!mobs.includes(t)||(t.dummy&&!P.autoDummy&&mobs.some(e=>!e.dead&&!e.dummy&&e.tm==='h'&&dist(e,P)<400))){t=null;let bd=autoRange();
