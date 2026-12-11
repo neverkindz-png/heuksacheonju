@@ -8718,7 +8718,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     const base={g:S.g,price:S.price,gset:lv,uniq:0};
     const note=`${S.n} 세트 · ${S.from}에서 나온다.`+(lv===5?' 같은 부위 셋을 합치면 태허(전설)가 된다.':'');
     ITEMS[gsetId(lv,'armor')]=Object.assign({slot:'armor',name:`${S.n} 갑의`,def:[3,4,6,7,9,11][lv],kind:'gap',robe:S.robe,trim:S.trim,desc:note+' 갑의는 던전 보스만 떨군다.'},extra(1),base);
-    const headwear=lv===2?{name:'두건',kind:'hood'}:lv===3?{name:'머리띠',kind:'band',col:'#3c4862'}:{name:'삿갓',kind:'satgat'};
+    const headwear=lv===1?{name:'방한모',kind:'hood'}:lv===2?{name:'두건',kind:'hood'}:lv===3?{name:'머리띠',kind:'band',col:'#3c4862'}:{name:'삿갓',kind:'satgat'};
     ITEMS[gsetId(lv,'hat')]=Object.assign({slot:'hat',...headwear,name:`${S.n} ${headwear.name}`,def:[1,2,3,3,4,5][lv],desc:note},extra(.6),base);
     ITEMS[gsetId(lv,'pants')]=Object.assign({slot:'pants',name:`${S.n} 바지`,def:[2,3,4,5,6,8][lv],pant:S.pant,desc:note},extra(.8),base);
     ITEMS[gsetId(lv,'shoes')]=Object.assign({slot:'shoes',name:`${S.n} 신`,spd:[3,5,7,9,11,13][lv],def:[0,1,1,2,2,3][lv]||undefined,boot:S.boot,desc:note},extra(.6),base);
@@ -9060,7 +9060,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     for(let lv=1;lv<GSETS.length;lv++){
       const ids=Object.keys(GDUN).filter(d=>GDUN[d]===lv&&DUNGEONS[d]);
       L.insertAdjacentHTML('beforeend',`<div style="margin:8px 0 2px;font-weight:800;color:${col(lv)}">${GSETS[lv].n} · 던전</div>`);
-      for(const id of ids){const d=DUNGEONS[id];row(`<b>${d.name}</b> <span class="st">${d.floors>1?d.floors+'층 · ':''}${id==='hanwol'?'두건':id==='noejeong'?'머리띠':'삿갓'} · 바지 · 신 · 무기 · 장신구</span><div class="st">갑의: ${d.boss.name} 처치 시 드물게</div>`,(d.x+.5)*T,(d.y+1.2)*T);}
+      for(const id of ids){const d=DUNGEONS[id];row(`<b>${d.name}</b> <span class="st">${d.floors>1?d.floors+'층 · ':''}${id==='seokrin'?'방한모':id==='hanwol'?'두건':id==='noejeong'?'머리띠':'삿갓'} · 바지 · 신 · 무기 · 장신구</span><div class="st">갑의: ${d.boss.name} 처치 시 드물게</div>`,(d.x+.5)*T,(d.y+1.2)*T);}
     }
     L.insertAdjacentHTML('beforeend','<div class="st" style="margin-top:8px">같은 부위 3개를 합치면 다음 단계: 천원(장신구는 은) → 태허 → 건곤 → 무량 → 흑천. 검성 옷은 무량과 흑천 사이.</div>');
     if(typeof fixTextIn==='function')fixTextIn($('dropw'));
@@ -9288,7 +9288,7 @@ window.GPT_SET_IMG={
     ctx.drawImage(im,-w*anchor,-h,w,h);
     if(!ghost){
       const hatIt=ITEMS[P.equip.hat];
-      if(hatIt&&!Q.hatOff&&lv!==0&&lv!==2&&lv!==3){const hd=headOf(im),hk=INT?94/80:1;
+      if(hatIt&&!Q.hatOff&&!window.hasSetSprites?.(lv)){const hd=headOf(im),hk=INT?94/80:1;
         if(lv!=null){const hat=hatIt.gset!=null&&PAL[hatIt.gset]?PAL[hatIt.gset].hat:PAL[lv].hat;drawSetHat(hat,(hd[0]-anchor)*w,(hd[1]-1)*h,attack?.1:0,hk);}
         else drawHatAt((hd[0]-anchor)*w,(hd[1]-1)*h,.1);}
     }
@@ -9303,7 +9303,7 @@ window.GPT_SET_IMG={
     if(ghost){ctx.globalAlpha=Math.min(.6,ghost);ctx.filter='brightness(.4)';}else{ctx.fillStyle='rgba(28,24,16,.29)';ctx.beginPath();ctx.ellipse(sx+5,sy,19,6,.1,0,7);ctx.fill();}
     ctx.translate(sx,y);if(P.moving)ctx.rotate(Math.sin(P.walk*Math.PI)*.03);
     ctx.drawImage(im,-w*anchor,-h,w,h);
-    if(!ghost&&dir===2&&ITEMS[P.equip.hat]&&!Q.hatOff&&lv!==0&&lv!==2&&lv!==3){const hd=headOf(im);drawSetHat(PAL[lv].hat,(hd[0]-anchor)*w,(hd[1]-1)*h,0,INT?94/80:1);}
+    if(!ghost&&dir===2&&ITEMS[P.equip.hat]&&!Q.hatOff&&!window.hasSetSprites?.(lv)){const hd=headOf(im);drawSetHat(PAL[lv].hat,(hd[0]-anchor)*w,(hd[1]-1)*h,0,INT?94/80:1);}
     ctx.restore();return true;
   }
 
@@ -9925,18 +9925,20 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(typeof pqPlain==='function'&&pqPlain())return null;
     if(Q&&Q.pjLook)return IM;                // 옷 고르기에서 「풍진 세트」를 골랐다
     const lv=visualSetLv();
-    if(lv===2||lv===3){
+    if(lv>0&&setFolders.has(lv)){
       const sheets=levelSheets(lv);
       return Object.values(sheets).every(ok)?sheets:null;
     }
     if(lv===0||(lv==null&&!heroLookKey()))return IM;
     return null;
   }
+  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong']]);
+  window.hasSetSprites=lv=>lv===0||setFolders.has(lv);
   function levelSheets(lv){
     if(lv===0)return IM;
-    if(lv===2)return loadSet('hanwol',['hurt']);
-    if(lv===3)return loadSet('noejeong',['idle_unarmed','hurt']);
-    return null;
+    const folder=setFolders.get(lv);
+    if(!folder)return null;
+    return loadSet(folder,lv===2?['hurt']:['idle_unarmed','hurt']);
   }
   const prevPack=packHero;
   packHero=function(sx,sy,ghost,gface){
@@ -10385,7 +10387,7 @@ function finishQueuedMartial(){
     ['muryang','무량','Z_','crimsonV2'],['heukcheon','흑천','T_','trueBlackV2']
   ];
   const names=new Map([['sage','검성'],...[...field,...craft].map(([key,name])=>[key,name])]);
-  const ready=new Set(['sage','pungjin','hanwol','noejeong']);
+  const ready=new Set(['sage',...field.filter((_,level)=>window.hasSetSprites(level)).map(([key])=>key)]);
   const retired=new Set(['R_armor','R_hat','R_pants','R_shoes']);
   const sageTier=CLT.find(tier=>tier.p==='R_');
   if(sageTier)sageTier.r=Infinity;
@@ -10468,7 +10470,7 @@ function finishQueuedMartial(){
   const previousSetButtons=setButtons;
   setButtons=function(box){
     previousSetButtons(box);
-    if(![2,3].includes(visualSetLv())&&ITEMS[P.equip.hat]?.kind==='satgat')return;
+    if(![1,2,3].includes(visualSetLv())&&ITEMS[P.equip.hat]?.kind==='satgat')return;
     const hatButton=[...box.querySelectorAll('button')].find(button=>/^삿갓 (쓰기|벗기)$|^검성 외형의 삿갓/.test(button.textContent));
     hatButton?.remove();
   };
