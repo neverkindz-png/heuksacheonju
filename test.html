@@ -9975,13 +9975,38 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(lv===0||(lv==null&&!heroLookKey()))return IM;
     return null;
   }
-  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong']]);
+  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha']]);
   window.hasSetSprites=lv=>lv===0||setFolders.has(lv);
+  window.canToggleSetHat=lv=>lv===4;
+  window.setHatIsOff=()=>!!Q.jeokhaHatOff;
+  let displayedJeokha=null;
+  let repaintOnLoad=null;
   function levelSheets(lv){
     if(lv===0)return IM;
     const folder=setFolders.get(lv);
     if(!folder)return null;
-    return loadSet(folder,lv===2?['hurt']:['idle_unarmed','hurt']);
+    const extras=lv===2?['hurt']:['idle_unarmed','hurt'];
+    const covered=loadSet(folder,extras);
+    if(lv!==4)return covered;
+    const uncovered=loadSet('jeokhaoff',extras);
+    const desired=window.setHatIsOff()?uncovered:covered;
+    if(Object.values(desired).every(ok))return displayedJeokha=desired;
+    if(repaintOnLoad!==desired){
+      repaintOnLoad=desired;
+      for(const image of new Set(Object.values(desired))){
+        if(ok(image))continue;
+        image.addEventListener('load',()=>{
+          if(repaintOnLoad!==desired||!Object.values(desired).every(ok))return;
+          repaintOnLoad=null;
+          if(visualSetLv()===4){
+            drawPortrait();
+            if(ui.inv)renderInv();
+            if(ui.char)renderChar();
+          }
+        },{once:true});
+      }
+    }
+    return displayedJeokha||covered;
   }
   const prevPack=packHero;
   packHero=function(sx,sy,ghost,gface){
@@ -10521,9 +10546,20 @@ function finishQueuedMartial(){
   const previousSetButtons=setButtons;
   setButtons=function(box){
     previousSetButtons(box);
-    if(!window.hasSetSprites?.(visualSetLv())&&ITEMS[P.equip.hat]?.kind==='satgat')return;
+    const level=visualSetLv();
+    if(!window.hasSetSprites?.(level)&&ITEMS[P.equip.hat]?.kind==='satgat')return;
     const hatButton=[...box.querySelectorAll('button')].find(button=>/^삿갓 (쓰기|벗기)$|^검성 외형의 삿갓/.test(button.textContent));
     hatButton?.remove();
+    if(window.canToggleSetHat?.(level)){
+      const toggle=document.createElement('button');
+      toggle.type='button';
+      toggle.textContent=window.setHatIsOff()?'적하 모자 쓰기':'적하 모자 벗기';
+      toggle.onclick=()=>{
+        Q.jeokhaHatOff=!window.setHatIsOff();
+        drawPortrait();renderInv();save();
+      };
+      box.append(toggle);
+    }
   };
   const oldLook=heroLookKey;
   heroLookKey=function(){
