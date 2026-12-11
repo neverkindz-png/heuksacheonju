@@ -1872,7 +1872,7 @@ function openShop(n){closeOthers();ui.shop=n;$('shop').hidden=false;$('shopname'
 function closeShop(){ui.shop=null;$('shop').hidden=true;}
 $('shopx').onclick=closeShop;
 function renderShop(){const n=ui.shop;if(!n)return;$('shopsilver').textContent=`은자 ${P.silver.toLocaleString()} · 환단 ${P.potions}`;
- const buy=$('buy');buy.innerHTML='';for(const id of (n.id==='smith'?smithStock(n):n.shop)){const it=ITEMS[id];buy.appendChild(itemRow(id,[[`${it.price} 은자`,()=>{if(P.silver<it.price){toast('은자가 부족하다');return;}P.silver-=it.price;if(id==='potion')P.potions++;else P.bag.push(id);toast(`구입: ${it.name}`);onGear();},P.silver<it.price]],id!=='potion'));}
+ const buy=$('buy');buy.innerHTML='';for(const id of equipmentShopStock(n)){const it=ITEMS[id];buy.appendChild(itemRow(id,[[`${it.price} 은자`,()=>{if(P.silver<it.price){toast('은자가 부족하다');return;}P.silver-=it.price;if(id==='potion')P.potions++;else P.bag.push(id);toast(`구입: ${it.name}`);onGear();},P.silver<it.price]],id!=='potion'));}
  const sell=$('sell');sell.innerHTML='';stackOf(P.bag).forEach(({id,i,n:cn})=>{const it=ITEMS[id];const pr=Math.floor(it.price*.4);sell.appendChild(itemRow(id,[[pr?`${pr} 은자${cn>1?` (${cn}개)`:''}`:'팔 수 없음',()=>{P.silver+=pr;P.bag.splice(i,1);toast(`판매: ${it.name} (+${pr} 은자)`);onGear();},!pr]]));});
  if(!P.bag.length)sell.innerHTML='<div class="st" style="color:var(--muted)">팔 물건이 없다.</div>';bulkSellUI(sell);
  if(n.id==='smith')synthHTML(buy);}
@@ -3053,7 +3053,7 @@ function renderDrops2(){const tabs=$('dropwtabs');tabs.innerHTML='';$('dropwsub'
  if(dropTab2==='area'){L.insertAdjacentHTML('beforeend','<div class="st" style="margin-bottom:6px">몹이 강할수록(상급) 좋은 등급이 잘 나온다. 정예 몹은 4배, 던전은 1.8배이고 신품도 나온다.</div>');
   for(const h of HUNTS){const types=h.mobs.map(m=>m[0]),top=Math.max(...types.map(t=>mobTier(ET[t]))),{ch,w}=dropTable(top,false),tot=w.reduce((a,b)=>a+b,0);row(`<b style="color:#d6aa4f">${h.name}</b> <span class="st">사냥터 · ${TIERN[top]}</span><div class="st">${types.map(t=>ET[t].name).join(', ')}</div><div class="st">장비 ${(ch).toFixed(1)}% · 명품 ${(ch*w[2]/tot).toFixed(2)}%${w[3]?` · 신품 ${(ch*w[3]/tot).toFixed(2)}%`:''} · 해당 계열 일반 3종 극 달성 후 상승비급 0.5%</div>`,(h.x+.5)*T,(h.y+.5)*T);}
   for(const r in SPAWN){const types=SPAWN[r].map(s=>s[0]).filter(t=>!ET[t].human||ET[t].tm==='h');row(`<b style="color:#d6aa4f">${RNAME[r]}</b> <span class="st">들판</span><div class="st">${types.map(t=>`${ET[t].name}(${TIERN[mobTier(ET[t])]})`).join(', ')}</div>`);}}
- if(dropTab2==='boss'){L.insertAdjacentHTML('beforeend','<div class="st" style="margin-bottom:6px">보스는 고유 신품 장비를 반드시 떨군다. 명품 60% · 대환단 · 은자 2,500. 해당 계열 일반 3종 극 달성 후 상승비급 60%, 상승 3종 극 달성 후 던전 보스 절세비급 50%.</div>');
+ if(dropTab2==='boss'){L.insertAdjacentHTML('beforeend','<div class="st" style="margin-bottom:6px">보스는 경지에 맞는 세트 장비를 떨군다. 명품 60% · 대환단 · 은자 2,500. 해당 계열 일반 3종 극 달성 후 상승비급 60%, 상승 3종 극 달성 후 던전 보스 절세비급 50%.</div>');
   for(const B of BOSSES)row(`<b style="color:#ff9a8a">${B.name}</b> <span class="st">체력 ${B.hp.toLocaleString()}</span><div class="st">${B.desc}</div><div>${nm(B.drop)}</div>`,(B.x+.5)*T,(B.y+.5)*T);
   for(const id in DUNGEONS){const d=DUNGEONS[id];row(`<b style="color:#ff9a8a">${d.boss.name}</b> <span class="st">${d.name} ${d.floors}층 · 던전은 체력 3배</span><div class="st">${d.rec}</div><div>${nm(d.boss.drop)}</div>`,(d.x+.5)*T,(d.y+1.2)*T);}
   if(hermitKnown()||Q.step>=5){const hm=townById('hermit');row(`<b style="color:#fff4b0">${hermitKnown()?'「패산군」 남궁혁':'이름 없는 노인'}</b> <span class="st">전투(R) · 이길수록 강해진다</span><div class="st">이길 때마다 검성의 유품 하나</div><div>${RELICS.map(nm).join(' · ')}</div>`,(hm.x+.5)*T,(hm.y+2)*T);}
@@ -4585,7 +4585,7 @@ function arcGoal(a){const s=arcSt(a.id),q=a.q[s.i],n=npcs.find(n=>n.id===a.npc);
 function arcReward(a,s){const q=a.q[s.i],n=ARCS.indexOf(a)+1;giveMastery(120+60*n+(q.training||0));P.silver+=1500*n;Q.st=Q.st||{};Q.st.atk=(Q.st.atk||0)+1;Q.st.hp=(Q.st.hp||0)+20*n;return `무공 수련 · 공격 +1 · 체력 +${20*n} · 은자 ${(1500*n).toLocaleString()}`;}
 function arcTalk(n){if(!arcCur())return false;for(const a of ARCS){const s=arcSt(a.id),q=a.q[s.i];if(!q)continue;if(s.on&&q.k==='talk'&&q.npc===n.id&&s.c<1){say(q.say,()=>{s.c=1;save();arcNext();});return true;}if(a.npc!==n.id||a!==arcCur()&&!s.on)continue;
   if(!s.on){s.on=true;s.c=0;say(q.s,()=>{showTitle(a.name,q.t);save();arcNext();});return true;}
-  if(arcOk(a)){if(q.k==='mat')mats()[q.d]-=q.n;const r=arcReward(a,s);s.i++;s.c=0;s.on=false;if(s.i>=a.q.length){Q.st=Q.st||{};for(const k of ['atk','hp','def','crit'])if(a.reward[k])Q.st[k]=(Q.st[k]||0)+a.reward[k];const it=a.reward.item;if(it&&!(ITEMS[it].relic&&ownsItem(it)))P.bag.push(it);say([...a.end,['',`(성장 이야기 「${a.name}」 완결 · ${ITEMS[it].name} · 능력치가 올랐다)`]],()=>{showTitle(a.name,'완결');onGear();arcNext();});}
+  if(arcOk(a)){if(q.k==='mat')mats()[q.d]-=q.n;const r=arcReward(a,s);s.i++;s.c=0;s.on=false;if(s.i>=a.q.length){Q.st=Q.st||{};for(const k of ['atk','hp','def','crit'])if(a.reward[k])Q.st[k]=(Q.st[k]||0)+a.reward[k];const it=storyEquipmentReward(a.reward.item);if(it&&!(ITEMS[it].relic&&ownsItem(it)))P.bag.push(it);say([...a.end,['',`(성장 이야기 「${a.name}」 완결 · ${ITEMS[it].name} · 능력치가 올랐다)`]],()=>{showTitle(a.name,'완결');onGear();arcNext();});}
    else{const q2=a.q[s.i];s.on=true;say([['',`(${r})`],...q2.s],()=>{showTitle(a.name,q2.t);onGear();arcNext();});}save();return true;}}return false;}
 function arcKill(e){for(const a of ARCS){const s=arcSt(a.id),q=a.q[s.i];if(!q||!s.on||q.k!=='kill'||q.m!==e.type)continue;if(s.c<q.n&&++s.c>=q.n){toast(s.i>=a.q.length-1?`${q.t} · 끝났다. ${npcs.find(n=>n.id===a.npc).name}에게 돌아가자`:`${q.t} · 끝났다. 다음: ${a.q[s.i+1].t}`,'#ffe08a');save();arcNext();}}}
 {const _ka=killEnemy;killEnemy=function(e){_ka(e);if(!e.dummy&&M===WORLD)arcKill(e);};}
@@ -8067,7 +8067,7 @@ for(const [key,name] of Object.entries(trueJewels)){
 ITEMS.T_armor={...ITEMS.R_armor,id:'T_armor',name:'진(眞) 흑천도포',g:trueWeaponGrade,relic:0,uniq:1,
   robe:'#14151c',trim:'#525765',def:(ITEMS.R_armor.def||0)+8,hp:(ITEMS.R_armor.hp||0)+220,
   desc:'흑천 무기 다섯 종과 장신구 네 종을 모으면 얻는 유광 흑색 도포.'};
-const trueCollection=[...Object.keys(trueWeaponNames),...Object.keys(trueJewels)].map(key=>'T_'+key);
+const trueCollection=Object.keys(trueWeaponNames).map(key=>'T_'+key);
 function trueBlackLook(){return CLT[clIdx()]?.p==='T_';}
 function grantTrueArmor(){
   if(ownsItem('T_armor')||!trueCollection.every(ownsItem))return;
@@ -8109,7 +8109,7 @@ function grantTrueArmor(){
   const oldSynth=synthHTML;
   synthHTML=function(box){
     oldSynth(box);
-    const section=estateSection(box,'흑천 장신구 합성','해당 검성 유품 보유 · 무극경 초월 이상 · 같은 부위 절세전설 3개');
+    if(!Object.keys(trueJewels).length)return;const section=estateSection(box,'흑천 장신구 합성','해당 검성 유품 보유 · 무극경 초월 이상 · 같은 부위 절세전설 3개');
     for(const key of Object.keys(trueJewels)){
       const id='Z_'+(key==='ring2'?'ring':key),result=ITEMS['T_'+key];
       const ready=()=>ownsItem('R_'+key)&&P.realmCap>=trueWeaponRealm&&P.bag.filter(item=>item===id).length>=3;
@@ -9281,7 +9281,8 @@ window.GPT_SET_IMG={
   };
   function mine(sx,sy,ghost,gface){
     if(!P.alive&&!ghost)return prevPack(sx,sy,ghost,gface);
-    const lv=visualSetLv(),wp=PACK_WPN[PL.weapon]||'heroSword',look=lv==null?heroLookKey():null;
+    const visual=visualSetLv(),lv=PAL[visual]?visual:null;
+    const wp=PACK_WPN[PL.weapon]||'heroSword',look=lv==null?heroLookKey():null;
     const [angle,dir]=faceDir(gface??P.face),prog=P.anim?clamp2(1-P.anim.t/P.anim.max,0,1):0;
     const attack=!ghost&&P.anim&&GM[PL.weapon]&&GM[PL.weapon].every(ready);
     let pal=null;
@@ -9333,7 +9334,7 @@ window.GPT_SET_IMG={
 
   /* 인물 정보 · 소지품의 얼굴 그림도 세트 빛깔로 */
   const prevStage=heroStageArt;
-  heroStageArt=function(){const lv=visualSetLv();if(lv==null)return prevStage();const gi=GI[PAL[lv].img];if(gi&&ready(gi.f))return gi.f;const src=ART[(PACK_WPN[PL.weapon]||'heroSword')+'0_0'];return src?dye(src,Object.assign({worn:true,tear:lv<=1?1:lv<=3?.5:0},PAL[lv]),'set'+lv):prevStage();};
+  heroStageArt=function(){const lv=visualSetLv();if(!PAL[lv])return prevStage();const gi=GI[PAL[lv].img];if(gi&&ready(gi.f))return gi.f;const src=ART[(PACK_WPN[PL.weapon]||'heroSword')+'0_0'];return src?dye(src,Object.assign({worn:true,tear:lv<=1?1:lv<=3?.5:0},PAL[lv]),'set'+lv):prevStage();};
   window.setOutfitPal=PAL;
   window.__outfitDbg={dye,GM,samplePal,drawSetHat};
 }
@@ -11718,6 +11719,100 @@ const secretArts={
       root.classList.toggle('pc-wait',wait);
     }
     return result;
+  };
+}
+
+/* ===== Claude: 41_equipment_rewards ===== */
+/* 신규 획득 경로만 제한한다. 예전 저장의 ITEMS 항목은 유지한다. */
+const basicMerchantWeapons=['w_cgg','w_cg','w_yy','w_bcc','w_gsb'];
+const fourJewels=['J_valley','J_adept','R_acc','J_ash'];
+Object.assign(ITEMS,{
+  J_valley:{id:'J_valley',name:'청류반지',slot:'ring',g:1,price:180,hp:70,eva:2,gem:'#80aaa4',desc:'낮은 경지의 야생 몹에게서 드물게 나온다.'},
+  J_adept:{id:'J_adept',name:'현철목걸이',slot:'neck',g:4,price:1600,hp:240,atk:7,def:9,gem:'#96947a',desc:'높은 경지의 우두머리에게서 드물게 나온다.'},
+  J_ash:{id:'J_ash',name:'이계의 심환',slot:'ring',g:7,price:0,hp:950,mp:200,atk:18,def:15,eva:7,gem:'#b4a5d9',desc:'이계 사냥터의 적에게서 매우 드물게 나온다.'}
+});
+function setEquipmentId(id){
+  const it=ITEMS[id];
+  return !!it&&(it.gset!=null||(it.drag||/^[LUZT]_/.test(id))&&['weapon','armor','pants','shoes','hat'].includes(it.slot)||RWPN.includes(id));
+}
+function allowedNewReward(id){
+  const it=ITEMS[id];
+  return !!it&&(!EQS2.includes(it.slot)||fourJewels.includes(id)||setEquipmentId(id));
+}
+function replacementSetReward(id,level){
+  const item=ITEMS[id];
+  if(!item)return null;
+  if(allowedNewReward(id))return id;
+  if(['neck','ring','ring2','acc'].includes(item.slot))return null;
+  const part=item.slot==='weapon'?item.weapon:item.slot;
+  return GSET_PARTS.includes(part)?gsetId(Math.max(0,Math.min(GSETS.length-1,level)),part):null;
+}
+function equipmentShopStock(shop){
+  const original=shop.id==='smith'?smithStock(shop):shop.shop||[];
+  const weapons=shop.id==='smith'||original.some(id=>ITEMS[id]?.slot==='weapon')?basicMerchantWeapons:[];
+  return [...new Set([...original.filter(id=>ITEMS[id]&&!EQS2.includes(ITEMS[id].slot)),...weapons])];
+}
+function storyEquipmentReward(id){
+  const level=Math.max(0,Math.min(5,Math.floor((P.realmCap||0)/2)));
+  return replacementSetReward(id,level)||(ITEMS[id]?gsetId(level,'armor'):null);
+}
+{
+  for(const id of basicMerchantWeapons)ITEMS[id].price= id==='w_gsb'?75:60;
+  for(const key of Object.keys(trueJewels))delete trueJewels[key];
+  for(const pool of [DROP0,DROP1,DROP2]){
+    const level=[DROP0,DROP1,DROP2].indexOf(pool);
+    const cleaned=pool.map(id=>replacementSetReward(id,level)).filter(Boolean);
+    pool.splice(0,pool.length,...cleaned);
+  }
+  for(let i=RELICS.length-1;i>=0;i--)if(!allowedNewReward(RELICS[i]))RELICS.splice(i,1);
+  for(const boss of BOSSES)if(boss.drop&&!allowedNewReward(boss.drop)){
+    const level=Math.max(0,Math.min(5,Math.floor(boss.realm/2)||0));
+    boss.drop=replacementSetReward(boss.drop,level)||gsetId(level,'armor');
+  }
+  for(const [id,dungeon] of Object.entries(DUNGEONS)){
+    const boss=dungeon.boss;
+    if(!boss?.drop||allowedNewReward(boss.drop))continue;
+    const level=GDUN[id]??Math.max(0,Math.min(5,Math.floor(boss.realm/2)||0));
+    boss.drop=replacementSetReward(boss.drop,level)||gsetId(level,'armor');
+  }
+  const drop=dropItem;
+  dropItem=function(x,y,id,...args){
+    const level=GDUN[M?.id]??Math.min(5,ITEMS[id]?.g||0);
+    const item=replacementSetReward(id,level);
+    if(item)return drop(x,y,item,...args);
+  };
+  const previousPick=pickGear;
+  pickGear=function(grade,...args){
+    const id=previousPick(grade,...args);
+    const level=GDUN[M?.id]??Math.max(0,Math.min(5,+grade||0));
+    return id?(replacementSetReward(id,level)||gsetId(level,'armor')):null;
+  };
+  const previousKill=killEnemy;
+  killEnemy=function(enemy,...args){
+    const result=previousKill(enemy,...args);
+    if(enemy.dummy||enemy.npc)return result;
+    const otherworld=otherworldById.has(M?.id);
+    const jewel=otherworld?'J_ash':enemy.boss&&enemy.realm>=5?'J_adept':enemy.realm<=2&&!enemy.boss?'J_valley':null;
+    const chance=otherworld?(enemy.boss?.001:.0002):enemy.boss?.04:.005;
+    if(jewel&&Math.random()<chance)dropItem(enemy.x,enemy.y,jewel);
+    return result;
+  };
+  const previousGroup=upgradeGroup;
+  upgradeGroup=function(it){return setEquipmentId(it?.id)?previousGroup(it):null;};
+  const previousRecipe=upgradeRecipe;
+  upgradeRecipe=function(...args){
+    const result=previousRecipe(...args);
+    return result&&setEquipmentId(result.result.id)?result:null;
+  };
+  const previousRows=forgeRows;
+  forgeRows=function(...args){
+    return previousRows(...args).filter(row=>allowedNewReward(row.f()));
+  };
+  const oldSource=sourceOf2;
+  sourceOf2=function(it){
+    if(fourJewels.includes(it?.id)&&it.id!=='R_acc')return [it.desc];
+    if(it&&basicMerchantWeapons.includes(it.id))return ['대장간·무기 상인'];
+    return oldSource(it);
   };
 }
 
