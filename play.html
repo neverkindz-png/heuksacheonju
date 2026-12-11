@@ -12471,6 +12471,25 @@ for(const id in ITEMS){
   };
 }
 
+/* ===== Claude: 52_martial_speed ===== */
+/* R47: same-position martial arts become progressively quicker across tiers. */
+{
+  const previousAspd=aspdMul;
+  const tierSpeed=[1,1,1.08,1.16];
+  aspdMul=function(g){
+    let speed=previousAspd(g)*(tierSpeed[g.tier]??1);
+    const index=martialIndex(g);
+    if(g.tier>1&&activeMartial(g)){
+      const lower=MG[g.line+(index-8)];
+      if(lower){
+        const minimum=g.spd*aspdMul(lower)/lower.spd*(tierSpeed[g.tier]/tierSpeed[lower.tier]);
+        speed=Math.max(speed,minimum);
+      }
+    }
+    return speed;
+  };
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
