@@ -1494,8 +1494,8 @@ function manageSpawns(){if(M!==WORLD)return;
     for(let n=0;n<Math.min(3,Math.ceil(hz.dens*.55)-inZ);n++)for(let tries=0;tries<10;tries++){const a=Math.random()*7,d=Math.sqrt(Math.random())*hz.r*T,x=(hz.x+.5)*T+Math.cos(a)*d,y=(hz.y+.5)*T+Math.sin(a)*d;
       if(!canStand(x,y,14,false)||Math.hypot(x-P.x,y-P.y)<320||!fieldPackClear(x,y))continue;const m=makeMob(pickW(hz.mobs),x,y);m.habitat=hz.id;m.tm='h';mobs.push(m);break;}return;}
   const r=regionAt(P.x,P.y),want=Math.ceil((DENS[r]||0)*.65),have=mobs.filter(e=>!e.boss&&!e.fixed).length;
-  for(let n=0;n<Math.min(5,Math.ceil((want-have)/3));n++){
-    for(let tries=0;tries<12;tries++){const a=Math.random()*7,d=fieldSpawnDistance(),x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;
+  const projection=fieldProjection(),near=projection.count()<3; for(let n=0;n<Math.min(5,Math.max(have<want+6&&near?2:0,Math.ceil((want-have)/3)));n++){
+    for(let tries=0;tries<18;tries++){const point=projection.point(near);if(!point)continue;const [x,y]=point;
       if(!canStand(x,y,12,false)||townAt(x,y,5)||!fieldPackClear(x,y))continue;const rr=regionAt(x,y),tbl=SPAWN[rr];if(!tbl)break;
       const type=pickW(tbl);const pack=ET[type].elite?1:2+Math.floor(Math.random()*2);
       for(let k=0;k<pack;k++){const ox=x+(Math.random()-.5)*120,oy=y+(Math.random()-.5)*120;if(canStand(ox,oy,12,false))mobs.push(makeMob(type,ox,oy));}
@@ -10603,9 +10603,30 @@ function basicStrike(g,a,mult,kb){
 function fieldPackClear(x,y){
   return !mobs.some(e=>!e.dead&&!e.fixed&&!e.boss&&Math.hypot(e.x-x,e.y-y)<330);
 }
-function fieldSpawnDistance(){
-  const count=mobs.filter(enemy=>!enemy.dead&&!enemy.fixed&&!enemy.boss&&!enemy.human&&dist(enemy,P)<500).length;
-  return count<3?450+Math.random()*40:500+Math.random()*400;
+function fieldProjection(){
+  const cover=['hud','mmwrap','sidecol','quest','martial-slots'].map(id=>$(id)?.getBoundingClientRect())
+    .filter(rect=>rect?.width&&rect.height);
+  const unobscured=(sx,sy)=>!cover.some(rect=>sx*Z>=rect.left&&sx*Z<=rect.right&&
+    sy*Z>=rect.top&&sy*Z<=rect.bottom);
+  const visible=(x,y)=>{
+    const [sx,sy]=toS(x,y);
+    return sx>12&&sx<VW-12&&sy>35&&sy<VH-6&&unobscured(sx,sy-25);
+  };
+  const count=()=>mobs.filter(enemy=>!enemy.dead&&!enemy.fixed&&!enemy.boss&&!enemy.human&&visible(enemy.x,enemy.y)).length;
+  function point(near){
+    if(!near){
+      const angle=Math.random()*Math.PI*2,distance=550+Math.random()*500;
+      return [P.x+Math.cos(angle)*distance,P.y+Math.sin(angle)*distance];
+    }
+    const edge=Math.floor(Math.random()*4),inset=42+Math.random()*72;
+    const x=edge<2?(edge===0?inset:VW-inset):VW*(.14+Math.random()*.72);
+    const y=edge>=2?(edge===2?inset:VH-inset):VH*(.17+Math.random()*.66);
+    if(!unobscured(x,y-25))return null;
+    const world=toW(x,y);
+    const distance=Math.hypot(world[0]-P.x,world[1]-P.y);
+    return distance>=160&&distance<=1600?world:null;
+  }
+  return {count,point};
 }
 function dungeonMobLimit(floor){
   return Math.min(34,20+floor*4);
