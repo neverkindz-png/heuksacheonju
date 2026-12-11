@@ -10872,40 +10872,105 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
     return startGame(cont,...args);
   };
 
-  const section=document.createElement('details');
+  const illustrations={
+    acc:'<path d="M4 24c6-8 13-11 20-11s14 3 20 11c-6 8-13 11-20 11S10 32 4 24Z"/><circle cx="24" cy="24" r="7"/><path d="M24 20v8M22 24h4M8 15l4 3m28-3-4 3"/>',
+    crit:'<path d="M9 32c4-2 6-2 9-5l11-14 4 2-7 10 9-7 4 4-13 11-1 8H12l-3-9Z"/><path d="m14 31 4 3m14-22 3-5m3 8 6-2"/><circle cx="38" cy="10" r="1.5"/>',
+    atk:'<path d="m10 23 1-7 6-5 3 2 5-4 5 2 4-1 6 4-1 12-6 9-1 5H15l-1-5-6-7Z"/><path d="m17 12 1 8m7-10 1 9m7-8 1 8M12 27l10-4 6 5-5 5-6-1"/>',
+    def:'<path d="m7 18 7-8 7 3h6l7-3 7 8-4 7-5-2v15l-8 4-8-4V23l-5 2Z"/><path d="M16 23 24 19l8 4m-16 5 8-3 8 3m-16 6 8-3 8 3m-8-15v22"/>',
+    eva:'<path d="m20 8 3 18 9 4 5 7-3 4H10l-2-5 6-6 1-20"/><path d="M5 18h7M4 24h6m12 4-3 6 7 2 9-1M34 18l5 4 5-3"/>',
+    hp:'<path d="M14 15c4-5 8-5 10 1 2-6 7-6 10-1 5 7-1 14-10 22-9-8-15-15-10-22Z"/><path d="M5 24h13l3-5 4 10 3-5h15"/><path d="m7 15 4 2m26 0 4-2M24 6v3"/>'
+  };
+  const style=document.createElement('style');
+  style.textContent=`
+    #training-panel{box-sizing:border-box;width:min(795px,calc(100vw - 26px));max-height:calc(100vh - 24px);
+      overflow:auto;padding:0;color:#ead8b9;background:linear-gradient(160deg,#3c2118,#1a100d 72%);
+      border:1px solid #ba8b4d;border-radius:7px;box-shadow:0 20px 70px #000d,inset 0 0 0 3px #2b1c13}
+    #training-panel::backdrop{background:#0b0706ba}
+    .tr-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;
+      background:linear-gradient(#6b3224,#3f1c15);border-bottom:1px solid #a97845}
+    .tr-heading h2{margin:0;color:#f0d597;letter-spacing:.15em;font-size:22px}
+    .tr-body{padding:14px 18px 18px}
+    .tr-funds{margin:0 0 12px;color:#e5c57e;font-weight:700}
+    .tr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .tr-card{display:grid;grid-template-columns:45px 1fr;gap:6px 9px;align-items:center;padding:10px;
+      border:1px solid #815c38;border-radius:4px;background:linear-gradient(145deg,#583729,#302016 65%)}
+    .tr-art{width:42px;height:42px;grid-row:span 2;border:1px solid #937043;border-radius:4px;background:#251a14}
+    .tr-art svg{width:100%;height:100%;fill:none;stroke:#e1c28b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .tr-name{font-size:15px;color:#ffe0a6}
+    .tr-card small{color:#dcc6a2;line-height:1.3}
+    .tr-meter,.tr-card>button,.tr-effect{grid-column:1/-1}
+    .tr-meter{height:5px;border-radius:3px;background:#160e0a;overflow:hidden;border:1px solid #745331}
+    .tr-meter i{display:block;height:100%;background:linear-gradient(90deg,#a66c32,#f6cb76)}
+    .tr-card>button,.tr-break button,.tr-heading button{color:#f5dfb4;border:1px solid #bc915a;background:#42281a;padding:5px 7px;border-radius:3px}
+    .tr-card>button:disabled,.tr-break button:disabled{opacity:.58}
+    .tr-break{display:flex;justify-content:space-between;align-items:center;gap:12px;
+      margin:13px 0 0;padding:10px;border-top:1px solid #79573a;color:#e8cd9a}
+  `;
+  document.head.append(style);
+  const section=document.createElement('dialog');
   section.id='training-panel';
-  section.style.cssText='background:#241910;border:1px solid #785d37;border-radius:6px;padding:9px 12px';
-  const heading=document.createElement('summary');
-  heading.textContent='단련 (L)';
-  heading.style.cssText='cursor:pointer;color:#edcc88;font-weight:bold';
+  section.setAttribute('aria-labelledby','training-title');
+  const heading=document.createElement('header');
+  heading.className='tr-heading';
+  const title=document.createElement('h2');
+  title.id='training-title';title.textContent='단련';
+  const close=document.createElement('button');
+  close.type='button';close.textContent='닫기 (Esc)';close.onclick=()=>section.close();
+  heading.append(title,close);
   const body=document.createElement('div');
+  body.className='tr-body';
   section.append(heading,body);
-  const setupChar=charSetup;
-  charSetup=function(...args){
-    const result=setupChar(...args);
-    $('ccards').after(section);
+  document.body.append(section);
+  section.addEventListener('keydown',event=>event.stopPropagation());
+  section.addEventListener('keyup',event=>{keys[event.code]=false;event.stopPropagation();});
+  function openTraining(){
+    if(!running||hardPause()||section.open)return;
+    closeOthers();renderTraining();section.showModal();
+  }
+  const trainingButton=document.createElement('button');
+  trainingButton.type='button';trainingButton.id='btraining';trainingButton.textContent='단련 L';
+  trainingButton.dataset.menuMark='鍊';trainingButton.onclick=openTraining;
+  const placeMenu=sideCol;
+  sideCol=function(...args){
+    const result=placeMenu(...args),forge=$('bforge');
+    if(!MOB&&forge?.parentNode?.id==='sidecol'&&forge.nextElementSibling!==trainingButton)forge.after(trainingButton);
     return result;
   };
 
   function renderTraining(){
     const capacity=limit();
     const silver=document.createElement('p');
+    silver.className='tr-funds';
     silver.textContent=`은자 ${P.silver.toLocaleString()} · 항목별 한도 ${capacity}단계`;
     const grid=document.createElement('div');
-    grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:6px';
+    grid.className='tr-grid';
     for(const [key,name,stat,gain] of disciplines){
       const current=level(key),price=cost(current);
       const item=document.createElement('div');
-      item.style.cssText='display:grid;gap:4px;padding:6px;border:1px solid #513f2b;border-radius:4px';
+      item.className='tr-card';
+      const icon=document.createElement('div');
+      icon.className='tr-art';icon.setAttribute('aria-hidden','true');
+      icon.innerHTML=`<svg viewBox="0 0 48 48">${illustrations[key]}</svg>`;
       const title=document.createElement('b');
+      title.className='tr-name';
       title.textContent=`${name} ${current}/${capacity}`;
+      const label=document.createElement('small');
+      label.textContent=stat;
+      const meter=document.createElement('div');
+      meter.className='tr-meter';
+      const progress=document.createElement('i');
+      progress.style.width=`${Math.min(100,current/capacity*100)}%`;
+      meter.append(progress);
       const effect=document.createElement('small');
+      effect.className='tr-effect';
       const unit=key==='crit'?'%p':'';
-      effect.textContent=`${stat} +${+(current*gain).toFixed(2)}${unit} · 다음 +${gain}${unit}`;
+      const bonus=step=>`+${+(step*gain).toFixed(2)}${unit}`;
+      effect.textContent=current>=capacity?`현재 ${bonus(current)} · 최대`:`현재 ${bonus(current)} → 다음 ${bonus(current+1)}`;
       const buy=document.createElement('button');
       buy.className='sm';
       buy.dataset.training=key;
-      buy.textContent=current>=capacity?'한도 도달':`${price.toLocaleString()} 은자`;
+      buy.textContent=current>=capacity?'한도 도달':`올리기 · ${price.toLocaleString()} 은자`+
+        (P.silver<price?` · ${(price-P.silver).toLocaleString()} 부족`:'');
       buy.disabled=current>=capacity||P.silver<price;
       buy.onclick=()=>{
         const before=level(key),amount=cost(before);
@@ -10913,49 +10978,41 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
         P.silver-=amount;
         training().levels[key]=before+1;
         save();
-        renderChar();
-        body.querySelector(`[data-training="${key}"]:not(:disabled)`)?.focus();
+        renderTraining();
+        (body.querySelector(`[data-training="${key}"]:not(:disabled)`)||close).focus();
       };
-      item.append(title,effect,buy);
+      item.append(icon,title,label,meter,effect,buy);
       grid.appendChild(item);
     }
     const breakLine=document.createElement('p');
+    breakLine.className='tr-break';
     if(Q.training?.reborn){
       breakLine.textContent='환골탈태 완료 · 경지에 따라 단련 한도가 늘어납니다.';
     }else{
-      breakLine.textContent=`환골탈태 · 기천경 초입 이상, 여섯 항목 ${baseLimit}단계`;
+      const ready=disciplines.filter(([key])=>level(key)>=baseLimit).length;
+      breakLine.textContent=`환골탈태 · 기천경 초입 이상 · 여섯 항목 ${baseLimit}단계 (${ready}/6)`;
       const rebirth=document.createElement('button');
       rebirth.className='sm';
       rebirth.id='training-rebirth';
-      rebirth.style.marginLeft='8px';
-      rebirth.textContent=`${breakthroughCost.toLocaleString()} 은자`;
+      rebirth.textContent=`${breakthroughCost.toLocaleString()} 은자`+
+        (P.silver<breakthroughCost?` · ${(breakthroughCost-P.silver).toLocaleString()} 부족`:'');
       rebirth.disabled=!canBreak()||P.silver<breakthroughCost;
       rebirth.onclick=()=>{
         if(Q.training?.reborn||!canBreak()||P.silver<breakthroughCost)return;
         P.silver-=breakthroughCost;
         training().reborn=true;
         save();
-        fade(()=>showTitle('환골탈태','단련의 새 한도가 열렸다'));
-        renderChar();
+        renderTraining();
+        close.focus();
       };
       breakLine.appendChild(rebirth);
     }
     body.replaceChildren(silver,grid,breakLine);
   }
-  const oldRender=renderChar;
-  renderChar=function(...args){
-    const result=oldRender(...args);
-    if(section.open)renderTraining();
-    return result;
-  };
-  section.addEventListener('toggle',()=>{if(section.open)renderTraining();});
   addEventListener('keydown',event=>{
     if(event.code!=='KeyL'||event.repeat||event.ctrlKey||event.altKey||event.metaKey||
         !running||hardPause()||event.target.closest?.('input,textarea,select,[contenteditable]'))return;
-    if(!ui.char)toggleChar();
-    section.open=true;
-    renderTraining();
-    section.scrollIntoView({block:'nearest'});
+    openTraining();
     event.preventDefault();
   });
 }
