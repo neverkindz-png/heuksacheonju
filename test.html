@@ -9089,40 +9089,11 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
 }
 
 /* ===== Claude: 13_npc_gear ===== */
-/* 지역 고수 · 수장도 경지에 맞는 세트를 입는다 (세트_설계.md 6).
-   화경 풍진 · 현경 석린 · 명혼경 한월 · 기천경 초입 뇌정 · 기천경 심화 적하 · 자연경 천원 · 그 위는 태허.
-   칭호 아래에 「○○ 세트」로 보이고, 결투하면 그만큼 단단하다 */
+/* 강호 인물의 칭호에 세트 이름을 붙이지 않고, 세트로 결투가 단단해지지도 않는다 (사용자 2026-12-11). */
 {
-  const CRAFT=['태허','건곤','무량'];
-  window.npcGearLv=function(realm){
-    if(realm==null||realm<2)return -1;
-    const r=Math.floor(realm);
-    return r>=9?6+Math.min(2,r-9):Math.min(5,r-2);
-  };
-  window.npcGearName=function(realm){const lv=npcGearLv(realm);return lv<0?'':(lv<=5?GSETS[lv].n:CRAFT[lv-6])+' 세트';};
-  const tag=n=>{if(n.baseTitle==null)n.baseTitle=n.title||'';const g=n.realm<2?'':npcGearName(n.realm);n.title=n.baseTitle+(g?(n.baseTitle?' · ':'')+g:'');};
-  window.npcGearRefresh=function(){for(const n of npcs)if(n&&n.realm!=null)tag(n);};
+  window.npcGearRefresh=function(){for(const n of npcs)if(n&&n.baseTitle!=null)n.title=n.baseTitle;};
   const prevSetup=setupNpcs;
   setupNpcs=function(...a){const r=prevSetup(...a);npcGearRefresh();return r;};
-  setInterval(()=>{if(typeof running!=='undefined'&&running)npcGearRefresh();},4000);   /* 장이 넘어가며 경지가 오르면 세트도 바뀐다 */
-
-  /* 결투: 세트 단계만큼 체력 · 공격 · 방어가 오른다 */
-  const prevBoss=makeBoss;
-  makeBoss=function(B){
-    const b=prevBoss(B);
-    if(!B||!B.human)return b;
-    const id=typeof B.id==='string'&&B.id.startsWith('duel_')?B.id.slice(5):null;
-    const n=id?npcs.find(x=>x.id===id):npcs.find(x=>x.name===B.name&&x.realm!=null);
-    const realm=n&&n.realm>=0?n.realm:B.realm;
-    const lv=npcGearLv(realm);
-    if(lv<0)return b;
-    const k=lv+1;
-    b.hp=b.maxHp=Math.round(b.hp*(1+.04*k));b.atk=Math.round(b.atk*(1+.03*k));b.def=(b.def||0)+Math.round(k*1.5);
-    b.gearLv=lv;
-    const g=npcGearName(realm);
-    if(g&&b.desc&&!b.desc.includes(g))b.desc+=' · '+g;
-    return b;
-  };
 }
 
 /* ===== Claude: 14_gm_frames ===== */
@@ -12042,6 +12013,50 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
     return result;
   };
   window.addEventListener('resize',()=>setTimeout(place,200));
+}
+
+/* ===== Claude: 44_era_growth ===== */
+/* 시대와 함께 자라는 강호 (사용자 2026-12-11).
+   주인공이 어릴 때에는 다른 인물들도 낮은 경지에서 시작하고, 장이 넘어갈수록 함께 오른다.
+   주요 인물(1인자들)은 이야기가 정한 경지를 그대로 두고, 문주·고수의 성장은 19_world.js 가 맡는다.
+   무혼 순위는 볼 때마다 지금 경지로 다시 매긴다. */
+{
+  const stage=()=>{if(!Q)return 0;const s=Q.step||0;return s>=59?7:s>=50?6:s>=40?5:s>=31?4:s>=21?3:s>=11?2:s>=5?1:0;};
+  const follows=n=>n&&n.realm!=null&&n.realm>=2&&!n.res&&!n.grow&&!n.lord&&!LORD_IDS.includes(n.id)&&n.id!=='general';
+  /* 6장까지 원래 경지(타고난 그릇)에 닿고, 그 뒤 시대에는 높은 고수가 반 단계 더 오른다. */
+  const at=(base,c)=>{
+    const start=Math.max(1,base-2);
+    const value=start+(base-start)*Math.min(1,c/6)+(c>=7&&base>=4?.5:0);
+    return Math.round(value*2)/2;
+  };
+  const grow=()=>{
+    if(!Q||!npcs.length)return;
+    const c=stage();
+    for(const n of npcs){
+      if(n.eraBase==null){if(!follows(n))continue;n.eraBase=n.realm;}
+      else if(n.grow||n.lord)continue;
+      else if(n.realm!==n.eraSet){n.eraBase=n.realm;}   /* 이야기가 경지를 바꾸면 그것을 새 바탕으로 */
+      n.realm=n.eraSet=at(n.eraBase,c);
+    }
+    /* 검성의 맞수인 사파 최강자는 자연경에서 시작해 끝내 자연경 초월에 이른다. */
+    LORD_R.hermit=c>=6?8:7;
+    const hermit=npcs.find(n=>n.id==='hermit');
+    if(hermit&&hermit.realm>=0&&!hermit.hideRealm)hermit.realm=LORD_R.hermit;
+  };
+  const prevSetup=setupNpcs;
+  setupNpcs=function(...a){const r=prevSetup(...a);try{grow();rankBuild();}catch(e){console.error('[44_era]',e);}return r;};
+  setInterval(()=>{if(typeof running!=='undefined'&&running)try{grow();}catch(e){console.error('[44_era]',e);}},4000);
+
+  /* 순위의 무혼은 화면에 보이는 경지의 범위를 벗어나지 않는다. */
+  const prevWongi=npcWongi;
+  npcWongi=function(n){
+    const w=prevWongi(n),i=Math.floor(npcTrueRealm(n)),low=REALM_AT[i];
+    if(low==null)return w;
+    const high=(REALM_AT[i+1]??low+160)-1;
+    return Math.max(low,Math.min(high,w));
+  };
+  const prevList=rankList;
+  rankList=function(){try{grow();rankBuild();}catch(e){console.error('[44_era]',e);}return prevList();};
 }
 
 requestAnimationFrame(frame);
