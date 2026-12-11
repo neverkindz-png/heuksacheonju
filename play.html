@@ -10917,11 +10917,12 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
   const rank=()=>Math.max(0,P.realmCap||0);
   const limit=()=>5*(1+(Q.training?.reborn?rank():Math.min(rank(),baseRank)));
   const cost=step=>Math.round(100+45*step+20*step**2*(1+Math.floor(step/5)*.13));
-  /* 흡정은 5단계 0.5%, 많아야 20단계 2%. 환골탈태하면 잠겨 더 올리지 못하고(올린 만큼은 남는다), 환골탈태 조건에도 들지 않는다. */
+  /* 흡정은 5단계 0.5%, 많아야 20단계 2%. 환골탈태하면 잠겨 더 올리지 못하므로, 20단계를 채워야 환골탈태가 열린다. */
   const drainLocked=()=>!!Q.training?.reborn;
   const keyLimit=key=>key!=='drain'?limit():drainLocked()?level('drain'):Math.min(20,5*(1+Math.min(rank(),baseRank)));
-  const six=disciplines.filter(([key])=>key!=='drain');
-  const canBreak=()=>rank()>baseRank&&six.every(([key])=>level(key)>=baseLimit);
+  /* 환골탈태 전에 흡정까지 모두 채워야 한다: 모르고 지나치면 다시는 못 올리기 때문 */
+  const done=([key])=>level(key)>=(key==='drain'?20:baseLimit);
+  const canBreak=()=>rank()>baseRank&&disciplines.every(done);
   function training(){
     Q.training??={levels:{},reborn:false};
     return Q.training;
@@ -11125,8 +11126,8 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
     if(Q.training?.reborn){
       breakLine.textContent='환골탈태 완료 · 경지에 따라 단련 한도가 늘어납니다.';
     }else{
-      const ready=six.filter(([key])=>level(key)>=baseLimit).length;
-      breakLine.textContent=`환골탈태 · 기천경 초입 이상 · 여섯 항목 ${baseLimit}단계 (${ready}/6)`;
+      const ready=disciplines.filter(done).length;
+      breakLine.textContent=`환골탈태 · 기천경 초입 이상 · 여섯 항목 ${baseLimit}단계 + 흡정 20단계 (${ready}/${disciplines.length})`;
       const rebirth=document.createElement('button');
       rebirth.className='sm';
       rebirth.id='training-rebirth';
