@@ -1338,7 +1338,7 @@ const keys={},mouse={x:0,y:0,down:false};
 function tb(){const b={atk:0,hp:0,crit:0,mpr:0};for(const t of TITLES)if(P.kills>=t.k)for(const k in t.b)b[k]+=t.b[k];return b;}
 function gear(k){let s=0;for(const sl in P.equip){const it=ITEMS[P.equip[sl]];if(it&&it[k])s+=it[k];}return s;}
 const psOn=id=>P.ps[id]&&P.mast[id]>=99.99;
-const pAtk=()=>(P.baseAtk+gear('atk')+tb().atk)*(P.salgi>0?1.15:1)*(psOn('gangsin')?1.1:1)*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.032), pDef=()=>Math.round((P.baseDef+gear('def')+(psOn('gangsin')?30:0))*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.04)), pMaxHp=()=>Math.round((2600+gear('hp')+tb().hp)*relicMul()*(1+currentRealmStrength()*.045)), pMaxMp=()=>500+gear('mp')+P.mpUp, pCrit=()=>Math.min(.95,.12+(gear('crit')+tb().crit)/100+currentRealmStrength()*.007), pSpdMul=()=>(1+gear('spd')/100)*(psOn('bobeop')?1.15:1);
+const pAtk=()=>(P.baseAtk+gear('atk')+tb().atk)*(P.salgi>0?1.15:1)*(psOn('gangsin')?1.1:1)*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.032), pDef=()=>Math.round((P.baseDef+gear('def')+(psOn('gangsin')?30:0))*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.04)), pMaxHp=()=>Math.round((2600+gear('hp')+tb().hp)*relicMul()*(1+currentRealmStrength()*.045)), pMaxMp=()=>500+gear('mp')+P.mpUp, pCrit=()=>Math.min(.8,.12+(gear('crit')+tb().crit)/100+currentRealmStrength()*.007), pSpdMul=()=>(1+gear('spd')/100)*(psOn('bobeop')?1.15:1);
 const HOME=[690*T+T/2,386*T];
 function curTitle(){return arcDone('p11')||(!Q.pq&&Q.step>=35)?'황금단장':'';}
 function weaponLine(){const w=ITEMS[P.equip.weapon];return w?w.weapon:'fist';}
@@ -10905,7 +10905,7 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
 /* 은자로 단련하고, 생사경 단련을 마치면 환골탈태를 연다. */
 {
   const disciplines=[
-    ['acc','안력','적중',.65],['crit','점혈','치명타 확률',.65],
+    ['acc','안력','적중',.65],['crit','점혈','치명타 확률',.27],
     ['atk','경력','공격력',4],['def','금강','방어도',3],
     ['eva','신법','회피',.65],['hp','기혈','최대 체력',40],
     ['drain','흡정','적중 때 준 피해만큼 체력 회복',.1]
@@ -10918,9 +10918,8 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
   const rank=()=>Math.max(0,P.realmCap||0);
   const limit=()=>5*(1+(Q.training?.reborn?rank():Math.min(rank(),baseRank)));
   const cost=step=>Math.round(100+45*step+20*step**2*(1+Math.floor(step/5)*.13));
-  /* 흡정은 5단계 0.5%, 많아야 20단계 2%. 환골탈태하면 잠겨 더 올리지 못하므로, 20단계를 채워야 환골탈태가 열린다. */
-  const drainLocked=()=>!!Q.training?.reborn;
-  const keyLimit=key=>key!=='drain'?limit():drainLocked()?level('drain'):Math.min(20,5*(1+Math.min(rank(),baseRank)));
+  /* 흡정은 5단계 0.5%, 많아야 20단계 2%. 20단계를 채워야 환골탈태가 열린다. 이미 환골탈태한 사람도 20단계까지는 올릴 수 있다. */
+  const keyLimit=key=>key==='drain'?Math.min(20,5*(1+Math.min(rank(),baseRank))):limit();
   /* 환골탈태 전에 흡정까지 모두 채워야 한다: 모르고 지나치면 다시는 못 올리기 때문 */
   const done=([key])=>level(key)>=(key==='drain'?20:baseLimit);
   const canBreak=()=>rank()>baseRank&&disciplines.every(done);
@@ -11102,11 +11101,11 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
       effect.className='tr-effect';
       const unit=key==='crit'?'%p':key==='drain'?'%':'';
       const bonus=step=>`+${+(step*gain).toFixed(2)}${unit}`;
-      effect.textContent=key==='drain'&&drainLocked()?`현재 ${bonus(current)} · 잠김`:current>=capacity?`현재 ${bonus(current)} · 최대`:`현재 ${bonus(current)} → 다음 ${bonus(current+1)}`;
+      effect.textContent=current>=capacity?`현재 ${bonus(current)} · 최대`:`현재 ${bonus(current)} → 다음 ${bonus(current+1)}`;
       const buy=document.createElement('button');
       buy.className='sm';
       buy.dataset.training=key;
-      buy.textContent=key==='drain'&&drainLocked()?'환골탈태 뒤에는 잠김':current>=capacity?'한도 도달':`올리기 · ${price.toLocaleString()} 은자`+
+      buy.textContent=current>=capacity?'한도 도달':`올리기 · ${price.toLocaleString()} 은자`+
         (P.silver<price?` · ${(price-P.silver).toLocaleString()} 부족`:'');
       buy.disabled=current>=capacity||P.silver<price;
       buy.onclick=()=>{
@@ -12396,6 +12395,17 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
       if(off)button.title='흑사멸천 · 상승 무공 4개를 극으로 올리면 열립니다';
     }
   },800);
+}
+
+/* ===== Claude: 50_crit_cap ===== */
+/* 치명타 수치 조정과 부위별 수치 (사용자 2026-12-12).
+   - 흑천 풀세트(권갑) + 풀단련(75단계) + 최고 경지 = 치명타 80%. 태허 등 아래 세트는 그보다 낮다.
+     상한으로 누르는 것이 아니라 아이템과 단련의 치명타 수치 자체를 내렸다. (단련 점혈 .65 → .27, 아이템 ×36.6/83)
+   - 갑의와 바지에는 공격 수치(공격·치명타·공속·적중)가 붙지 않는다. 삿갓과 신에는 붙는다. */
+for(const id in ITEMS){
+  const item=ITEMS[id];
+  if(item.slot==='armor'||item.slot==='pants')for(const key of ['atk','crit','aspd','acc'])delete item[key];
+  if(item.crit)item.crit=Math.round(item.crit*366/83)/10;
 }
 
 requestAnimationFrame(frame);
