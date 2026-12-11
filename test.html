@@ -1573,7 +1573,7 @@ function updBoss(b,dt){
   if(pk==='sea'){for(let k=0;k<6;k++){const x=P.x+(Math.random()-.5)*380,y=P.y+(Math.random()-.5)*380;fx.push({k:'tele',shape:'c',x,y,r:95,t:.9+k*.06,max:.9+k*.06,done:()=>{if(Math.hypot(P.x-x,P.y-y)<95+P.r)hurtPlayer(b,1.2);fx.push({k:'ring',x,y,r0:10,r1:100,t:.25,max:.25,col:'200,30,20'});}});}b.st=.8;}
 }
 function killEnemy(e){e.dead=true;burst(e.x,e.y,e.boss?60:14,e.boss?e.col:'#3a0c08',e.boss?500:220);P.kills++;
-  const sv=e.silver?Math.round(e.silver[0]+Math.random()*(e.silver[1]-e.silver[0])):0;if(sv){P.silver+=sv;floats.push({x:e.x,y:e.y,z:100,v:`+${sv} 은자`,col:'#e8c873',size:13,t:1.1,max:1.1});}
+  const sv=e.silver?Math.round(e.silver[0]+Math.random()*(e.silver[1]-e.silver[0]))*3:0;if(sv){P.silver+=sv;floats.push({x:e.x,y:e.y,z:100,v:`+${sv} 은자`,col:'#e8c873',size:13,t:1.1,max:1.1});}
   checkTitle();sideKill(e.type);if(Q.step===15&&e.type==='shadowG'&&mainGateOk()){Q.step=16;save();later(.5,()=>say([['','그림자 장수가 연기처럼 흩어졌다.'],[ME,'그림자의 근원은 더 깊은 곳에 있다. 강호의 굴마다 요왕이 산다 했지.']]));}
   if(e.type==='sjinf'&&Q.step===7){Q.k2=(Q.k2||0)+1;if(Q.k2>=10){Q.step=8;save();later(.5,()=>say([['결계 수호무사','막아 내셨군요! 하지만 결계 틈이 점점 벌어집니다.'],[ME,'흑월궁 안을 직접 봐야겠다. 하은서이 흑월궁 동쪽 끝에 숨어 있을 거다.']]));}}
   if(P.target===e){P.target=null;autoTarget();}
@@ -2859,7 +2859,7 @@ function dropFrom(e){const inD=M!==WORLD,t=mobTier(e),el=e.elite?4:1;
  if(Math.random()<(inD?.012:.005)*(e.elite?3:1))dropUnlockedBook(e,BOOKS2);
  if(inD&&Math.random()<.003*(e.elite?3:1)*(P.realm>=3?2:1))dropUnlockedBook(e,BOOKS);
  {const c=P.realmCap||0,k=e.elite?3:1;if(c>=3&&Math.random()<(inD?.01:.004)*k)dropItem(e.x,e.y,'bk_osun');if(c>=5&&Math.random()<(inD?.004:.0015)*k)dropItem(e.x,e.y,'bk_paljin');if(inD&&c>=5&&Math.random()<.008*k)dropItem(e.x,e.y,pickGear(3));}}
-function bossDrops(b){const dun=b.id.startsWith('d_');if(b.drop)dropItem(b.x,b.y,b.drop);if(dun&&Math.random()<.5)dropUnlockedBook(b,BOOKS);if(Math.random()<.6)dropUnlockedBook(b,BOOKS2);if((P.realmCap||0)>=3&&Math.random()<.35)dropItem(b.x,b.y,'bk_osun');if((P.realmCap||0)>=5&&Math.random()<.12)dropItem(b.x,b.y,'bk_paljin');if(Math.random()<.6)dropItem(b.x,b.y,pickGear(2));dropItem(b.x,b.y,'c_dh');P.silver+=2500;}
+function bossDrops(b){const dun=b.id.startsWith('d_');if(b.drop)dropItem(b.x,b.y,b.drop);if(dun&&Math.random()<.5)dropUnlockedBook(b,BOOKS);if(Math.random()<.6)dropUnlockedBook(b,BOOKS2);if((P.realmCap||0)>=3&&Math.random()<.35)dropItem(b.x,b.y,'bk_osun');if((P.realmCap||0)>=5&&Math.random()<.12)dropItem(b.x,b.y,'bk_paljin');if(Math.random()<.6)dropItem(b.x,b.y,pickGear(2));dropItem(b.x,b.y,'c_dh');P.silver+=7500;floats.push({x:b.x,y:b.y,z:132,v:'+7500 은자',col:'#e8c873',size:13,t:1.1,max:1.1});}
 /* 무공: 극이 되면 같은 계열 다음 무공으로 갈아탄다 */
 function autoNextMG(g){let nx=null;for(const c of martialList(g.line)){if(!c||c.id===g.id)continue;if(c.tier>1&&!P.learned.includes(c.id))continue;if(P.mast[c.id]<99.99){nx=c;break;}}
  if(nx){P.mg[g.line]=nx.id;later(2.4,()=>toast(`${LINES[g.line].n} · 다음 무공 「${nx.name}」(으)로 바꿔 수련한다`,'#ffd08a'));if(ui.mg)renderMG();}else later(2.4,()=>toast(`${LINES[g.line].n}에서 익힌 무공을 모두 극으로 올렸다`,'#ffd08a'));}
