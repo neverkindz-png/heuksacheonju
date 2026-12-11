@@ -1549,7 +1549,7 @@ function startNpcDuel(n){const t=n.town?townById(n.town):null;let ax=n.x,ay=n.y;
     say([[n.name,'성 안에서 칼을 섞을 수는 없지. 밖으로 나가자.']],()=>{P.x=ax+90;P.y=ay+90;P.vx=P.vy=0;cwx=P.x;cwy=P.y;go();});}
   else go();}
 function npcDuelWon(b){const n=b.npc;n.away=false;engagedBoss=null;P.target=null;P.sel=null;shake=14;if(n.id==='hermit'){hermitWon(b);return;}const first=!Q.duelWon.includes(n.id);
-  say([[n.name,DUEL_WIN[n.id]||'…내가 졌다.']],()=>{if(first){Q.duelWon.push(n.id);const it=pick(DROP2);P.bag.push(it);if(n.lord)P.bag.push('c_dh');const sv=n.lord?2000:600;P.silver+=sv;toast(`비무 승리 보상: ${ITEMS[it].name}${n.lord?' · 대환단':''} · 은자 ${sv}`,'#d6aa4f');save();}});}
+  say([[n.name,DUEL_WIN[n.id]||'…내가 졌다.']],()=>{if(first){Q.duelWon.push(n.id);const it=fieldLevelItem(pick(DROP2));P.bag.push(it);if(n.lord)P.bag.push('c_dh');const sv=n.lord?2000:600;P.silver+=sv;toast(`비무 승리 보상: ${ITEMS[it].name}${n.lord?' · 대환단':''} · 은자 ${sv}`,'#d6aa4f');save();}});}
 function updBoss(b,dt){
   b.hitT-=dt;const dx=P.x-b.x,dy=P.y-b.y,d=Math.hypot(dx,dy);
   if(!b.awake){if(b.human){if(needDuel(b)&&d<330&&P.alive&&!b.met&&!DLG){b.met=true;encounter(b);}if(d>700)b.met=false;}
@@ -1583,7 +1583,7 @@ function killEnemy(e){e.dead=true;burst(e.x,e.y,e.boss?60:14,e.boss?e.col:'#3a0c
 function bookHave(id,noBag){const it=ITEMS[id];if(!it||it.slot!=='book')return false;return !!(it.learn&&P.learned.includes(it.learn))||!!(it.learnPass&&P.mast[it.learnPass]>=99.99)||!noBag&&P.bag.includes(id);}
 function dropItem(x,y,id){if(bookHave(id))return;loot.push({x:x+(Math.random()-.5)*50,y:y+(Math.random()-.5)*50,id,t:0});}
 function checkTitle(){for(const t of TITLES)if(P.kills===t.k){showTitle('누적 처치 보상',`${t.k}마리를 쓰러뜨렸다`);
-  const it=pick(DROP2);P.bag.push(it,'c_dh');P.silver+=t.k*5;toast(`보상: ${ITEMS[it].name} · 대환단 · 은자 ${t.k*5}`,'#d6aa4f');drawPortrait();save();}}
+  const it=fieldLevelItem(pick(DROP2));P.bag.push(it,'c_dh');P.silver+=t.k*5;toast(`보상: ${ITEMS[it].name} · 대환단 · 은자 ${t.k*5}`,'#d6aa4f');drawPortrait();save();}}
 function onBossDeath(b){if(b.npc){npcDuelWon(b);return;}engagedBoss=null;shake=16;P.potions+=3;
   if(b.id.startsWith('d_')){M.tiles[M.end]=TL.UP;M.img.getContext('2d').fillStyle='#f0d278';M.img.getContext('2d').fillRect(M.end%M.n,(M.end/M.n)|0,1,1);
     M.bossN=(M.bossN||0)+1;M.bossT=45;if(P.auto||M.bossN>1)toast(`${b.name} 처치 · 45초 뒤 다시 나타난다`,'#e8c37a');else say([['',`${b.name}이(가) 쓰러졌다. 깊은 곳에서 바깥으로 이어지는 계단이 드러났다.`]]);}
@@ -9438,7 +9438,7 @@ window.GPT_SET_IMG={
     const line=b.ev==='rival'?b.evSt.win:'…흑월궁 12무사를 이렇게… 검마님께 고하겠다.';
     say([[n.name,line]],()=>{
       const sv=(b.ev==='rival'?1500:900)+ch()*200;P.silver+=sv;P.bag.push('c_dh');let txt=`은자 ${sv} · 대환단`;
-      if(first){const it=pick(DROP2);P.bag.push(it);txt=`${ITEMS[it].name} · `+txt;}
+      if(first){const it=fieldLevelItem(pick(DROP2));P.bag.push(it);txt=`${ITEMS[it].name} · `+txt;}
       toast(`${b.ev==='rival'?'사냥터를 지켰다':'매복을 깨뜨렸다'} · ${txt}`,'#d6aa4f');save();});
   };
 
@@ -9588,7 +9588,7 @@ window.GPT_SET_IMG={
     Q.feudDone=(Q.feudDone||0)+1;
     say([['구연맹 파견관','천주… 살았습니다. 정파도 사파도 천주 앞에서는 칼을 거두는군요.'],
       ['구연맹 파견관',f.kills?'다만 흘린 피가 있으니, 이 원한은 한동안 남을 겁니다.':'한 사람도 죽지 않았습니다. 연주님께 그대로 고하겠습니다.'],[ME,'다음엔 말리러 가지 말고 날 먼저 불러.']],()=>{
-      P.silver+=sv;P.bag.push('c_dh','c_dh');let txt=`은자 ${sv} · 대환단 2`;if(!f.kills||Math.random()<mult){const it=pick(DROP2);P.bag.push(it);txt=ITEMS[it].name+' · '+txt;}
+      P.silver+=sv;P.bag.push('c_dh','c_dh');let txt=`은자 ${sv} · 대환단 2`;if(!f.kills||Math.random()<mult){const it=fieldLevelItem(pick(DROP2));P.bag.push(it);txt=ITEMS[it].name+' · '+txt;}
       toast(`중재 성공 (${Q.feudDone}번째) · ${txt}`,'#9fe0c8');showTitle('중재 성공','구연맹의 신망이 높아졌다');save();});
   };
   const fail=msg=>{const f=F.cur;if(!f)return;if(!msg){endFeud(false);return;}toast(msg,'#ff9a8a');showTitle('중재 실패',`${f.J.name}과 ${f.S.name}의 원한이 깊어졌다`);endFeud(false);};
@@ -9928,6 +9928,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     return sheets;
   }
   const ok=im=>im&&im.complete&&im.naturalWidth>0;
+  const lastPungjinFrame=new Map();
   /* 무기 든 걷기 (사용자 2026-12-10 "그 정도는 니가 직접"): GPT 걷기 시트는 맨손이라 Claude가 합친다.
      허리(y<112) 위는 무기 든 서기 첫 칸, 아래는 걷기 시트의 다리(가운데 띠)만 쓰고,
      띠 밖으로 늘어진 무기·손과 강철색 칼날은 서기 그림에서 가져온다. 작은 조각은 지운다. 무기마다 한 번만 만든다. */
@@ -10019,7 +10020,12 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   }
   const prevPack=packHero;
   packHero=function(sx,sy,ghost,gface){
-    try{const set=spriteSet(ghost);if(set&&draw(set,sx,sy,ghost,gface))return true;}catch(e){console.warn('pj hero',e);}
+    try{
+      const set=spriteSet(ghost);
+      if(set&&draw(set,sx,sy,ghost,gface))return true;
+      // A selected Pungjin character must never flash the legacy body while art loads.
+      if(set===IM)return true;
+    }catch(e){console.warn('pj hero',e);}
     return prevPack(sx,sy,ghost,gface);
   };
   function draw(set,sx,sy,ghost,gface){
@@ -10064,6 +10070,15 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(!ghost&&isStaggered(P)&&!hurt)lean=mirror?.2:-.2;
     else if(!ghost&&time-(P.lastDodge??-99)<.18)lean=mirror?-.12:.12;
     else if(!ghost&&time-(P.lastHurt??-99)<.25)lean=-.08*(mirror?-1:dir===1?1:0)||-.04;
+    if(set===IM){
+      if(ok(sheet)){
+        if(!ghost)lastPungjinFrame.set(row,{sheet,col});
+      }else{
+        const previous=lastPungjinFrame.get(row);
+        sheet=previous?.sheet||[IM.stand,IM.walk,IM.idle_fist,IM.fist].find(ok);
+        col=previous?.col??0;
+      }
+    }
     if(!(sheet instanceof HTMLCanvasElement)&&!ok(sheet))return false;
     const k=(INT?94/80:1)*HERO_H/SPR_H,s=CELL*k,fl=floatH();
     const steady=!!set.guan&&sheet.spriteKey?.startsWith('idle_');
@@ -11905,8 +11920,9 @@ function balancedSetDrop(id){
 }
 function fieldLevelItem(id){
   const item=ITEMS[id];
-  if(M!==WORLD||!item||!item.gset)return id;
-  return gsetId(0,item.slot==='weapon'?item.weapon:item.slot);
+  if(DUNGEONS[M?.id]||otherworldById.has(M?.id)||!item||!setEquipmentId(id)||item.gset===0)return id;
+  const part=item.slot==='weapon'?item.weapon:item.slot;
+  return GSET_PARTS.includes(part)?gsetId(0,part):id;
 }
 function equipmentShopStock(shop){
   const original=shop.id==='smith'?smithStock(shop):shop.shop||[];
@@ -11915,7 +11931,7 @@ function equipmentShopStock(shop){
 }
 function storyEquipmentReward(id){
   const item=replacementSetReward(id,0)||(ITEMS[id]?gsetId(0,'armor'):null);
-  return item&&(balancedSetDrop(item)||item);
+  return item&&balancedSetDrop(fieldLevelItem(item));
 }
 {
   for(const id of basicMerchantWeapons)ITEMS[id].price= id==='w_gsb'?75:60;
@@ -11947,7 +11963,7 @@ function storyEquipmentReward(id){
   pickGear=function(grade,...args){
     const id=previousPick(grade,...args);
     const level=GDUN[M?.id]??Math.max(0,Math.min(5,+grade||0));
-    return id?(replacementSetReward(id,level)||gsetId(level,'armor')):null;
+    return id?fieldLevelItem(replacementSetReward(id,level)||gsetId(level,'armor')):null;
   };
   const previousKill=killEnemy;
   killEnemy=function(enemy,...args){
