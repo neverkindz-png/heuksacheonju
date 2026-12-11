@@ -10917,8 +10917,9 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
   const rank=()=>Math.max(0,P.realmCap||0);
   const limit=()=>5*(1+(Q.training?.reborn?rank():Math.min(rank(),baseRank)));
   const cost=step=>Math.round(100+45*step+20*step**2*(1+Math.floor(step/5)*.13));
-  /* 흡정은 5단계 0.5%, 많아야 20단계 2%. 환골탈태로 한도가 늘지 않고, 환골탈태 조건에도 들지 않는다. */
-  const keyLimit=key=>key==='drain'?Math.min(20,5*(1+Math.min(rank(),baseRank))):limit();
+  /* 흡정은 5단계 0.5%, 많아야 20단계 2%. 환골탈태하면 잠겨 더 올리지 못하고(올린 만큼은 남는다), 환골탈태 조건에도 들지 않는다. */
+  const drainLocked=()=>!!Q.training?.reborn;
+  const keyLimit=key=>key!=='drain'?limit():drainLocked()?level('drain'):Math.min(20,5*(1+Math.min(rank(),baseRank)));
   const six=disciplines.filter(([key])=>key!=='drain');
   const canBreak=()=>rank()>baseRank&&six.every(([key])=>level(key)>=baseLimit);
   function training(){
@@ -11092,11 +11093,11 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
       effect.className='tr-effect';
       const unit=key==='crit'?'%p':key==='drain'?'%':'';
       const bonus=step=>`+${+(step*gain).toFixed(2)}${unit}`;
-      effect.textContent=current>=capacity?`현재 ${bonus(current)} · 최대`:`현재 ${bonus(current)} → 다음 ${bonus(current+1)}`;
+      effect.textContent=key==='drain'&&drainLocked()?`현재 ${bonus(current)} · 잠김`:current>=capacity?`현재 ${bonus(current)} · 최대`:`현재 ${bonus(current)} → 다음 ${bonus(current+1)}`;
       const buy=document.createElement('button');
       buy.className='sm';
       buy.dataset.training=key;
-      buy.textContent=current>=capacity?'한도 도달':`올리기 · ${price.toLocaleString()} 은자`+
+      buy.textContent=key==='drain'&&drainLocked()?'환골탈태 뒤에는 잠김':current>=capacity?'한도 도달':`올리기 · ${price.toLocaleString()} 은자`+
         (P.silver<price?` · ${(price-P.silver).toLocaleString()} 부족`:'');
       buy.disabled=current>=capacity||P.silver<price;
       buy.onclick=()=>{
@@ -11881,7 +11882,7 @@ function replacementSetReward(id,level){
   const part=item.slot==='weapon'?item.weapon:item.slot;
   return GSET_PARTS.includes(part)?gsetId(Math.max(0,Math.min(GSETS.length-1,level)),part):null;
 }
-/* 필드에서는 풍진만 나온다. 이미 지닌 부위는 아직 없는 부위로 바뀌고, 다 있으면 열에 아홉은 나오지 않는다.
+/* 필드에서는 풍진만 나온다. 이미 지닌 부위는 아직 없는 부위로 바뀌고, 다 있으면 겹친 것도 그대로 나온다(팔아서 은자로).
    천원은 같은 부위 셋을 합쳐야 하므로 그대로 둔다. */
 function balancedSetDrop(id){
   const item=ITEMS[id];
@@ -11891,7 +11892,7 @@ function balancedSetDrop(id){
   if(!have.has(id))return id;
   const wanted=['hat','pants','shoes',weaponLine(),...(part==='armor'?['armor']:[])].filter(p=>!have.has(gsetId(level,p)));
   if(wanted.length)return gsetId(level,pick(wanted));
-  return Math.random()<.1?id:null;
+  return id;
 }
 function fieldLevelItem(id){
   const item=ITEMS[id];
