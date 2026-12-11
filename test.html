@@ -10927,13 +10927,20 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
     Q.training??={levels:{},reborn:false};
     return Q.training;
   }
+  let drained=0,drainShown=0;
   const previousHit=hitEnemy;
   hitEnemy=function(enemy,...args){
     const before=enemy?.hp,steps=level('drain');
     const result=previousHit(enemy,...args);
     if(steps&&enemy&&!enemy.dummy&&P.alive){
       const dealt=before-Math.max(0,enemy.hp);
-      if(dealt>0)P.hp=Math.min(pMaxHp(),P.hp+dealt*Math.min(20,steps)*.001);
+      if(dealt>0){
+        const before=P.hp;
+        P.hp=Math.min(pMaxHp(),P.hp+dealt*Math.min(20,steps)*.001);
+        drained+=Math.max(0,P.hp-before);
+        /* 찬 만큼을 초록 숫자로 띄운다. 연타는 모아서 한 번에 */
+        if(drained>=1&&time-drainShown>.25){floater(P.x,P.y,'+'+Math.floor(drained),'#5fe07a',15);drained-=Math.floor(drained);drainShown=time;}
+      }
     }
     return result;
   };
@@ -12336,8 +12343,14 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
   };
   const previousGuard=qaGuard;
   qaGuard=function(){
-    if(!P.rgoal?.npc)return previousGuard();
-    if(!realWorld()||!P.alive||P.target||!P.route||DLG)return;
+    if(!P.route)return previousGuard();
+    /* 퀘스트 하러 가는 길도 몹을 지나친다. 목적지 가까이(300) 와서야 상대한다. */
+    if(!P.rgoal?.npc){
+      const end=P.route[P.route.length-1];
+      if(!end||Math.hypot(end[0]-P.x,end[1]-P.y)<300)return previousGuard();
+      return;
+    }
+    if(!realWorld()||!P.alive||P.target||DLG)return;
     let best=null,nearest=420;
     for(const enemy of mobs){
       if(enemy.dead||enemy.dummy||!enemy.struckByPlayer||enemy.unreach>time||needDuel(enemy))continue;
@@ -12346,6 +12359,42 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
     }
     if(best)P.target=best;
   };
+}
+
+/* 5) 첫 화면의 새로고침: 새 판이 올라왔을 때 저장된 옛 화면 대신 다시 받아 연다. 저장은 그대로다. */
+{
+  const list=$('character-saves');
+  if(list){
+    const button=document.createElement('button');
+    button.type='button';button.id='reload-game';button.className='ghost';button.textContent='↻ 새로고침 (새 판 받기)';
+    button.style.cssText='display:block;margin:8px auto 0';
+    button.onclick=async()=>{
+      button.disabled=true;button.textContent='새 판을 받는 중… 잠시만 기다려 주세요';
+      try{if(location.protocol.startsWith('http'))await (await fetch(location.href,{cache:'reload'})).blob();}catch(_){}
+      location.reload();
+    };
+    list.after(button);
+  }
+}
+
+/* 6) 흑사멸천은 쓸 수 있기 전까지 잠긴 모습: 흐리게 보이고, 눌러도 아무 일도 없다. */
+{
+  const locked=()=>!TEST_MODE&&!ultOK2();
+  const previousUlt=useUlt;
+  useUlt=function(...args){return locked()?undefined:previousUlt(...args);};
+  const style=document.createElement('style');
+  style.textContent='.ultlock{opacity:.28!important;filter:grayscale(1)!important;cursor:default!important;animation:none!important;box-shadow:none!important}.ultlock *{animation:none!important}';
+  document.head.append(style);
+  setInterval(()=>{
+    if(typeof running==='undefined'||!running)return;
+    const off=locked();
+    for(const button of [skEls.ult?.root,document.querySelector('#mact [data-p="58,160,30"]')]){
+      if(!button)continue;
+      button.classList.toggle('ultlock',off);
+      button.setAttribute('aria-disabled',String(off));
+      if(off)button.title='흑사멸천 · 상승 무공 4개를 극으로 올리면 열립니다';
+    }
+  },800);
 }
 
 requestAnimationFrame(frame);
