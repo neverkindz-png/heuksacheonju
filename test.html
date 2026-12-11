@@ -1598,7 +1598,7 @@ function enterDungeon(id,fl){P.enterDun=null;fade(()=>{if(M===WORLD){const d=DUN
   P.x=(M.start%M.n+.5)*T;P.y=((M.start/M.n|0)+.5)*T;P.vx=P.vy=0;cwx=P.x;cwy=P.y;
   const D=DUNGEONS[id],cnt=war8()?Math.max(30+fl*10,Math.ceil(npcs.filter(n=>chapter8Defender(n,chapter8Ids.indexOf(id))).length/3)):dungeonMobLimit(fl);let tries=0;
   while(mobs.length<cnt&&tries<5000){tries++;const i=Math.floor(Math.random()*M.n*M.n);if(M.tiles[i]!==TL.GROUND||M.dist[i]<10)continue;
-    const e=makeMob(pickW(D.mobs),(i%M.n+.5)*T,((i/M.n|0)+.5)*T);const f=fl-1;e.hp=e.maxHp=Math.round(e.hp*(1+f*.6)*2.2);e.atk=Math.round(e.atk*(1+f*.3)*1.8);e.realm=Math.min(4,e.realm+f*.5);e.tm='h';mobs.push(e);}
+    const e=makeMob(pickW(D.mobs),(i%M.n+.5)*T,((i/M.n|0)+.5)*T);const f=fl-1;e.hp=e.maxHp=Math.round(e.hp*(1+f*.6)*2.2);e.atk=Math.round(e.atk*(1+f*.3)*1.8);if(!e.otherworldType)e.realm=Math.min(4,e.realm+f*.5);e.tm='h';mobs.push(e);}
   if(fl===D.floors){const bb=makeBoss(Object.assign({},D.boss,{id:'d_'+id,x:M.end%M.n,y:(M.end/M.n)|0}));bb.hp=bb.maxHp=bb.hp*3;bb.atk=Math.round(bb.atk*2);mobs.push(bb);}
   if(war8())populateChapter8();showTitle(D.name,`${fl}층 / ${D.floors}층${fl===D.floors?' · 가장 깊은 곳':''}`);});}
 function restoreWorld(){const was8=war8();M=WORLD;if(was8)leaveChapter8();mobs=WST.mobs;loot=WST.loot;folk=WST.folk;projs=[];engagedBoss=null;}
@@ -2482,7 +2482,7 @@ function drawEnt(e){const [sx,sy]=toS(e.x,e.y);if(!onScreen(sx,sy))return;const 
  if(e===hoverMob)ring(e.tm==='h'||e.aggro2?'rgba(255,90,70,.9)':'rgba(255,220,120,.9)');
  if(e===P.target)ring(`rgba(255,60,40,${.6+Math.sin(time*8)*.3})`);
  if(e===hoverNpc)ring('rgba(140,230,170,.9)');
- if(e===P.sel&&e!==P.target&&e!==hoverMob&&e!==hoverNpc)ring('rgba(255,211,106,.85)');
+ if(e===P.sel&&e!==P.target&&e!==hoverMob&&e!==hoverNpc)ring('rgba(255,211,106,.85)');if(drawOtherworldEnemy(e,sx,sy))return;
  {const spr=npcs.includes(e)?ASSET['characters/'+e.id]:e.type?ASSET['monsters/'+e.type]:null;if(spr){drawSprite(spr,sx,sy,e.face||0,e.state==='chase'||e.wm,e.walk||0,e.state==='wind',e.look?.s||e.s||1);return;}}
  if(drawPaintedCast(e,sx,sy,s)){if(e.state==='wind'&&!e.boss){ctx.strokeStyle='rgba(230,60,40,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(sx,sy,e.range*.71,e.range*.35,0,0,7);ctx.stroke();}return;}
  if(e.dummy){drawDummy(sx,sy,e);return;}
@@ -5316,7 +5316,7 @@ function clPanel(det){const at=clIdx(),top=clTop();det.innerHTML='';const h=docu
 /* ================= 던전 파밍: 보스는 45초, 졸개는 차츰 다시 나온다. 자동 사냥 중에는 나가는 계단을 밟지 않는다 (사용자 2026-12-03) ================= */
 function dunExitHold(){if(M===WORLD)return false;const i=Math.floor(P.y/T)*M.n+Math.floor(P.x/T);return i===M.end&&M.fl===DUNGEONS[M.id].floors&&(P.auto||mobs.some(e=>e.boss&&!e.dead&&e.awake));}
 function dunBossSpawn(){const D=DUNGEONS[M.id],b=makeBoss(Object.assign({},D.boss,{id:'d_'+M.id,x:M.end%M.n,y:(M.end/M.n)|0}));b.hp=b.maxHp=b.hp*3;b.atk=Math.round(b.atk*2);mobs.push(b);toast(`${b.name}이(가) 다시 나타났다`,'#ff8a70');}
-function dunMobSpawn(){const D=DUNGEONS[M.id];for(let k=0;k<60;k++){const i=Math.floor(Math.random()*M.n*M.n);if(M.tiles[i]!==TL.GROUND||M.dist[i]<10)continue;const x=(i%M.n+.5)*T,y=((i/M.n|0)+.5)*T;if(Math.hypot(x-P.x,y-P.y)<560)continue;const e=makeMob(pickW(D.mobs),x,y),f=M.fl-1;e.hp=e.maxHp=Math.round(e.hp*(1+f*.6)*2.2);e.atk=Math.round(e.atk*(1+f*.3)*1.8);e.realm=Math.min(4,e.realm+f*.5);e.tm='h';mobs.push(e);return;}}
+function dunMobSpawn(){const D=DUNGEONS[M.id];for(let k=0;k<60;k++){const i=Math.floor(Math.random()*M.n*M.n);if(M.tiles[i]!==TL.GROUND||M.dist[i]<10)continue;const x=(i%M.n+.5)*T,y=((i/M.n|0)+.5)*T;if(Math.hypot(x-P.x,y-P.y)<560)continue;const e=makeMob(pickW(D.mobs),x,y),f=M.fl-1;e.hp=e.maxHp=Math.round(e.hp*(1+f*.6)*2.2);e.atk=Math.round(e.atk*(1+f*.3)*1.8);if(!e.otherworldType)e.realm=Math.min(4,e.realm+f*.5);e.tm='h';mobs.push(e);return;}}
 {const _ud=update;update=function(dt){_ud(dt);if(M===WORLD||INT||!P.alive||!DUNGEONS[M.id])return;const D=DUNGEONS[M.id];
  if(war8())return;
  if(M.bossT>0){M.bossT-=dt;if(M.bossT<=0&&M.fl===D.floors&&!mobs.some(e=>e.boss&&!e.dead))dunBossSpawn();}
@@ -11021,6 +11021,133 @@ const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.
     if(!MOB)for(const button of $('sidecol')?.querySelectorAll('button:not([data-menu-mark])')||[]){
       if(marks[button.id])button.dataset.menuMark=marks[button.id];
     }
+    return result;
+  };
+}
+
+/* ===== Claude: 36_otherworld ===== */
+/* 이계의 세 종은 강호 무림인의 경직 판정에서 제외한다. */
+const otherworldSpecies={
+  basalt:{name:'현무암 거령',realm:6,hp:13900,atk:205,def:38,spd:111,r:27,range:90,
+    wind:.72,aggro:245,tm:'h',spin:true,beast:'golem',s:1.42,silver:[150,250]},
+  clay:{name:'적토 거령',realm:7.5,hp:18500,atk:239,def:47,spd:124,r:28,range:96,
+    wind:.67,aggro:245,tm:'h',spin:true,beast:'golem',s:1.44,pal:['#82513a','#603121'],silver:[225,340]},
+  ash:{name:'회백 강시',realm:9,hp:22500,atk:290,def:58,spd:159,r:22,range:95,
+    wind:.55,aggro:245,tm:'h',look:{zombie:true,robe:'#49413c',trim:'#ada293',s:1.35},silver:[300,480]}
+};
+const otherworldSites=[
+  ['basalt_north','현무암계 · 북쪽 암굴','basalt',6,395,173,8],
+  ['basalt_south','현무암계 · 남쪽 석곡','basalt',6,511,623,9],
+  ['clay_east','적토계 · 동쪽 혈토','clay',8,810,332,6],
+  ['clay_west','적토계 · 서쪽 붉은 들','clay',8,297,473,4],
+  ['ash_north','회백계 · 북쪽 잿길','ash',9,587,212,1],
+  ['ash_south','회백계 · 남쪽 고분','ash',9,387,693,1]
+];
+const otherworldById=new Map(otherworldSites.map(site=>[site[0],site]));
+const otherworldArt={};
+function drawOtherworldEnemy(enemy,sx,sy){
+  const type=enemy.otherworldType;
+  if(!type)return false;
+  let im=otherworldArt[type];
+  if(!im){im=new Image();im.src=patchArtUrl('otherworld/'+type+'.png');otherworldArt[type]=im;}
+  if(!im.complete||!im.naturalWidth)return false;
+  const dir=faceDir(enemy.face||0)[1],row=dir===3?1:dir;
+  const attacking=enemy.state==='wind'&&enemy.st<enemy.wind*.55||enemy.state==='recover'||enemy.state==='act';
+  const moving=enemy.state==='chase'||enemy.wm;
+  const col=attacking?3:moving?1+(Math.floor((enemy.walk||0)*1.7)%2):0;
+  const size=enemy.s||enemy.look?.s||1.36,k=size*.53,cell=200;
+  ctx.save();
+  ctx.fillStyle='rgba(14,11,9,.38)';ctx.beginPath();ctx.ellipse(sx,sy,18*size,5*size,0,0,7);ctx.fill();
+  ctx.translate(sx,sy);if(dir===3)ctx.scale(-1,1);
+  if(enemy.hitT>0)ctx.filter='brightness(1.13)';
+  ctx.drawImage(im,col*cell,row*cell,cell,cell,-100*k,-190*k,cell*k,cell*k);
+  ctx.restore();
+  return true;
+}
+{
+  Object.assign(ET,otherworldSpecies);
+  for(const [id,name,type,rank,x,y,theme] of otherworldSites){
+    const base=otherworldSpecies[type];
+    DUNGEONS[id]={name,x,y,theme,floors:1,lay:type==='clay'?'plain':'cave',mobs:[[type,1]],
+      rec:`${REALMS[rank]} 이상 · ${base.name}`,
+      boss:{...base,name:base.name+' · 우두머리',otherworldType:type,realm:base.realm+.6,
+        hp:base.hp*2,atk:base.atk*1.19,desc:'이계의 우두머리',col:'#bb9c80'}};
+  }
+  const buildWorld=genWorld;
+  genWorld=function(...args){
+    const result=buildWorld(...args);
+    for(const [id,,,,x,y] of otherworldSites){
+      const d=DUNGEONS[id];
+      const gate=c7Open(x,y,0,22,(wx,wy)=>!townAt(wx,wy,4));
+      if(gate){d.x=Math.floor(gate[0]/T);d.y=Math.floor(gate[1]/T);}
+      clearDisk(d.x,d.y,2,TL.GROUND);
+      tset(d.x,d.y,TL.ENTR);
+    }
+    return result;
+  };
+  const enter=enterDungeon;
+  enterDungeon=function(id,...args){
+    const site=otherworldById.get(id);
+    if(site&&(P.realmCap||0)<site[3]){
+      P.enterDun=null;P.moveTo=null;
+      toast(`${site[1]} · ${REALMS[site[3]]}부터 들어갈 수 있다`);
+      return false;
+    }
+    return enter(id,...args);
+  };
+  const mob=makeMob;
+  makeMob=function(type,...args){
+    const e=mob(type,...args);
+    if(otherworldSpecies[type])e.otherworldType=type;
+    return e;
+  };
+  const boss=makeBoss;
+  makeBoss=function(data,...args){
+    const e=boss(data,...args);
+    if(data.otherworldType)e.silver=[1800,2900];
+    return e;
+  };
+  const tune=tuneMob;
+  tuneMob=function(enemy,...args){
+    if(enemy.otherworldType){enemy.tuned=1;return;}
+    return tune(enemy,...args);
+  };
+  const mastery=mastGain;
+  mastGain=function(skill,enemy,...args){
+    const base=mastery(skill,enemy,...args);
+    return enemy.otherworldType?Math.max(.045,base):base;
+  };
+  const drops=killEnemy;
+  killEnemy=function(enemy,...args){
+    const result=drops(enemy,...args);
+    if(!enemy.otherworldType||!otherworldById.has(M.id))return result;
+    const factor=enemy.boss?5:1,roll=Math.random();
+    const rare=enemy.otherworldType==='ash'&&roll<.0005*factor;
+    if(rare||roll<.003*factor){
+      const prefix=rare?'T_':enemy.otherworldType==='basalt'?'L_':enemy.otherworldType==='clay'?'U_':'Z_';
+      const allowed=Object.keys(ITEMS).filter(id=>id.startsWith(prefix));
+      if(allowed.length)dropItem(enemy.x,enemy.y,pick(allowed));
+    }
+    return result;
+  };
+  const oldGuide=renderDrops2;
+  renderDrops2=function(...args){
+    const result=oldGuide(...args),list=$('dropwlist');
+    const panel=document.createElement('section');
+    panel.className='it';
+    const title=document.createElement('b');
+    title.textContent='이계 사냥터';
+    panel.appendChild(title);
+    for(const [id,name,type,rank] of otherworldSites){
+      const d=DUNGEONS[id],row=document.createElement('div');
+      row.textContent=`${name} · ${otherworldSpecies[type].name} · ${REALMS[rank]} 이상 `;
+      row.append(estateButton('길 안내',()=>{
+        $('dropw').hidden=true;
+        routeTo2({x:(d.x+.5)*T,y:(d.y+.5)*T,dun:id},name);
+      },M!==WORLD||!!INT||(P.realmCap||0)<rank));
+      panel.appendChild(row);
+    }
+    list.prepend(panel);
     return result;
   };
 }
