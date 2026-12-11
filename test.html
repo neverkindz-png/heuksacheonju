@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 02:25:25 d22fb7d · 올극판</small><div class="keys">
+    <small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 02:43:23 96d12a2 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3377,7 +3377,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 02:25:25 d22fb7d · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 02:43:23 96d12a2 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -9929,7 +9929,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     return sheets;
   }
   const ok=im=>im&&im.complete&&im.naturalWidth>0;
-  const lastPungjinFrame=new Map();
+  const lastSetFrame=new WeakMap();
   /* 무기 든 걷기 (사용자 2026-12-10 "그 정도는 니가 직접"): GPT 걷기 시트는 맨손이라 Claude가 합친다.
      허리(y<112) 위는 무기 든 서기 첫 칸, 아래는 걷기 시트의 다리(가운데 띠)만 쓰고,
      띠 밖으로 늘어진 무기·손과 강철색 칼날은 서기 그림에서 가져온다. 작은 조각은 지운다. 무기마다 한 번만 만든다. */
@@ -9970,14 +9970,12 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(!P.alive&&!ghost)return null;
     if(typeof pqPlain==='function'&&pqPlain())return null;
     /* 첫 풀세트를 갖추기 전에는 어른이 되어도 무명 형상 그대로 (사용자 2026-12-12) */
+    const lv=visualSetLv();
+    if(lv>0&&setFolders.has(lv))return levelSheets(lv);
+    if(lv===0)return IM;
     if(window.formUnlocked&&!window.formUnlocked())return null;
     if(Q&&Q.pjLook)return IM;                // 옷 고르기에서 「풍진 세트」를 골랐다
-    const lv=visualSetLv();
-    if(lv>0&&setFolders.has(lv)){
-      const sheets=levelSheets(lv);
-      return Object.values(sheets).every(ok)?sheets:null;
-    }
-    if(lv===0||(lv==null&&!heroLookKey()))return IM;
+    if(lv==null&&!heroLookKey())return IM;
     return null;
   }
   const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha'],[5,'cheonwon'],[6,'taeheo']]);
@@ -10021,11 +10019,17 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   }
   const prevPack=packHero;
   packHero=function(sx,sy,ghost,gface){
+    if(!pqPlain()&&window.formUnlocked&&!window.formUnlocked()){
+      const pose=playerSt();
+      if(ghost)Object.assign(pose,{face:gface??pose.face,alpha:Math.min(.6,ghost),anim:null});
+      drawFig(ctx,sx,sy,realmLook(PL),pose);
+      return true;
+    }
     try{
       const set=spriteSet(ghost);
       if(set&&draw(set,sx,sy,ghost,gface))return true;
-      // A selected Pungjin character must never flash the legacy body while art loads.
-      if(set===IM)return true;
+      // A selected sprite set owns every frame, including during asset loads.
+      if(set)return true;
     }catch(e){console.warn('pj hero',e);}
     return prevPack(sx,sy,ghost,gface);
   };
@@ -10071,16 +10075,15 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(!ghost&&isStaggered(P)&&!hurt)lean=mirror?.2:-.2;
     else if(!ghost&&time-(P.lastDodge??-99)<.18)lean=mirror?-.12:.12;
     else if(!ghost&&time-(P.lastHurt??-99)<.25)lean=-.08*(mirror?-1:dir===1?1:0)||-.04;
-    if(set===IM){
-      if(ok(sheet)){
-        if(!ghost)lastPungjinFrame.set(row,{sheet,col});
-      }else{
-        const previous=lastPungjinFrame.get(row);
-        sheet=previous?.sheet||[IM.stand,IM.walk,IM.idle_fist,IM.fist].find(ok);
-        col=previous?.col??0;
-      }
+    let previousFrames=lastSetFrame.get(set);
+    if(!previousFrames)lastSetFrame.set(set,previousFrames=new Map());
+    if(!ok(sheet)){
+      const previous=previousFrames.get(row);
+      sheet=previous?.sheet||[set['idle_'+PL.weapon],set.stand,set.walk].find(ok);
+      col=previous?.col??0;
     }
-    if(!(sheet instanceof HTMLCanvasElement)&&!ok(sheet))return false;
+    if(!ok(sheet))return false;
+    if(!ghost)previousFrames.set(row,{sheet,col});
     const k=(INT?94/80:1)*HERO_H/SPR_H,s=CELL*k,fl=floatH();
     const steady=!!set.guan&&sheet.spriteKey?.startsWith('idle_');
     if(steady)col=0;
@@ -10512,10 +10515,9 @@ function finishQueuedMartial(){
     const state=saved.Q;
     const owned=[...Object.values(saved.equip||{}),...(saved.bag||[]),...(saved.store||[]),...(state.cl||[])];
     const hasClothes=owned.some(id=>retired.has(id));
-    if(hasClothes||state.gsWon){
-      state.ownedLooks=[...new Set([...ownedLooks(state,saved.equip,saved.bag,saved.store,
-        !Array.isArray(state.ownedLooks)),'sage'])];
-    }
+    if(hasClothes||state.ownedLooks?.includes('sage'))state.sageLookOwned=true;
+    recordLooks(state,saved.equip,saved.bag,saved.store);
+    if(state.pjLook){state.transmog='pungjin';delete state.pjLook;}
     if(hasClothes){
       saved.bag=(saved.bag||[]).filter(id=>!retired.has(id));
       saved.store=(saved.store||[]).filter(id=>!retired.has(id));
@@ -10534,33 +10536,47 @@ function finishQueuedMartial(){
     if(state.look!=null){delete state.look;if(!state.transmog)state.transmog='auto';}
     return saved;
   };
+  const testLooks=()=>RELEASE_TEST_BUILD&&TEST_MODE;
   function canUse(key){
-    return key==='auto'||ready.has(key)&&(Q.ownedLooks?.includes(key)||
-      RELEASE_TEST_BUILD&&TEST_MODE&&key!=='sage');
+    if(testLooks())return key==='auto'||ready.has(key);
+    if(!window.formUnlocked?.())return false;
+    return key==='auto'||ready.has(key)&&(key==='sage'?Q.gsWon||Q.sageLookOwned:Q.ownedFullLooks?.includes(key));
   }
   function itemLook(id){
     if(!ITEMS[id])return null;
     return field[ITEMS[id].gset]?.[0]??craft.find(([, ,prefix])=>id.startsWith(prefix))?.[0]??null;
   }
-  function ownedLooks(state,equip,bag,store,legacy){
-    const owned=new Set(Array.isArray(state.ownedLooks)?state.ownedLooks.filter(key=>names.has(key)):[]);
-    for(const id of [...Object.values(equip||{}),...(bag||[]),...(store||[]),...(state.cl||[])]){
+  function clothingParts(equip,bag,store){
+    const bySet=new Map();
+    for(const id of [...Object.values(equip||{}),...(bag||[]),...(store||[])]){
+      const slot=ITEMS[id]?.slot;
+      if(!CLS.includes(slot))continue;
       const key=itemLook(id);
-      if(key)owned.add(key);
+      if(!key)continue;
+      if(!bySet.has(key))bySet.set(key,new Set());
+      bySet.get(key).add(slot);
     }
-    if(state.pjLook)owned.add('pungjin');
-    if(state.gsWon)owned.add('sage');
-    if(legacy){
-      const worn=field.findIndex(([key])=>key===itemLook(equip?.armor));
-      const cleared=(state.bossDead||[]).map(id=>GDUN[id.replace(/^d_/,'')]??-1);
-      const passed=Math.max(worn,...cleared);
-      for(const [key] of field.slice(0,passed+1))owned.add(key);
-    }
-    return [...owned];
+    return bySet;
   }
+  function recordLooks(state,equip,bag,store){
+    const owned=new Set((state.ownedFullLooks||[]).filter(key=>spriteLevels.has(key)));
+    if(!Array.isArray(state.ownedFullLooks)){
+      for(const id of state.bossDead||[]){
+        const cleared=field[GDUN[id.replace(/^d_/,'')]]?.[0];
+        if(cleared)owned.add(cleared);
+      }
+    }
+    const parts=clothingParts(equip,bag,store);
+    for(const [key,slots] of parts)if(slots.size===CLS.length)owned.add(key);
+    state.ownedFullLooks=[...owned];
+    delete state.ownedLooks;
+    if(owned.size)state.firstFullSet=true;
+    return parts;
+  }
+  window.recordFullSetLooks=()=>recordLooks(Q,P.equip,P.bag,P.store);
   function chosen(){
     if(pqPlain())return null;
-    if(Q.pjLook)return 'pungjin';
+    if(Q.pjLook&&canUse('pungjin'))return 'pungjin';
     if(names.has(Q.transmog)&&canUse(Q.transmog))return Q.transmog;
     const equipped=itemLook(P.equip.armor);
     if(!equipped)return 'pungjin';
@@ -10599,19 +10615,16 @@ function finishQueuedMartial(){
   };
   const oldSave=save;
   save=function(...args){
-    if(running)Q.ownedLooks=ownedLooks(Q,P.equip,P.bag,P.store,false);
+    if(running)window.recordFullSetLooks();
     return oldSave(...args);
   };
   const oldStart=start;
   start=function(cont,...args){
     if(running)return;
-    const previous=cont?loadSave():null;
-    const history=previous?.Q?ownedLooks(previous.Q,previous.equip,previous.bag,previous.store,
-      !Array.isArray(previous.Q.ownedLooks)):[];
-    if(!cont){delete Q.transmog;delete Q.ownedLooks;delete Q.pjLook;}
+    if(!cont){delete Q.transmog;delete Q.ownedFullLooks;delete Q.pjLook;}
     const result=oldStart(cont,...args);
     if(running){
-      Q.ownedLooks=[...new Set([...(Q.ownedLooks||[]),...history])];
+      window.recordFullSetLooks();
       if(Q.transmog==null&&Q.look==null&&!Q.pjLook)Q.transmog='auto';
       if(Q.transmog!=='auto'&&!canUse(Q.transmog))Q.transmog='auto';
       if(Q.sageClothesNotice){delete Q.sageClothesNotice;toast('검성 유품 옷이 형상변환으로 옮겨졌습니다');}
@@ -10626,8 +10639,9 @@ function finishQueuedMartial(){
   };
   clPanel=function(detail){
     detail.replaceChildren();
+    const progress=window.recordFullSetLooks();
     const heading=document.createElement('b');
-    heading.textContent='형상변환 · '+(names.get(chosen())||'자동');
+    heading.textContent='형상변환 · '+(testLooks()?'시험판':!window.formUnlocked?.()?'잠김':names.get(chosen())||'자동');
     const grid=document.createElement('div');
     grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;margin:8px 0 12px';
     const options=[['sage','검성'],['auto','자동'],...[...names].slice(1)];
@@ -10636,7 +10650,17 @@ function finishQueuedMartial(){
       button.className='sm';
       button.style.cssText='min-height:42px;white-space:normal';
       button.disabled=!canUse(key);
-      button.textContent=button.disabled?name+(ready.has(key)?' · 미획득':' · 준비 중'):name;
+      button.textContent=name;
+      if(button.disabled){
+        let status;
+        if(!testLooks()&&!window.formUnlocked?.())status='잠김 · 세트 네 부위를 모으면 열림';
+        else if(!ready.has(key))status='준비 중';
+        else if(key==='sage')status='잠김 · 검성 외형 미획득';
+        else status='잠김 · 네 부위를 모으면 열림';
+        if(spriteLevels.has(key)&&ready.has(key)&&!Q.ownedFullLooks?.includes(key))
+          status+=' ('+(progress.get(key)?.size||0)+'/4)';
+        button.append(document.createElement('br'),status);
+      }
       if(ready.has(key)){
         let preview;
         try{preview=key==='sage'?sagePreview():window.setSpritePreview?.(spriteLevels.get(key),PL.weapon);}
@@ -10649,11 +10673,14 @@ function finishQueuedMartial(){
         }
         if(button.disabled){button.style.opacity='1';button.style.color='#d9c7a4';}
       }
-      if(button.disabled)button.title=ready.has(key)?name+' 외형 획득 필요':'스프라이트 준비 중';
-      const selected=Q.transmog===key||Q.pjLook&&key==='pungjin';
+      if(key==='auto'){
+        button.append(document.createElement('br'),'입은 갑의의 세트 모습');
+      }
+      const selected=(Q.pjLook?'pungjin':Q.transmog||'auto')===key;
       button.setAttribute('aria-pressed',String(selected));
       if(selected)button.style.borderColor='#ffd36a';
       button.onclick=()=>{
+        if(!canUse(key))return;
         Q.pjLook=false;
         Q.look=null;
         Q.transmog=key;
@@ -12290,16 +12317,14 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
   }
 }
 
-/* 2) 세트의 옷 네 부위(삿갓·갑의·바지·신)를 한 번 다 모으기 전에는 무명 형상 그대로이고 형상변환을 못 한다. */
+/* 2) 첫 풀세트까지 무명 형상을 유지한다. */
 {
   const parts=['hat','armor','pants','shoes'];
-  const owned=id=>P.bag.includes(id)||Object.values(P.equip).includes(id)||(P.store||[]).includes(id);
   const fullSet=()=>{
     if(!Q)return false;
     if(Q.firstFullSet)return true;
-    if(!GSETS.some((set,level)=>parts.every(part=>owned(gsetId(level,part)))))return false;
-    Q.firstFullSet=true;
-    return true;
+    window.recordFullSetLooks();
+    return !!Q.firstFullSet;
   };
   window.formUnlocked=fullSet;
   const previousLook=playerLook;
@@ -12317,14 +12342,6 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
   }
   const previousLookKey=heroLookKey;
   heroLookKey=function(){return fullSet()?previousLookKey():null;};
-  const previousInventory=renderInv;
-  renderInv=function(...args){
-    const result=previousInventory(...args);
-    if(!fullSet())for(const button of $('bag').querySelectorAll('button'))if(/형상변환|모습 고르기/.test(button.textContent)){
-      button.disabled=true;button.textContent='형상변환 · 세트 옷 네 부위를 다 모으면 열림';
-    }
-    return result;
-  };
   let was=null;
   setInterval(()=>{
     if(typeof running==='undefined'||!running)return;
