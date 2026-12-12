@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 18:52:59 926abc7 · 올극판</small><div class="keys">
+    <small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 19:09:36 3e2b01b · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -1338,7 +1338,7 @@ const keys={},mouse={x:0,y:0,down:false};
 function tb(){const b={atk:0,hp:0,crit:0,mpr:0};for(const t of TITLES)if(P.kills>=t.k)for(const k in t.b)b[k]+=t.b[k];return b;}
 function gear(k){let s=0;for(const sl in P.equip){const it=ITEMS[P.equip[sl]];if(it&&it[k])s+=it[k];}return s;}
 const psOn=id=>P.ps[id]&&P.mast[id]>=99.99;
-const pAtk=()=>(P.baseAtk+gear('atk')+tb().atk)*(P.salgi>0?1.15:1)*(psOn('gangsin')?1.1:1)*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.032)+wardrobeBonus("atk"), pDef=()=>Math.round((P.baseDef+gear('def')+(psOn('gangsin')?30:0))*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.04)), pMaxHp=()=>Math.round((2600+gear('hp')+tb().hp)*relicMul()*(1+currentRealmStrength()*.045))+wardrobeBonus("hp"), pMaxMp=()=>500+gear('mp')+P.mpUp, pCrit=()=>Math.min(.8,.12+(gear('crit')+tb().crit)/100+currentRealmStrength()*.007), pSpdMul=()=>(1+gear('spd')/100)*(psOn('bobeop')?1.15:1);
+const pAtk=()=>(P.baseAtk+gear('atk')+tb().atk)*(P.salgi>0?1.15:1)*(psOn('gangsin')?1.1:1)*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.032)+wardrobeBonus("atk"), pDef=()=>Math.round((P.baseDef+gear('def')+(psOn('gangsin')?30:0))*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.04)), pMaxHp=()=>Math.round((2600+gear('hp')-goldenCorpsHp()+tb().hp)*relicMul()*(1+currentRealmStrength()*.045))+wardrobeBonus("hp")+goldenCorpsHp(), pMaxMp=()=>500+gear('mp')+P.mpUp, pCrit=()=>Math.min(.8,.12+(gear('crit')+tb().crit)/100+currentRealmStrength()*.007), pSpdMul=()=>(1+gear('spd')/100)*(psOn('bobeop')?1.15:1);
 const HOME=[690*T+T/2,386*T];
 function curTitle(){return arcDone('p11')||(!Q.pq&&Q.step>=35)?'황금단장':'';}
 function weaponLine(){const w=ITEMS[P.equip.weapon];return w?w.weapon:'fist';}
@@ -3377,7 +3377,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 18:52:59 926abc7 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 19:09:36 3e2b01b · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -8892,7 +8892,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
 {
   const css=document.createElement('style');
   /* 왼쪽: 무기 · 삿갓 · 갑의 · 바지 · 신 / 오른쪽: 목걸이 · 옥패 · 반지 · 반지 */
-  const L=['weapon','hat','armor','pants','shoes'],Rt=['neck','acc','ring','ring2'];
+  const L=['weapon','hat','armor','pants','shoes'],Rt=['neck','acc','ring','ring2','goldenSymbol'];
   css.textContent='#pdoll .eqi{height:74px!important;min-height:0!important;box-sizing:border-box;bottom:auto!important;right:auto!important;transform:none!important;}'+
     '#pdoll .eqi img{max-height:42px;}#pdoll .eqi small{font-size:10px;line-height:1.1;}'+
     L.map((s,i)=>`#pdoll .eqi.s_${s}{left:6px!important;top:${4+i*79}px!important;}`).join('')+
@@ -9987,8 +9987,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(lv==null&&!heroLookKey())return IM;
     return null;
   }
-  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha'],[5,'cheonwon'],[6,'taeheo'],[7,'geongon'],[8,'muryang'],[9,'heukcheon']]);
-  const variants=new Map([[4,'jeokhaHatOff'],[5,'cheonwonHatOff'],[6,'taeheoHatOff'],[7,'geongonHatOff'],[8,'muryangHoodOff'],[9,'heukcheonSatgatOff']]);
+  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha'],[5,'cheonwon'],[6,'taeheo'],[7,'geongon'],[8,'muryang'],[9,'heukcheon'],[10,'golden-corps']]);
+  const variants=new Map([[4,'jeokhaHatOff'],[5,'cheonwonHatOff'],[6,'taeheoHatOff'],[7,'geongonHatOff'],[8,'muryangHoodOff'],[9,'heukcheonSatgatOff'],[10,'goldenCorpsHoodOff']]);
   const geongonHead=[
     [102,16,102,16,102,16,102,16,101,16,101,16,101,16,101,16,100,16,100,16,100,16,100,16],
     [102,16,104,16,104,16,104,16,100,16,103,16,103,16,103,16,101,16,101,16,101,16,102,16],
@@ -10021,8 +10021,63 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   window.setHatIsOff=lv=>!!Q[variants.get(lv)];
   window.toggleSetHat=lv=>{if(variants.has(lv))Q[variants.get(lv)]=!window.setHatIsOff(lv);};
   const displayed=new Map(),repaintOnLoad=new Map();
+  let goldenSheets;
+  function goldenArt(){
+    if(goldenSheets)return goldenSheets;
+    const body=levelSheets(9),hood=levelSheets(8).hood;
+    const symbol=new Image();
+    symbol.src=patchArtUrl('golden-corps/symbol.png');
+    goldenSheets={golden:true,hood:new Image()};
+    const recolor=(original,image,headwear)=>{
+      const paint=()=>{
+        const c=mkCanvas(original.naturalWidth,original.naturalHeight);
+        const g=c.getContext('2d');
+        g.drawImage(original,0,0);
+        const pixels=g.getImageData(0,0,c.width,c.height);
+        for(let i=0;i<pixels.data.length;i+=4){
+          const d=pixels.data,r=d[i],green=d[i+1],b=d[i+2];
+          const luminance=.30*r+.59*green+.11*b;
+          const y=Math.floor(i/4/c.width)%CELL;
+          if(!d[i+3]||luminance>153||r>89&&r-green<56&&green>b+10||!headwear&&y<48&&luminance>45)continue;
+          const lining=r>green*1.35&&r>b+18;
+          const light=Math.min(145,luminance*(headwear?1.07:1.72));
+          d[i]=Math.min(255,(lining?40:69)+light);
+          d[i+1]=(lining?30:46)+light*.77;
+          d[i+2]=(lining?25:22)+light*.42;
+        }
+        g.putImageData(pixels,0,0);
+        if(!headwear&&ok(symbol)){
+          for(let col=0;col<4;col++){
+            const table=heukcheonHead[image.spriteKey==='kick'?6:geongonAnchorIndex.get(image.spriteKey?.replace('idle_',''))??0];
+            const offset=2*(8+(image.spriteKey?.startsWith('idle_')?0:col));
+            g.drawImage(symbol,col*CELL+table[offset]-15,2*CELL+table[offset+1]+37,30,30);
+          }
+        }
+        image.src=c.toDataURL();
+      };
+      const ready=()=>{if(headwear||ok(symbol)||symbol.complete)paint();else{
+        symbol.addEventListener('load',paint,{once:true});
+        symbol.addEventListener('error',paint,{once:true});
+      }};
+      if(ok(original))ready();else original.addEventListener('load',ready,{once:true});
+    };
+    for(const [key,original] of Object.entries(body)){
+      if(key==='satgat'||key==='stand')continue;
+      const image=new Image();
+      image.spriteKey=key;
+      goldenSheets[key]=image;
+      recolor(original,image,false);
+    }
+    goldenSheets.stand=goldenSheets.idle_unarmed;
+    recolor(hood,goldenSheets.hood,true);
+    goldenSheets.hood.addEventListener('load',()=>{
+      if(visualSetLv()===10){drawPortrait();if(ui.inv)renderInv();if(ui.char)renderChar();}
+    },{once:true});
+    return goldenSheets;
+  }
   function levelSheets(lv){
     if(lv===0)return IM;
+    if(lv===10)return goldenArt();
     const folder=setFolders.get(lv);
     if(!folder)return null;
     if(lv===6){
@@ -10070,7 +10125,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   }
   const prevPack=packHero;
   packHero=function(sx,sy,ghost,gface){
-    if(!childAppearance()&&window.formUnlocked&&!window.formUnlocked()){
+    if(!childAppearance()&&visualSetLv()!==10&&window.formUnlocked&&!window.formUnlocked()){
       const pose=playerSt();
       if(ghost)Object.assign(pose,{face:gface??pose.face,alpha:Math.min(.6,ghost),anim:null});
       drawFig(ctx,sx,sy,realmLook(PL),pose);
@@ -10156,13 +10211,13 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   /* 정면 서 있는 그림 한 장 (몸만 잘라낸 캔버스): 옷 고르기 칸 · 소지품 인물 그림에 쓴다 */
   const fronts=new WeakMap(),coveredFronts=new WeakMap();
   const headwearOn=set=>ok(set.guan)&&!window.setHatIsOff(6)||ok(set.helmet)&&!window.setHatIsOff(7)||
-    ok(set.hood)&&!window.setHatIsOff(8)||ok(set.satgat)&&!window.setHatIsOff(9);
+    ok(set.hood)&&!window.setHatIsOff(set.golden?10:8)||ok(set.satgat)&&!window.setHatIsOff(9);
   function drawHeadwear(g,set,sheet,col,row,x,y,scale){
     if(!headwearOn(set))return;
     if(set.helmet||set.hood||set.satgat){
       const idle=sheet.spriteKey?.startsWith('idle_');
       const key=idle?sheet.spriteKey.slice(5):sheet.spriteKey;
-      const anchors=(set.satgat?heukcheonHead:set.hood?muryangHead:geongonHead)[key==='kick'?6:geongonAnchorIndex.get(key)??0];
+      const anchors=(set.satgat||set.golden?heukcheonHead:set.hood?muryangHead:geongonHead)[key==='kick'?6:geongonAnchorIndex.get(key)??0];
       const offset=2*(row*4+(idle?0:col));
       if(set.satgat)g.drawImage(set.satgat,row*48,0,48,38,x+(anchors[offset]-26)*scale,y+(anchors[offset+1]-11)*scale,52*scale,34*scale);
       else if(set.hood)g.drawImage(set.hood,row*32,0,32,38,x+(anchors[offset]-18)*scale,y+(anchors[offset+1]-5)*scale,36*scale,50*scale);
@@ -10573,7 +10628,10 @@ function finishQueuedMartial(){
   const names=new Map([['sage','검성'],...[...field,...craft].map(([key,name])=>[key,name])]);
   const spriteLevels=new Map([...field,...craft].map(([key],level)=>[key,level]));
   const ready=new Set(['sage',...[...spriteLevels].filter(([,level])=>window.hasSetSprites(level)).map(([key])=>key)]);
-  const hatNames=new Map([[4,'적하 모자'],[5,'천원 갓'],[6,'태허 도관'],[7,'건곤 투구'],[8,'무량 두건'],[9,'흑천 철 삿갓']]);
+  names.set('golden-corps','황금단 도포');
+  spriteLevels.set('golden-corps',10);
+  ready.add('golden-corps');
+  const hatNames=new Map([[4,'적하 모자'],[5,'천원 갓'],[6,'태허 도관'],[7,'건곤 투구'],[8,'무량 두건'],[9,'흑천 철 삿갓'],[10,'황금단 두건']]);
   const retired=new Set(['R_armor','R_hat','R_pants','R_shoes']);
   const sageTier=CLT.find(tier=>tier.p==='R_');
   if(sageTier)sageTier.r=Infinity;
@@ -10615,6 +10673,7 @@ function finishQueuedMartial(){
   };
   const testLooks=()=>RELEASE_TEST_BUILD&&TEST_MODE;
   function canUse(key){
+    if(key==='golden-corps')return hasGoldenCorpsSymbol();
     if(testLooks())return key==='auto'||ready.has(key);
     if(!window.formUnlocked?.())return false;
     return key==='auto'||ready.has(key)&&(key==='sage'?Q.gsWon||Q.sageLookOwned:Q.ownedFullLooks?.includes(key));
@@ -10636,7 +10695,7 @@ function finishQueuedMartial(){
     return bySet;
   }
   function recordLooks(state,equip,bag,store){
-    const owned=new Set((state.ownedFullLooks||[]).filter(key=>spriteLevels.has(key)));
+    const owned=new Set((state.ownedFullLooks||[]).filter(key=>key!=='golden-corps'&&spriteLevels.has(key)));
     if(!Array.isArray(state.ownedFullLooks)){
       for(const id of state.bossDead||[]){
         const cleared=field[GDUN[id.replace(/^d_/,'')]]?.[0];
@@ -10717,7 +10776,8 @@ function finishQueuedMartial(){
     detail.replaceChildren();
     const progress=window.recordFullSetLooks();
     const heading=document.createElement('b');
-    heading.textContent='형상변환 · '+(testLooks()?'시험판':!window.formUnlocked?.()?'잠김':names.get(chosen())||'자동');
+    const selectedName=names.get(chosen());
+    heading.textContent='형상변환 · '+(testLooks()?'시험판':!window.formUnlocked?.()&&!hasGoldenCorpsSymbol()?'잠김':selectedName||'자동');
     const grid=document.createElement('div');
     grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;margin:8px 0 12px';
     const options=[['sage','검성'],['auto','자동'],...[...names].slice(1)];
@@ -10729,11 +10789,12 @@ function finishQueuedMartial(){
       button.textContent=name;
       if(button.disabled){
         let status;
-        if(!testLooks()&&!window.formUnlocked?.())status='잠김 · 세트 네 부위를 모으면 열림';
+        if(key==='golden-corps')status='잠김 · 황금단 상징 장착 시 열림';
+        else if(!testLooks()&&!window.formUnlocked?.())status='잠김 · 세트 네 부위를 모으면 열림';
         else if(!ready.has(key))status='준비 중';
         else if(key==='sage')status='잠김 · 검성 외형 미획득';
         else status='잠김 · 네 부위를 모으면 열림';
-        if(spriteLevels.has(key)&&ready.has(key)&&!Q.ownedFullLooks?.includes(key))
+        if(key!=='golden-corps'&&spriteLevels.has(key)&&ready.has(key)&&!Q.ownedFullLooks?.includes(key))
           status+=' ('+(progress.get(key)?.size||0)+'/4)';
         button.append(document.createElement('br'),status);
       }
@@ -12432,7 +12493,10 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
   };
   for(const name of ['wornSetLv','visualSetLv']){
     const previous=window[name];
-    if(previous)window[name]=function(...args){return fullSet()?previous(...args):null;};
+    if(previous)window[name]=function(...args){
+      if(name==='visualSetLv'&&Q?.transmog==='golden-corps'&&hasGoldenCorpsSymbol())return 10;
+      return fullSet()?previous(...args):null;
+    };
   }
   const previousLookKey=heroLookKey;
   heroLookKey=function(){return fullSet()?previousLookKey():null;};
@@ -12884,6 +12948,75 @@ function martialPrimaryLabel(g){
   return PRIMARY_MARTIALS.has(g.id)
     ? '<span class="mg-primary-label" style="color:#ffd179;font-size:.88em">주력 · </span>'
     : '';
+}
+
+/* ===== Claude: 57_golden_corps ===== */
+/* 황금단 창단 상징은 캐릭터별로 한 번 지급하는 전용 장비다. */
+const GOLDEN_CORPS_SYMBOL='golden_corps_symbol';
+function hasGoldenCorpsSymbol(){
+  return P?.equip?.goldenSymbol===GOLDEN_CORPS_SYMBOL;
+}
+function goldenCorpsHp(){
+  return hasGoldenCorpsSymbol()?ITEMS[GOLDEN_CORPS_SYMBOL].hp:0;
+}
+{
+  const slot='goldenSymbol';
+  EQS2.push(slot);
+  SLOTN[slot]='황금단 상징';
+  ITEMS[GOLDEN_CORPS_SYMBOL]={
+    id:GOLDEN_CORPS_SYMBOL,name:'황금단 상징',slot,g:5,quest:true,uniq:true,leg:true,
+    hp:400,acc:4,eva:3,aspd:4,
+    desc:'황금단 창단의 증표. 착용하면 황금단 도포 형상변환이 열린다.'
+  };
+  const founded=state=>(state.arc?.p11?.i||0)>=(ARCBY.p11?.q.length??Infinity)
+    ||(!state.pq&&!state.jump&&state.step>=35);
+  const award=(state,equip,test=false)=>{
+    if(!equip||(!test&&!founded(state))||state.goldenCorpsSymbolGranted)return false;
+    equip[slot]=GOLDEN_CORPS_SYMBOL;
+    state.goldenCorpsSymbolGranted=true;
+    return true;
+  };
+  const previousLoad=loadSave;
+  loadSave=function(...args){
+    const loaded=previousLoad(...args);
+    if(loaded?.Q)award(loaded.Q,loaded.equip??={});
+    return loaded;
+  };
+  const previousSave=save;
+  save=function(...args){
+    const received=running&&award(Q,P.equip,RELEASE_TEST_BUILD&&TEST_MODE);
+    const result=previousSave(...args);
+    if(received&&!TEST_MODE){
+      const state=Q;
+      queueMicrotask(()=>{
+        if(running&&Q===state){
+          drawPortrait();
+          if(ui.inv)renderInv();
+          toast('황금단 상징을 받아 전용 칸에 장착했습니다.','#ffd36a');
+        }
+      });
+    }
+    return result;
+  };
+  const previousIcon=drawIcon;
+  drawIcon=function(item,...args){
+    return item?.id===GOLDEN_CORPS_SYMBOL
+      ? patchArtUrl('golden-corps/symbol.png')
+      : previousIcon(item,...args);
+  };
+  const previousDrop=dropBag;
+  dropBag=function(index,...args){
+    if(P.bag[index]===GOLDEN_CORPS_SYMBOL){
+      toast('황금단 상징은 버릴 수 없습니다.');
+      return;
+    }
+    return previousDrop(index,...args);
+  };
+  const previousUnequip=unequip;
+  unequip=function(key,...args){
+    if(key===slot&&Q.transmog==='golden-corps')Q.transmog='auto';
+    return previousUnequip(key,...args);
+  };
 }
 
 requestAnimationFrame(frame);
