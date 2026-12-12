@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 23:57:09 2eb889f · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 00:20:31 e3f56d0 · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -1631,7 +1631,7 @@ function setupNpcs(){
  addNpc({id:'e1',name:'진묵하',title:'흑사천 1장로 · 총관',town:'hsc',dx:-2,dy:-3,realm:3,look:Object.assign({},ELD,{beard:true,hair:'#9a9a9a',weapon:null,kind:'jangsam'}),talk:SAY('진묵하',['흑사천 살림은 제가 챙기고 있습니다. 강호 곳곳의 주루와 객잔, 점포 임대에서 올라오는 돈이 흑사천의 젖줄이지요.','…요즘 정파·사파 다툼에 마교 소문까지 겹쳐 수입이 셋에 하나는 줄었습니다.'])});
  addNpc({id:'e2',name:'곽하림',title:'흑사천 2장로 · 첩보',town:'hrg',dx:2,dy:2,realm:3,look:Object.assign({},ELD,{robe:'#24202a',weapon:'saber',blade:'#4a4a4a',hood:true}),talk:SAY('곽하림',['단혼협 결계가 밤마다 운다는 보고가 계속 올라옵니다.','마교 서남 변경에 강시가 들끓는답니다. 누가 일부러 풀어 놓은 것 같다는 말도 있고요.'])});
  addNpc({id:'e3',name:'도진호',title:'흑사천 3장로 · 병기',town:'ggj',dx:2,dy:2,realm:3,look:Object.assign({},ELD,{robe:'#3a2a20',weapon:'axe',blade:'#9a9088',band:'#7a1e18',kind:'gap'}),talk:SAY('도진호',['권·검·도·창·부, 무기마다 무공의 결이 다릅니다. 권은 빠르고 부는 무겁지요.','던전 깊은 곳 요왕들은 신품을 지니고 있다 합니다. 만독동, 천년고분, 빙옥동, 혈마굴… 다 소문만 무성하지요.'])});
- addNpc({id:'e4',name:'윤설하',title:'흑사천 4장로 · 천하객잔 주루',town:'inn',dx:2,dy:-2,realm:4,look:{robe:'#2a1a2a',trim:'#c03050',weapon:'sword',blade:'#e8e0f0',glow:'#ff6080',female:true,longhair:true,hair:'#120c10',kind:'jangsam'},talk:SAY('윤설하',['어머, 천주. 여기까지 웬일이에요?','천하객잔 주루는 제 가게예요. 정파 놈이든 사파 놈이든 술값은 똑같이 받죠.','요즘 마교 소문 때문에 손님이 반으로 줄었어요. …이러다 정말 전쟁 나서 내 가게까지 건드리면, 나 화날 거예요.','황금단? 구연맹에서 몇 번이나 찾아왔죠. 거절했어요. 칼 들고 결계나 지키는 것보다 강호에서 장사하는 게 제 체질이거든요.'])});
+ addNpc({id:'e4',name:'설화',title:'흑사천 4장로 · 천하객잔 주루',town:'inn',dx:2,dy:-2,realm:4,look:{robe:'#2a1a2a',trim:'#c03050',weapon:'sword',blade:'#e8e0f0',glow:'#ff6080',female:true,longhair:true,hair:'#120c10',kind:'jangsam'},talk:SAY('설화',['어머, 천주. 여기까지 웬일이에요?','천하객잔 주루는 제 가게예요. 정파 놈이든 사파 놈이든 술값은 똑같이 받죠.','요즘 마교 소문 때문에 손님이 반으로 줄었어요. …이러다 정말 전쟁 나서 내 가게까지 건드리면, 나 화날 거예요.','황금단? 구연맹에서 몇 번이나 찾아왔죠. 거절했어요. 칼 들고 결계나 지키는 것보다 강호에서 장사하는 게 제 체질이거든요.'])});
  addNpc({id:'e11',name:'정유현',title:'흑사천 11장로 · 도박장',town:'gjj',dx:2,dy:2,realm:3,look:Object.assign({},ELD,{weapon:'sword',blade:'#c8ccd0',kind:'musa'}),talk:SAY('정유현',['귀검장 앞 도박장은 제 담당입니다. 사파 놈들 돈이 잘 굴러들어 오지요.','단혼협 끝이 바로 이 근처입니다. 결계가 깨지면 여기가 제일 먼저 피바다가 될 겁니다.'])});
  addNpc({id:'e12',name:'백우겸',title:'흑사천 12장로 · 문서',town:'hsc',dx:3,dy:3,realm:2,look:Object.assign({},ELD,{robe:'#2a2a24',weapon:null,gat:true,kind:'jangsam'}),talk:SAY('백우겸',['흑사천의 문서와 장부는 제가 지킵니다.','열두 장로가 다 모인 지도 오래되었습니다. 다들 강호 곳곳에 흩어져 장사하느라 바쁘지요.'])});
  addNpc({id:'yeonju',name:'백연도',title:'구연의 1인자',lord:true,town:'gym',dx:0,dy:-3,realm:-1,look:{robe:'#ece6d8',trim:'#5f8f74',hair:'#e8e8e8',weapon:'staff',beard:true,aura:'#bfe6cf',kind:'jangsam',gwan:'#c8b070'},talk:SAY('연주',['오셨소, 천주?',[ME,'연주님, 무탈하십니까?'],'단혼협 결계가 요즘 밤마다 우오. 흑월궁 놈들이 안에서 두드리는 게지.','흑월궁이 노리는 건 구연이 아니오. 결계를 풀고 협곡을 따라 강호로 빠져나가려는 게지.','회의각에 문주들이 모였소. 한번 들러 보시오.'])});
@@ -2873,13 +2873,13 @@ function MAINREQ(q){return q<=0?{sq:0,realm:0}:q<=2?{sq:q*2,realm:0}:q<=4?{sq:q*
 function mainGateOk(){if(TEST_MODE||Q.jump)return true;const r=MAINREQ(Q.step);return(P.sqTotal||0)>=r.sq&&(P.realmCap||0)>=r.realm;}
 function gateText(){const r=MAINREQ(Q.step);return`의뢰 ${P.sqTotal||0}/${r.sq}${r.realm?` · 경지 ${REALMS[r.realm]} 이상`:''}`;}
 const QNPC={0:'heukyeong',1:'hyeolsu',3:'bingju',4:'hermit',5:'yeonju',6:'guard',8:'eunwol',10:'yeonju',11:'magyoju',12:'cgmaster',13:'hyeolsu',14:'general',20:'e4',21:'chunggae'};
-const QSX=[['그림자 숲의 그림자 장수를 쓰러뜨린다','외전 · 강호 남쪽 숲'],['만독동의 만독지모를 쓰러뜨린다','외전 · 던전 3층 (E로 들어간다)'],['천년고분의 묘주를 잠재운다','외전 · 던전 3층'],['빙옥동의 빙백요왕을 쓰러뜨린다','외전 · 던전 3층'],['혈마굴의 혈귀왕을 쓰러뜨린다','외전 · 던전 3층'],['천하객잔의 윤설하를 만난다','외전 · 4장로의 소식'],['청죽문의 청연에게 간다','제4장 · 정사 연합의 첫 격돌'],['자유 탐색','제4장 · 단혼협에 새 기척이 감돈다']];
+const QSX=[['그림자 숲의 그림자 장수를 쓰러뜨린다','외전 · 강호 남쪽 숲'],['만독동의 만독지모를 쓰러뜨린다','외전 · 던전 3층 (E로 들어간다)'],['천년고분의 묘주를 잠재운다','외전 · 던전 3층'],['빙옥동의 빙백요왕을 쓰러뜨린다','외전 · 던전 3층'],['혈마굴의 혈귀왕을 쓰러뜨린다','외전 · 던전 3층'],['천하객잔의 설화를 만난다','외전 · 4장로의 소식'],['청죽문의 청연에게 간다','제4장 · 정사 연합의 첫 격돌'],['자유 탐색','제4장 · 단혼협에 새 기척이 감돈다']];
 const DUNORD=['mandok','gobun','bingok','hyeolma'];
 function questTarget2(){if(Q.step===15)return[265.5*T,695.5*T];if(Q.step>=16&&Q.step<=19){const d=DUNGEONS[DUNORD[Q.step-16]];return[(d.x+.5)*T,(d.y+1.2)*T];}if(Q.step===20)return npcPos('e4');if(Q.step===21)return npcPos('chunggae');return null;}
 let lastStep=-1;
 function stepWatch(){if(lastStep<0){lastStep=Q.step;return;}if(Q.step===lastStep)return;const from=lastStep;lastStep=Q.step;if(Q.step>from&&Q.step>(Q.top||0)){const rw=1500+from*1200+([5,11,15,21].includes(Q.step)?20000:0);P.silver+=rw;giveMastery(60);later(1,()=>toast(`임무 보상 · 은자 +${rw.toLocaleString()} · 무공 수련`,'#ffd860'));}
  if(P.qa&&P.qa.k==='main'){P.huntType=null;P.auto=false;if(Q.step<59&&![5,11,15,31,40,50].includes(Q.step))qaLater(goMain,1.8);else P.qa=null;}}
-QTALK.e4={20:()=>say([['윤설하','어머, 천주. 굴마다 요왕을 잠재우셨다면서요?'],['윤설하','술 한잔 하고 가세요. 흑월궁의 열두 대표가 검마의 자리를 노리고 움직인다는 소문이 강호에 돌아요.'],['윤설하','청죽문에 긴급한 전갈이 왔어요. 청연를 찾아가 보세요.']],()=>{Q.step=21;save();showTitle('외전 완료','청죽문의 청연를 찾아간다');})};
+QTALK.e4={20:()=>say([['설화','어머, 천주. 굴마다 요왕을 잠재우셨다면서요?'],['설화','술 한잔 하고 가세요. 흑월궁의 열두 대표가 검마의 자리를 노리고 움직인다는 소문이 강호에 돌아요.'],['설화','청죽문에 긴급한 전갈이 왔어요. 청연를 찾아가 보세요.']],()=>{Q.step=21;save();showTitle('외전 완료','청죽문의 청연를 찾아간다');})};
 /* 길찾기 (자동 이동) */
 QTALK.chunggae={21:()=>say([
  ['청연','정사 연합의 첫 방어선이 무너졌소. 설원검후가 부상자들을 물리고 있으니, 내가 여기서 시간을 벌겠소.'],
@@ -3075,7 +3075,7 @@ function synth2(slot,g,idx,cost){if(P.silver<cost){toast('은자가 부족하다
 const BLD2=[
  {id:'forge',name:'대장간',base:3000,eff:l=>l<=0?'짓지 않음 (석백로는 기본 물건만 판다)':`석백로가 ${GRADE[Math.min(2,l)].n}까지 판다 · ${l>=5?'절세전설 합성 가능':l>=4?'상승전설 합성 가능':l>=3?'전설 합성 가능':'전설 합성은 3단계부터'}${l>=4?' · 대환단 판매':''}`},
  {id:'pharm',name:'약방',base:2000,eff:l=>l<=0?'짓지 않음':`환단 값 ${Math.max(10,30-l*4)} · 회복 ${45+l*5}%`},
- {id:'barracks',name:'연무장',base:5000,eff:l=>l<=0?'짓지 않음':`병력 최대 ${l*2}명 · ${TROOPT2[troopTier2(l)].n}`},
+ {id:'barracks',name:'연무장',base:5000,eff:l=>l<=0?'짓지 않음':`모집 정원 ${barracksCapacity(l)}명`},
  {id:'hall',name:'수련각',base:6000,eff:l=>l<=0?'짓지 않음':`무공 수련 속도 ×${(1+l*.1).toFixed(1)}`},
  {id:'post',name:'역참',base:4000,eff:l=>l<=0?'짓지 않음 (지도에서 마을로 바로 갈 수 없다)':`지도에서 가 본 마을을 누르면 바로 간다 · 한 번에 은자 ${travelCost2(l)}`}];
 const bCost2=(b,l)=>b.base*l*l;
@@ -3097,10 +3097,10 @@ function renderBase2(){$('basewsub').textContent=`은자 ${P.silver.toLocaleStri
  for(const b of BLD2){const l=P.base[b.id],max=l>=5,cost=bCost2(b,l+1);const d=document.createElement('div');d.className='it';
   d.innerHTML=`<div class="l"><b style="color:#d6aa4f">${b.name}</b> <span class="st">${l}단계</span><div class="st">지금: ${b.eff(l)}</div>${max?'':`<div class="st" style="color:#8fe08a">다음: ${b.eff(l+1)}</div>`}</div><div class="r"></div>`;
   const bt=document.createElement('button');bt.className='sm';bt.textContent=max?'최고 단계':`${l?'올리기':'짓기'} · ${cost.toLocaleString()}`;bt.disabled=max;bt.onclick=()=>{if(P.silver<cost){toast('은자가 모자란다');return;}P.silver-=cost;P.base[b.id]++;baseApply();showTitle(`${b.name} ${P.base[b.id]}단계`,'흑사천 본진');shake=6;renderBase2();save();};d.querySelector('.r').appendChild(bt);L.appendChild(d);}
- const cap=P.base.barracks*2,tt=TROOPT2[troopTier2(P.base.barracks)],tc=1500+P.troops*1000,mode=P.troopMode||'guard';
+ const cap=barracksCapacity(P.base.barracks),tt=TROOPT2[troopTier2(P.base.barracks)],tc=1500+P.troops*1000,mode=P.troopMode||'guard';
  const modeTxt=mode==='follow'?'천주를 따라다니며 함께 싸운다':mode==='post'?`${(P.troopPost&&P.troopPost[2])||'배치한 곳'}을(를) 지키고 있다`:'흑사천 본진 앞을 지키고 있다';
  const d=document.createElement('div');d.className='it';d.innerHTML=`<div class="l"><b style="color:#d6aa4f">병력</b> <span class="st">${P.troops}/${cap}</span><div class="st">${tt.n} · 공격 ${tt.atk} · <b style="color:#ffd27a">${modeTxt}</b>${cap?'':' · 연무장을 지어야 모집할 수 있다'}</div></div><div class="r"></div>`;
- const bt=document.createElement('button');bt.className='sm';bt.textContent=`모집 · ${tc.toLocaleString()}`;bt.disabled=P.troops>=cap;bt.onclick=()=>{if(P.silver<tc){toast('은자가 모자란다');return;}P.silver-=tc;P.troops++;spawnTroops2();toast(`${tt.n} 한 명이 합류했다`,'#ffe0a0');renderBase2();save();};d.querySelector('.r').appendChild(bt);L.appendChild(d);
+ const bt=document.createElement('button');bt.className='sm';bt.textContent="병력 육성";bt.disabled=!estateUnlocked();bt.onclick=()=>{estateTab="army";openEstate();};d.querySelector('.r').appendChild(bt);L.appendChild(d);
  const ord=document.createElement('div');ord.className='it';ord.innerHTML='<div class="l"><b style="color:#d6aa4f">병력 명령</b><div class="st">본진을 지키게 하거나, 지금 서 있는 곳에 배치하거나, 데리고 다닐 수 있다.</div></div><div class="r"></div>';
  for(const [lb,m] of[['본진 수비','guard'],['이곳에 배치','post'],['나를 따르라','follow']]){const b=document.createElement('button');b.className='sm';b.textContent=lb+(mode===m?' ●':'');b.disabled=!P.troops||(INT||M!==WORLD)&&m==='post';b.onclick=()=>setTroopMode2(m);ord.querySelector('.r').appendChild(b);}L.appendChild(ord);}
 function setTroopMode2(m){if(m==='post'){if(INT||M!==WORLD){toast('실내나 던전에는 배치할 수 없다');return;}const tw=townAt(P.x,P.y,0);P.troopPost=[P.x,P.y,tw?tw.name:RNAME[regionAt(P.x,P.y)]];}P.troopMode=m;
@@ -3376,7 +3376,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 23:57:09 2eb889f · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 00:20:31 e3f56d0 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -3850,7 +3850,7 @@ function avoidAngle(a,key){let best=null,bd=56;for(const L of [mobs,npcs])for(co
    규칙: 주인공은 흑월궁를 제외한 사람과 싸우지 않는다. 저장 형식은 Q.step · Q.k2만 쓴다. */
 const C4_SPOT=[CJ[0]+(CX[0]-CJ[0])*.55,CJ[1]+(CX[1]-CJ[1])*.55];
 {const a27=['','단혼협 협곡 안'];Object.defineProperty(a27,0,{get:()=>`결계를 넘어온 흑월궁 선봉을 막는다 (${Q.k2||0}/10)`});
- QSX.splice(7,1,['북천왕궁의 대장군을 만난다','제4장 · 황도의 군대가 움직인다'],['구연맹의 연주를 만난다','제4장 · 구연의 고민'],['마교 총단의 악호를 만난다','제4장 · 벗과 마주하다'],['천하객잔의 윤설하를 만난다','제4장 · 불길에 휩싸인 객잔'],['단혼협 결계 수호무사에게 간다','제4장 · 결계가 무너진다'],a27,['단혼협에서 서청운을 구한다','제4장 · 검성의 둘째 제자'],['서청운과 이야기한다','제4장 · 검성의 무공'],['구연맹의 연주에게 알린다','제4장 · 구연의 선택'],['자유 탐색','제4장 완료 · 다음 이야기는 곧']);}
+ QSX.splice(7,1,['북천왕궁의 대장군을 만난다','제4장 · 황도의 군대가 움직인다'],['구연맹의 연주를 만난다','제4장 · 구연의 고민'],['마교 총단의 악호를 만난다','제4장 · 벗과 마주하다'],['천하객잔의 설화를 만난다','제4장 · 불길에 휩싸인 객잔'],['단혼협 결계 수호무사에게 간다','제4장 · 결계가 무너진다'],a27,['단혼협에서 서청운을 구한다','제4장 · 검성의 둘째 제자'],['서청운과 이야기한다','제4장 · 검성의 무공'],['구연맹의 연주에게 알린다','제4장 · 구연의 선택'],['자유 탐색','제4장 완료 · 다음 이야기는 곧']);}
 Object.assign(QNPC,{22:'general',23:'yeonju',24:'magyoju',25:'e4',26:'guard',29:'yeoncheong',30:'yeonju'});
 {const _qt2=questTarget2;questTarget2=function(){if(Q.step<22)return _qt2();if(Q.step===27)return[716*T,532*T];if(Q.step===28)return[C4_SPOT[0]*T,C4_SPOT[1]*T];const id=QNPC[Q.step];return id?npcPos(id):null;};}
 const c4Add=(id,o)=>{QTALK[id]=Object.assign(QTALK[id]||{},o);};
@@ -3859,7 +3859,7 @@ c4Add('general',{22:()=>say([['대장군','청연가 벽을 넘었다는 소식�
 c4Add('yeonju',{23:()=>say([['연주','오셨소, 천주? 문주들이 밤새 다투었소.'],[ME,'연주님, 무탈하십니까?'],['연주','강호에서 장사하던 문파들이 큰 손실을 입었다. 참전하자는 쪽과 중립을 지키자는 쪽이 반반이다.'],['연주','그리고 다들 천주를 보고 있소. 마교주가 그대의 벗이라는 걸 모르는 이가 없으니.'],[ME,'…벗과 칼을 맞대고 싶지 않습니다.'],['연주','그 마음을 탓할 사람은 없소. 다만 후회가 남지 않도록, 한 번 더 만나 보고 오시오.']],c4Go(24,'구연의 고민','마교 총단으로')),
  30:()=>say([[ME,'흑월궁가 결계를 깨고 나왔습니다. 단혼협에서 12대표 뇌정과 싸웠습니다.'],['연주','들었소. 서청운을 살렸다지.'],['연주','구연은 중립이었다. 흑월궁만은 결코 내보내지 않는다는 약속이 우리의 중립이었지.'],['연주','그 약속이 깨졌다. 서른 문파에 알려라. 강호를 지키기 위해, 구연 전체가 참전한다.'],[ME,'흑사천과 황금단이 앞장서겠습니다.'],['','(구연의 북이 울렸다. 그리고 흑사천주는 벗이 있는 서남쪽 하늘을 오래 바라보았다.)']],()=>{Q.step=31;save();setTimeout(()=>showEnd(4),400);})});
 c4Add('magyoju',{24:()=>say([['악호','또 왔군, 친구. 이번엔 무엇을 막으러 왔나.'],[ME,'전쟁을 멈출 수는 없나.'],['악호','이미 강을 건넜다. 어릴 적 산에서, 스승 다른 두 놈이 해 지는 줄도 모르고 뛰놀던 날로는 돌아가지 못해.'],['악호','흑월궁와 손잡은 건 나도 탐탁지 않다. 하지만 강호를 갈아엎으려면 무엇이든 쓴다.'],[ME,'흑월궁가 결계를 넘으면, 나는 막아야 한다.'],['악호','알고 있다. 그러니 부탁 하나만 하지. 그날 내 앞에는 서지 마라.'],['흑련호법','교주님, 때가 됐습니다.']],c4Go(25,'벗','천하객잔에서 급보가 왔다'))});
-c4Add('e4',{25:()=>say([['','객잔 앞마당에 그을린 간판이 쓰러져 있었다.'],['윤설하','천주. 장로들이 저더러 본교로 피신하래요. 싸움은 싸움꾼이나 하라고요.'],['윤설하','그래서 짐을 쌌어요. 손님도, 일하던 아이들도 다 먼저 보냈고요.'],['윤설하','그런데 어젯밤, 결계 틈으로 넘어온 흑월궁 놈들이 이 객잔에 불을 질렀어요. 마교가 길을 열어 줬고요. 십 년을 닦은 마루인데.'],['','윤설하의 소매 속에서 가는 검이 울었다. 늘 웃던 눈이 웃지 않았다.'],[ME,'(…황금단도 마다한 사람이. 오늘은 말릴 수 없겠군.)'],['윤설하','이 길목은 제가 맡을게요. 천주는 단혼협으로 가세요. 결계가 운답니다.']],c4Go(26,'윤설하','단혼협 결계로'))});
+c4Add('e4',{25:()=>say([['','객잔 앞마당에 그을린 간판이 쓰러져 있었다.'],['설화','천주. 장로들이 저더러 본교로 피신하래요. 싸움은 싸움꾼이나 하라고요.'],['설화','그래서 짐을 쌌어요. 손님도, 일하던 아이들도 다 먼저 보냈고요.'],['설화','그런데 어젯밤, 결계 틈으로 넘어온 흑월궁 놈들이 이 객잔에 불을 질렀어요. 마교가 길을 열어 줬고요. 십 년을 닦은 마루인데.'],['','설화의 소매 속에서 가는 검이 울었다. 늘 웃던 눈이 웃지 않았다.'],[ME,'(…황금단도 마다한 사람이. 오늘은 말릴 수 없겠군.)'],['설화','이 길목은 제가 맡을게요. 천주는 단혼협으로 가세요. 결계가 운답니다.']],c4Go(26,'설화','단혼협 결계로'))});
 c4Add('guard',{26:()=>say([['결계 수호무사','천주님! 결계가… 결계가 버티지 못합니다!'],['','푸른 막이 길게 갈라졌다. 그 틈으로 보랏빛 검기가 쏟아져 나왔다.'],['결계 수호무사','흑월궁입니다! 선봉이 협곡으로 들어갔습니다. 강호까지 한 길입니다!'],[ME,'협곡에서 막는다. 구연맹에 전령을 보내라.']],()=>{Q.step=27;Q.k2=0;c4Vanguard();save();showTitle('결계 붕괴','단혼협의 흑월궁 선봉을 막아라');})});
 c4Add('yeoncheong',{29:()=>say([['서청운','사형… 또 사형에게 짐이 됐습니다.'],[ME,'열두 대표 하나를 홀로 붙들고 있었다. 짐이라니.'],['서청운','사형의 검을 보고서야 알았습니다. 저는 스승님의 초식만 외우고 있었어요.'],[ME,'검은 손끝이 아니라 마음으로 벤다. 스승께서 늘 하시던 말씀이다.'],['서청운','…저도 이 싸움에 서겠습니다. 이번에는 제 검으로요.'],[ME,'연주님께 알려야 한다. 흑월궁가 나왔다고.']],()=>{Q.step=30;save();showTitle('검성의 두 제자','구연맹으로');c4Place();})});
 /* 흑월궁 선봉: 저장을 불러와도 남은 수만큼 다시 나온다 */
@@ -3882,7 +3882,7 @@ function c4Tick(){if(!running||INT||M!==WORLD||DLG||!P.alive)return;if(Q.step===
   say([['','서청운이 한 무릎을 꿇었다. 천둥 같은 창이 그 머리 위에 멈춰 있었다.'],['흑월궁 12대표 뇌정','검성의 제자라기에 기대했거늘. 이 정도인가.'],['서청운','사…형…'],[ME,'검성의 무공은 그렇게 쓰는 게 아니다. 보여 주마.']],()=>c4Duel());}}}
 /* 싸우다 쓰러지면 처음부터 다시 */
 {const _up4=update;update=function(dt){_up4(dt);if(!running||!worldReady)return;if(c4Scene&&!P.alive){for(const m of mobs)if(m.id==='war_noejeong')m.dead=true;mobs=mobs.filter(m=>m.id!=='war_noejeong');engagedBoss=null;const s=npcs.find(n=>n.id==='sj_dae2');if(s)s.away=false;c4Scene=false;}c4Tick();};}
-{const _se=showEnd;showEnd=function(ch){_se(ch);if(ch===4)$('endtxt').innerHTML='천령조정의 금군이 강호로 향했고, 윤설하는 불탄 객잔 앞에 홀로 섰다.<br>흑월궁는 결계를 깨고 나왔으며, 흑사천주는 사제의 목숨을 구했다.<br>구연은 마침내 칼을 뽑았다. 벗과 마주 설 날이 다가온다.<br><br><b style="color:var(--gold)">제5장 · 강호대전</b> 다음 이야기는 곧 이어진다.';};}
+{const _se=showEnd;showEnd=function(ch){_se(ch);if(ch===4)$('endtxt').innerHTML='천령조정의 금군이 강호로 향했고, 설화는 불탄 객잔 앞에 홀로 섰다.<br>흑월궁는 결계를 깨고 나왔으며, 흑사천주는 사제의 목숨을 구했다.<br>구연은 마침내 칼을 뽑았다. 벗과 마주 설 날이 다가온다.<br><br><b style="color:var(--gold)">제5장 · 강호대전</b> 다음 이야기는 곧 이어진다.';};}
 
 /* ===== 지역 풍경: 숲 군락(보이는 나무 = 막힌 칸) · 지역별 수종과 풀꽃 · 바닥 얼룩 ===== */
 const LAND={1:{th:.60,tr:['pine','n_ginkgo','pine','n_cherry'],pr:['n_flower_white','n_flower_white','n_log','boulder',null,null,null],tint:['196,176,104','74,92,44']},
@@ -3995,7 +3995,7 @@ let qaIdle=0;let qaInT=0;function qaWatch(dt){if(INT&&P.qa&&P.qa.k==='main'&&!P.
 
 /* ===== 제5장 · 강호대전 (31~40): 시나리오 5 "흑월궁의 합세, 구연 전체 참전" ===== */
 {const a33=['','제5장 · 단혼협 어귀'];Object.defineProperty(a33,0,{get:()=>`강호로 나오려는 흑월궁 무인을 막는다 (${Q.k2||0}/20)`});
- QSX.splice(16,1,['흑사천의 강무영에게 간다','제5장 · 황금단 소집'],['설검각의 백설린를 만난다','제5장 · 얼어붙은 들판'],a33,['단혼협 어귀의 야운백을 막는다','제5장 · 그림자의 대표'],['천하객잔의 윤설하를 만난다','제5장 · 붉은 검'],['북천왕궁의 대장군을 만난다','제5장 · 황도의 방패'],['무너진 서쪽 전선으로 간다','제5장 · 시체 들판'],['무너진 결계에서 혁월과 겨룬다','제5장 · 12대표의 수석'],['마교 총단의 악호를 만난다','제5장 · 벗의 대답'],['자유 탐색','제5장 완료']);}
+ QSX.splice(16,1,['흑사천의 강무영에게 간다','제5장 · 황금단 소집'],['설검각의 백설린를 만난다','제5장 · 얼어붙은 들판'],a33,['단혼협 어귀의 야운백을 막는다','제5장 · 그림자의 대표'],['천하객잔의 설화를 만난다','제5장 · 붉은 검'],['북천왕궁의 대장군을 만난다','제5장 · 황도의 방패'],['무너진 서쪽 전선으로 간다','제5장 · 시체 들판'],['무너진 결계에서 혁월과 겨룬다','제5장 · 12대표의 수석'],['마교 총단의 악호를 만난다','제5장 · 벗의 대답'],['자유 탐색','제5장 완료']);}
 Object.assign(QNPC,{31:'heukyeong',32:'bingju',35:'e4',36:'general',37:'chunggae',39:'magyoju'});
 const C5={34:{id:'war_gwiyoung',src:'gwiyoung',name:'흑월궁 12대표 야운백',at:[CX[0],CX[1]],realm:5,hp:60000,atk:200,def:23,desc:'흑월궁 12대표 · 흑암령',
   say:()=>[['','횃불이 차례로 꺼졌다. 남은 빛 하나 앞에 그림자 하나가 서 있었다.'],['흑월궁 12대표 야운백','구연이 칼을 뽑았다더니, 겨우 너 하나냐.'],[ME,'흑사천의 이름이 왜 흑사천인지 아느냐. 어둠은 우리 쪽이 먼저다.']],
@@ -4007,7 +4007,7 @@ const C5={34:{id:'war_gwiyoung',src:'gwiyoung',name:'흑월궁 12대표 야운�
 function c5Spot(st){const [u,v]=C5[st].at;for(let r=0;r<12;r++)for(let a=0;a<6.28;a+=.4){const x=(u+.5)*T+Math.cos(a)*r*T*.6,y=(v+.5)*T+Math.sin(a)*r*T*.6;if(canStand(x,y,26,true))return[x,y];}return[u*T,v*T];}
 c4Add('heukyeong',{31:()=>say([['강무영','천주님. 장로들과 황금단이 모두 모였습니다. 서른 명이 한자리에 선 건 처음입니다.'],['강무영','하은서에게서 전갈이 왔습니다. 흑월궁가 단혼협 어귀로 병력을 모으고 있답니다.'],[ME,'백설린님이 북쪽 들판을 맡고 계시지. 먼저 그쪽 형세를 보고 어귀로 간다.'],['강무영','흑사천, 출정하겠습니다.']],c4Go(32,'제5장','강호대전'))});
 c4Add('bingju',{32:()=>say([['','들판 하나가 통째로 얼어 있었다. 수백의 마교도가 칼을 든 채 멈춰 섰다.'],['백설린','숨은 붙어 있어요. 봄이 오면 녹겠지요. 그때까지는 움직이지 못합니다.'],[ME,'…설원검후라는 이름을 이제야 알겠습니다.'],['백설린','정파는 여기서 한 걸음도 물러서지 않아요. 천주는 단혼협을 맡아 주세요.']],()=>{Q.step=33;Q.k2=0;c5Wave();save();showTitle('설원검후','단혼협 어귀로');})});
-c4Add('e4',{35:()=>say([['','객잔 앞 돌길이 길게 그을려 있었다. 검은 불꽃의 흔적이었다.'],['윤설하','흑련호법이 다녀갔어요. 사흘 낮밤을 싸웠답니다.'],[ME,'이겼습니까.'],['윤설하','아뇨. 저도 지지 않았고요. 새벽에 둘 다 웃고 말았어요. 그이가 그러더군요. 이 길로는 다시 오지 않겠다고.'],['윤설하','객잔 값은 교주에게 받아 낼 거예요. 대장군께 가 보세요. 황도 쪽이 급하답니다.']],c4Go(36,'윤설하','북천왕궁으로'))});
+c4Add('e4',{35:()=>say([['','객잔 앞 돌길이 길게 그을려 있었다. 검은 불꽃의 흔적이었다.'],['설화','흑련호법이 다녀갔어요. 사흘 낮밤을 싸웠답니다.'],[ME,'이겼습니까.'],['설화','아뇨. 저도 지지 않았고요. 새벽에 둘 다 웃고 말았어요. 그이가 그러더군요. 이 길로는 다시 오지 않겠다고.'],['설화','객잔 값은 교주에게 받아 낼 거예요. 대장군께 가 보세요. 황도 쪽이 급하답니다.']],c4Go(36,'설화','북천왕궁으로'))});
 c4Add('general',{36:()=>say([['대장군','금군이 강을 사이에 두고 마교의 본대를 붙들고 있다. 이기지는 못한다. 다만 무너지지도 않는다.'],[ME,'그거면 충분합니다.'],['대장군','숫자로 벌 수 있는 건 시간뿐이다. 그 시간 안에 1인자들이 끝을 내야 한다.'],['대장군','서쪽 전선이 무너졌다. 2인자 흑련호법에게 정파와 사파가 쓸려 나가고 있다. 청연가 갔다. 따라가라.']],c4Go(37,'황도의 방패','서쪽 전선으로'))});
 c4Add('chunggae',{37:()=>say([['청연','교주와 한나절을 마주 앉아 있었소. 서로 한 수도 내지 않았지.'],[ME,'어째서요.'],['청연','먼저 움직이는 쪽이 강호를 부순다는 걸 둘 다 알았으니까.'],['청연','헤어질 때 그가 천주 이야기를 하더군. 네가 흑월궁를 막아 낸다면, 그때 한 번 더 이야기하고 싶다고.'],['청연','무너진 결계에 12대표의 수석이 나왔소. 그자만 막으면 흑월궁는 물러날 거요.']],c4Go(38,'두 1인자','무너진 결계로'))});
 c4Add('magyoju',{39:()=>say([['','악호는 가슴에 붕대를 감고 앉아 있었다. 붕대는 아직 붉었다.'],['악호','보다시피 이 꼴이다. 사부님은 여전히 강하시더군.'],[ME,'남쪽 산의 그 노인이… 네 사부였나.'],['악호','얼굴을 보이기 싫어하셨지. 네게도 끝내 소개하지 못했고. …흑월궁를 막았다지. 혁월까지.'],[ME,'시체 들판을 보았다. 정파도 사파도, 네 사람들도 그렇게 많이 죽었다.'],['악호','…내가 명한 싸움이다. 변명하지 않는다.'],[ME,'약속대로 나는 네 군 앞에 서지 않았다. 대신 흑월궁를 막았지.'],['악호','…흑월궁는 처음부터 강호로 나갈 문만 원했다. 나를 쓴 거지. 나도 그들을 썼고.'],[ME,'군을 물려라. 아직 늦지 않았다.'],['악호','군은 멈춘다. 하지만 강호가 썩었다는 내 생각은 그대로다.'],['악호','흑월궁는 네게 맡기마. 약속은 아직 그대로다. 내 앞에는 서지 마라, 친구.'],[ME,'서지 않는다. 네가 먼저 어기지 않는 한.'],['','(전선의 북소리가 그쳤다. 끝난 것은 아니었다. 다만, 멈추었다.)']],()=>{Q.step=40;save();setTimeout(()=>showEnd(5),400);})});
@@ -4152,14 +4152,14 @@ function c6Tick(dt){
 function speakerName(who){if(!who||who===ME||npcs.some(n=>n.name===who))return who;if(/남궁혁$/.test(who)){const h=npcs.find(n=>n.id==='hermit');return h?h.name:who;}if(npcs.some(n=>n.id===NAMEID[who]))return who;const w=who.split(' ').pop();return w!==who&&npcs.some(n=>n.name===w&&n.faceArt)?w:who;}
 {const _df7=drawFace;drawFace=function(look,who){/* 주인공: 초상 전체를 비율 그대로 */if(who===ME&&!(DLG&&ART[DLG.lines[DLG.i]?.[3]])){const im=playerSetPortrait()||ART.portrait;if(im){const c=$('dface'),g=c.getContext('2d'),iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,sd=Math.min(iw,ih);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,192,192);g.fillStyle='#241c17';g.fillRect(0,0,192,192);g.imageSmoothingQuality='high';g.drawImage(im,(iw-sd)/2,0,sd,sd,0,0,192,192);c.hidden=false;return;}}const w=speakerName(who);_df7(w!==who&&LOOKBY[w]||look,w);};}
 /* ===== 제7장 · 검마 (50~59): 흑사천주는 벗과의 약속대로 마교를 치지 않고 흑월궁로 간다. 저장은 Q.step · Q.war만 쓴다 ===== */
-QSX.splice(35,1,['흑사천의 강무영에게 간다','제7장 · 사라진 연주'],['청죽문의 청연를 만난다','제7장 · 약속'],['천하객잔의 윤설하를 만난다','제7장 · 빈 잔'],['구연맹의 단운혁을 만난다','제7장 · 혈풍도'],['무너진 결계에서 연주를 구한다','제7장 · 늙은 검'],['설검각의 서청운을 만난다','제7장 · 칼끝'],['남쪽 깊은 산의 남궁혁을 만난다','제7장 · 검을 묻다'],['흑월궁성 앞에서 검마와 겨룬다','제7장 · 긴 싸움'],['구연맹의 연주에게 알린다','제7장 · 대전의 끝'],['자유 탐색','제7장 완료']);
+QSX.splice(35,1,['흑사천의 강무영에게 간다','제7장 · 사라진 연주'],['청죽문의 청연를 만난다','제7장 · 약속'],['천하객잔의 설화를 만난다','제7장 · 빈 잔'],['구연맹의 단운혁을 만난다','제7장 · 혈풍도'],['무너진 결계에서 연주를 구한다','제7장 · 늙은 검'],['설검각의 서청운을 만난다','제7장 · 칼끝'],['남쪽 깊은 산의 남궁혁을 만난다','제7장 · 검을 묻다'],['흑월궁성 앞에서 검마와 겨룬다','제7장 · 긴 싸움'],['구연맹의 연주에게 알린다','제7장 · 대전의 끝'],['자유 탐색','제7장 완료']);
 Object.assign(QNPC,{50:'heukyeong',51:'chunggae',52:'e4',53:'gd_0',55:'yeoncheong',56:'hermit',58:'yeonju'});
 const C7_ID='war_okcheonbi';
 {const _q7=questTarget2;questTarget2=function(){if(Q.step<50)return _q7();if(Q.step===54)return warSpot7('yeon');if(Q.step===57)return warSpot7('gm');const id=QNPC[Q.step];return id?npcPos(id):null;};}
 function warSpot7(k){return k==='yeon'?warSpot('yeon',(CX[0]+CJ[0])/2+6,(CX[1]+CJ[1])/2+4,30,(x,y)=>!HOSTREG(regOf(x,y))):warSpot('gm',800,690,36,(x,y)=>regOf(x,y)===6&&!TOWNS.some(t=>Math.hypot(t.x*T-x,t.y*T-y)<(t.r+9)*T));}
 c4Add('heukyeong',{50:()=>say([['강무영','천주님, 큰일입니다. 연주님이 사라지셨습니다.'],[ME,'구연맹의 연주가?'],['강무영','사흘 전 밤, 홀로 무너진 결계를 넘으셨다고 합니다. 서찰 한 줄만 남기셨습니다.'],['','"내 손으로 친 결계다. 깨진 것도 내가 매듭짓겠다."'],[ME,'…검마를 만나러 가신 거다.'],['강무영','강호도 움직이고 있습니다. 정사 연합이 이 틈에 마교 총단을 치자고 합니다. 천주님도 함께 가자고요.'],[ME,'나는 마교로 가지 않는다. 청연 대협에게 내가 직접 말하겠다.']],c4Go(51,'제7장','검마'))});
-c4Add('chunggae',{51:()=>say([['청연','다들 총단을 치자고 난리요. 악호가 다친 지금이 기회라면서.'],[ME,'저는 가지 않습니다. 그날 네 앞에 서지 않겠다고 벗과 약속했습니다.'],['청연','그 벗이 정파와 사파를 그리 죽였는데도?'],[ME,'그 죄는 그 친구가 질 일입니다. 저는 제 약속을 지킬 뿐입니다. 대신 흑월궁는 제가 막겠습니다. 혼자서라도.'],['청연','…하. 그대답군. 연합은 내가 붙들어 두지. 총단으로는 한 놈도 못 가게.'],['청연','윤설하 문주가 그대를 찾소. 객잔 터에 별난 손님이 다녀갔다고.']],c4Go(52,'약속','천하객잔으로'))});
-c4Add('e4',{52:()=>say([['윤설하','어젯밤에 누가 다녀갔게요. 붕대를 감은 젊은 사내 하나가 타다 남은 마루에 혼자 앉아 있었어요.'],['윤설하','은자 궤짝을 올려놓더군요. 객잔 값이래요. 흑월궁를 불러들인 값이라고.'],[ME,'…뭐라고 하던가요.'],['윤설하','미안하다고요. 그리고 빈 잔에 술을 따라 놓고 이렇게 말했어요. "그 녀석이 약속을 지키고 있다 들었소. 나도 내 군을 붙들어 두겠소."'],['윤설하','천주. 두 분 다 참 바보 같아요. 좋은 뜻으로요.'],['윤설하','흑월궁로 가실 거죠? 구연맹의 단운혁이 기다린대요. 황금단에서 제일 강하다는 그 사람이요.']],c4Go(53,'빈 잔','구연맹으로'))});
+c4Add('chunggae',{51:()=>say([['청연','다들 총단을 치자고 난리요. 악호가 다친 지금이 기회라면서.'],[ME,'저는 가지 않습니다. 그날 네 앞에 서지 않겠다고 벗과 약속했습니다.'],['청연','그 벗이 정파와 사파를 그리 죽였는데도?'],[ME,'그 죄는 그 친구가 질 일입니다. 저는 제 약속을 지킬 뿐입니다. 대신 흑월궁는 제가 막겠습니다. 혼자서라도.'],['청연','…하. 그대답군. 연합은 내가 붙들어 두지. 총단으로는 한 놈도 못 가게.'],['청연','설화 문주가 그대를 찾소. 객잔 터에 별난 손님이 다녀갔다고.']],c4Go(52,'약속','천하객잔으로'))});
+c4Add('e4',{52:()=>say([['설화','어젯밤에 누가 다녀갔게요. 붕대를 감은 젊은 사내 하나가 타다 남은 마루에 혼자 앉아 있었어요.'],['설화','은자 궤짝을 올려놓더군요. 객잔 값이래요. 흑월궁를 불러들인 값이라고.'],[ME,'…뭐라고 하던가요.'],['설화','미안하다고요. 그리고 빈 잔에 술을 따라 놓고 이렇게 말했어요. "그 녀석이 약속을 지키고 있다 들었소. 나도 내 군을 붙들어 두겠소."'],['설화','천주. 두 분 다 참 바보 같아요. 좋은 뜻으로요.'],['설화','흑월궁로 가실 거죠? 구연맹의 단운혁이 기다린대요. 황금단에서 제일 강하다는 그 사람이요.']],c4Go(53,'빈 잔','구연맹으로'))});
 c4Add('gd_0',{53:()=>say([['단운혁','단장. 연주님은 살아 계시오. 아직은.'],[ME,'어떻게 아나.'],['단운혁','내가 뒤를 밟았으니까. 흑월궁성 안쪽 대전에 홀로 들어가셨소. 한 시진만 기다리라 하셨는데, 나는 원래 기다리는 걸 못하오.'],['단운혁','내가 들어가서 모셔 오겠소. 단장은 무너진 결계에서 뒤를 막아 주시오. 흑월궁 놈들이 벌 떼처럼 쫓아올 거요.'],[ME,'죽지 마라.'],['단운혁','혈풍도가 죽는 날은 단장한테 지는 날이오.']],c4Go(54,'혈풍도','무너진 결계로'))});
 c4Add('yeoncheong',{55:()=>say([['서청운','사형, 이걸 가져가세요. 스승님의 검에서 떨어진 칼끝이에요.'],[ME,'네가 지녀야 할 물건이다.'],['서청운','검마는 스승님도 끝내 베지 못한 사람이라 들었어요. 그 자리에 스승님도 함께 계셔야죠.'],['서청운','…꼭 돌아오세요.']],c4Go(56,'칼끝','남쪽 깊은 산으로'))});
 c4Add('hermit',{56:()=>say([['남궁혁','검마라. 젊을 적에 네 스승이 한 번, 내가 한 번 검을 섞었지. 둘 다 이기지 못했다.'],[ME,'어떤 검입니까.'],['남궁혁','지치지 않는 검이다. 하루를 싸우면 다들 제 검을 잊는데, 그놈은 하루가 지나야 제 검이 나와.'],['남궁혁','그러니 이기려 들지 마라. 잊지 마라. 네가 처음 검을 쥔 날을.'],[ME,'…검은 손끝이 아니라 마음으로 벤다.'],['남궁혁','그래. 그거 하나면 된다. 다녀오너라.']],c4Go(57,'검을 묻다','흑월궁성 앞으로'))});
@@ -4366,14 +4366,14 @@ const WAREV=[
  done(){Q.step=36;save();showTitle('붉은 검','북천왕궁으로');},
  *intro(o){const s=army('sj',1,24,o,260,0,5,44),e=hero('e4',o,-330,0,{side:0}),m=hero('sj_dae1',o,300,-50,{side:1}),r=hero('sj_dae3',o,300,60,{side:1});
   ck.tint('rgba(120,30,0,.30)');CS.black=1;ck.black(1);ck.cam(0,0,1.1);yield .4;ck.black(0);yield ck.say('','천하객잔이 있던 자리에는 기둥 하나만 남아 타고 있었다.');
-  ck.go(e,-120,0,90);yield ck.on(e,1.5,1);yield ck.say('윤설하','이 마루, 십 년을 닦았어요.',e);yield ck.say('진묵하검','객잔 주인인가. 비켜라. 길을 낼 뿐이다.',m);yield ck.say('사류','객잔 주인 하나로군. 빨리 끝내지.',r);
-  yield ck.on(e,1.75,.6);yield ck.say('윤설하','웃으면서 술이나 따르니까, 다들 잊었나 봐요.',e);e.aura='255,60,40';ck.flash(1);ck.boom(e.x,e.y,200,'255,70,50');yield .5;yield ck.say('윤설하','내가 왜 흑사천의 네 번째 장로인지.',e);
+  ck.go(e,-120,0,90);yield ck.on(e,1.5,1);yield ck.say('설화','이 마루, 십 년을 닦았어요.',e);yield ck.say('진묵하검','객잔 주인인가. 비켜라. 길을 낼 뿐이다.',m);yield ck.say('사류','객잔 주인 하나로군. 빨리 끝내지.',r);
+  yield ck.on(e,1.75,.6);yield ck.say('설화','웃으면서 술이나 따르니까, 다들 잊었나 봐요.',e);e.aura='255,60,40';ck.flash(1);ck.boom(e.x,e.y,200,'255,70,50');yield .5;yield ck.say('설화','내가 왜 흑사천의 네 번째 장로인지.',e);
   yield ck.title('설 화','激 怒');ck.cam(60,0,.95,.6);CS.brawl=false;
   for(const [h,v] of [[90,-60],[200,60],[260,-70],[150,90],[300,0]]){ck.go(e,h,v,1150);yield .28;ck.slash(e,170,'255,70,50');ck.sweep(e,125,'255,70,50');yield .22;}
   yield ck.on(m,1.3,.4);yield ck.say('진묵하검','…방금, 몇 명이 쓰러졌지?',m);yield* clash(e,m,6,{blood:.2,ca:'255,80,60',cb:'170,130,255'});
-  yield ck.say('사류','둘이서 간다! 저 객잔 주인부터 베어라!',r);ck.go(r,40,0,800);yield .6;yield ck.say('윤설하','천주. 한 놈만 맡아 주세요. 저쪽은 제 객잔 값이에요.',e);}
+  yield ck.say('사류','둘이서 간다! 저 객잔 주인부터 베어라!',r);ck.go(r,40,0,800);yield .6;yield ck.say('설화','천주. 한 놈만 맡아 주세요. 저쪽은 제 객잔 값이에요.',e);}
  ,*outro(o){const e=hero('e4',o,-60,0,{side:0,wound:1,aura:'255,60,40'}),m=hero('sj_dae1',o,120,0,{side:1,wound:1});ck.tint('rgba(120,30,0,.26)');ck.cam(20,0,1.2);yield* clash(e,m,5,{blood:.6,ca:'255,80,60',cb:'170,130,255'});ck.go(e,m?60:0,0,1200);yield .3;ck.slash(e,190,'255,60,50');ck.boom(m.x,m.y,240,'255,60,50');ck.flash(1);m.wound=3;yield .5;yield ck.say('진묵하검','검마께… 전해야… 흑사천을 건드리지 말라고…',m);ck.go(m,520,0,420);yield .9;
-  yield ck.on(e,1.5,.6);yield ck.say('윤설하','후. 다시 웃어야 하는데. 잘 안 되네요, 천주.',e);yield ck.say(ME,'오늘은 웃지 않아도 됩니다.');yield ck.say('윤설하','객잔 값은 교주에게도 받아 낼 거예요. 흑월궁를 불러들인 게 그 사람이니까. 대장군께 가 보세요. 황도가 급하대요.',e);}},
+  yield ck.on(e,1.5,.6);yield ck.say('설화','후. 다시 웃어야 하는데. 잘 안 되네요, 천주.',e);yield ck.say(ME,'오늘은 웃지 않아도 됩니다.');yield ck.say('설화','객잔 값은 교주에게도 받아 낼 거예요. 흑월궁를 불러들인 게 그 사람이니까. 대장군께 가 보세요. 황도가 급하대요.',e);}},
 {id:'royal',step:36,name:'금군 돌격',title:'황도의 방패',goal:'대장군의 싸움을 지켜본다',spot:()=>warSpot('royal',330,186,30,(x,y)=>!HOSTREG(regOf(x,y))&&!TOWNS.some(t=>t.base&&Math.hypot(t.x*T-x,t.y*T-y)<(t.r+9)*T)),
  battle:{as:{id:'general',name:'대장군',art:'general',artA:'generalBattle',tall:1.14,title:'철혈군신'},goal:'마교 본대를 밀어내라',need:56,cap:15,foe:'ma',elite:.2,eliteName:'마교 혈위대',reinf(w){toast('금군의 두 번째 돌격이다!','#ffd36a');showTitle('금군 돌격','대장군이 길을 연다');shake=12;for(let i=0;i<9;i++){const p=at(w.o,-420-Math.random()*80,-150+i*38);soldier('royal',0,p[0],p[1],{hp:260,maxHp:260,spd:300});}}},allies:[['royal',9],['jp',3],['sp',3]],
  done(){showTitle('황도의 방패','대장군과 이야기한다');},
@@ -4642,14 +4642,14 @@ QTALK.magyoju[11]=()=>say([['','총단으로 가는 붉은 길. 양옆의 등롱
 QTALK.cgmaster[12]=()=>say([['윤지헌','흑사천주! 마교가 남쪽 일곱 고을을 제단으로 삼았소. 아이까지 끌고 가 병사로 만든다 하오!'],['윤지헌','정사 연합을 맺기로 했소. 부디 천주께서도…'],[ME,'저는 구연 사람이라.'],['윤지헌','천하제일일지 모른다는 분이 그리 말씀하시오?'],[ME,'그 소문 낸 사람 누구예요.'],['윤지헌','…다들 그리 생각하오.']],()=>{Q.step=13;save();});
 QTALK.hyeolsu[13]=()=>say([['','피난민이 다리 앞에 늘어서 있었다. 사파 무인들이 다리를 막고 통행세를 걷었다.'],['적혈채주 백무진','아, 이건 군자금이오. 정사 연합의.'],[ME,'다리 치워.'],['적혈채주 백무진','다리를 치우면 건너지를 못하는데…'],[ME,'네 다리.'],['','백무진이 비켜섰다. 피난민들이 조용히 다리를 건넜다.'],['적혈채주 백무진','…정파 놈들이 황도의 군을 빌린다 하오. 대장군을 만나 보시오.']],()=>{Q.step=14;save();});
 QTALK.general[14]=()=>say([['대장군','정파가 군을 빌려 달라 하더군.'],['대장군','그런데 그 전에 폐하께서 먼저 이르셨소. 요즘 밖이 시끄럽다니 가볍게 살펴보고 오라고.'],[ME,'가볍게.'],['대장군','가볍게. 하하, 나라의 군대를 끌고 말이오.'],['대장군','천주는 어찌할 셈이오?'],[ME,'시끄러우면 나가고, 조용하면 자고.'],['대장군','부럽구려.']],()=>{Q.step=15;save();setTimeout(()=>showEnd(3),400);});
-QTALK.e4[20]=()=>say([['윤설하','어머, 천주. 굴마다 요왕을 재우셨다면서요?'],[ME,'시끄러워서.'],['윤설하','청죽문에 마교 깃발이 떴대요. 거기 청연라는 분, 문도 안 열어 준다던데요.']],go2(21,'막간의 끝','청죽문로'));
+QTALK.e4[20]=()=>say([['설화','어머, 천주. 굴마다 요왕을 재우셨다면서요?'],[ME,'시끄러워서.'],['설화','청죽문에 마교 깃발이 떴대요. 거기 청연라는 분, 문도 안 열어 준다던데요.']],go2(21,'막간의 끝','청죽문로'));
 /* 제4장 */
 QTALK.chunggae[21]=()=>say([['','마교의 검은 깃발이 청죽문를 덮었다. 청연는 문 앞에 앉아 눈을 감고 있었다.'],['마교 선봉장','길을 열어라, 거지.'],['청연','…시끄럽다.'],['','봉이 한 번 움직였다. 깃발이 있던 길 하나가 사라졌다.',null,'chunggaeAwake_face'],['','아무 소리도 나지 않았다. 청연는 다시 앉았다.'],[ME,'자연경이네.'],['청연','…낮잠을 깨웠을 뿐이다.'],[ME,'고맙다는 말 들으러 사람들이 올 텐데.'],['청연','문 닫는다. 가라.']],()=>{Q.step=22;restoreChunggaeAwakening();save();showTitle('자연경','청연');});
 c4Add('general',{22:()=>say([['대장군','마교가 사람을 앞세워 걷게 하고, 쓰러지면 강시로 일으킨다 하오.'],['대장군','가볍게 살필 일이 아니게 되었소. 금군이 나가오.'],[ME,'다녀오세요.'],['대장군','천주는 남 일처럼 말하는구려.'],[ME,'아직은 남 일이라서요. 연주님이 부르신다던데.']],go2(23,'금군','구연맹으로')),
 36:()=>say([['대장군','가볍게 살펴보라 하셨으니, 가볍게 쓸어 보았소.'],[ME,'피곤해 보이시는데요.'],['대장군','가볍게 피곤하오. 서쪽은 무너졌소. 흑련호법이라는 자가 사람을 먹이처럼 다루더군. 청연가 문을 열고 나갔다 하오.'],[ME,'청연가 문을 열어?'],['대장군','시끄러웠던 모양이오.']],go2(37,'황도의 방패','서쪽 전선으로'))});
 c4Add('magyoju',{24:()=>say([[OC,'또 왔네. 두 번이나 오다니, 내가 그렇게 보고 싶었나.'],[ME,'마지막이야.'],[OC,'…그래. 부탁 하나만 하자. 그날 내 앞에는 서지 마라. 질까 봐가 아니라, 재미가 없을까 봐.'],[ME,'네가 내 마당에 안 들어오면.'],[OC,'검마를 조심해라. 그건 사람이 아니야. 나 같은 놈이 하는 말이니 믿어도 된다.'],[ME,'너도 청연는 건드리지 마라.'],[OC,'내가 질 것 같은가?'],[ME,'오래전에 검을 맞댄 적이 있다. 그놈은 우리보다 셀 수도 있어.'],['','악호는 웃지 않았다. 두 사람은 더 말하지 않고 잔을 비웠다.']],go2(25,'마지막 잔','천하객잔에서 급보가 왔다'))});
 delete QTALK.magyoju[39];delete QTALK.magyoju[46];
-c4Add('e4',{25:()=>say([['','객잔의 문에 못이 박혀 있었다. 안에서 밖으로 나오지 못하게. 그리고 다 타 버렸다.'],['윤설하','손님이 열아홉 분 계셨어요.'],['윤설하','흑월궁 놈들이 지나가다가요. 심심해서 그랬대요.'],['','윤설하는 여전히 웃는 얼굴이었다. 소매 속에서 검이 울었다.'],[ME,'윤설하.'],['윤설하','괜찮아요. 아직은요. 천주는 단혼협으로 가세요. 결계가 운대요.']],go2(26,'불탄 문','단혼협 결계로'))});
+c4Add('e4',{25:()=>say([['','객잔의 문에 못이 박혀 있었다. 안에서 밖으로 나오지 못하게. 그리고 다 타 버렸다.'],['설화','손님이 열아홉 분 계셨어요.'],['설화','흑월궁 놈들이 지나가다가요. 심심해서 그랬대요.'],['','설화는 여전히 웃는 얼굴이었다. 소매 속에서 검이 울었다.'],[ME,'설화.'],['설화','괜찮아요. 아직은요. 천주는 단혼협으로 가세요. 결계가 운대요.']],go2(26,'불탄 문','단혼협 결계로'))});
 c4Add('yeoncheong',{29:()=>say([['서청운','한 번이었어요?'],[ME,'한 번이면 되는데 왜 두 번을 해.'],['서청운','막았는데요. 뇌정은 분명히 막았는데.'],[ME,'응. 막은 건 창이고, 벤 건 사람이니까.'],['서청운','…그게 검성의 검식이에요?'],[ME,'스승은 좀 더 착하게 했지. 연주님께 가자. 자리 좀 빌려서 자게.']],()=>{Q.step=30;save();showTitle('검성의 검식','구연맹으로');c4Place();}),
 44:()=>say([['서청운','스승님이라고요? 그럴 리가…'],[ME,'울지 마. 스승은 이미 잘 돌아가셨다.'],[ME,'저건 남이 입은 옷이야. 옷 벗기러 가자.'],['서청운','…사형, 지금 화나셨죠.'],[ME,'응.'],['서청운','처음 봐요.'],[ME,'나도 오랜만이야. 혁 어르신한테 먼저 들르자.']],go2(45,'남이 입은 옷','남쪽 깊은 산으로')),
 49:()=>say([['서청운','마지막에 뭐라고 하셨어요?'],[ME,'손이 컸다고.'],['서청운','그게 다예요?'],[ME,'너 잘 있느냐고도. 자, 검. 네가 가져.'],['서청운','사형은요?'],[ME,'나는 이미 배웠잖아. …흑월궁 쪽이 또 시끄럽네.']],()=>{Q.step=50;if(!ownsItem('R_sword')){P.bag.push('R_sword');showTitle('劍聖遺品',ITEMS.R_sword.name);}save();setTimeout(()=>showEnd(6),400);}),
@@ -4664,7 +4664,7 @@ c4Add('bingju',{32:()=>say([['백설린','구경 잘 하셨나요?'],[ME,'저 �
 41:()=>say([['백설린','제 얼음을 종이처럼 가르고 지나갔어요. 소매만 베이고요.'],[ME,'일부러 안 벤 거네.'],['백설린','아니요. 못 벤 것 같았어요. 몸이 주인 말을 안 듣는 것처럼.'],[ME,'…청죽문로 갔죠?']],go2(42,'베지 못한 검','청죽문로'))});
 c4Add('chunggae',{42:()=>say([['청연','세 수.'],[ME,'네가?'],['청연','지팡이가 부러졌다.'],[ME,'누군지 알겠어?'],['청연','네 검이었다. 빈껍데기지만.'],['청연','…들판에 있다. 치워라. 잠을 못 잔다.']],go2(43,'세 수','청죽문 들판으로')),
 51:()=>say([['청연','다들 총단을 치자고 한다.'],[ME,'너는.'],['청연','귀찮다.'],[ME,'나도. 흑월궁로 갈 건데, 저 사람들 좀 붙들어 줄래.'],['청연','…문 앞에 앉아 있겠다. 지나가는 놈은 없을 거다.']],go2(52,'약속','천하객잔으로'))});
-c4Add('e4',{52:()=>say([['윤설하','어젯밤에 붕대 감은 사내가 타다 남은 마루에 앉아 있었어요. 술을 두 잔 따라 놓고요.'],[ME,'한 잔은 비어 있었겠네.'],['윤설하','아뇨. 두 잔 다 그대로였어요. 올 사람이랑 같이 마시겠대요.'],[ME,'…바보같이.'],['윤설하','저, 이제 조금 웃을 수 있어요. 문 하나를 지웠거든요. 이상하죠.'],[ME,'안 이상해. 단운혁은?'],['윤설하','구연맹에서 기다려요.']],go2(53,'두 잔','구연맹으로'))});
+c4Add('e4',{52:()=>say([['설화','어젯밤에 붕대 감은 사내가 타다 남은 마루에 앉아 있었어요. 술을 두 잔 따라 놓고요.'],[ME,'한 잔은 비어 있었겠네.'],['설화','아뇨. 두 잔 다 그대로였어요. 올 사람이랑 같이 마시겠대요.'],[ME,'…바보같이.'],['설화','저, 이제 조금 웃을 수 있어요. 문 하나를 지웠거든요. 이상하죠.'],[ME,'안 이상해. 단운혁은?'],['설화','구연맹에서 기다려요.']],go2(53,'두 잔','구연맹으로'))});
 c4Add('gd_0',{53:()=>say([['단운혁','단장. 연주님은 살아 계시오. 아직은.'],['단운혁','검마가 포로들 이름을 하나하나 부르며 지우고 있었소. 다정하게. …나는 그런 건 처음 봤소.'],[ME,'보고서는 안 써도 돼.'],['단운혁','내가 모셔 오겠소. 단장은 결계에서 뒤를 막아 주시오.'],[ME,'죽지 마.'],['단운혁','단장한테 지는 날까지는 안 죽소.']],go2(54,'혈풍도','무너진 결계로'))});
 c4Add('hermit',{45:()=>say([['남궁혁','못난 제자한테 맞은 자리가 아직 쑤시는구나.'],[ME,'스승이 돌아다니던데요. 실에 묶여서.'],['남궁혁','…교단을 못 다스렸구먼, 그놈이.'],[ME,'실 뿌리는 어디서 끊어요?'],['남궁혁','남은 마음이 깃든 자리. 서찰이 묻혀 있던 절이겠지.'],['남궁혁','네가 화를 내는구나. 그 녀석이 봤으면 좋아했을 게다.'],[ME,'좋아할 일은 아니죠. 강무영이한테 물어보고 갈게요.']],()=>{Q.step=46;save();revealHermit();showTitle('남궁혁','흑사천으로');}),
 56:()=>say([['남궁혁','검마는 나도 네 스승도 이기지 못했다. 지치지를 않아. 하루가 지나야 제 검이 나오지.'],[ME,'저는 하루가 지나면 졸린데요.'],['남궁혁','그러니 네가 낫다. 이기려 들지 마라. 그냥, 치워라.'],[ME,'그건 잘해요.']],go2(57,'치우러','흑월궁성 앞으로'))});
@@ -4701,10 +4701,10 @@ WAREV.push({id:'once',step:28,name:'한 번',title:'검성의 검식',goal:'단�
 /* 32: 백설린의 출정 */
 WAREV.push({id:'ice',step:32,name:'겨울이 왔다',title:'설검각',goal:'얼어붙는 들판으로 간다',spot:()=>warSpot('ice',238,300,34,(x,y)=>!HOSTREG(regOf(x,y))),battle:{as:{id:'bingju',name:'백설린',art:'bingju',artA:'bingju',tall:1,title:'설원검후'},goal:'마교 선봉을 얼려라',need:80,cap:18,foe:'ma',elite:.2,eliteName:'마교 혈위대'},allies:[['jp',16]],done(){showTitle('겨울','백설린와 이야기한다');},
  *intro(o){const ma=army('ma',1,44,o,300,0,9,42),jp=army('jp',0,10,o,-120,0,4),ic=army('jp',0,34,o,-620,0,6,44),b=hero('bingju',o,-540,0,{side:0,aura:'150,220,255',spd:200});for(const a of ic)a.still=true;ck.tint('rgba(60,0,0,.2)');CS.black=1;ck.black(1);ck.cam(0,0,1);yield .3;ck.black(0);CS.brawl=true;yield ck.say('','정파의 네 문파가 밀리고 있었다. 들판에 마교의 제단불이 타올랐다.');CS.brawl=false;yield ck.say('','눈이 내렸다. 가을이었다.');yield ck.cam(-540,0,1.15,1.1);yield ck.title('설검각','千 人 出 山');yield ck.say('백설린','겨울이 왔답니다. 돌아가실 분은 지금 돌아가세요.',b);yield ck.say('마교 선봉','여자 하나로 뭘…');for(const a of ic)a.still=false;ck.all(ic,430,0,150);ck.go(b,-60,0,170);ck.tint('rgba(120,190,255,.30)');yield ck.cam(-60,0,.95,2.4);for(let i=0;i<5;i++){const p=at(o,-60+i*90,0);fx.push({k:'ring',x:p[0],y:p[1],r0:20,r1:260,t:.7,max:.7,col:'170,225,255',w:9});burst(p[0],p[1],26,'#dff2ff',420);yield .32;}for(const a of ma)if(Math.random()<.7)knock(a);ck.flash(1);yield ck.say('','한 걸음에 들이 얼고, 두 걸음에 불이 얼었다. 삼천이 선 채로 멈췄다.');yield ck.say(ME,'저쪽은 내버려둬도 되겠네.');}});
-/* 35: 윤설하 단신 출정 */
-const J35=EVBY('seol');Object.assign(J35,{name:'눈이 돈 장로',title:'묵현문의 밤',goal:'4장로 윤설하의 흔적을 쫓는다',battle:{as:{id:'e4',name:'윤설하',art:'seolhwa',artA:'seolhwaBattle',tall:1,title:'흑사천 4장로'},goal:'묵현문을 지운다',need:75,cap:17,foe:'sj',elite:.3,eliteName:'묵현문 장로'},allies:[],heroes:[],onBegin:null,
- intro:function*(o){const e=hero('e4',o,-420,0,{side:0,spd:300}),g=army('sj',1,30,o,240,0,6,46);ck.tint('rgba(50,0,60,.42)');CS.black=1;ck.black(1);ck.cam(-300,0,1.2);yield .3;ck.black(0);yield ck.say('','열아홉 사람의 장례가 끝난 밤. 4장로 윤설하는 편지도 남기지 않았다.');yield ck.title('단신 출정','默 玄 門');ck.go(e,-140,0,130);yield ck.cam(-60,0,1.15,1.6);yield ck.say('묵현문 문지기','누구냐. 길을 잃은 먹이인가?');yield ck.on(e,1.7,.6);yield ck.say('윤설하','안녕하세요. 객잔에서 왔어요. 못 값을 받으러요.',e);e.aura='255,30,30';ck.flash(1);ck.boom(e.x,e.y,220,'255,50,50');for(const [h,v] of [[60,-60],[170,60],[240,-70],[120,90]]){ck.go(e,h,v,1200);yield .24;ck.slash(e,180,'255,60,50');ck.sweep(e,130,'255,60,50');yield .18;}yield ck.say('윤설하','열아홉 개 박으셨더라고요. 저는 좀 더 많이 받을게요.',e);},
- outro:function*(o){for(let i=0;i<24;i++){const p=at(o,(Math.random()-.5)*640,(Math.random()-.5)*220),a=soldier('sj',1,p[0],p[1]);a.down=1;a.dx=Math.random()<.5?1:-1;}const e=hero('e4',o,0,0,{side:0,wound:4,aura:'255,30,30'}),k=hero('e1',o,-420,30,{side:0,spd:420});ck.tint('rgba(255,150,110,.16)');ck.cam(0,0,1.35);yield .3;yield ck.say('','새벽. 묵현문에는 우는 것도, 짖는 것도 남지 않았다.');yield ck.on(e,1.7,.6);yield ck.say('윤설하','아직 열한 곳 남았어요.',e);ck.go(k,-70,10,460);yield .9;yield ck.say('진묵하','돌아간다.',k);yield ck.say('윤설하','비켜요, 1장로님. 벨 거예요.',e);yield ck.say('진묵하','베어라. 대신 내 등에 업힌 다음에.',k);k.goal=[e.x-12,e.y+12,900];yield .3;fx.push({k:'ring',x:e.x,y:e.y,r0:8,r1:90,t:.3,max:.3,col:'200,200,255',w:5});e.aura=null;yield ck.say('','혈을 짚는 손이 한 번. 윤설하의 눈에서 붉은빛이 꺼졌다.');const s=army('sj',1,16,o,420,0,4);ck.all(s,-300,0,320);k.goal=[k.x-500,k.y+500,520];e.goal=[e.x-500,e.y+500,520];yield ck.cam(-160,0,1,1.2);yield ck.say('진묵하','(업고 달리며) …무거워졌군. 잘 먹였나 보다, 천주께서.',k);},done(){Q.step=36;save();showTitle('진묵하의 등','대장군에게');}});
+/* 35: 설화 단신 출정 */
+const J35=EVBY('seol');Object.assign(J35,{name:'눈이 돈 장로',title:'묵현문의 밤',goal:'4장로 설화의 흔적을 쫓는다',battle:{as:{id:'e4',name:'설화',art:'seolhwa',artA:'seolhwaBattle',tall:1,title:'흑사천 4장로'},goal:'묵현문을 지운다',need:75,cap:17,foe:'sj',elite:.3,eliteName:'묵현문 장로'},allies:[],heroes:[],onBegin:null,
+ intro:function*(o){const e=hero('e4',o,-420,0,{side:0,spd:300}),g=army('sj',1,30,o,240,0,6,46);ck.tint('rgba(50,0,60,.42)');CS.black=1;ck.black(1);ck.cam(-300,0,1.2);yield .3;ck.black(0);yield ck.say('','열아홉 사람의 장례가 끝난 밤. 4장로 설화는 편지도 남기지 않았다.');yield ck.title('단신 출정','默 玄 門');ck.go(e,-140,0,130);yield ck.cam(-60,0,1.15,1.6);yield ck.say('묵현문 문지기','누구냐. 길을 잃은 먹이인가?');yield ck.on(e,1.7,.6);yield ck.say('설화','안녕하세요. 객잔에서 왔어요. 못 값을 받으러요.',e);e.aura='255,30,30';ck.flash(1);ck.boom(e.x,e.y,220,'255,50,50');for(const [h,v] of [[60,-60],[170,60],[240,-70],[120,90]]){ck.go(e,h,v,1200);yield .24;ck.slash(e,180,'255,60,50');ck.sweep(e,130,'255,60,50');yield .18;}yield ck.say('설화','열아홉 개 박으셨더라고요. 저는 좀 더 많이 받을게요.',e);},
+ outro:function*(o){for(let i=0;i<24;i++){const p=at(o,(Math.random()-.5)*640,(Math.random()-.5)*220),a=soldier('sj',1,p[0],p[1]);a.down=1;a.dx=Math.random()<.5?1:-1;}const e=hero('e4',o,0,0,{side:0,wound:4,aura:'255,30,30'}),k=hero('e1',o,-420,30,{side:0,spd:420});ck.tint('rgba(255,150,110,.16)');ck.cam(0,0,1.35);yield .3;yield ck.say('','새벽. 묵현문에는 우는 것도, 짖는 것도 남지 않았다.');yield ck.on(e,1.7,.6);yield ck.say('설화','아직 열한 곳 남았어요.',e);ck.go(k,-70,10,460);yield .9;yield ck.say('진묵하','돌아간다.',k);yield ck.say('설화','비켜요, 1장로님. 벨 거예요.',e);yield ck.say('진묵하','베어라. 대신 내 등에 업힌 다음에.',k);k.goal=[e.x-12,e.y+12,900];yield .3;fx.push({k:'ring',x:e.x,y:e.y,r0:8,r1:90,t:.3,max:.3,col:'200,200,255',w:5});e.aura=null;yield ck.say('','혈을 짚는 손이 한 번. 설화의 눈에서 붉은빛이 꺼졌다.');const s=army('sj',1,16,o,420,0,4);ck.all(s,-300,0,320);k.goal=[k.x-500,k.y+500,520];e.goal=[e.x-500,e.y+500,520];yield ck.cam(-160,0,1,1.2);yield ck.say('진묵하','(업고 달리며) …무거워졌군. 잘 먹였나 보다, 천주께서.',k);},done(){Q.step=36;save();showTitle('진묵하의 등','대장군에게');}});
 /* 36 */
 const J36=EVBY('royal');{J36.intro=function*(o){const ma=army('ma',1,36,o,300,0,7,44),al=[...army('jp',0,8,o,-150,-60,3),...army('sp',0,8,o,-150,80,3)],ry=army('royal',0,30,o,-640,0,5,50),g=hero('general',o,-560,0,{side:0,aura:'255,210,110',spd:420});for(const a of ry)a.still=true;ck.tint('rgba(50,20,0,.18)');CS.black=1;ck.black(1);ck.cam(0,0,1);yield .3;ck.black(0);CS.brawl=true;yield ck.title('무너지는 북쪽 전선');yield 1;CS.brawl=false;yield ck.say('','그때, 땅이 울렸다.');for(let i=0;i<4;i++){shake=8;yield .3;}yield ck.cam(-600,0,1.05,1.2);yield ck.say('대장군','폐하께서 가볍게 살펴보고 오라 하셨다.',g);yield ck.say('금군','가볍게!');yield ck.say('대장군','그러니 가볍게 쓸어라. 금군, 창을 내려라!',g);ck.flash(.6);yield ck.title('금군 돌격','禁 軍 突 擊');for(const a of ry)a.still=false;ck.all(ry,600,0,430);ck.go(g,40,0,450);yield ck.cam(0,0,.85,1.7);ck.boom(o[0],o[1],320,'255,210,120');ck.sweep(g,260,'255,210,120');CS.brawl=true;yield 1.4;};}
 /* 37: 시체 들판 — 청연는 말이 없고, 패산군은 손만 움직인다 */
@@ -5217,7 +5217,7 @@ const TNS={
  final:[['연주','이제 두 사람이 남았소.'],['나','이번엔 잠이 달아났습니다.']],
  end:[['연주','내려가서 한 수 보여 주는 건 어떻소?'],['나','오늘 주인공은 저 사람이지요. 저는 연주님 곁에서 더 보겠습니다.']]};
 /* 특별한 대진의 한마디 */
-const TNP={'chunggae|magyoju':[['청연','…'],['악호','말이 없는 건 여전하군. 좋다, 봉으로 듣지.']],'bingju|chunggae':[['백설린','오늘은 봐주지 않아도 돼요.'],['청연','봐준 적 없다.']],'heukyeom|magyoju':[['흑련호법','교주님, 물러나겠습니다.'],['악호','비무대 위에는 교주가 없다. 와라.']],'e4|heukyeong':[['윤설하','부단주님, 얼굴 좀 보이고 싸워요.'],['강무영','…복면은 안 벗습니다.']],'e4|gd_0':[['단운혁','윤설하 누님, 살살 부탁합니다.'],['윤설하','살살이 뭔데?']],'general|magyoju':[['대장군','전장이 아닌 데서 만나니 어색하군.'],['악호','사람이 안 죽는 쪽이 낫지 않나.']]};
+const TNP={'chunggae|magyoju':[['청연','…'],['악호','말이 없는 건 여전하군. 좋다, 봉으로 듣지.']],'bingju|chunggae':[['백설린','오늘은 봐주지 않아도 돼요.'],['청연','봐준 적 없다.']],'heukyeom|magyoju':[['흑련호법','교주님, 물러나겠습니다.'],['악호','비무대 위에는 교주가 없다. 와라.']],'e4|heukyeong':[['설화','부단주님, 얼굴 좀 보이고 싸워요.'],['강무영','…복면은 안 벗습니다.']],'e4|gd_0':[['단운혁','설화 누님, 살살 부탁합니다.'],['설화','살살이 뭔데?']],'general|magyoju':[['대장군','전장이 아닌 데서 만나니 어색하군.'],['악호','사람이 안 죽는 쪽이 낫지 않나.']]};
 let TN=null,tnRaf=0;
 const tnName=id=>{const n=npcs.find(n=>n.id===id);return n?n.name:id;};
 const tnArt=ks=>{for(const k of (ks||'').split('|'))if(ART[k])return ART[k];return null;};
@@ -5408,28 +5408,28 @@ const PQ=[
  {"k":"talk","npc":"gs_m","training":550,"t":"강호로 나서기 전 검성에게 인사한다","s":[["검성","짐을 싸 이제 떠날 때가 됐다."]],"say":[["@ME","돌아와 인사드리겠습니다."],["검성","아직 못 본 곳부터 가거라."]]}]},
 {id:'p6',name:'강호의 객잔',where:'강호 · 천하객잔',npc:'innkeeper',at:[360,385],r:[14,40],reward:{atk:3,hp:150,item:'c_dh'},end:[['객잔 주인','사흘치라 했는데 석 달을 계셨소.'],['@ME','외상.'],['객잔 주인','…달아 두겠소.']],q:[
  {k:'kill',m:'spn',n:30,t:'객잔 뒷길을 막은 사파 낭인을 몰아낸다',s:[['객잔 주인','손님, 칼 차셨구먼. 잘됐소. 객잔 뒷길에 낭인들이 진을 쳐서 손님이 끊겼소.'],['@ME','밥값 대신?'],['객잔 주인','사흘치 공짜요.'],['@ME','하지.']]},
- {k:'talk',npc:'e4',m:'spn',t:'술동이를 인 여인을 만난다',s:[['객잔 주인','아까부터 저 술동이 인 여자가 손님을 찾더이다.']],say:[['윤설하','어머, 뒷길 놈들 치운 게 당신이에요?'],['@ME','밥값.'],['윤설하','난 윤설하. 원수 갚으러 다니다 다 갚아서 할 일이 없어졌어요. 장사나 할까 했는데.'],['윤설하','당신, 갈 데 있어요? 있으면 나도 껴 줘요. 재밌어 보이니까.'],['@ME','…갈 데는 없는데.'],['윤설하','그럼 만들면 되죠.']]},
- {k:'silver',n:8000,m:'spn',t:'강호를 떠돌며 은자 8,000냥을 모은다',s:[['객잔 주인','강호에서 자리 잡으려면 돈이오. 사람도 돈이 있어야 모이지.'],['윤설하','모아 두면 쓸 데가 생겨요. 꼭.']]}]},
-{id:'p7',name:'이름을 버린 청년',where:'강호 · 남쪽 거미 굴 길',npc:'innkeeper',at:[470,520],r:[4,30],reward:{atk:3,hp:150,item:'c_dh'},end:[['강무영','…따라가도 됩니까.'],['@ME','갈 데 없다니까.'],['윤설하','그러니까 만들자니까요!']],q:[
- {k:'kill',m:'spider',n:30,t:'거미 굴 길의 독거미를 치운다',s:[['객잔 주인','남쪽 거미 굴 길에 복면 쓴 청년이 산다오. 자객이었다는데 이제 사람을 안 죽인다나.'],['윤설하','재밌겠다. 가 봐요.']]},
- {k:'talk',npc:'heukyeong',m:'spider',t:'복면 쓴 청년을 만난다',s:[['윤설하','거미는 다 치웠어요. 저기, 바위 뒤.']],say:[['강무영','…다가오지 마십시오. 얼굴을 보면 다들 도망갑니다.'],['@ME','복면 쓰고 있잖아.'],['강무영','…….'],['@ME','이름은?'],['강무영','버렸습니다.'],['@ME','그럼 강무영이라고 불러도 돼? 그림자처럼 따라다니길래.'],['','(청년이 처음으로 고개를 들었다.)'],['강무영','…예.']]}]},
+ {k:'talk',npc:'e4',m:'spn',t:'술동이를 인 여인을 만난다',s:[['객잔 주인','아까부터 저 술동이 인 여자가 손님을 찾더이다.']],say:[['설화','어머, 뒷길 놈들 치운 게 당신이에요?'],['@ME','밥값.'],['설화','난 설화. 원수 갚으러 다니다 다 갚아서 할 일이 없어졌어요. 장사나 할까 했는데.'],['설화','당신, 갈 데 있어요? 있으면 나도 껴 줘요. 재밌어 보이니까.'],['@ME','…갈 데는 없는데.'],['설화','그럼 만들면 되죠.']]},
+ {k:'silver',n:8000,m:'spn',t:'강호를 떠돌며 은자 8,000냥을 모은다',s:[['객잔 주인','강호에서 자리 잡으려면 돈이오. 사람도 돈이 있어야 모이지.'],['설화','모아 두면 쓸 데가 생겨요. 꼭.']]}]},
+{id:'p7',name:'이름을 버린 청년',where:'강호 · 남쪽 거미 굴 길',npc:'innkeeper',at:[470,520],r:[4,30],reward:{atk:3,hp:150,item:'c_dh'},end:[['강무영','…따라가도 됩니까.'],['@ME','갈 데 없다니까.'],['설화','그러니까 만들자니까요!']],q:[
+ {k:'kill',m:'spider',n:30,t:'거미 굴 길의 독거미를 치운다',s:[['객잔 주인','남쪽 거미 굴 길에 복면 쓴 청년이 산다오. 자객이었다는데 이제 사람을 안 죽인다나.'],['설화','재밌겠다. 가 봐요.']]},
+ {k:'talk',npc:'heukyeong',m:'spider',t:'복면 쓴 청년을 만난다',s:[['설화','거미는 다 치웠어요. 저기, 바위 뒤.']],say:[['강무영','…다가오지 마십시오. 얼굴을 보면 다들 도망갑니다.'],['@ME','복면 쓰고 있잖아.'],['강무영','…….'],['@ME','이름은?'],['강무영','버렸습니다.'],['@ME','그럼 강무영이라고 불러도 돼? 그림자처럼 따라다니길래.'],['','(청년이 처음으로 고개를 들었다.)'],['강무영','…예.']]}]},
 {id:'p8',name:'구연의 다리',where:'구연 · 구연맹',npc:'yeonju',at:[790,290],r:[20,50],reward:{atk:4,hp:200,item:'c_dh'},end:[['연주','구연은 서른 문파가 모인 곳이네. 다들 칼보다 장부를 먼저 들지.'],['연주','여기 터를 잡아 보는 건 어떻소? 구연에는 검을 맡길 사람이 모자라오.'],['@ME','귀찮은데요.'],['연주','그래서 권하는 거요. 쉽게 나서지 않는 이가 자리를 오래 지키는 법이지.']],q:[
  {k:'kill',m:'wolf',n:30,t:'다리를 놓는 일꾼들을 늑대에게서 지킨다',s:[['연주','강호에서 온 젊은이로군. 마침 잘 왔네. 다리가 세 번 떠내려갔지. 네 번째를 놓는데 늑대가 일꾼을 문다네.'],['@ME','지켜 드리죠.'],['연주','품삯은 국밥일세.'],['@ME','좋습니다.']]},
  {k:'kill',m:'bear',n:25,t:'구연 산길의 흑곰을 몰아낸다',s:[['연주','검성의 제자라 들었소. 걸음이 그 사람을 닮았구려.'],['@ME','…아십니까.'],['연주','옛날에 한 번 졌지. 그 사람한테.']]}]},
 {id:'p9',name:'흑사천',where:'구연 · 서쪽 언덕의 빈 장원',npc:'yeonju',at:[690,380],r:[18,50],reward:{atk:5,hp:250,def:3,item:'c_dh'},end:[['','(그는 문 위에 검은 판자를 걸었다. 흑사천(黑蛇天).)'],['강무영','이름이 무섭습니다.'],['@ME','안 무서우면 다들 귀찮게 굴어.'],['','(이날부터 흑사천 사람들은 먹빛 문파복을 입었다.)']],q:[
  {k:'silver',n:15000,pay:1,m:'boar',t:'모아 둔 은자로 버려진 장원을 산다 (은자 15,000)',s:[['연주','서쪽 언덕에 주인 없는 장원이 있네. 지붕이 반은 내려앉았지. 값은 내가 깎아 주지.'],['@ME','얼마입니까, 연주님?'],['연주','은자 만오천.'],['@ME','…깎은 게 그겁니까.']]},
  {k:'kill',m:'boar',n:30,t:'장원 둘레의 멧돼지를 몰아낸다',s:[['강무영','장원 마당에 멧돼지가 굴을 팠습니다.'],['@ME','그거부터.']]},
- {k:'talk',npc:'e1',m:'boar',t:'담을 넘다 발을 삔 사내를 만난다',s:[['윤설하','천주! 담 밑에 웬 사내가 발을 삐었어요.']],say:[['진묵하','…들켰군. 이름난 자객이었소. 이제 아무도 죽이고 싶지 않아 도망 다니는 중이오.'],['@ME','발 이리 줘.'],['','(발목을 맞춰 주었다.)'],['진묵하','…장부 볼 줄 아오. 받아 주시겠소.'],['@ME','밥은 윤설하가 해.'],['윤설하','누가 그래요!']]},
+ {k:'talk',npc:'e1',m:'boar',t:'담을 넘다 발을 삔 사내를 만난다',s:[['설화','천주! 담 밑에 웬 사내가 발을 삐었어요.']],say:[['진묵하','…들켰군. 이름난 자객이었소. 이제 아무도 죽이고 싶지 않아 도망 다니는 중이오.'],['@ME','발 이리 줘.'],['','(발목을 맞춰 주었다.)'],['진묵하','…장부 볼 줄 아오. 받아 주시겠소.'],['@ME','밥은 설화가 해.'],['설화','누가 그래요!']]},
  {k:'talk',npc:'smith',m:'boar',t:'떠돌이 대장장이를 들인다',s:[['진묵하','대문 밖에 대장장이가 와 있습니다. 잘 곳만 달랍니다.']],say:[['석백로','망치 하나에 숯 한 가마면 됩니다. 잘 곳만 주십시오.'],['@ME','지붕 고쳐 줘.'],['석백로','…대장장이한테요?']]}]},
-{id:'p10',name:'장로와 파견',where:'흑사천',npc:'heukyeong',at:[690,380],r:[18,50],reward:{atk:5,hp:250,def:3,item:'c_dh'},end:[['진묵하','1장로 진묵하, 총관을 맡겠습니다.'],['강무영','부단주를 맡겠습니다. …장로는 사양합니다. 그림자는 그림자 자리에.'],['윤설하','4장로 윤설하! 순서는 상관없어요.'],['','(곽하림은 혈랑곡으로, 도진호는 금강장으로, 소진석는 황도로… 장로들이 강호 곳곳에 흩어져 객잔과 점포를 열었다.)']],q:[
+{id:'p10',name:'장로와 파견',where:'흑사천',npc:'heukyeong',at:[690,380],r:[18,50],reward:{atk:5,hp:250,def:3,item:'c_dh'},end:[['진묵하','1장로 진묵하, 총관을 맡겠습니다.'],['강무영','부단주를 맡겠습니다. …장로는 사양합니다. 그림자는 그림자 자리에.'],['설화','4장로 설화! 순서는 상관없어요.'],['','(곽하림은 혈랑곡으로, 도진호는 금강장으로, 소진석는 황도로… 장로들이 강호 곳곳에 흩어져 객잔과 점포를 열었다.)']],q:[
  {k:'kill',m:'snake',n:40,t:'모여든 아이들을 위해 우물의 독사를 치운다',s:[['강무영','천주님, 갈 곳 없는 아이들이 자꾸 담을 넘어옵니다. 벌써 열한 명입니다.'],['@ME','밥은.'],['강무영','모자랍니다. 우물엔 독사까지.'],['@ME','우물부터.']]},
  {k:'silver',n:10000,pay:1,m:'snake',t:'장로들을 강호에 보낼 밑천을 댄다 (은자 10,000)',s:[['진묵하','초창기 사람과 강한 사람을 장로로 세우시지요. 장로들이 강호 곳곳에 객잔과 점포를 내면 흑사천이 먹고삽니다.'],['@ME','알아서 해.'],['진묵하','밑천은 천주님이 내셔야 합니다.']]}]},
 {id:'p11',name:'황금단',where:'구연 · 구연맹',npc:'yeonju',at:[716,551],r:[4,50],reward:{atk:6,hp:300,def:4,item:'c_dh'},end:[['연주','오늘부터 천주가 황금단을 맡아 주시오. 이 일은 구연 안에서만 아는 것이오.'],['@ME','그럼 더 귀찮겠네요.'],['연주','알고 있네.']],q:[
  {k:'kill',m:'ghoul',n:40,t:'단혼협 가까이 떠도는 혈귀를 벤다',s:[['연주','문주들이 모였네. 흑월궁 놈들이 결계를 두드린 지 오래야.'],['백학문주','각 문파에서 가장 강한 자 서른을 추려 몰래 결계를 지키자는 의견입니다.'],['만금상단주','이름은 황금단! 돈 대는 건 우리니까.'],['연주','단장은 천주가 맡아 주시오. 이 일은 비밀이오.'],['@ME','…귀찮은데.']]},
  {k:'kill',m:'shadow',n:40,t:'황금단과 함께 그림자 병사를 흩는다',s:[['서금람','단장님, 황금단 서금람입니다. 서른이 다 모였습니다.'],['@ME','다들 강하네.'],['서금람','단장님 앞에서는 다들 검을 떨굽니다.']]}]},
-{id:'p12',name:'윤설하의 가게',where:'흑사천',npc:'e4',at:[690,380],r:[18,50],reward:{atk:6,hp:300,def:4,item:'c_dh'},end:[['','(4장로 윤설하는 천하객잔에 주루를 열었다. 다른 장로들은 끝까지 어이없어했다.)'],['','(그렇게 여러 해가 흘렀다. 흑사천주는 지붕에서 잤고, 강호는 그를 검성의 첫째 제자라 불렀다.)'],['','(서른다섯이 되던 해 봄, 강무영이 지붕에 올라왔다.)']],q:[
- {k:'talk',npc:'e1',m:'snake',t:'장로들의 말을 듣는다',s:[['윤설하','천주! 나 강호에 가게 낼래요. 천하객잔 주루요.'],['@ME','응.'],['윤설하','…응? 그게 다예요?']],say:[['진묵하','안 됩니다. 4장로가 흑사천을 비우면 부엌은 누가 봅니까.'],['백우겸','장부에 없는 지출입니다.'],['강무영','강호 한복판입니다. 정파도 사파도 드나듭니다.'],['진묵하','천주님, 말려 주십시오.']]},
- {k:'talk',npc:'e4',m:'snake',t:'윤설하의 가게를 허락한다',s:[['진묵하','…천주님?']],say:[['@ME','가.'],['진묵하','천주님!'],['@ME','윤설하는 술 팔 때 제일 잘 웃어. 여기선 안 웃잖아.'],['윤설하','…쳇. 고마워요. 정파 놈이든 사파 놈이든 술값은 똑같이 받을게요.'],['@ME','외상은 내 거만.']]}]}];
+{id:'p12',name:'설화의 가게',where:'흑사천',npc:'e4',at:[690,380],r:[18,50],reward:{atk:6,hp:300,def:4,item:'c_dh'},end:[['','(4장로 설화는 천하객잔에 주루를 열었다. 다른 장로들은 끝까지 어이없어했다.)'],['','(그렇게 여러 해가 흘렀다. 흑사천주는 지붕에서 잤고, 강호는 그를 검성의 첫째 제자라 불렀다.)'],['','(서른다섯이 되던 해 봄, 강무영이 지붕에 올라왔다.)']],q:[
+ {k:'talk',npc:'e1',m:'snake',t:'장로들의 말을 듣는다',s:[['설화','천주! 나 강호에 가게 낼래요. 천하객잔 주루요.'],['@ME','응.'],['설화','…응? 그게 다예요?']],say:[['진묵하','안 됩니다. 4장로가 흑사천을 비우면 부엌은 누가 봅니까.'],['백우겸','장부에 없는 지출입니다.'],['강무영','강호 한복판입니다. 정파도 사파도 드나듭니다.'],['진묵하','천주님, 말려 주십시오.']]},
+ {k:'talk',npc:'e4',m:'snake',t:'설화의 가게를 허락한다',s:[['진묵하','…천주님?']],say:[['@ME','가.'],['진묵하','천주님!'],['@ME','설화는 술 팔 때 제일 잘 웃어. 여기선 안 웃잖아.'],['설화','…쳇. 고마워요. 정파 놈이든 사파 놈이든 술값은 똑같이 받을게요.'],['@ME','외상은 내 거만.']]}]}];
 ARCS.length=0;ARCS.push(...PQ);for(const k in ARCBY)delete ARCBY[k];ARCS.forEach(a=>ARCBY[a.id]=a);
 {const _say=say;say=function(lines,onEnd,choices){return _say((lines||[]).map(l=>l&&l[0]==='@ME'?[ME,...l.slice(1)]:l),onEnd,choices);};}
 function pqOn(){return !TEST_MODE&&Q.pq===1&&!Q.pqDone&&!Q.jump;}
@@ -5682,7 +5682,7 @@ function sideCol(){if(MOB)return;const mm=$('mmwrap');if(!mm||mm.offsetParent===
 let ctopV=-1,qtopV=-1;function chipsFix(){const h=$('hud'),c=$('chips');if(!h||!c)return;const r=locRect(h);if(!r.height)return;const ct=Math.round(r.bottom+(MOB?4:6));if(ct!==ctopV){ctopV=ct;document.documentElement.style.setProperty('--ctop',ct+'px');}
   /* 모바일: 퀘스트 창은 초상화와 표시들 아래로 (값이 바뀔 때만 옮겨 흔들리지 않게) */if(MOB){const cr=locRect(c),qt=Math.round(Math.max(r.bottom,cr.height?cr.bottom:0)+6);if(Math.abs(qt-qtopV)>2){qtopV=qt;document.documentElement.style.setProperty('--qtop',qt+'px');}}}
 
-/* 12) 흑사천을 세우기 전에는 흑사천이 없다: 빈 장원 · 이름표 · 윤설하의 칭호 */
+/* 12) 흑사천을 세우기 전에는 흑사천이 없다: 빈 장원 · 이름표 · 설화의 칭호 */
 const HSC_NM={hsc:['흑사천','서쪽 언덕의 빈 장원'],y_hsc:['흑사천 수련장','빈 장원 뒷마당']};
 function hscName(){const pl=!!(typeof pqPlain==='function'&&pqPlain());for(const id in HSC_NM){const t=townById(id);if(t)t.name=HSC_NM[id][pl?1:0];}
   const s=npcs.find(n=>n.id==='e4');if(s){if(s._t0==null)s._t0=s.title;s.title=pqOn()&&!arcDone('p10')?'술동이를 인 여인':s._t0;}}
@@ -6090,7 +6090,7 @@ const estateBuildings=[
   {id:'camp',name:'일꾼 숙소',silver:10500,wood:24,stone:14},
   {id:'market',name:'교역소',silver:15000,wood:28,stone:22}
 ];
-const estateUnlocked=()=>Number(Q.mobileWar?.front)>=2;
+const estateUnlocked=()=>Q.step>=31||Number(Q.mobileWar?.front)>=2;
 const estateState=()=>Q.estate9||(Q.estate9={wood:0,stone:0,workers:0,level:0,sites:{},jobs:{},lastIncome:Date.now()});
 let estateLayer=null,estateRefresh=0,estateFieldEnemies=[],estateFieldSpawning=false;
 const estateStructures=new Map();
@@ -6103,8 +6103,8 @@ function estateTeams(){
   const e=estateState();
   return [
     {id:'disciples',name:'흑사천 문파원',duration:1,pay:1},
-    ...[[1,'1장로'],[2,'2장로'],[3,'3장로'],[4,'4장로 윤설하']].map(([i,name])=>({id:'elder'+i,name,duration:.65,pay:1.6})),
-    ...Array.from({length:Math.min(3,P.troops||0)},(_,i)=>({id:'soldier'+i,name:'병사 '+(i+1),duration:1,pay:1})),
+    ...[[1,'1장로'],[2,'2장로'],[3,'3장로'],[4,'4장로 설화']].map(([i,name])=>({id:'elder'+i,name,duration:.65,pay:1.6})),
+    ...estateRecruitTeams(e),
     ...Array.from({length:e.workers},(_,i)=>({id:'worker'+i,name:'일꾼 '+(i+1),duration:.8,pay:1.35}))
   ];
 }
@@ -6263,7 +6263,7 @@ function estateSection(parent,title,detail){
 let estateTab='dispatch';
 function openEstate(){
   if(!running)return;
-  if(!estateUnlocked()){toast('제8장 연합군 원정을 완료하면 흑사천 경영이 열립니다.');return;}
+  if(!estateUnlocked()){toast('제5장에 들어서면 흑사천 경영이 열립니다.');return;}
   if(INT||M!==WORLD||WAR||CS||DLG||!P.alive){toast('필드에서 흑사천 경영을 열 수 있습니다.');return;}
   if(!estateLayer){estateLayer=document.createElement('div');estateLayer.id='estate9';estateLayer.className='ovl';document.body.append(estateLayer);}
   closeOthers();estateLayer.hidden=false;renderEstate();
@@ -6325,7 +6325,7 @@ function renderEstate(){
       .append(estateButton(n>3?'최대 확장 완료':'확장 '+n+'단계 · '+estateCost(10000*n,18*n,10*n),estateRaise,n>3||!estateCanPay(10000*n,18*n,10*n)));
     estateSection(win,'일꾼 모집',e.workers+'/'+cap+'명 고용 중 · 영지의 숙소를 지으면 정원이 늘어납니다.')
       .append(estateButton('일꾼 1명 고용 · 은자 '+estateCurrency(cost),estateHire,e.workers>=cap||P.silver<cost));
-    estateSection(win,'병사 모집','기존 본진 연무장에서 병사를 모집하면 채집조로 보낼 수 있습니다.')
+    estateSection(win,'병사 모집','연무장을 지으면 병력 육성에서 병사를 모집해 채집조로 보낼 수 있습니다.')
       .append(estateButton('본진 시설 열기',()=>{estateLayer.hidden=true;toggleBase();}));
   }
   const scroll=estateLayer.firstElementChild?.scrollTop||0;
@@ -6392,7 +6392,7 @@ function estateArmy(){
   const e=estateState();
   return e.army||(e.army={serial:0,soldiers:[],elders:{},tavern:{main:0,branch:0,timestamp:Date.now()},rivals:{stamp:Date.now(),round:0,groups:{}}});
 }
-function armyLimit(){return [24,90,300,1000][estateState().level]+P.base.barracks*10;}
+function armyLimit(){return barracksCapacity(P.base.barracks);}
 function armyIncome(){return 1+.25*estateState().level;}
 function armyTalent(roll){
   if(roll===0)return 5;
@@ -6424,7 +6424,7 @@ function armyComplete(now=Date.now()){
 }
 function armyTrain(ids){
   if(!estateUnlocked())return false;
-  const a=estateArmy(),requested=new Set(ids),list=a.soldiers.filter(s=>requested.has(s.id)&&!s.training&&!s.post&&s.realm<s.talent);
+  const a=estateArmy(),requested=new Set(ids),list=a.soldiers.filter(s=>requested.has(s.id)&&!s.training&&!s.post&&!estateRecruitBusy(s.id)&&s.realm<s.talent);
   const cost=list.reduce((sum,s)=>sum+armyTrainCost[s.realm+1],0);
   if(!list.length||!estatePay(cost))return false;
   const now=Date.now();
@@ -6439,7 +6439,7 @@ function armyPromote(id){
 function armyRole(s){return s.rank===2?'흑사천 부장':s.rank===1?'흑사천 대장':'흑사천 무사';}
 function armySend(id,key){
   const s=estateArmy().soldiers.find(o=>o.id===id),region=commandRegions.find(r=>r.id===key);
-  if(!s||!region||s.post||s.training||s.realm<region.min)return false;
+  if(!s||!region||s.post||s.training||estateRecruitBusy(s.id)||s.realm<region.min)return false;
   const rivals=rivalRead(),r=rivals.groups[key];
   const pressure=r?Math.floor(r.troops/110):0;
   const pay=Math.round((region.fee+s.realm*480+s.rank*950)*armyIncome());
@@ -6554,7 +6554,7 @@ function renderEstateForces(win){
   const e=estateState(),a=estateArmy(),busy=a.soldiers.filter(s=>s.training||s.post).length;
   const top=estateSection(win,'병력 모집과 수련','병사 '+a.soldiers.length+'/'+armyLimit()+'명 · 활동 중 '+busy+'명 · 생사경 잠재력 1% · 기천경 초입 잠재력 0.1%');
   for(const n of [1,10,50])top.append(estateButton(n+'명 모집 · 은자 '+estateCurrency(n*420),()=>armyRecruit(n),a.soldiers.length+n>armyLimit()||P.silver<n*420));
-  const trainable=a.soldiers.filter(s=>!s.post&&!s.training&&s.realm<s.talent);
+  const trainable=a.soldiers.filter(s=>!s.post&&!s.training&&!estateRecruitBusy(s.id)&&s.realm<s.talent);
   const total=trainable.reduce((sum,s)=>sum+armyTrainCost[s.realm+1],0);
   top.append(estateButton('가능한 병사 '+trainable.length+'명 일괄 수련 · '+estateCurrency(total),()=>armyTrain(trainable.map(s=>s.id)),!trainable.length||P.silver<total));
   for(const [key,label] of [['all','최근 병사'],['talent','생사경 이상 재능'],['active','수련·파견 중'],['trained','현경 이상']]){
@@ -6573,9 +6573,9 @@ function renderEstateForces(win){
   const roster=filtered.slice(armyPage*24,(armyPage+1)*24);
   for(const s of roster){
     const remain=t=>Math.max(0,Math.ceil((t-Date.now())/1000));
-    const status=s.training?' · 수련 '+remain(s.training.until)+'초':s.post?' · '+commandRegions.find(r=>r.id===s.post.region).name+' 파견 '+missionClock(remain(s.post.due)):'';
+    const status=estateRecruitBusy(s.id)?' · 채집 파견 중':s.training?' · 수련 '+remain(s.training.until)+'초':s.post?' · '+commandRegions.find(r=>r.id===s.post.region).name+' 파견 '+missionClock(remain(s.post.due)):'';
     const row=estateSection(win,armyRole(s)+' '+s.id,(armyRealm[s.realm]||'초입경')+' · 한계 '+armyRealm[s.talent]+status);
-    if(s.training)continue;
+    if(s.training||estateRecruitBusy(s.id))continue;
     if(s.post){row.append(estateButton('파견 보상 '+estateCurrency(s.post.pay),()=>armyClaim(s.id),!!remain(s.post.due)));continue;}
     if(s.realm<s.talent)row.append(estateButton('다음 단계 수련 · '+estateCurrency(armyTrainCost[s.realm+1]),()=>armyTrain([s.id]),P.silver<armyTrainCost[s.realm+1]));
     if(s.realm>=4&&s.rank<s.realm-3)row.append(estateButton(s.rank?'부장 진급 · 14,500':'대장 진급 · 6,500',()=>armyPromote(s.id),P.silver<(s.rank?14500:6500)));
@@ -6587,9 +6587,9 @@ function renderEstateInvestment(win){
   const main=estateSection(win,'장로 지원','장비와 활동비를 지원합니다. 기존 장로의 경지와 스토리를 유지하며 의뢰 성과가 향상됩니다.');
   for(let i=1;i<=4;i++){
     const key='elder'+i,n=a.elders[key]||0;
-    main.append(estateButton((i===4?'4장로 윤설하':i+'장로')+' '+n+'/4 · '+estateCurrency(8000*(n+1)),()=>elderInvest(i),n>=4||!!e.jobs[key]||P.silver<8000*(n+1)));
+    main.append(estateButton((i===4?'4장로 설화':i+'장로')+' '+n+'/4 · '+estateCurrency(8000*(n+1)),()=>elderInvest(i),n>=4||!!e.jobs[key]||P.silver<8000*(n+1)));
   }
-  const tavern=estateSection(win,'윤설하의 천하객잔','본점 확장 '+t.main+'/3 · 사파 귀검장 분점 '+t.branch+'/2 · 교역 수입은 최대 60분까지 쌓입니다.');
+  const tavern=estateSection(win,'설화의 천하객잔','본점 확장 '+t.main+'/3 · 사파 귀검장 분점 '+t.branch+'/2 · 교역 수입은 최대 60분까지 쌓입니다.');
   for(const [kind,name,max] of [['main','본점 증축',3],['branch','귀검장 분점',2]]){
     const n=t[kind]+1,price=estateTavernCost(kind,n);
     tavern.append(estateButton(n>max?name+' 완료':name+' '+n+'단계 · '+estateCost(...price),()=>estateTavernBuild(kind),n>max||kind==='branch'&&t.main<2||!estateCanPay(...price)));
@@ -7372,7 +7372,7 @@ const releaseLanguages={
   '정파':['Orthodox Sects','正派'],'사파':['Unorthodox Sects','邪派'],'마교':['Demon Cult','魔教'],
   '흑월궁':['Black Moon Palace','黑月宫'],'천령조정':['Celestial Court','天令朝廷'],'청죽문':['Green Bamboo Sect','青竹门'],'설검각':['Snowblade Pavilion','雪剑阁'],
   '악호':['Akho','恶虎'],'청연':['Cheongyeon','青衍'],'백설린':['Baek Seollin','白雪麟'],'패산군':['Mountain Lord','霸山君'],
-  '남궁혁':['Namgung Hyeok','南宫赫'],'검마':['Sword Demon','剑魔'],'윤설하':['Yun Seolha','尹雪荷'],'강무영':['Gang Muyeong','姜无影'],
+  '남궁혁':['Namgung Hyeok','南宫赫'],'검마':['Sword Demon','剑魔'],'설화':['Seolhwa','尹雪荷'],'강무영':['Gang Muyeong','姜无影'],
   '서청운':['Seo Cheongun','徐青云'],'진묵하':['Jin Mukha','秦墨河'],'하은서':['Ha Eunseo','夏银书'],'단운혁':['Dan Unhyeok','段云赫'],
   '흑련호법':['Black Lotus Guardian','黑莲护法'],'적련호법':['Crimson Lotus Guardian','赤莲护法'],'진하운':['Jin Haun','秦河云'],'석백로':['Seok Baekro','石白炉'],
   '생사경':['Soulbound','冥魂境'],'기천경 초입':['Veilbreaker','破界境'],'기천경 심화':['Tranquil Void','虚静境'],'자연경':['Mystic Sky','玄天境'],
@@ -7542,7 +7542,7 @@ armyTalent=function(roll){
 };
 armySend=function(id,key){
   const s=estateArmy().soldiers.find(o=>o.id===id),region=commandRegions.find(r=>r.id===key);
-  if(!s||!region||s.post||s.training||!estateUnlocked())return false;
+  if(!s||!region||s.post||s.training||estateRecruitBusy(s.id)||!estateUnlocked())return false;
   const hours=publicArmyDuration[key],recommended=publicArmyRecommendations[key];
   const mortality=s.realm>=4?0:Math.min(.40,Math.max(0,(recommended-s.realm)*.12));
   s.post={region:key,due:Date.now()+hours*realExpeditionHour,
@@ -9353,11 +9353,11 @@ window.GPT_SET_IMG={
   const at=id=>{const h=H(id);return h?[Math.round(h.x),Math.round(h.y)]:[360,385];};
   const rr=id=>{const h=H(id);return [2,h?Math.max(6,h.r-4):20];};
   const TRAIN={id:'p7h',name:'강호 수련',where:'강호 · 사냥터',npc:'innkeeper',at:[360,385],r:[14,40],reward:{atk:4,hp:220,def:2,item:'c_dh'},
-    end:[['객잔 주인','석 달이면 돌아온다더니 반년이오. 외상은 그대로고.'],['윤설하','칼끝이 달라졌어요. 이제 구연에 가도 되겠다.'],['@ME','…외상은 구연에서 갚을게.'],['객잔 주인','그 말, 석 달 전에도 들었소.']],
+    end:[['객잔 주인','석 달이면 돌아온다더니 반년이오. 외상은 그대로고.'],['설화','칼끝이 달라졌어요. 이제 구연에 가도 되겠다.'],['@ME','…외상은 구연에서 갚을게.'],['객잔 주인','그 말, 석 달 전에도 들었소.']],
     q:[
-      {k:'kill',m:'bear',n:100,at:at('h_bear'),rr:rr('h_bear'),t:'흑곰 산림에서 흑곰과 겨룬다',s:[['객잔 주인','구연까지 가려면 북동쪽 산을 넘어야 하오. 흑곰 산림을 지나야 하는데, 요즘 곰이 길을 막는다오.'],['윤설하','구연 사람들은 이름보다 칼을 먼저 본대요. 가는 길에 몸 좀 풀어요.'],['@ME','얼마나.'],['윤설하','곰이 천주 얼굴을 기억할 때까지요.']]},
+      {k:'kill',m:'bear',n:100,at:at('h_bear'),rr:rr('h_bear'),t:'흑곰 산림에서 흑곰과 겨룬다',s:[['객잔 주인','구연까지 가려면 북동쪽 산을 넘어야 하오. 흑곰 산림을 지나야 하는데, 요즘 곰이 길을 막는다오.'],['설화','구연 사람들은 이름보다 칼을 먼저 본대요. 가는 길에 몸 좀 풀어요.'],['@ME','얼마나.'],['설화','곰이 천주 얼굴을 기억할 때까지요.']]},
       {k:'kill',m:'lion',n:100,at:at('h_lion'),rr:rr('h_lion'),t:'사자평원의 사자 무리를 상대한다',s:[['강무영','사자평원의 사자는 무리로 덤빕니다. 한 마리를 베면 셋이 옵니다.'],['@ME','그럼 셋을 베지.'],['강무영','…그렇게 백 번 하시면 됩니다.']]},
-      {k:'kill',m:'tiger',n:80,at:at('h_tiger'),rr:rr('h_tiger'),t:'맹호곡의 호랑이를 이겨 낸다',s:[['윤설하','맹호곡 호랑이는 사냥꾼들도 피해 간대요. 거기서 버티면 어디 가서도 안 밀려요.'],['@ME','졸린데.'],['윤설하','호랑이 앞에서 졸면 진짜로 자게 돼요.']]},
+      {k:'kill',m:'tiger',n:80,at:at('h_tiger'),rr:rr('h_tiger'),t:'맹호곡의 호랑이를 이겨 낸다',s:[['설화','맹호곡 호랑이는 사냥꾼들도 피해 간대요. 거기서 버티면 어디 가서도 안 밀려요.'],['@ME','졸린데.'],['설화','호랑이 앞에서 졸면 진짜로 자게 돼요.']]},
       {k:'kill',m:'golem',n:50,at:at('h_golem'),rr:rr('h_golem'),t:'돌거인 협곡에서 칼을 단련한다',s:[['강무영','돌거인 협곡입니다. 칼이 튕겨 나옵니다. 힘이 아니라 결을 베셔야 합니다.'],['@ME','결?'],['강무영','검성께서 허수아비부터 치게 하신 까닭을 아시게 될 겁니다.']]},
     ]};
   /* 이름을 버린 청년(p7) 다음, 구연의 다리(p8) 앞에 넣는다 */
@@ -13105,6 +13105,211 @@ function noteDungeonExit(next){
     const amount=gain(art,enemy,...args);
     return eligible(enemy)?amount*1.04:amount;
   };
+}
+
+/* ===== Claude: 60_rift_story ===== */
+/* 제8장: 정파·사파·정부·구연은 균열을 넘어가지 않고 강호에서 방어한다. */
+function barracksCapacity(level){
+  return [0,12,30,60,100,160][Math.max(0,Math.min(5,level||0))];
+}
+function estateRecruitBusy(id){
+  return !!Q.estate9?.jobs?.['soldier-roster'+id];
+}
+function estateRecruitTeams(estate){
+  const teams=Array.from({length:Math.min(3,P.troops||0)},(_,index)=>({
+    id:'soldier'+index,name:'병사 '+(index+1),duration:1,pay:1
+  }));
+  const available=(estate.army?.soldiers||[]).filter(soldier=>!soldier.training&&!soldier.post);
+  available.sort((a,b)=>Number(estateRecruitBusy(b.id))-Number(estateRecruitBusy(a.id)));
+  for(const soldier of available.slice(0,3-teams.length)){
+    teams.push({id:'soldier-roster'+soldier.id,name:'육성 병사 '+soldier.id,duration:1,pay:1});
+  }
+  return teams;
+}
+{
+  chapter8Ids.length=0;
+  const stages=[
+    {title:'사라진 파견대',npc:'yeonju',goal:'구연맹의 연주에게 실종된 파견대 이야기를 듣는다.'},
+    {title:'이계의 존재 확인',site:'basalt_north',goal:'북쪽 암굴 바깥의 수색 지점에서 파견 흔적을 확인한다.'},
+    {title:'두 사람',site:'basalt_north',goal:'국경 마을로 내려오는 이계인 둘을 막는다.',wave:['basalt','clay']},
+    {title:'한 장의 방어선',npc:'yeonju',goal:'연주에게 돌아가 네 세력과 방어 계획을 정한다.'},
+    {title:'강호를 지키는 밤',site:'ash_south',goal:'남쪽 고분의 균열 앞에서 이계인 셋을 막는다.',wave:['clay','ash','ash']},
+    {title:'아직 문은 열려 있다',npc:'e4',goal:'천하객잔의 설화에게 돌아가 방어 결과를 전한다.'}
+  ];
+  const state=()=>Q.riftStory||(Q.riftStory={phase:0,kills:[]});
+  const active=()=>running&&Q.step>=59&&state().phase<stages.length;
+  const current=()=>stages[state().phase];
+  const worldReadyForStory=()=>M===WORLD&&!INT&&!DLG&&!WAR&&!CS&&P.alive;
+  const sites=new Map();
+  function sitePoint(id){
+    if(sites.has(id))return sites.get(id);
+    const d=DUNGEONS[id];
+    const x=(d.x+3.5)*T,y=(d.y+3.5)*T;
+    const point=c7Open(d.x+3,d.y+3,0,12,(px,py)=>canStand(px,py,22,true))||[x,y];
+    sites.set(id,point);
+    return point;
+  }
+  function location(){
+    const stage=current();
+    return stage.npc?npcPos(stage.npc):sitePoint(stage.site);
+  }
+  function advance(phase){
+    if(state().phase!==phase)return;
+    state().phase++;
+    state().kills=[];
+    state().aid=0;
+    P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;
+    save();
+    if(state().phase>=stages.length)showTitle('제8장 · 이계전 완료','강호의 방어선이 버텼다');
+    else showTitle(stages[state().phase].title,stages[state().phase].goal);
+  }
+  const scripts={
+    0:[
+      ['연주','마교와 옛 신지가 버티던 땅 너머에서, 어느 쪽의 술법으로도 설명할 수 없는 자국이 발견됐네.'],
+      ['연주','네 사람이 확인하러 갔는데 아무도 돌아오지 않았어. 북쪽 암굴까지만 가서 무슨 일이 있었는지 보고 오게.'],
+      ['@ME','굴 안으로 들어가지는 않겠습니다. 돌아올 길부터 확인하죠.']
+    ],
+    1:[
+      ['','무너진 초소 아래에서 파견대 네 사람의 시신을 찾았다. 가장 늦게 적힌 기록에는 발자국이 둘뿐이라고 적혀 있었다.'],
+      ['','기록에 옮겨 그린 이계의 추방 명부에는 돌거인과 바위왕의 문양이 나란히 있었다. 옆에는 같은 지위가 적혀 있었다. 최하층 주민.'],
+      ['@ME','우리가 바위왕이라 부른 놈도 저쪽에선 쫓겨난 주민에 불과했군. 그럼 이번에 넘어온 둘은 뭐지?'],
+      ['피난민','둘이었어요. 하나가 성문을 무너뜨리고, 다른 하나는 우리가 도망치는 길을 막았어요.'],
+      ['@ME','산길로 올라가세요. 마을 쪽은 제가 막겠습니다.']
+    ],
+    3:[
+      ['연주','두 사람에게 관문 하나를 잃었네. 더 넘어오면 한 문파가 감당할 수 없어.'],
+      ['서청운','정파가 부상자와 피난민을 빼내겠습니다.'],
+      ['패산군','사파는 산길을 막지. 마을로 돌아 들어가는 길은 내가 맡겠네.'],
+      ['대장군','정부군이 도하로를 막고 보급을 맡겠다. 구연은 균열 앞을 지켜 주게.'],
+      ['설화','손님들 술은 나중에 따를게요. 마교의 흑련호법과 사흘을 맞붙었을 때도 마루는 남았는데, 저자들이 오면 사람부터 빼야겠어요.'],
+      ['@ME','상대가 넘어오면 네 곳에서 신호를 올립니다. 우리 쪽 선에서 끝냅시다.']
+    ],
+    5:[
+      ['설화','다섯이 넘어왔는데 강호가 온통 들썩거렸네요. 그래도 이번에는 피난길 끝까지 사람들을 보냈어요.'],
+      ['@ME','검마하고도 겨룰 수 있는 사람이 그동안 술이나 따랐으니까.'],
+      ['설화','사람들이 잔 앞에서 웃는 게 좋아서 장사를 한 거예요. 수련 빠진 건 인정할게요. 다음에 저것들이 사람들한테 손대면, 누가 오든 제가 먼저 나갈 거고요.'],
+      ['연주','문은 아직 열려 있다. 정파, 사파, 조정, 구연이 각자 지키던 자리를 그대로 맡자.']
+    ]
+  };
+  function dialogue(phase){
+    say(scripts[phase],()=>advance(phase));
+  }
+  const talk=talkTo;
+  talkTo=function(npc,...args){
+    if(active()&&npc?.id===current().npc&&!DLG)return dialogue(state().phase);
+    return talk(npc,...args);
+  };
+  function spawnWave(stage,phase,x,y){
+    stage.wave.forEach((type,index)=>{
+      if(state().kills.includes(index)||mobs.some(e=>!e.dead&&e.riftPhase===phase&&e.riftIndex===index))return;
+      for(let attempt=0;attempt<28;attempt++){
+        const angle=index*2.1+attempt*.6,radius=180+attempt*6;
+        const px=x+Math.cos(angle)*radius,py=y+Math.sin(angle)*radius;
+        if(!canStand(px,py,23,false)||!lineOk(x,y,px,py,11))continue;
+        const enemy=makeMob(type,px,py);
+        const realm=Math.max(11,(P.realm||0)-1);
+        const hp=phase===4?46000+index*6000:34000+index*6000;
+        Object.assign(enemy,{name:['균열을 넘은 선발자','이계 선봉','이계 추격자'][index],keep:true,
+          tm:'h',hostile:true,aggro:600,riftPhase:phase,riftIndex:index,realm,
+          hp,maxHp:hp,atk:Math.round(enemy.atk*1.19)});
+        mobs.push(enemy);
+        break;
+      }
+    });
+  }
+  const supportLines=['정부군의 화살','사파의 협공','정파의 엄호','구연 설화의 검'];
+  function supportDefense(){
+    const index=state().aid||0;
+    if(index>=supportLines.length)return;
+    const target=mobs.find(enemy=>!enemy.dead&&enemy.riftPhase===4
+      &&dist(enemy,P)<290&&enemy.hp/enemy.maxHp<.84-index*.14);
+    if(!target)return;
+    target.hp=Math.max(1,target.hp-target.maxHp*.06);
+    target.hitT=.15;
+    burst(target.x,target.y,11,'#dfc294',120);
+    toast(supportLines[index],'#ffe0a0');
+    state().aid=index+1;
+    save();
+  }
+  const kill=killEnemy;
+  killEnemy=function(enemy,...args){
+    if(enemy.riftPhase!=null&&active()&&enemy.riftPhase===state().phase){
+      if(state().kills.includes(enemy.riftIndex))return;
+      const phase=state().phase;
+      const result=kill(enemy,...args);
+      state().kills.push(enemy.riftIndex);
+      if(state().kills.length>=stages[phase].wave.length)advance(phase);else save();
+      return result;
+    }
+    return kill(enemy,...args);
+  };
+  let nextCheck=0;
+  let nextRealmSync=0;
+  const updateBefore=update;
+  update=function(dt){
+    const result=updateBefore(dt);
+    if(running&&Q.step>=31&&time>=nextRealmSync){
+      nextRealmSync=time+.25;
+      const seolhwa=npcs.find(n=>n.id==='e4');
+      const rank=seolhwaRealm(seolhwa);
+      if(rank!=null)seolhwa.realm=seolhwa.eraSet=rank;
+    }
+    if(!active()||!worldReadyForStory()||time<nextCheck)return result;
+    nextCheck=time+.25;
+    const phase=state().phase,stage=current();
+    if(!stage.site)return result;
+    const [x,y]=location();
+    if(Math.hypot(P.x-x,P.y-y)>260)return result;
+    if(stage.wave){
+      spawnWave(stage,phase,x,y);
+      if(phase===4)supportDefense();
+    }else dialogue(phase);
+    return result;
+  };
+  const originalTarget=questTarget;
+  questTarget=function(){
+    if(active()&&M===WORLD&&!INT)return location();
+    return originalTarget();
+  };
+  const originalText=questText;
+  questText=function(){
+    if(!active())return originalText();
+    const stage=current();
+    return '<b>제8장 · 이계전</b><div class="sub">'+stage.title+'</div><div class="sub">'+stage.goal+
+      (stage.wave?' ('+state().kills.length+'/'+stage.wave.length+')':'')+'</div>';
+  };
+  const originalGo=goMain;
+  goMain=function(){
+    if(!active())return originalGo();
+    if(!worldReadyForStory()){toast('바깥에서 이계전 퀘스트를 진행하세요.');return;}
+    const stage=current(),[x,y]=location();
+    const npc=stage.npc?npcs.find(n=>n.id===stage.npc):null;
+    if(Math.hypot(P.x-x,P.y-y)<85&&npc){talkTo(npc);return;}
+    const enemy=mobs.find(e=>!e.dead&&e.riftPhase===state().phase);
+    if(enemy&&dist(P,enemy)<340){P.target=enemy;return;}
+    routeTo2(npc?{x,y,npc}:{x,y},stage.goal);
+  };
+  openChapter8=function(){
+    if(!running)return;
+    if(Q.step<59){toast('제7장을 마치면 제8장 이계전이 열립니다.');return;}
+    if(!active()){toast('제8장 이계전을 마쳤습니다.');return;}
+    goMain();
+  };
+  chapter8Start=openChapter8;
+  const realm=npcTrueRealm;
+  function seolhwaRealm(npc){
+    if(npc?.id!=='e4'||Q.step<31)return null;
+    const counterpart=npcs.find(n=>n.id==='heukyeom');
+    return counterpart?realm(counterpart):null;
+  }
+  npcTrueRealm=function(npc,...args){
+    return seolhwaRealm(npc)??realm(npc,...args);
+  };
+  const button=$('bchapter8');
+  if(button){button.textContent='제8장 이계전';button.onclick=()=>openChapter8();}
+  for(const test of document.querySelectorAll('#start button')){
+    if(test.textContent==='올극 · 8장 수련 시험')test.textContent='올극 · 이계전 시험';
+  }
 }
 
 requestAnimationFrame(frame);
