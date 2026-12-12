@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 19:23:10 8e27e94 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 23:32:02 7fc2d41 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3377,7 +3377,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 19:23:10 8e27e94 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 23:32:02 7fc2d41 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -8729,6 +8729,17 @@ const GSET_PARTS=['hat','armor','pants','shoes','fist','sword','saber','spear','
 const GSET_WN={fist:'권갑',sword:'검',saber:'도',spear:'창',axe:'부'};
 const GSET_PN={hat:'삿갓',armor:'갑의',pants:'바지',shoes:'신',neck:'목걸이',ring:'반지',acc:'옥패'};
 const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
+function leastStockedSetWeapon(level){
+  const counts=new Map(LINE_ORDER.map(line=>[gsetId(level,line),0]));
+  for(const id of [...P.bag,...(P.store||[]),...Object.values(P.equip)]){
+    if(counts.has(id))counts.set(id,counts.get(id)+1);
+  }
+  for(const drop of loot){
+    if(!drop.got&&counts.has(drop.id))counts.set(drop.id,counts.get(drop.id)+1);
+  }
+  const minimum=Math.min(...counts.values());
+  return pick([...counts.keys()].filter(id=>counts.get(id)===minimum));
+}
 {
   /* 능력 이름 */
   for(const row of [['eva','회피','%'],['aspd','공속','%'],['acc','적중','%']])if(!STATK.some(s=>s[0]===row[0]))STATK.push(row);
@@ -8788,9 +8799,10 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
   /* 드랍: 필드는 풍진 · 철/은, 던전은 그 던전의 세트. 갑의는 던전 보스만 */
   window.GDUN={mandok:1,gobun:2,bingok:3,hyeolma:4};
   let ctx=null;
-  const setPart=(lv,allowArmor,line)=>{
-    const parts=['hat','pants','shoes',line||weaponLine(),pick(LINE_ORDER)];if(allowArmor)parts.push('armor','armor');
-    return gsetId(lv,pick(parts));
+  const setPart=(lv,allowArmor)=>{
+    if(allowArmor&&Math.random()<2/7)return gsetId(lv,'armor');
+    const roll=Math.floor(Math.random()*8);
+    return roll<5?leastStockedSetWeapon(lv):gsetId(lv,['hat','pants','shoes'][roll-5]);
   };
   const accDrop=better=>(better&&Math.random()<.5?'A2_':'A1_')+pick(['neck','ring','acc']);
   /* 풍진: 필드 몹 무리마다 떨구는 부위가 정해져 있다 (도감 「세트」에 길 안내) */
@@ -8805,7 +8817,7 @@ const gsetId=(lv,part)=>'S'+GSETS[lv].k+'_'+part;
     if(ctx.dun==null&&!ctx.boss&&Math.random()<.75)return null;          /* 필드는 드랍을 줄인다 */
     if(ctx.dun==null&&!ctx.boss&&ctx.type){const k=fjOf(ctx.type);
       if(k==='acc')return accDrop(g>=1);
-      if(k==='weapon')return gsetId(0,Math.random()<.5?weaponLine():pick(LINE_ORDER));
+      if(k==='weapon')return leastStockedSetWeapon(0);
       if(k)return gsetId(0,k);}
     if(ctx.dun!=null&&!ctx.boss&&Math.random()<.75)return null;          /* 던전 졸개도 드물게 (한 마리당 5% 안팎) */
     if(Math.random()<.22)return accDrop(ctx.dun!=null||g>=1);
@@ -12041,7 +12053,7 @@ function setEquipmentId(id){
 }
 function allowedNewReward(id){
   const it=ITEMS[id];
-  return !!it&&(!EQS2.includes(it.slot)||fourJewels.includes(id)||setEquipmentId(id));
+  return !!it&&(it.starter||!EQS2.includes(it.slot)||fourJewels.includes(id)||setEquipmentId(id));
 }
 function replacementSetReward(id,level){
   const item=ITEMS[id];
@@ -12051,15 +12063,15 @@ function replacementSetReward(id,level){
   const part=item.slot==='weapon'?item.weapon:item.slot;
   return GSET_PARTS.includes(part)?gsetId(Math.max(0,Math.min(GSETS.length-1,level)),part):null;
 }
-/* 필드에서는 풍진만 나온다. 이미 지닌 부위는 아직 없는 부위로 바뀌고, 다 있으면 겹친 것도 그대로 나온다(팔아서 은자로).
-   천원은 같은 부위 셋을 합쳐야 하므로 그대로 둔다. */
+/* 풍진~적하 의복 중복은 아직 없는 의복으로 바꾼다. 무기의 종류는 드랍을 고를 때 정한다.
+   천원은 같은 부위 셋을 합쳐야 하므로 중복 의복도 그대로 둔다. */
 function balancedSetDrop(id){
   const item=ITEMS[id];
-  if(!item||item.gset==null||item.gset>=5)return id;
-  const level=item.gset,part=item.slot==='weapon'?item.weapon:item.slot;
+  if(!item||item.gset==null||item.gset>=5||item.slot==='weapon')return id;
+  const level=item.gset;
   const have=new Set([...P.bag,...Object.values(P.equip),...(P.store||[]),...loot.filter(drop=>!drop.got).map(drop=>drop.id)]);
   if(!have.has(id))return id;
-  const wanted=['hat','pants','shoes',weaponLine(),...(part==='armor'?['armor']:[])].filter(p=>!have.has(gsetId(level,p)));
+  const wanted=['hat','pants','shoes',...(item.slot==='armor'?['armor']:[])].filter(p=>!have.has(gsetId(level,p)));
   if(wanted.length)return gsetId(level,pick(wanted));
   return id;
 }
