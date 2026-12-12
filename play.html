@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 17:07:19 5e3539d · 공개판</small><div class="keys">
+    <small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 18:25:49 5598166 · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -1338,7 +1338,7 @@ const keys={},mouse={x:0,y:0,down:false};
 function tb(){const b={atk:0,hp:0,crit:0,mpr:0};for(const t of TITLES)if(P.kills>=t.k)for(const k in t.b)b[k]+=t.b[k];return b;}
 function gear(k){let s=0;for(const sl in P.equip){const it=ITEMS[P.equip[sl]];if(it&&it[k])s+=it[k];}return s;}
 const psOn=id=>P.ps[id]&&P.mast[id]>=99.99;
-const pAtk=()=>(P.baseAtk+gear('atk')+tb().atk)*(P.salgi>0?1.15:1)*(psOn('gangsin')?1.1:1)*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.032), pDef=()=>Math.round((P.baseDef+gear('def')+(psOn('gangsin')?30:0))*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.04)), pMaxHp=()=>Math.round((2600+gear('hp')+tb().hp)*relicMul()*(1+currentRealmStrength()*.045)), pMaxMp=()=>500+gear('mp')+P.mpUp, pCrit=()=>Math.min(.8,.12+(gear('crit')+tb().crit)/100+currentRealmStrength()*.007), pSpdMul=()=>(1+gear('spd')/100)*(psOn('bobeop')?1.15:1);
+const pAtk=()=>(P.baseAtk+gear('atk')+tb().atk)*(P.salgi>0?1.15:1)*(psOn('gangsin')?1.1:1)*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.032)+wardrobeBonus("atk"), pDef=()=>Math.round((P.baseDef+gear('def')+(psOn('gangsin')?30:0))*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.04)), pMaxHp=()=>Math.round((2600+gear('hp')+tb().hp)*relicMul()*(1+currentRealmStrength()*.045))+wardrobeBonus("hp"), pMaxMp=()=>500+gear('mp')+P.mpUp, pCrit=()=>Math.min(.8,.12+(gear('crit')+tb().crit)/100+currentRealmStrength()*.007), pSpdMul=()=>(1+gear('spd')/100)*(psOn('bobeop')?1.15:1);
 const HOME=[690*T+T/2,386*T];
 function curTitle(){return arcDone('p11')||(!Q.pq&&Q.step>=35)?'황금단장':'';}
 function weaponLine(){const w=ITEMS[P.equip.weapon];return w?w.weapon:'fist';}
@@ -1519,7 +1519,7 @@ function updMob(e,dt){
   const sp=e.look&&e.look.zombie?e.spd*(Math.abs(Math.sin(e.walk))>.3?1.4:.3):e.spd;
   if(e.state==='chase'){const ca=Math.atan2(dy,dx)+(d>e.range*2?e.orb||0:0)*Math.min(1,d/400);
     if(e.leap&&e.leapCd<=0&&d>160&&d<320){e.kx=Math.cos(ca)*700;e.ky=Math.sin(ca)*700;e.leapCd=4+Math.random()*2;}
-    if(d>e.range*.75+P.r){mobMove(e,dt,Math.cos(ca)*sp,Math.sin(ca)*sp,sp);}
+    if(d>e.range*.75+P.r||!lineOk(e.x,e.y,P.x,P.y,2)){mobMove(e,dt,Math.cos(ca)*sp,Math.sin(ca)*sp,sp);}
     else{mobMove(e,dt,0,0,sp);e.face=lerpAng(e.face,Math.atan2(dy,dx),Math.min(1,dt*10));if(e.cd<=0){e.state='wind';e.st=e.wind;}}}
   else{e.wt-=dt;if(e.hx!=null&&Math.hypot(e.x-e.hx,e.y-e.hy)>420){e.wa=Math.atan2(e.hy-e.y,e.hx-e.x);e.wm=true;e.wt=Math.max(e.wt,1.5);}
     if(e.wt<=0){e.wt=1.5+Math.random()*4;e.wa=e.face+(Math.random()-.5)*2.4;e.wm=Math.random()<.55;}
@@ -2014,7 +2014,7 @@ function update(dt){
  for(let i=0;i<mobs.length;i++){const a=mobs[i];if(a.dead)continue;for(let j=i+1;j<mobs.length;j++){const b=mobs[j];if(b.dead)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),m=a.r+b.r;if(d>0&&d<m){const p=(m-d)/2/d;if(!a.boss&&!a.fixed)moveEnt(a,-dx*p,-dy*p,false);if(!b.boss&&!b.fixed)moveEnt(b,dx*p,dy*p,false);}}}
  mobs=mobs.filter(e=>!e.dead);
  if(M===WORLD)for(const f of folk)updFolk(f,dt);updTroops2(dt);
- for(const l of loot){l.t+=dt;if(bookHave(l.id)){l.got=true;continue;}if(l.t>.35&&P.alive){const dx=P.x-l.x,dy=P.y-l.y,d=Math.hypot(dx,dy);if(l.pull||d<210){l.pull=d<420;const m=Math.min(d,1000*dt);if(d>1){l.x+=dx/d*m;l.y+=dy/d*m;}}}if(l.t>.35&&P.alive&&Math.hypot(l.x-P.x,l.y-P.y)<70){l.got=true;const it=ITEMS[l.id];if(l.id==='potion')P.potions++;else P.bag.push(l.id);toast(`획득: ${it.name}${itemStat(it)?' ('+itemStat(it)+')':''}`,GCOL[it.cg??it.g]);if(ui.inv)renderInv();save();}}
+ for(const l of loot){l.t+=dt;if(bookHave(l.id)||!canReceiveMartialBook(l.id)){l.got=true;continue;}if(l.t>.35&&P.alive){const dx=P.x-l.x,dy=P.y-l.y,d=Math.hypot(dx,dy);if(l.pull||d<210){l.pull=d<420;const m=Math.min(d,1000*dt);if(d>1){l.x+=dx/d*m;l.y+=dy/d*m;}}}if(l.t>.35&&P.alive&&Math.hypot(l.x-P.x,l.y-P.y)<70){l.got=true;const it=ITEMS[l.id];if(l.id==='potion')P.potions++;else P.bag.push(l.id);toast(`획득: ${it.name}${itemStat(it)?' ('+itemStat(it)+')':''}`,GCOL[it.cg??it.g]);if(ui.inv)renderInv();save();}}
  loot=loot.filter(l=>!l.got&&l.t<180);
  for(const p of projs){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const ti=Math.floor(p.y/T)*M.n+Math.floor(p.x/T);if(blockedAt(p.x,p.y,true)&&M.tiles[ti]!==TL.WATER)p.life=0;
    if(p.own==='p'){for(const e of mobs){if(!e.dead&&!p.hit.has(e)&&Math.hypot(e.x-p.x,e.y-p.y)<e.r+p.r){p.hit.add(e);hitEnemy(e,p.mult,160);}}}
@@ -2982,7 +2982,7 @@ function sideTalk(n){P.act=P.act||[];P.sq=P.sq||{};const O=isOurs(n),LN=lordName
  for(const a of P.act){const q=SQ[a.town]&&SQ[a.town][a.i];if(q&&q.k==='talk'&&!a.done&&q.npc===n.id){a.done=true;say([...(n.lines2||['…그렇군요.']).map(l=>[n.name,l]),['',`(이야기를 들었다. ${townById(a.town).giver.name}에게 돌아가 알리자)`]]);save();sideContinue(a.town);return true;}}
  const tid=n.giverOf;if(!tid||!SQ[tid])return false;const list=SQ[tid],a=P.act.find(x=>x.town===tid);
  if(a){const q=list[a.i];if(a.done||(q.k==='kill'&&a.c>=q.n)){P.act.splice(P.act.indexOf(a),1);P.sq[tid]=a.i+1;P.sqTotal=(P.sqTotal||0)+1;const silver=800+a.i*700+(townById(tid).r>12?2000:0);P.silver+=silver;const bk='c_dh';P.bag.push(bk);giveMastery(40);
-   let zb=null;{const zl=[3,6,9,12,15].indexOf(P.sqTotal);if(zl>=0){const id=LINE_ORDER[zl]+'16';if(!P.learned.includes(id)&&!P.bag.includes('bk_'+id)){zb='bk_'+id;P.bag.push(zb);showTitle('絶世秘笈',ITEMS[zb].name);}}}
+   let zb=null;{const zl=[3,6,9,12,15].indexOf(P.sqTotal);if(zl>=0){const id=LINE_ORDER[zl]+'8';if(!P.learned.includes(id)&&!P.bag.includes('bk_'+id)){zb='bk_'+id;P.bag.push(zb);showTitle('上乘秘笈',ITEMS[zb].name);}}}
    let gi=null;if(Math.random()<.35){gi=pickGear(Math.min(2,1+(a.i>3?1:0)));P.bag.push(gi);}
    say([[n.name,O?`역시 ${LN}이십니다. 약속한 몫을 올리겠습니다.`:'수고하셨소. 약속한 보수요.'],['',`(의뢰 완료 · 은자 +${silver.toLocaleString()} · ${ITEMS[bk].name}${zb?' · 절세 '+ITEMS[zb].name:''}${gi?' · '+ITEMS[gi].name:''})`],[n.name,O?(a.i+1<list.length?`다음에도 ${LN}께 부탁드리겠습니다.`:`이 고을 일은 이제 다 정리되었습니다. 감사합니다, ${LN}.`):(a.i+1<list.length?'다음에 또 부탁할 일이 있소.':'이제 이 마을에서 부탁할 일은 없소. 고맙소.')]]);burst(P.x,P.y,30,'#ffe08a',360);save();sideContinue(tid);return true;}
   say([[n.name,`${O?LN+', 아직 남았습니다.':'아직 끝나지 않았소.'} ${q.t}${q.k==='kill'?` (${a.c}/${q.n})`:''}`]]);return true;}
@@ -3212,7 +3212,7 @@ function invSetup(){const w=$('inv').querySelector('.win');w.innerHTML=`<h2>소�
  addEventListener('mousemove',e=>{const tp=$('tip');if(tp.hidden)return;const w2=tp.offsetWidth,h=tp.offsetHeight;const ex=e.isTrusted?LX(e):e.clientX,ey=e.isTrusted?LY(e):e.clientY;let x=ex+16,y=ey+16;if(x+w2>SW()-8)x=Math.max(4,ex-w2-12);if(y+h>SH()-8)y=Math.max(4,SH()-h-8);tp.style.left=x+'px';tp.style.top=y+'px';});
  addEventListener('mousedown',()=>{$('tip').hidden=true;});}
 const dupBooks=()=>P.bag.map((id,i)=>({id,i})).filter(o=>ITEMS[o.id].learn&&P.learned.includes(ITEMS[o.id].learn));
-function exchangeBooks(){const d=dupBooks();if(d.length<3)return;const rm=d.slice(0,3).map(o=>o.i).sort((a,b)=>b-a);for(const i of rm)P.bag.splice(i,1);const have=[...P.learned,...P.bag.filter(id=>ITEMS[id].learn).map(id=>ITEMS[id].learn)];const left=BOOKS.filter(b=>!have.includes(ITEMS[b].learn));
+function exchangeBooks(){if(!zeolBooksUnlocked()){toast("다섯 계열의 상승무공을 모두 익혀 극을 달성해야 교환할 수 있습니다.");return;}const d=dupBooks();if(d.length<3)return;const rm=d.slice(0,3).map(o=>o.i).sort((a,b)=>b-a);for(const i of rm)P.bag.splice(i,1);const have=[...P.learned,...P.bag.filter(id=>ITEMS[id].learn).map(id=>ITEMS[id].learn)];const left=BOOKS.filter(b=>!have.includes(ITEMS[b].learn));
  if(left.length){const nb=pick(left);P.bag.push(nb);showTitle('새 비급',ITEMS[nb].name);}else{P.bag.push('c_dh');toast('더 배울 절세무공이 없어 대환단으로 바꿨다');}renderInv();save();}
 function toStore(i){if(!P.store.includes(P.bag[i])&&stackOf(P.store).length>=60){toast('보관함이 가득 찼다');return;}P.store.push(P.bag.splice(i,1)[0]);toast('보관함에 넣었다 (보관함 물건은 팔리지 않는다)','#cfe0ff');renderInv();save();}
 function fromStore(i){P.bag.push(P.store.splice(i,1)[0]);renderInv();save();}
@@ -3376,7 +3376,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 17:07:19 5e3539d · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 18:25:49 5598166 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -3508,7 +3508,7 @@ const STELE=[['검성의 비석','"검은 손끝이 아니라 마음으로 벤�
 function picksSetup(){srand(2024);const put=(kind,n)=>{let k=0,tries=0;while(k<n&&tries<n*60){tries++;const x=(20+rnd()*(N-40))*T,y=(20+rnd()*(N-40))*T;const t=tv(Math.floor(x/T),Math.floor(y/T));if(t!==TL.GROUND||!canStand(x,y,20,true)||townAt(x,y,6))continue;PICKS.push({kind,x,y,ready:0,i:k,ph:rnd()*6});k++;}};
  put('chest',70);put('herb',130);put('stele',STELE.length*3);}
 function pickNear(){let best=null,bd=95;for(const p of PICKS){if(p.ready>time)continue;const d=Math.hypot(p.x-P.x,p.y-P.y);if(d<bd){bd=d;best=p;}}return best;}
-function usePick(p){if(p.kind==='chest'){const sv=Math.round(200+Math.random()*800+P.realm*120);P.silver+=sv;let msg=`보물 상자 · 은자 +${sv}`;if(Math.random()<.35){const it=pickGear(Math.random()<.2?2:1);P.bag.push(it);msg+=` · ${ITEMS[it].name}`;}if(Math.random()<.5){P.potions+=2;msg+=' · 환단 2';}toast(msg,'#ffe08a');burst(p.x,p.y,30,'#ffd36a',300);p.ready=time+900;}
+function usePick(p){if(p.kind==='chest'){const sv=Math.round(20000+Math.random()*800+P.realm*120);P.silver+=sv;let msg=`보물 상자 · 은자 +${sv}`;if(Math.random()<.35){const it=pickGear(Math.random()<.2?2:1);P.bag.push(it);msg+=` · ${ITEMS[it].name}`;}if(Math.random()<.5){P.potions+=2;msg+=' · 환단 2';}toast(msg,'#ffe08a');burst(p.x,p.y,30,'#ffd36a',300);p.ready=time+900;}
  else if(p.kind==='herb'){P.potions++;P.hp=Math.min(pMaxHp(),P.hp+pMaxHp()*.1);toast('영초를 캤다 · 환단 +1','#8fe08a');burst(p.x,p.y,16,'#8fe08a',200);p.ready=time+300;}
  else{const s=STELE[p.i%STELE.length];if(p.read){say([['',s[1]]]);return;}p.read=true;say([['',`「${s[0]}」`],['',s[1]],['','(글귀를 곱씹으니 무공의 이치가 조금 트인다 · 무공 수련)']]);giveMastery(30);}save();}
 function drawPicks(objs){for(const p of PICKS){if(p.ready>time)continue;const [sx,sy]=toS(p.x,p.y);if(sx<-80||sx>VW+80||sy<-120||sy>VH+60)continue;objs.push({d:(p.x+p.y)/T,k:'pick',p,sx,sy});}}
@@ -3965,8 +3965,8 @@ let dieAt=null;{const _pd=playerDie;playerDie=function(){dieAt=!TEST_MODE&&M===W
 /* 4) 본편 보상: 상승무공 비급 한 단계에 한 권(끝까지 가면 전부), 장비, 장이 끝날 때 절세무공 */
 let rwStep=-1;const RW_ZEOL={11:0,15:1,21:2,31:3,40:4,50:0,59:1};
 function mainReward(st){const got=[];const give=id=>{P.bag.push(id);got.push(ITEMS[id].name);};
- const gr=st<5?1:st<21?2:3;if(st%2===1||RW_ZEOL[st]!=null){const it=pickGear(gr);if(it)give(it);}
- if(RW_ZEOL[st]!=null){const id=LINE_ORDER[RW_ZEOL[st]]+(st>=50?'18':'17');if(MG[id]&&!P.learned.includes(id)&&!P.bag.includes('bk_'+id)){give('bk_'+id);later(2.6,()=>showTitle('絶世秘笈',ITEMS['bk_'+id].name));}}
+ const chapterSilver=st>=12&&st<=15?20000:st>=22&&st<=31?30000:0;if(chapterSilver){P.silver+=chapterSilver;got.push("은자 +"+chapterSilver.toLocaleString());}else if(st%2===1||RW_ZEOL[st]!=null){const it=pickGear(st<5?1:st<21?2:3);if(it)give(it);}
+ if(RW_ZEOL[st]!=null){const id=LINE_ORDER[RW_ZEOL[st]]+(st>=50?'10':'9');if(MG[id]&&!P.learned.includes(id)&&!P.bag.includes('bk_'+id)){give('bk_'+id);later(2.6,()=>showTitle('上乘秘笈',ITEMS['bk_'+id].name));}}
  if(got.length){later(1.8,()=>toast(`본편 보상 · ${got.length>3?got.slice(0,2).join(' · ')+` 외 ${got.length-2}`:got.join(' · ')} (소지품 I)`,'#ffd36a'));save();}}
 function rewardTick(){if(rwStep<0){rwStep=Q.step;return;}if(Q.step<rwStep){rwStep=Q.step;return;}while(rwStep<Q.step){rwStep++;if(!TEST_MODE&&rwStep>(Q.top||0))mainReward(rwStep);}Q.top=Math.max(Q.top||0,Q.step);}
 {const _up5=update;update=function(dt){_up5(dt);if(!running||!worldReady)return;hostTick(dt);qaGuard();qaWatch(dt);infilTick(dt);dunTick(dt);rewardTick();c5Tick();};}
@@ -8602,7 +8602,7 @@ const patchArtUrl=file=>new URL(file,patchArtBase).href;
     let hint='';
     const open=typeof sangOpen!=='function'||sangOpen();
     if(!has2)hint=!maxed(1)?'일반 무공을 모두 극으로 올려야 상승 무공이 열린다.':open?'일반 무공을 모두 극으로 올렸다. 이제 상승 무공 비급을 찾을 수 있다.':'일반 무공을 모두 극으로 올렸다. 서막부터 외전까지 이야기를 모두 마치면 상승의 장(제4장)이 열리고 상승 비급이 떨어진다.';
-    else if(!has3&&shown(mgTab,2).length===allList(mgTab,2).length)hint=maxed(2)?'상승 무공을 모두 극으로 올렸다. 이제 절세 무공 비급을 찾을 수 있다.':'상승 무공을 모두 극으로 올려야 절세 무공이 열린다.';
+    else if(!has3)hint=zeolBooksUnlocked()?'다섯 계열의 상승 무공을 모두 극으로 올렸다. 이제 절세 무공 비급을 찾을 수 있다.':'권·검·도·창·부의 상승 무공을 모두 극으로 올리면 절세 비급이 열린다.';
     if(hint){const d=document.createElement('div');d.className='st2';d.style.cssText='margin:6px 0 2px;color:#b9a27a';d.textContent=hint;grid.after(d);}
   };
 }
@@ -9584,7 +9584,7 @@ window.GPT_SET_IMG={
     for(const u of f.units)if(!u.dead){u.withdraw=true;u.aggro2=false;u.duel=false;u.tm='n';if(engagedBoss===u)engagedBoss=null;if(P.target===u)P.target=null;
       if(u.wdA==null){const h=u.feudGu?{x:790,y:290}:u.feud==='j'?f.J:f.S;u.wdA=Math.atan2(h.y*T-u.y,h.x*T-u.x);}u.wdT=u.feudGu?12:9;F.gone.push(u);}
     if(!win)return;
-    const g=ch(),mult=Math.max(.3,1-.15*f.kills),sv=Math.round((2400+500*g)*mult);
+    const g=ch(),mult=Math.max(.3,1-.15*f.kills),sv=Math.max(50000,Math.round((52000+1000*g)*mult));
     Q.feudDone=(Q.feudDone||0)+1;
     say([['구연맹 파견관','천주… 살았습니다. 정파도 사파도 천주 앞에서는 칼을 거두는군요.'],
       ['구연맹 파견관',f.kills?'다만 흘린 피가 있으니, 이 원한은 한동안 남을 겁니다.':'한 사람도 죽지 않았습니다. 연주님께 그대로 고하겠습니다.'],[ME,'다음엔 말리러 가지 말고 날 먼저 불러.']],()=>{
@@ -12620,6 +12620,209 @@ for(const id in ITEMS){
       }
     }
     return speed;
+  };
+}
+
+/* ===== Claude: 53_zeol_progress ===== */
+// 절세 비급은 다섯 계열의 상승 수련을 모두 마친 뒤에만 새로 얻거나 읽을 수 있다.
+function zeolBooksUnlocked(){
+  return LINE_ORDER.every(line=>martialList(line,2).every(art=>
+    P.learned.includes(art.id)&&(P.mast[art.id]||0)>=99.99));
+}
+function canReceiveMartialBook(itemId){
+  return MG[ITEMS[itemId]?.learn]?.tier!==3||zeolBooksUnlocked();
+}
+{
+  const previousDrop=dropItem;
+  dropItem=function(x,y,id,...args){
+    if(canReceiveMartialBook(id))return previousDrop(x,y,id,...args);
+  };
+  const previousUse=useItem;
+  useItem=function(index,...args){
+    if(!canReceiveMartialBook(P.bag[index])){
+      toast('권·검·도·창·부의 상승 무공을 모두 극으로 올리면 절세 비급을 읽을 수 있습니다.');
+      return;
+    }
+    return previousUse(index,...args);
+  };
+}
+
+/* ===== Claude: 54_wardrobe ===== */
+/* 한 벌을 영구 반납하고 누적 보너스를 받는 옷장. */
+const WARDROBE_SETS=[
+  ...GSETS.map((set,level)=>({key:set.k,name:set.n,items:GSET_PARTS.map(part=>gsetId(level,part))})),
+  ...[['L_','태허'],['U_','건곤'],['Z_','무량'],['T_','흑천']].map(([key,name])=>({
+    key,name,items:GSET_PARTS.map(part=>key+part)
+  }))
+].map((set,level)=>({...set,hp:10000+2000*level,atk:20+2*level}));
+
+function wardrobeBonus(stat){
+  return WARDROBE_SETS.reduce((sum,set)=>sum+(Q?.wardrobeSets?.[set.key]===true?set[stat]:0),0);
+}
+
+function wardrobeItems(set){
+  return set.items.map(id=>{
+    const slot=ITEMS[id].slot;
+    if(P.bag.includes(id))return {id,source:'bag'};
+    if(P.store.includes(id))return {id,source:'store'};
+    return {id,source:P.equip[slot]===id?'equip':null,slot};
+  });
+}
+
+{
+  let pending=null;
+  const oldRender=renderInv;
+  renderInv=function(){
+    oldRender();
+    const tab=document.createElement('button');
+    tab.className='tab'+(invTab==='wardrobe'?' on':'');
+    tab.textContent='옷장';
+    tab.onclick=()=>{invTab='wardrobe';invSel=null;pending=null;renderInv();};
+    $('itabs').appendChild(tab);
+    if(invTab!=='wardrobe'){pending=null;return;}
+    const panel=$('bag');
+    panel.innerHTML='<p>옷 4부위와 무기 5종을 영구 반납하면 세트마다 한 번씩 능력치가 오릅니다.</p>';
+    const summary=document.createElement('p');
+    summary.textContent=`누적 효과 · 체력 +${wardrobeBonus('hp').toLocaleString()} · 공격력 +${wardrobeBonus('atk')}`;
+    panel.appendChild(summary);
+    for(const set of WARDROBE_SETS){
+      const done=Q.wardrobeSets?.[set.key]===true;
+      const items=done?[]:wardrobeItems(set);
+      const missing=items.filter(item=>!item.source);
+      const row=document.createElement('div');
+      row.className='it';
+      const label=document.createElement('p');
+      label.textContent=`${set.name} · 체력 +${set.hp.toLocaleString()} · 공격력 +${set.atk} · ${done?'반납 완료':`${items.length-missing.length}/${items.length}`}`;
+      row.appendChild(label);
+      if(!done){
+        const detail=document.createElement('p');
+        const equipped=items.filter(item=>item.source==='equip');
+        detail.textContent=missing.length
+          ? '미보유 · '+missing.map(item=>ITEMS[item.id].name).join(', ')
+          : pending===set.key
+            ? '9개 장비를 영구 반납합니다. 반납한 장비는 돌려받을 수 없습니다.'+(equipped.length?' 착용 해제 · '+equipped.map(item=>ITEMS[item.id].name).join(', '):'')
+            : '반납할 수 있습니다.';
+        row.appendChild(detail);
+        const button=document.createElement('button');
+        button.className='sm';
+        button.textContent=pending===set.key?'영구 반납 확정':'반납 확인';
+        button.disabled=missing.length>0;
+        button.onclick=()=>{
+          if(pending!==set.key){pending=set.key;renderInv();return;}
+          const current=wardrobeItems(set);
+          if(Q.wardrobeSets?.[set.key]===true||current.some(item=>!item.source)){
+            pending=null;
+            renderInv();
+            return;
+          }
+          window.recordFullSetLooks();
+          for(const {id,source,slot} of current){
+            if(source==='equip')P.equip[slot]=null;
+            else P[source].splice(P[source].indexOf(id),1);
+          }
+          (Q.wardrobeSets??={})[set.key]=true;
+          pending=null;
+          onGear();
+          toast(set.name+' 세트를 영구 반납했습니다.','#ffd36a');
+        };
+        row.appendChild(button);
+        if(pending===set.key){
+          const cancel=document.createElement('button');
+          cancel.className='sm';
+          cancel.textContent='취소';
+          cancel.onclick=()=>{pending=null;renderInv();};
+          row.appendChild(cancel);
+        }
+      }
+      panel.appendChild(row);
+    }
+  };
+  const oldStart=start;
+  start=function(...args){
+    pending=null;
+    return oldStart(...args);
+  };
+}
+
+/* ===== Claude: 55_mob_terrain ===== */
+/* 생성 충돌은 가까운 빈 곳으로 보정하고, 추적 중에는 걸어서 벽 모서리를 돈다. */
+{
+  const footprint=(enemy,x,y)=>canStand(x,y,enemy.r*.7,false);
+  const walkable=(enemy,x,y)=>footprint(enemy,x,y)&&(enemy.boss||enemy.hostile||!townAt(x,y,2));
+  const clearPath=(enemy,ax,ay,bx,by)=>{
+    const steps=Math.ceil(Math.hypot(bx-ax,by-ay)/8);
+    for(let i=1;i<=steps;i++){
+      const f=i/steps;
+      if(!walkable(enemy,ax+(bx-ax)*f,ay+(by-ay)*f))return false;
+    }
+    return true;
+  };
+  const fixOverlap=enemy=>{
+    if(!M||enemy.dummy||footprint(enemy,enemy.x,enemy.y))return;
+    for(let radius=8;radius<=T*2;radius+=8){
+      for(let i=0;i<16;i++){
+        const angle=i*Math.PI/8;
+        const x=enemy.x+radius*Math.cos(angle),y=enemy.y+radius*Math.sin(angle);
+        if(!footprint(enemy,x,y)||(!enemy.boss&&!enemy.hostile&&townAt(x,y,2)&&!townAt(enemy.x,enemy.y,2)))continue;
+        enemy.hx=enemy.x=x;
+        enemy.hy=enemy.y=y;
+        enemy.unreach=enemy.mvx=enemy.mvy=0;
+        return;
+      }
+    }
+  };
+  const make=makeMob;
+  makeMob=function(...args){
+    const enemy=make(...args);
+    fixOverlap(enemy);
+    return enemy;
+  };
+  const tick=updMob;
+  updMob=function(enemy,dt){
+    fixOverlap(enemy);
+    return tick(enemy,dt);
+  };
+
+  const routes=new WeakMap();
+  const move=mobMove;
+  mobMove=function(enemy,dt,vx,vy,speed){
+    const desired=Math.hypot(vx,vy);
+    if(enemy.state!=='chase'||desired<4){
+      routes.delete(enemy);
+      return move(enemy,dt,vx,vy,speed);
+    }
+    let route=routes.get(enemy);
+    if(!route){route={blocked:0,retry:0,point:null,side:1};routes.set(enemy,route);}
+    route.retry=Math.max(0,route.retry-dt);
+    const {x,y}=enemy;
+    if(route.point){
+      const dx=route.point.x-x,dy=route.point.y-y;
+      const distance=Math.hypot(dx,dy);
+      if(distance<5||!clearPath(enemy,x,y,route.point.x,route.point.y)){
+        route.point=null;
+        route.blocked=0;
+      }else{
+        const v=Math.min(desired,distance/dt);
+        return move(enemy,dt,dx/distance*v,dy/distance*v,speed);
+      }
+    }
+    const result=move(enemy,dt,vx,vy,speed);
+    const progress=((enemy.x-x)*vx+(enemy.y-y)*vy)/desired;
+    route.blocked=progress<Math.min(result,desired)*dt*.3?route.blocked+dt:0;
+    if(route.blocked<.3||route.retry)return result;
+    route.retry=.35;
+    const facing=Math.atan2(vy,vx),distance=Math.hypot(P.x-enemy.x,P.y-enemy.y);
+    let best=Infinity;
+    for(const turn of [1,-1,2,-2,3,-3,4,-4]){
+      const angle=facing+turn*route.side*Math.PI/5;
+      const px=enemy.x+Math.cos(angle)*T,py=enemy.y+Math.sin(angle)*T;
+      if(!clearPath(enemy,enemy.x,enemy.y,px,py))continue;
+      const score=Math.hypot(P.x-px,P.y-py)-distance+Math.abs(turn)*2
+        -(clearPath(enemy,px,py,P.x,P.y)?T*2:0);
+      if(score<best){best=score;route.point={x:px,y:py};}
+    }
+    if(route.point){enemy.mvx=enemy.mvy=0;}else route.side*=-1;
+    return result;
   };
 }
 
