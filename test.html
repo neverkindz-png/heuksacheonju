@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 19:19:12 4d7eafc · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 19:23:10 8e27e94 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -1606,7 +1606,7 @@ function exitDungeon(){fade(()=>{const ex=WST.ex,ey=WST.ey;restoreWorld();P.x=ex
 function updDungeon(){if(dunExitHold())return;const n=M.n,tx=Math.floor(P.x/T),ty=Math.floor(P.y/T),ti=ty*n+tx,t=M.tiles[ti];
   if(!M.armed){if(t!==TL.UP&&t!==TL.DOWN)M.armed=true;return;}
   if(t===TL.DOWN){M.armed=false;enterDungeon(M.id,M.fl+1);}
-  else if(t===TL.UP){M.armed=false;if(ti===M.end||M.fl===1)exitDungeon();else enterDungeon(M.id,M.fl-1);}}
+  else if(t===TL.UP&&ti!==M.end&&M.fl>1){M.armed=false;enterDungeon(M.id,M.fl-1);}}
 
 // ================= 인물 · 대사 =================
 let ME='흑사천주';
@@ -3377,7 +3377,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 19:19:12 4d7eafc · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-12 19:23:10 8e27e94 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -3987,7 +3987,7 @@ let infT=0;function infilTick(dt){if(Q.step!==7&&Q.step!==27||M!==WORLD||INT||!P
  for(let k=0;k<40&&n>0;k++){const a=Math.random()*6.28,d=220+Math.random()*130,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;if(!canStand(x,y,16,true)||!lineOk(x,y,P.x,P.y,11))continue;let m=L.shift();if(!m){m=makeMob('sjinf',x,y);m.keep=true;mobs.push(m);}m.x=x;m.y=y;m.hx=x;m.hy=y;m.unreach=0;m.state='chase';n--;}}
 /* 던전 자동 진행: 덤비는 적을 물리치며 계단을 찾아 내려가고, 요왕을 잡으면 밖으로 나와 본편을 잇는다 */
 let dunT=0;function dunTick(dt){if(M===WORLD||INT||!P.qa||P.qa.k!=='main'||DLG||!P.alive){dunT=0;return;}P.auto=false;P.huntType=null;
- if(Q.step<16||Q.step>19||DUNORD[Q.step-16]!==M.id){dunT+=dt;if(dunT>3&&!P.target){dunT=0;exitDungeon();later(2,()=>{if(P.qa&&M===WORLD)goMain();});}return;}
+ if(Q.step<16||Q.step>19||DUNORD[Q.step-16]!==M.id){dunT+=dt;if(dunT>3&&!P.target){dunT=0;noteDungeonExit("main");}return;}
  if(P.target&&!P.target.dead)return;let b=null,bd=230;for(const e of mobs){if(e.dead||e.unreach>time||!['chase','wind','recover'].includes(e.state)||e.boss&&!e.awake)continue;const d=dist(e,P);if(d<bd){bd=d;b=e;}}if(b){P.target=b;return;}
  const boss=mobs.find(m=>m.boss&&!m.dead);if(boss){if(dist(boss,P)<420){boss.talked=true;if(!boss.awake)wakeBoss(boss);P.target=boss;}else P.moveTo=[boss.x,boss.y];return;}
  if(M.tiles[M.end]===TL.DOWN)P.moveTo=[(M.end%M.n+.5)*T,((M.end/M.n|0)+.5)*T];}
@@ -4757,7 +4757,7 @@ let trT=0;function trainTick(dt){if(TEST_MODE||!P.alive||WAR||CS||DLG||INT||!P.a
 {const _u12=update;update=function(dt){_u12(dt);if(running&&worldReady)trainTick(dt);};}
 {const _k12=killEnemy;killEnemy=function(e){_k12(e);if(TEST_MODE||e.dummy||e.warfoe)return;Q.gi=(Q.gi||0)+giGain(e);if(Q.gi-(Q.giC||0)>=1||Q.gi<(Q.giC||0)){Q.giC=Q.gi;if(calcRealm())showTitle(`경지 상승 · ${currentRealmName()}`,`무혼 ${P.wongi}`);}};}
 /* 던전 반복: 이야기에 쓸 재료를 다 모으면 돌아가고, 벅찬 우두머리는 물러났다가 다시 온다 */
-let fmB=null,fmT=0,fmArc=false;{const _ft=farmTick;farmTick=function(dt){if(MJ.on&&P.farm){farmToggle();return;}if(P.farm&&P.alive&&!DLG&&M!==WORLD&&M.id===P.farm){const a=arcCur(),s=a&&arcSt(a.id),q=a&&a.q[s.i];if(q&&s.on&&q.k==='mat'&&q.d===P.farm){if(!arcOk(a))fmArc=true;else if(fmArc){fmArc=false;P.farm=null;P.target=null;P.moveTo=null;P.auto=false;toast('재료를 다 모았다 · 돌아간다','#ffe08a');exitDungeon();const w=()=>{if(M===WORLD&&!INT&&P.alive){if(!P.qa&&!P.route)goArc();}else later(1.2,w);};later(2.2,w);return;}}
+let fmB=null,fmT=0,fmArc=false;{const _ft=farmTick;farmTick=function(dt){if(MJ.on&&P.farm){farmToggle();return;}if(P.farm&&P.alive&&!DLG&&M!==WORLD&&M.id===P.farm){const a=arcCur(),s=a&&arcSt(a.id),q=a&&a.q[s.i];if(q&&s.on&&q.k==='mat'&&q.d===P.farm){if(!arcOk(a))fmArc=true;else if(fmArc){fmArc=false;P.farm=null;P.target=null;P.moveTo=null;P.auto=false;noteDungeonExit("arc");return;}}
  const b=mobs.find(e=>e.boss&&!e.dead&&e===P.target);if(b){if(fmB!==b){fmB=b;fmT=0;}fmT+=dt;if(fmT>90&&b.hp>b.maxHp*(1-fmT/400)){fmB=null;fmT=0;P.target=null;toast('아직 벅찬 상대다 · 물러나 다시 사냥한다','#ffb0a0');enterDungeon(P.farm,1);return;}}else fmB=null;}
  _ft(dt);};}
 /* ================= 모바일 (갤럭시탭 · 스마트폰) ================= */
@@ -9943,7 +9943,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
       const im=new Image();
       const resizedWeapon=(name==='heukcheon'&&['saber','axe','idle_saber','idle_axe'].includes(key))
         ||(name==='muryang'&&['saber','idle_saber'].includes(key));
-      const revision=resizedWeapon?'?rev=r71':name==='muryang'&&key==='kick'?'?rev=r66':
+      const revision=name==='golden-corps'?'?rev=golden2':resizedWeapon?'?rev=r71':name==='muryang'&&key==='kick'?'?rev=r66':
         name==='geongon'&&key==='spear'?'?rev=r63':
         name==='cheonwon'||name==='cheonwonoff'?'?rev=51':name==='taeheo'?'?rev=r34':'';
       im.src=patchArtUrl(name+'/'+key+'.png'+revision);
@@ -10038,63 +10038,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   window.setHatIsOff=lv=>!!Q[variants.get(lv)];
   window.toggleSetHat=lv=>{if(variants.has(lv))Q[variants.get(lv)]=!window.setHatIsOff(lv);};
   const displayed=new Map(),repaintOnLoad=new Map();
-  let goldenSheets;
-  function goldenArt(){
-    if(goldenSheets)return goldenSheets;
-    const body=levelSheets(9),hood=levelSheets(8).hood;
-    const symbol=new Image();
-    symbol.src=patchArtUrl('golden-corps/symbol.png');
-    goldenSheets={golden:true,hood:new Image()};
-    const recolor=(original,image,headwear)=>{
-      const paint=()=>{
-        const c=mkCanvas(original.naturalWidth,original.naturalHeight);
-        const g=c.getContext('2d');
-        g.drawImage(original,0,0);
-        const pixels=g.getImageData(0,0,c.width,c.height);
-        for(let i=0;i<pixels.data.length;i+=4){
-          const d=pixels.data,r=d[i],green=d[i+1],b=d[i+2];
-          const luminance=.30*r+.59*green+.11*b;
-          const y=Math.floor(i/4/c.width)%CELL;
-          if(!d[i+3]||luminance>153||r>89&&r-green<56&&green>b+10||!headwear&&y<48&&luminance>45)continue;
-          const lining=r>green*1.35&&r>b+18;
-          const light=Math.min(145,luminance*(headwear?1.07:1.72));
-          d[i]=Math.min(255,(lining?40:69)+light);
-          d[i+1]=(lining?30:46)+light*.77;
-          d[i+2]=(lining?25:22)+light*.42;
-        }
-        g.putImageData(pixels,0,0);
-        if(!headwear&&ok(symbol)){
-          for(let col=0;col<4;col++){
-            const table=heukcheonHead[image.spriteKey==='kick'?6:geongonAnchorIndex.get(image.spriteKey?.replace('idle_',''))??0];
-            const offset=2*(8+(image.spriteKey?.startsWith('idle_')?0:col));
-            g.drawImage(symbol,col*CELL+table[offset]-15,2*CELL+table[offset+1]+37,30,30);
-          }
-        }
-        image.src=c.toDataURL();
-      };
-      const ready=()=>{if(headwear||ok(symbol)||symbol.complete)paint();else{
-        symbol.addEventListener('load',paint,{once:true});
-        symbol.addEventListener('error',paint,{once:true});
-      }};
-      if(ok(original))ready();else original.addEventListener('load',ready,{once:true});
-    };
-    for(const [key,original] of Object.entries(body)){
-      if(key==='satgat'||key==='stand')continue;
-      const image=new Image();
-      image.spriteKey=key;
-      goldenSheets[key]=image;
-      recolor(original,image,false);
-    }
-    goldenSheets.stand=goldenSheets.idle_unarmed;
-    recolor(hood,goldenSheets.hood,true);
-    goldenSheets.hood.addEventListener('load',()=>{
-      if(visualSetLv()===10){drawPortrait();if(ui.inv)renderInv();if(ui.char)renderChar();}
-    },{once:true});
-    return goldenSheets;
-  }
   function levelSheets(lv){
     if(lv===0)return IM;
-    if(lv===10)return goldenArt();
     const folder=setFolders.get(lv);
     if(!folder)return null;
     if(lv===6){
@@ -10102,12 +10047,13 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
       if(!body.guan){body.guan=new Image();body.guan.src=patchArtUrl('taeheo/guan.png');}
       return body;
     }
-    if(lv>=7&&lv<=9){
+    if(lv>=7&&lv<=10){
       const body=loadSet(folder,['idle_unarmed']);
-      const key=['helmet','hood','satgat'][lv-7];
+      const key=['helmet','hood','satgat','hood'][lv-7];
+      if(lv===10)body.golden=true;
       if(!body[key]){
         body[key]=new Image();
-        body[key].src=patchArtUrl(folder+'/'+key+'.png'+(lv===8?'?rev=r65':''));
+        body[key].src=patchArtUrl(folder+'/'+key+'.png'+(lv===8?'?rev=r65':lv===10?'?rev=golden2':''));
         body[key].addEventListener('load',()=>{
           if(visualSetLv()!==lv)return;
           drawPortrait();
@@ -13033,6 +12979,64 @@ function goldenCorpsHp(){
   unequip=function(key,...args){
     if(key===slot&&Q.transmog==='golden-corps')Q.transmog='auto';
     return previousUnequip(key,...args);
+  };
+}
+
+/* ===== Claude: 58_dungeon_exit ===== */
+function noteDungeonExit(next){
+  if(M.resumeAfterExit===next)return;
+  M.resumeAfterExit=next;
+  toast(next==='arc'?'재료를 다 모았습니다. 던전 나가기 버튼으로 돌아갈 수 있습니다.'
+    :'던전 나가기 버튼을 누르면 다음 퀘스트를 계속합니다.','#ffe08a');
+}
+{
+  const button=document.createElement('button');
+  button.id='dungeon-exit';
+  button.type='button';
+  button.className='ghost sm';
+  button.textContent='던전 나가기';
+  button.title='출구에서도 E로 나갈 수 있습니다';
+  button.hidden=true;
+  button.style.cssText='margin:4px auto;min-height:30px;width:100%;color:#ffe1a2';
+  $('mm').after(button);
+
+  let leaving=null;
+  const inDungeon=()=>running&&M&&M!==WORLD&&!INT&&WST;
+  function leave(){
+    if(!inDungeon()||leaving===M||DLG||CS||!P.alive)return;
+    leaving=M;
+    const resume=M.resumeAfterExit;
+    P.farm=null;
+    P.auto=false;
+    P.huntType=null;
+    P.route=null;
+    P.rgoal=null;
+    P.moveTo=null;
+    P.target=null;
+    P.enterDun=null;
+    exitDungeon();
+    if(resume)later(1.2,()=>{
+      if(M===WORLD&&!INT&&P.alive){
+        if(resume==='main'&&P.qa?.k==='main')goMain();
+        if(resume==='arc'&&!P.qa&&!P.route)goArc();
+      }
+    });
+  }
+  button.onclick=leave;
+  addEventListener('keydown',event=>{
+    if(event.code!=='KeyE'||event.repeat||event.target?.closest?.('input,textarea,select,button,[contenteditable]')
+      ||!inDungeon()||paused())return;
+    const tile=Math.floor(P.y/T)*M.n+Math.floor(P.x/T);
+    if((tile===M.start&&M.fl===1)||(tile===M.end&&M.tiles[tile]===TL.UP)){
+      event.preventDefault();
+      leave();
+    }
+  });
+  const previousHud=drawHud;
+  drawHud=function(...args){
+    const result=previousHud(...args);
+    button.hidden=!inDungeon();
+    return result;
   };
 }
 
