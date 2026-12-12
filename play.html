@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 00:20:31 e3f56d0 · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 00:25:18 1305bf7 · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3376,7 +3376,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 00:20:31 e3f56d0 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 00:25:18 1305bf7 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -6424,11 +6424,11 @@ function armyComplete(now=Date.now()){
 }
 function armyTrain(ids){
   if(!estateUnlocked())return false;
-  const a=estateArmy(),requested=new Set(ids),list=a.soldiers.filter(s=>requested.has(s.id)&&!s.training&&!s.post&&!estateRecruitBusy(s.id)&&s.realm<s.talent);
+  const a=estateArmy(),requested=new Set(ids),list=a.soldiers.filter(s=>requested.has(s.id)&&!s.wounded&&!s.training&&!s.post&&!estateRecruitBusy(s.id)&&s.realm<s.talent);
   const cost=list.reduce((sum,s)=>sum+armyTrainCost[s.realm+1],0);
   if(!list.length||!estatePay(cost))return false;
   const now=Date.now();
-  for(const s of list)s.training={realm:s.realm+1,until:now+armyTrainTime[s.realm+1]*1000/(1+P.base.barracks*.1)};
+  for(const s of list)s.training={realm:s.realm+1,until:now+armyTrainTime[s.realm+1]*1000/(1+(Q.estate9?.defense?.damaged.barracks?0:P.base.barracks*.1))};
   save();renderEstate();return true;
 }
 function armyPromote(id){
@@ -6554,7 +6554,7 @@ function renderEstateForces(win){
   const e=estateState(),a=estateArmy(),busy=a.soldiers.filter(s=>s.training||s.post).length;
   const top=estateSection(win,'병력 모집과 수련','병사 '+a.soldiers.length+'/'+armyLimit()+'명 · 활동 중 '+busy+'명 · 생사경 잠재력 1% · 기천경 초입 잠재력 0.1%');
   for(const n of [1,10,50])top.append(estateButton(n+'명 모집 · 은자 '+estateCurrency(n*420),()=>armyRecruit(n),a.soldiers.length+n>armyLimit()||P.silver<n*420));
-  const trainable=a.soldiers.filter(s=>!s.post&&!s.training&&!estateRecruitBusy(s.id)&&s.realm<s.talent);
+  const trainable=a.soldiers.filter(s=>!s.wounded&&!s.post&&!s.training&&!estateRecruitBusy(s.id)&&s.realm<s.talent);
   const total=trainable.reduce((sum,s)=>sum+armyTrainCost[s.realm+1],0);
   top.append(estateButton('가능한 병사 '+trainable.length+'명 일괄 수련 · '+estateCurrency(total),()=>armyTrain(trainable.map(s=>s.id)),!trainable.length||P.silver<total));
   for(const [key,label] of [['all','최근 병사'],['talent','생사경 이상 재능'],['active','수련·파견 중'],['trained','현경 이상']]){
@@ -6575,7 +6575,7 @@ function renderEstateForces(win){
     const remain=t=>Math.max(0,Math.ceil((t-Date.now())/1000));
     const status=estateRecruitBusy(s.id)?' · 채집 파견 중':s.training?' · 수련 '+remain(s.training.until)+'초':s.post?' · '+commandRegions.find(r=>r.id===s.post.region).name+' 파견 '+missionClock(remain(s.post.due)):'';
     const row=estateSection(win,armyRole(s)+' '+s.id,(armyRealm[s.realm]||'초입경')+' · 한계 '+armyRealm[s.talent]+status);
-    if(s.training||estateRecruitBusy(s.id))continue;
+    if(s.wounded){row.append(document.createTextNode("부상 · 전후 복구에서 치료 가능"));continue;} if(s.training||estateRecruitBusy(s.id))continue;
     if(s.post){row.append(estateButton('파견 보상 '+estateCurrency(s.post.pay),()=>armyClaim(s.id),!!remain(s.post.due)));continue;}
     if(s.realm<s.talent)row.append(estateButton('다음 단계 수련 · '+estateCurrency(armyTrainCost[s.realm+1]),()=>armyTrain([s.id]),P.silver<armyTrainCost[s.realm+1]));
     if(s.realm>=4&&s.rank<s.realm-3)row.append(estateButton(s.rank?'부장 진급 · 14,500':'대장 진급 · 6,500',()=>armyPromote(s.id),P.silver<(s.rank?14500:6500)));
@@ -13119,12 +13119,72 @@ function estateRecruitTeams(estate){
   const teams=Array.from({length:Math.min(3,P.troops||0)},(_,index)=>({
     id:'soldier'+index,name:'병사 '+(index+1),duration:1,pay:1
   }));
-  const available=(estate.army?.soldiers||[]).filter(soldier=>!soldier.training&&!soldier.post);
+  const available=(estate.army?.soldiers||[]).filter(soldier=>!soldier.training&&!soldier.post&&!soldier.wounded);
   available.sort((a,b)=>Number(estateRecruitBusy(b.id))-Number(estateRecruitBusy(a.id)));
   for(const soldier of available.slice(0,3-teams.length)){
     teams.push({id:'soldier-roster'+soldier.id,name:'육성 병사 '+soldier.id,duration:1,pay:1});
   }
   return teams;
+}
+const estateDefenseDamage={
+  2:{key:'barracks',name:'연무장',silver:6000},
+  4:{key:'supply',name:'보급 창고',silver:9000}
+};
+function estateDefenseAftermath(phase){
+  const hit=estateDefenseDamage[phase];
+  if(!hit)return;
+  const estate=estateState();
+  const defense=estate.defense||(estate.defense={damaged:{},recorded:{}});
+  if(defense.recorded[hit.key])return;
+  defense.recorded[hit.key]=true;
+  defense.damaged[hit.key]=true;
+  const soldiers=estateArmy().soldiers.filter(s=>!s.training&&!s.post&&!s.wounded&&!estateRecruitBusy(s.id));
+  for(const soldier of soldiers.slice(0,phase===2?2:3))soldier.wounded=true;
+}
+function renderEstateRecovery(win){
+  const e=estateState(),defense=e.defense;
+  if(!defense)return;
+  const damaged=Object.values(estateDefenseDamage).filter(hit=>defense.damaged[hit.key]);
+  const wounded=estateArmy().soldiers.filter(s=>s.wounded);
+  if(!wounded.length&&!damaged.length)return;
+  const row=estateSection(win,'전후 복구','지역 파견을 완수해 받은 은자로 치료와 수리를 할 수 있습니다.');
+  for(const hit of damaged){
+    row.append(estateButton(hit.name+' 수리 · '+estateCost(hit.silver),()=>{
+      if(!defense.damaged[hit.key]||!estatePay(hit.silver))return;
+      delete defense.damaged[hit.key];save();renderEstate();
+    },P.silver<hit.silver));
+  }
+  for(const soldier of wounded){
+    const cost=1000+soldier.realm*250;
+    row.append(estateButton('병사 '+soldier.id+' 치료 · '+estateCost(cost),()=>{
+      if(!soldier.wounded||!estatePay(cost))return;
+      delete soldier.wounded;save();renderEstate();
+    },P.silver<cost));
+  }
+}
+{
+  const send=armySend,promote=armyPromote,dispatch=estateSend,render=renderEstate;
+  armySend=function(id,key){
+    if(estateArmy().soldiers.some(s=>s.id===id&&s.wounded))return false;
+    return send(id,key);
+  };
+  armyPromote=function(id){
+    if(estateArmy().soldiers.some(s=>s.id===id&&s.wounded))return false;
+    return promote(id);
+  };
+  estateSend=function(teamId,jobId){
+    if(!dispatch(teamId,jobId))return false;
+    const e=estateState(),active=e.jobs[teamId];
+    if(e.defense?.damaged.supply&&estateJobs.find(job=>job.id===active.id)?.role==='supply'){
+      active.until+=Math.round((active.until-Date.now())*.25);
+      save();renderEstate();
+    }
+    return true;
+  };
+  renderEstate=function(){
+    render();
+    if(estateLayer&&!estateLayer.hidden)renderEstateRecovery(estateLayer.firstElementChild);
+  };
 }
 {
   chapter8Ids.length=0;
@@ -13155,6 +13215,7 @@ function estateRecruitTeams(estate){
   }
   function advance(phase){
     if(state().phase!==phase)return;
+    estateDefenseAftermath(phase);
     state().phase++;
     state().kills=[];
     state().aid=0;
@@ -13177,7 +13238,7 @@ function estateRecruitTeams(estate){
       ['@ME','산길로 올라가세요. 마을 쪽은 제가 막겠습니다.']
     ],
     3:[
-      ['연주','두 사람에게 관문 하나를 잃었네. 더 넘어오면 한 문파가 감당할 수 없어.'],
+      ['연주','두 사람에게 관문 하나를 잃었네. 흑사천 연무장도 무너졌네. 파견 의뢰 수입으로 부상병을 치료하고 본진을 복구하게.'],
       ['서청운','정파가 부상자와 피난민을 빼내겠습니다.'],
       ['패산군','사파는 산길을 막지. 마을로 돌아 들어가는 길은 내가 맡겠네.'],
       ['대장군','정부군이 도하로를 막고 보급을 맡겠다. 구연은 균열 앞을 지켜 주게.'],
@@ -13185,7 +13246,7 @@ function estateRecruitTeams(estate){
       ['@ME','상대가 넘어오면 네 곳에서 신호를 올립니다. 우리 쪽 선에서 끝냅시다.']
     ],
     5:[
-      ['설화','다섯이 넘어왔는데 강호가 온통 들썩거렸네요. 그래도 이번에는 피난길 끝까지 사람들을 보냈어요.'],
+      ['설화','다섯이 넘어왔는데 강호가 온통 들썩거렸네요. 보급 창고는 무너졌지만 피난길 끝까지 사람들을 보냈어요.'],
       ['@ME','검마하고도 겨룰 수 있는 사람이 그동안 술이나 따랐으니까.'],
       ['설화','사람들이 잔 앞에서 웃는 게 좋아서 장사를 한 거예요. 수련 빠진 건 인정할게요. 다음에 저것들이 사람들한테 손대면, 누가 오든 제가 먼저 나갈 거고요.'],
       ['연주','문은 아직 열려 있다. 정파, 사파, 조정, 구연이 각자 지키던 자리를 그대로 맡자.']
