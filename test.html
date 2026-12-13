@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 19:05:12 d9d228a · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 19:19:24 e4e9565 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3377,7 +3377,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 19:05:12 d9d228a · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 19:19:24 e4e9565 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -10355,6 +10355,12 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
 /* ===== Claude: 29_martial_bar ===== */
 /* 공격이 끝나면 예약한 무공으로 바꾸고, 이동 입력을 다시 받는다. */
 let queuedMartial=null;
+function heldDuelMartial(){
+  const held=Q.duelMartial;
+  if(!held||held.weapon!==(P.equip.weapon??null))return null;
+  const art=MG[held.id];
+  return art?.line===weaponLine()&&(art.tier===1||P.learned.includes(art.id))?art:null;
+}
 function manualMoveHeld(){
   return MJ.on&&(Math.abs(MJ.x)+Math.abs(MJ.y)>.05)||
     ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].some(k);
@@ -10399,6 +10405,8 @@ function finishQueuedMartial(){
     }
     return best;
   };
+  const selectedMartial=curMG;
+  curMG=function(){return heldDuelMartial()||selectedMartial();};
   useMG=function(id){
     if(!known(id)){
       toast('아직 익히지 않은 무공입니다');
@@ -10409,6 +10417,7 @@ function finishQueuedMartial(){
       toast(`가방에 ${WPNAME[g.line]}이(가) 없다`);
       return false;
     }
+    Q.duelMartial=null;
     P.mg[g.line]=id;
     const attacking=P.anim?.t>0;
     if(attacking&&weapon!==P.equip.weapon){
@@ -10431,6 +10440,12 @@ function finishQueuedMartial(){
     toast(attacking?`다음 공격부터 ${g.name}`:message,'#ffd08a');
     save();
     return true;
+  };
+
+  const gearChanged=onGear;
+  onGear=function(...args){
+    if(Q.duelMartial&&!heldDuelMartial())Q.duelMartial=null;
+    return gearChanged(...args);
   };
 
   const style=document.createElement('style');
@@ -10553,25 +10568,35 @@ function finishQueuedMartial(){
     if(!running||paused()||picker.open||!P.alive)return;
     const id=activePvpMartial();
     if(!id)return;
-    const previous=Q.keepMastered;
-    Q.keepMastered=true;
-    if(!useMG(id))Q.keepMastered=previous;
+    queuedMartial=null;
+    Q.duelMartial={id,weapon:P.equip.weapon??null};
+    P.mg[MG[id].line]=id;
+    buildSkillBar();
+    toast(`비무 무공 유지 · ${MG[id].name}`,'#ffd08a');
+    save();
   }
   const pvpCell=document.createElement('div');
   pvpCell.className='martial-cell martial-versus';
   const pvpUse=document.createElement('button');
   pvpUse.type='button';pvpUse.className='martial-use';pvpUse.onclick=usePvpMartial;
+  pvpUse.addEventListener('touchstart',event=>{
+    event.preventDefault();
+    event.stopPropagation();
+    usePvpMartial();
+  },{passive:false});
   const pvpTitle=document.createElement('strong'),pvpName=document.createElement('span');
   pvpTitle.textContent='비무 추천';pvpName.className='martial-label';
   pvpUse.append(pvpTitle,pvpName);pvpCell.append(pvpUse);bar.append(pvpCell);
   function refreshSlots(){
     if(!running||Q.martialSlots?.length!==10)return;
     const current=queuedMartial??curMG()?.id;
-    const versus=MG[activePvpMartial()];
+    const held=heldDuelMartial();
+    const versus=held||MG[activePvpMartial()];
     const text=versus?.name||'미습득';
     if(pvpName.textContent!==text)pvpName.textContent=text;
     pvpUse.disabled=!versus;
-    pvpUse.title='비무 추천 · '+text+' · 6';
+    pvpTitle.textContent=held?'비무 유지':'비무 추천';
+    pvpUse.title=pvpTitle.textContent+' · '+text+' · 6';
     pvpUse.setAttribute('aria-pressed',String(!!versus&&versus.id===current));
     const skills=LINE_ORDER.map(line=>martialList(line).filter(g=>known(g.id)));
     for(const [index,{cell,use,name,kind}] of buttons.entries()){
@@ -12752,7 +12777,7 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
   };
   const previousNext=autoNextMG;
   autoNextMG=function(g){
-    if(queuedMartial||P.mg[g.line]!==g.id)return;
+    if(heldDuelMartial()||queuedMartial||P.mg[g.line]!==g.id)return;
     if(Q.keepMastered||g.line!==weaponLine())return previousNext(g);
     if(!switchTraining())previousNext(g);
   };
@@ -12762,7 +12787,7 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
   hitEnemy=function(enemy,...args){
     const result=previousStrike(enemy,...args);
     const current=P.mg[weaponLine()];
-    if(!Q.keepMastered&&!queuedMartial&&(!hitByBasic||hitByBasic===current)&&Math.abs(time-checked)>1){
+    if(!Q.keepMastered&&!heldDuelMartial()&&!queuedMartial&&(!hitByBasic||hitByBasic===current)&&Math.abs(time-checked)>1){
       checked=time;
       if((P.mast[current]||0)>=99.99)switchTraining();
     }
