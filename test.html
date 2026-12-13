@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 15:44:24 e27577e · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 17:04:34 cefbda6 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -1344,7 +1344,7 @@ function curTitle(){return arcDone('p11')||(!Q.pq&&Q.step>=35)?'황금단장':''
 function weaponLine(){const w=ITEMS[P.equip.weapon];return w?w.weapon:'fist';}
 function curMG(){return MG[P.mg[weaponLine()]];}
 const mastTxt=m=>m>=99.99?'극':m.toFixed(2)+'%';
-function calcRealm(){let s=0;for(const id in MG){const g=MG[id];if(!activeMartial(g))continue;if(g.tier>1&&!(P.learned||[]).includes(id))continue;s+=Math.min(99.99,P.mast[id]||0)/99.99*(g.tier===3?40:g.tier===2?25:10)*martialWeight(g);}P.wongi=Math.round(s+(TEST_MODE?600:Math.min(600,Q.gi||0)));let r=0;for(let i=0;i<REALM_AT.length;i++)if(P.wongi>=REALM_AT[i])r=i;const up=r>(P.realmCap??r);P.realmCap=r;if(P.realmSel==null||up)P.realmSel=r;P.realm=Math.min(P.realmSel,r);return up;}
+function calcRealm(){let s=0;for(const id in MG){const g=MG[id];if(!activeMartial(g))continue;if(g.tier>1&&!(P.learned||[]).includes(id))continue;s+=Math.min(99.99,P.mast[id]||0)/99.99*(g.tier===3?40:g.tier===2?25:10)*martialWeight(g);}P.wongi=Math.round(s+(TEST_MODE?600:Math.min(600,Q.gi||0)));const r=realmForWongi(P.wongi);const up=r>canonicalRealm(P.realmCap??r);P.realmCap=r;if(P.realmSel==null||up)P.realmSel=r;P.realmSel=canonicalRealm(P.realmSel);P.realm=Math.min(P.realmSel,r);return up;}
 // 무혼 조절: 경지를 한 단계씩 낮추거나 올린다 (최대치는 무혼이 정한다)
 function setRealm(d){const n=Math.max(0,Math.min(P.realmCap,P.realm+d));if(n===P.realm){toast(d>0?'무혼을 더 끌어올릴 수 없다':'이보다 무혼을 낮출 수 없다');return;}P.realmSel=n;P.realm=n;PL=playerLook();LOOKBY[ME]=PL;drawPortrait();
  showTitle(`${REALMS[n]}`,d>0?'무혼을 끌어올린다':'무혼을 갈무리한다');shake=d>0?8:0;burst(P.x,P.y,d>0?30:10,d>0?'#ffd36a':'#8a8aa0',d>0?400:160);save();}
@@ -1377,7 +1377,7 @@ const later=(t,f)=>timers.push({t,f});
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 // ================= 전투 =================
-function realmMul(a,d){return Math.pow(1.7,Math.max(-4,Math.min(4,a-d)));}
+function realmMul(a,d){return Math.pow(1.7,Math.max(-4,Math.min(4,realmStep(a)-realmStep(d))));}
 function calc(a,d,mult){const duel=martialDuelPair(a,d);if(duel)markMartialDuel(a,d);const atk=a===P?pAtk(duel):a.atk,rawDef=d===P?pDef(duel):d.def,def=duel?martialDuelDefense(rawDef):rawDef;
   let v=atk*mult*(.9+Math.random()*.2)*(duel?martialDuelRealmMultiplier(a,d):realmMul(a.realm,d.realm))*60/(60+def)*(duel?martialDuelDamageFactor(d):1),crit=false;
   if(Math.random()<(a===P?pCrit():a.crit||0)){v*=1.8;crit=true;}return {v:Math.max(1,Math.round(v)),crit};}
@@ -2496,7 +2496,7 @@ function drawLoot(l){const [sx,sy]=toS(l.x,l.y);if(!onScreen(sx,sy))return;const
 function tagText(x,y,txt,col,sub){ctx.font='600 12px "Noto Sans KR",sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText(txt,x,y);ctx.fillStyle=col;ctx.fillText(txt,x,y);if(sub){ctx.font='11px "Noto Sans KR",sans-serif';ctx.strokeText(sub,x,y-14);ctx.fillStyle='#d6aa4f';ctx.fillText(sub,x,y-14);}}
 function showPrompt(sx,sy,txt){const p=$('prompt');p.hidden=false;p.textContent=txt;p.style.left=sx*Z+'px';p.style.top=sy*Z+'px';}
 const realmColors=['#c7c4bc','#b5dc99','#86dceb','#85aeff','#e2a6ff','#ffd369','#ff9b62','#ff779b','#b1ffcf','#95fcff','#fff1b0','#c6c5ff','#ffcbdf','#eee8ff','#ffde7e'];
-function realmColor(level){return realmColors[Math.floor(level)]||'#c7bfcf';}
+function realmColor(level){return realmColors[Math.floor(canonicalRealm(level))]||'#c7bfcf';}
 function drawTags(){let prompted=false;
  const list=INT?INT.npcs:M===WORLD?npcs:[];
  for(const n of list){if(n.away||!INT&&courtInside(n))continue;if(n.quiet&&n!==hoverNpc&&n!==P.sel&&Math.hypot(n.x-P.x,n.y-P.y)>170)continue;const [sx,sy]=toS(n.x,n.y);if(!onScreen(sx,sy))continue;const s=(n.look.s||1);
@@ -3222,7 +3222,7 @@ function renderInv(){calcRealm();$('invsilver').textContent=`은자 ${P.silver.t
  const doll=$('pdoll');doll.querySelectorAll('.eqi').forEach(e=>e.remove());
  for(const k of EQS2){const it=ITEMS[P.equip[k]],d=document.createElement('div');d.className='eqi s_'+k+(invSel&&invSel.from==='eq'&&invSel.k===k?' sel':'');d.dataset.item=it?it.id:'';if(it){d.style.borderColor=GCOL[it.cg??it.g];d.style.boxShadow='0 0 8px '+GCOL[it.cg??it.g]+'55';}
   d.innerHTML=it?`<img src="${drawIcon(it)}"><small style="color:${GCOL[it.cg??it.g]}">${esc2(it.name)}</small>`:`<span class="ph">${SLOTN[k]}</span>`;d.onclick=()=>{invSel=it?{from:'eq',k}:null;renderInv();};doll.appendChild(d);}
- const g=curMG(),nx=P.realmCap<REALM_AT.length-1?`다음 ${REALMS[P.realmCap+1]}까지 ${REALM_AT[P.realmCap+1]-P.wongi}`:'최고 경지';
+ const g=curMG(),nx=P.realmCap<REALM_AT.length-1?`다음 ${REALMS[realmAbove(P.realmCap)]}까지 ${REALM_AT[realmAbove(P.realmCap)]-P.wongi}`:'최고 경지';
  const rows=[['소속','구연 · 흑사천'],['직책',playerRole()],['경지',REALMS[P.realm]],['최고 경지',REALMS[P.realmCap]],['체력',pMaxHp()],['내공',pMaxMp()],['공격',Math.round(pAtk())],['방어',pDef()],['치명타',Math.round(pCrit()*100)+'%'],['경공','+'+gear('spd')+'%'],
   ['무공',`${LINES[g.line].n} · ${g.name}`],['수련도',mastTxt(P.mast[g.id])],['상시 무공',PASS.filter(p=>psOn(p.id)).map(p=>p.name).join('·')||'-'],['상승무공',`${P.learned.filter(id=>MG[id].tier===2).length}/15`],['절세무공',`${P.learned.filter(id=>MG[id].tier===3).length}/15`],['검성 유품',`${relicN()}/9`],['병력',`${P.troops||0}명`],['처치',P.kills]];
  $('istats').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc2(v)}</dd>`).join('');
@@ -3377,7 +3377,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 15:44:24 e27577e · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 17:04:34 cefbda6 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -7784,7 +7784,7 @@ function currentRealmName(){
   return P.realm===0?entryRealmNames[selectedEntryRank()]:REALMS[P.realm];
 }
 function currentRealmStrength(){
-  return P.realm===0?selectedEntryRank():P.realm+2;
+  return P.realm===0?selectedEntryRank():realmStep(P.realm)+2;
 }
 function realmLadderRows(){
   const entries=entryRealmNames.map((name,i)=>({name,threshold:entryRealmThresholds[i],key:'entry'+i}));
@@ -7838,8 +7838,8 @@ function drawCharacterLadder(){
       showTitle(currentRealmName(),'현재 경지를 조절했다');
     }else{
       let target=P.realm+delta;
-      while(target>0&&target<=P.realmCap&&REALMS[target]===REALMS[P.realm])target+=delta;
-      if(delta>0)while(target>0&&target<P.realmCap&&REALMS[target+1]===REALMS[target])target++; if(target>=0&&target<=P.realmCap)oldSet(target-P.realm);
+      while(target>0&&target<=P.realmCap&&(target===8||REALMS[target]===REALMS[P.realm]))target+=delta;
+      if(delta>0)while(target>0&&target<P.realmCap&&target+1!==8&&REALMS[target+1]===REALMS[target])target++; if(target>=0&&target<=P.realmCap)oldSet(target-P.realm);
       if(rawBefore===1&&P.realm===0)Q.entryRealm=earnedEntryRank();
     }
     if(currentRealmStrength()!==before){
@@ -10995,9 +10995,9 @@ function cheonwonRespawnTiles(){
 /* ===== Claude: 32_hit_and_stagger ===== */
 /* 적중, 회피, 문파 무림인 전용 꺾임. 값 차이가 클수록 확률을 연속으로 조정한다. */
 const isStaggered=entity=>(entity.staggerUntil||0)>time;
-const combatAccuracy=entity=>Math.round((entity.realm||0)*2+
+const combatAccuracy=entity=>Math.round(realmStep(entity.realm||0)*2+
   (entity===P?gear('acc'):entity.acc??(entity.boss?8:entity.elite?3:0)));
-const combatEvasion=entity=>Math.round((entity.realm||0)*2+
+const combatEvasion=entity=>Math.round(realmStep(entity.realm||0)*2+
   (entity===P?gear('eva'):entity.eva??(entity.boss?6:entity.elite?2:0)));
 const combatHitChance=(attacker,defender,bonus=0)=>Math.max(.35,Math.min(.99,
   .90+combatAccuracyGap(attacker,defender)*.008+bonus));
@@ -11018,7 +11018,7 @@ function martialDuelDefense(value){
   return value<=150?value:150+(value-150)*.45;
 }
 function martialDuelRealmMultiplier(attacker,defender){
-  const gap=(attacker.realm??0)-(defender.realm??0);
+  const gap=realmStep(attacker.realm??0)-realmStep(defender.realm??0);
   return 1.10**Math.max(-4,Math.min(4,gap));
 }
 function martialDuelDamageFactor(defender){
@@ -11600,8 +11600,8 @@ const otherworldSpecies={
 const otherworldSites=[
   ['basalt_north','현무암계 · 북쪽 암굴','basalt',6,395,173,8],
   ['basalt_south','현무암계 · 남쪽 석곡','basalt',6,511,623,9],
-  ['clay_east','적토계 · 동쪽 혈토','clay',8,810,332,6],
-  ['clay_west','적토계 · 서쪽 붉은 들','clay',8,297,473,4],
+  ['clay_east','적토계 · 동쪽 혈토','clay',7,810,332,6],
+  ['clay_west','적토계 · 서쪽 붉은 들','clay',7,297,473,4],
   ['ash_north','회백계 · 북쪽 잿길','ash',9,587,212,1],
   ['ash_south','회백계 · 남쪽 고분','ash',9,387,693,1]
 ];
@@ -11824,7 +11824,7 @@ let resetTestSecret=null;
   calc=function(actor,defender,...args){
     if(!enabled('realm')||(actor!==P&&defender!==P))return previousCalc(actor,defender,...args);
     const base=P.realm;
-    P.realm=base+2;
+    P.realm=realmAtStep(realmStep(base)+2);
     try{return previousCalc(actor,defender,...args);}finally{P.realm=base;}
   };
   const previousMartial=curMG;
@@ -12403,7 +12403,7 @@ const taeheoHeadAnchors={"axe":[[100,32],[94,31],[104,56],[93,31],[92,28],[89,34
   npcWongi=function(n){
     const w=prevWongi(n),i=Math.floor(npcTrueRealm(n)),low=REALM_AT[i];
     if(low==null)return w;
-    const high=(REALM_AT[i+1]??low+160)-1;
+    const high=(REALM_AT[realmAbove(i)]??low+160)-1;
     return Math.max(low,Math.min(high,w));
   };
   const prevList=rankList;
@@ -13154,18 +13154,38 @@ function noteDungeonExit(next){
 
 /* ===== Claude: 59_farming_scale ===== */
 /* 생사경부터 천원심연과 이계 일반 몹을 상대 경지보다 두 단계 낮은 곳까지 보정한다. */
+/* 구버전 저장의 경지 번호 8은 자연경과 같은 단계다. 이후 번호는 저장 호환을 위해 유지한다. */
+function canonicalRealm(realm){
+  return realm>=8&&realm<9?7:realm;
+}
+function realmStep(realm){
+  if(realm>=9)return realm-1;
+  return realm>=7?7:realm;
+}
+function realmAtStep(step){
+  return step>=8?step+1:step;
+}
+function realmForWongi(wongi){
+  let realm=0;
+  while(realm+1<REALM_AT.length&&wongi>=REALM_AT[realm+1])realm++;
+  return canonicalRealm(realm);
+}
+function realmAbove(realm){
+  return realm===7||realm===8?9:realm+1;
+}
 let farmingStats;
 {
   const baseline=new WeakMap();
   const farmingMap=()=>M!==WORLD&&(M?.id==='cheonwon'||otherworldById.has(M?.id));
   const eligible=enemy=>farmingMap()&&!enemy.boss&&!enemy.dummy&&!enemy.npc&&!enemy.living;
-  const targetRealm=realm=>realm>=4?realm-2:0;
+  const targetRealm=realm=>realm>=4?realmAtStep(Math.floor(realmStep(realm))-2):null;
   farmingStats=function(enemy,realm){
     if(!eligible(enemy))return null;
     const base=baseline.get(enemy)||{realm:enemy.realm||0,hp:enemy.maxHp,atk:enemy.atk,def:enemy.def};
     baseline.set(enemy,base);
-    const increase=Math.max(0,targetRealm(realm)-base.realm);
-    return {realm:base.realm+increase,maxHp:Math.round(base.hp*1.15**increase),
+    const target=targetRealm(realm);
+    const increase=target===null?0:realmStep(target)-realmStep(base.realm);
+    return {realm:target??canonicalRealm(base.realm),maxHp:Math.round(base.hp*1.15**increase),
       atk:Math.round(base.atk*1.08**increase),def:Math.round(base.def*1.04**increase)};
   };
   function scale(enemy){
@@ -13977,11 +13997,6 @@ const namedCultivationPlan=Object.freeze({
   hermit:{start:1110,gate:0,rate:27,early:1580,late:2154},
   geomma:{start:1125,gate:0,rate:41,early:1609,late:2140}
 });
-function namedRealmForWongi(wongi){
-  let realm=0;
-  while(realm+1<REALM_AT.length&&wongi>=REALM_AT[realm+1])realm++;
-  return realm;
-}
 function namedCultivationFor(id){
   const plan=namedCultivationPlan[id];
   if(!plan)return null;
@@ -13992,7 +14007,7 @@ function namedCultivationFor(id){
     const partner=id==='e4'?'heukyeom':'e4';
     wongi=Math.min(cap,Math.max(wongi,namedCultivationPlan.heukyeom.start,Math.round(Q.namedCultivation?.people[partner]?.wongi||0)));
   }
-  return {wongi,realm:namedRealmForWongi(wongi)};
+  return {wongi,realm:realmForWongi(wongi)};
 }
 {
   const phase=()=>Q.riftStory?.phase||0;
@@ -14038,7 +14053,7 @@ function namedCultivationFor(id){
   }
   const oldRealm=npcTrueRealm;
   npcTrueRealm=function(npc,...args){
-    return namedCultivationFor(npc?.id)?.realm??oldRealm(npc,...args);
+    return namedCultivationFor(npc?.id)?.realm??canonicalRealm(oldRealm(npc,...args));
   };
   const oldWongi=npcWongi;
   npcWongi=function(npc,...args){
@@ -14046,7 +14061,7 @@ function namedCultivationFor(id){
   };
   const oldLabel=npcRealmLabel;
   npcRealmLabel=function(realm,...args){
-    return realm===8?REALMS[8]:oldLabel(realm,...args);
+    return oldLabel(canonicalRealm(realm),...args);
   };
   const oldList=rankList;
   rankList=function(...args){
