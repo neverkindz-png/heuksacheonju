@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 17:15:01 e89d79d · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 17:21:26 11217cf · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3377,7 +3377,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 17:15:01 e89d79d · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 17:21:26 11217cf · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -13996,23 +13996,40 @@ function livingFactionPower(faction){
 /* ===== Claude: 62_named_cultivation ===== */
 /* 주요 무림인의 무혼은 캐릭터 저장마다 쌓이며 순위와 비무에 같이 쓰인다. */
 const namedCultivationPlan=Object.freeze({
-  chunggae:{start:410,gate:330,rate:91,early:1369,late:2464},
-  magyoju:{start:345,gate:330,rate:100,early:1369,late:2464},
+  chunggae:{start:410,gate:330,rate:155,early:1609,late:2464,
+    milestones:[[0,410,569],[5,525,689],[11,690,889],[15,905,1240],[21,1515,1609]]},
+  magyoju:{start:345,gate:330,rate:168,early:1609,late:2464,
+    milestones:[[0,345,549],[5,500,659],[11,655,869],[15,875,1230],[21,1490,1609]]},
   e4:{start:235,gate:200,rate:57,early:1369,late:2115},
   bingju:{start:255,gate:200,rate:81,early:1300,late:2050},
   yeoncheong:{start:230,gate:200,rate:83,early:1300,late:2080},
   heukyeom:{start:820,gate:0,rate:42,early:1369,late:2115},
-  yeonju:{start:940,gate:0,rate:29,early:1480,late:2100},
+  yeonju:{start:940,gate:0,rate:29,early:1480,late:2100,senior:[7,1050]},
   general:{start:865,gate:0,rate:37,early:1490,late:2120},
-  hermit:{start:1110,gate:0,rate:27,early:1580,late:2154},
-  geomma:{start:1125,gate:0,rate:41,early:1609,late:2140}
+  hermit:{start:1110,gate:0,rate:27,early:1580,late:2154,senior:[8,1270]},
+  geomma:{start:1125,gate:0,rate:41,early:1609,late:2140,senior:[9,1300]}
 });
+function namedCultivationStage(id,rift){
+  const plan=namedCultivationPlan[id];
+  const milestones=plan.milestones;
+  let index=(milestones?.length||0)-1;
+  while(index>=0&&Q.step<milestones[index][0])index--;
+  const milestone=milestones?.[index];
+  const senior=Q.step<40?plan.senior:null;
+  const minimum=id==='hermit'&&Q.step>=50?1150:plan.start;
+  return {
+    floor:milestone?.[1]??minimum,
+    cap:rift?plan.late:milestone?.[2]??senior?.[1]??plan.early,
+    rate:senior?.[0]??plan.rate,
+    unlockedByStory:!!milestone?.[0]
+  };
+}
 function namedCultivationFor(id){
   const plan=namedCultivationPlan[id];
   if(!plan)return null;
   const entry=Q.namedCultivation?.people[id];
-  const cap=Q.namedCultivation?.rift?plan.late:plan.early;
-  let wongi=Math.min(cap,Math.round(entry?.wongi??plan.start));
+  const {floor,cap}=namedCultivationStage(id,Q.namedCultivation?.rift);
+  let wongi=Math.min(cap,Math.max(floor,Math.round(entry?.wongi??plan.start)));
   if(Q.step>=31&&(id==='e4'||id==='heukyeom')){
     const partner=id==='e4'?'heukyeom':'e4';
     wongi=Math.min(cap,Math.max(wongi,namedCultivationPlan.heukyeom.start,Math.round(Q.namedCultivation?.people[partner]?.wongi||0)));
@@ -14022,11 +14039,6 @@ function namedCultivationFor(id){
 {
   const phase=()=>Q.riftStory?.phase||0;
   const riftStarted=()=>phase()>=1;
-  const lowerBound=id=>{
-    if(Q.step>=31&&(id==='e4'||id==='heukyeom'))return 820;
-    if(Q.step>=50&&id==='hermit')return 1150;
-    return namedCultivationPlan[id].start;
-  };
   function updateNamedCultivation(){
     const seconds=Math.max(0,Number(Q.livingWorld?.seconds)||0);
     const playerWongi=Math.max(0,Number(P.wongi)||0);
@@ -14034,10 +14046,11 @@ function namedCultivationFor(id){
     if(!state){
       state=Q.namedCultivation={lastSeconds:seconds,peak:playerWongi,rift:riftStarted(),riftSince:riftStarted()?seconds:null,people:{}};
       for(const [id,plan] of Object.entries(namedCultivationPlan)){
-        const eligible=state.peak>=plan.gate;
+        const stage=namedCultivationStage(id,false);
+        const eligible=state.peak>=plan.gate||stage.unlockedByStory;
         // Existing saves use recorded time only. The pre-rift cap is applied before opening the new tier.
-        const historical=eligible?Math.min(96,seconds/3600)*plan.rate:0;
-        state.people[id]={wongi:Math.min(plan.early,Math.max(lowerBound(id),plan.start+historical)),
+        const historical=eligible?Math.min(96,seconds/3600)*stage.rate:0;
+        state.people[id]={wongi:Math.min(stage.cap,Math.max(stage.floor,plan.start+historical)),
           unlocked:eligible,wins:Q.livingWorld?.people[id]?.wins||0};
       }
     }
@@ -14049,12 +14062,13 @@ function namedCultivationFor(id){
     state.peak=Math.max(state.peak,playerWongi);
     for(const [id,plan] of Object.entries(namedCultivationPlan)){
       const entry=state.people[id],wins=Q.livingWorld?.people[id]?.wins||0;
-      const cap=state.rift?plan.late:plan.early;
-      const earned=entry.unlocked&&!unlockRift?elapsed*plan.rate+Math.max(0,wins-entry.wins)*6:0;
-      entry.unlocked||=state.peak>=plan.gate;
+      const stage=namedCultivationStage(id,state.rift);
+      const earlySenior=plan.senior&&Q.step<40;
+      const earned=entry.unlocked&&!unlockRift?elapsed*stage.rate+Math.max(0,wins-entry.wins)*(earlySenior?1:6):0;
+      entry.unlocked||=state.peak>=plan.gate||stage.unlockedByStory;
       entry.wins=wins;
       const lead=id==='chunggae'&&Q.step<31?state.peak+35:0;
-      entry.wongi=Math.min(cap,Math.max(entry.wongi+earned,lowerBound(id),lead));
+      entry.wongi=Math.min(stage.cap,Math.max(entry.wongi+earned,stage.floor,lead));
     }
     if(Q.step>=31){
       const {e4,heukyeom}=state.people;
