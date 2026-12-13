@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 13:08:48 9190d5f · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 13:43:16 061a7d6 · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3376,7 +3376,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 13:08:48 9190d5f · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 13:43:16 061a7d6 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -13417,8 +13417,22 @@ const livingLanes=[
   ['cult','wpb','h_shadow'],['cult','jyb','inn'],['cult','wpb','inn'],['cult','jyb','h_lion'],
   ['shinji','seal','bhm'],['shinji','seal','h_golem'],['shinji','sjs','nug'],['shinji','bcd','har']
 ];
-const livingWeapons={chunggae:'spear',hermit:'fist',geomma:'sword',magyoju:'sword',yeonju:'spear',e4:'saber'};
+const livingWeapons={
+  chunggae:'spear',hermit:'fist',geomma:'sword',magyoju:'sword',yeonju:'spear',e4:'saber',
+  bingju:'sword',heukyeom:'spear',yeoncheong:'sword',general:'spear'
+};
 const livingLines=['fist','sword','saber','spear','axe'];
+const signatureIds={
+  chunggae:'spear17',magyoju:'sword16',hermit:'fist18',geomma:'sword18',
+  yeonju:'spear18',e4:'saber16',bingju:'sword19',heukyeom:'spear19',
+  yeoncheong:'sword17',general:'spear16'
+};
+function npcSignatureFor(id,line,realm,seed=0,major=false){
+  const signature=signatureIds[id];
+  if(signature)return MG[signature];
+  if(((realm??0)<4&&!major)||!livingLines.includes(line))return null;
+  return MG[line+(16+seed%4)]||null;
+}
 const livingHostile=f=>f==='cult'||f==='shinji';
 const livingState=()=>Q.livingWorld||(Q.livingWorld={seconds:0,people:{},factions:{}});
 const livingSide=(f,g)=>livingHostile(f)!==livingHostile(g);
@@ -13502,12 +13516,14 @@ function livingFactionPower(faction){
     const items=[ITEMS[prefix+person.line],...['hat','armor','pants','shoes'].filter((_,i)=>(person.seed+i+Math.floor(trained))%5!==0).map(s=>ITEMS[prefix+s])].filter(Boolean);
     const gear=stat=>items.reduce((sum,item)=>sum+(item[stat]||0),0);
     const skill=MG[person.line+(realm>=6?8:person.seed%6)]||MG[person.line+'0'];
-    return {realm,skill,master,
+    const speed=(.85+.45*Math.min(1,master*.65+realm*.03))*(1+gear('aspd')/100);
+    const signature=npcSignatureFor(person.id,person.line,realm,person.seed,person.major);
+    return {realm,skill,master,signature,signatureInterval:signature?signature.spd/speed:0,
       maxHp:Math.round((2600+gear('hp')+Math.min(1600,masteryProgress*110))*(1+realm*.045)),
       atk:(28+gear('atk')+Math.min(85,masteryProgress*5))*(1+realm*.032),
       def:Math.round((8+gear('def')+Math.min(30,masteryProgress*1.5))*(1+realm*.04)),
       acc:gear('acc'),eva:gear('eva'),crit:Math.min(.8,.12+gear('crit')/100+realm*.007),
-      interval:skill.spd/((.85+.45*Math.min(1,master*.65+realm*.03))*(1+gear('aspd')/100))};
+      interval:skill.spd/speed};
   }
   function defeat(unit,winner){
     const world=livingState(),id=unit.living.id;
@@ -13606,8 +13622,8 @@ function livingFactionPower(faction){
     moveEnt(unit,Math.cos(unit.face)*step,Math.sin(unit.face)*step,false);
     unit.walk+=dt*6;unit.wm=true;
   }
-  function livingStrike(unit,target){
-    const skill=unit.skill,angle=Math.atan2(target.y-unit.y,target.x-unit.x);
+  function livingStrike(unit,target,skill){
+    const angle=Math.atan2(target.y-unit.y,target.x-unit.x);
     fx.push({k:'arc',x:unit.x,y:unit.y,a:angle,spread:skill.arc,r:skill.rng,t:.15,max:.15,col:LINES[skill.line].col});
     const mult=skill.pow*(.68+.32*unit.master);
     if(target===P){hurtPlayer(unit,mult);return;}
@@ -13641,7 +13657,23 @@ function livingFactionPower(faction){
       move(unit,target.x,target.y,dt,unit.spd);
       return;
     }
-    if(unit.cool<=0){unit.cool=unit.interval;livingStrike(unit,target);}
+    if(unit.cool<=0){
+      unit.signatureReady??=time+1.5;
+      if(unit.signature&&time>=unit.signatureReady){
+        unit.signatureReady=time+6;
+        unit.cool=unit.signatureInterval;
+        const skill=unit.signature,map=M;
+        floater(unit.x,unit.y,skill.name,'#d8b5ef',16);
+        livingStrike(unit,target,skill);
+        for(let hit=1;hit<skill.hits;hit++)later(unit.signatureInterval*.30*hit,()=>{
+          if(M!==map||unit.dead||target.dead||target===P&&!P.alive||isStaggered(unit)||dist(unit,target)>skill.rng+target.r)return;
+          livingStrike(unit,target,skill);
+        });
+      }else{
+        unit.cool=unit.interval;
+        livingStrike(unit,target,unit.skill);
+      }
+    }
   }
   const oldMob=updMob;
   updMob=function(unit,dt){
@@ -13721,9 +13753,27 @@ function livingFactionPower(faction){
     const line=livingWeapons[id]||npc.look?.weapon||'sword';
     if(!livingLines.includes(line))return unit;
     const base=Math.max(1,npcTrueRealm(npc));
-    Object.assign(unit,profile({id,seed:id.length,line},base),{streetDuel:true});
+    Object.assign(unit,profile({id,seed:id.length,line,major:npc.lord||npc.strong},base),{streetDuel:true});
     unit.hp=unit.maxHp;
     return unit;
+  };
+  const ordinaryHurt=hurtPlayer;
+  hurtPlayer=function(source,mult,...args){
+    if(!source||source.living||source.streetDuel&&!source.ev||WAR||CS||
+      !martialOpponent(source)||P.inv>0||!P.alive)return ordinaryHurt(source,mult,...args);
+    const actor=source.npc;
+    const id=actor?.id||source.id||source.type||'';
+    const weapon=livingWeapons[id]||source.look?.weapon||actor?.look?.weapon;
+    const line=weapon==='staff'?'spear':livingLines.includes(weapon)?weapon:'sword';
+    const seed=Array.from(source.name||id).reduce((sum,ch)=>sum+ch.charCodeAt(0),0);
+    const signature=source.signature||npcSignatureFor(id,line,source.realm,seed,actor?.lord||actor?.strong);
+    if(!signature)return ordinaryHurt(source,mult,...args);
+    source.signatureReady??=time+1.5;
+    if(time<source.signatureReady)return ordinaryHurt(source,mult,...args);
+    source.signatureReady=time+6;
+    floater(source.x,source.y,signature.name,'#d8b5ef',16);
+    const power=Math.min(mult*2,signature.pow*(1+.25*(signature.hits-1)));
+    return ordinaryHurt(source,Math.max(mult,power),...args);
   };
   const priorBossTick=updBoss;
   updBoss=function(unit,dt){
@@ -13749,7 +13799,8 @@ function livingFactionPower(faction){
       expedition.unit=null;
       if(!expedition.person){
         const visitors=roster.filter(p=>p.faction!=='shinji'&&profile(p).realm>=required);
-        for(const [npcId,line] of Object.entries(livingWeapons)){
+        for(const npcId of ['chunggae','hermit','geomma','magyoju','yeonju','e4']){
+          const line=livingWeapons[npcId];
           const npc=npcs.find(n=>n.id===npcId);
           if(!npc||npc.gone7||Q.step<40||npcTrueRealm(npc)<required||
             (npcId==='hermit'&&(Q.riftStory?.phase||0)>=6))continue;
