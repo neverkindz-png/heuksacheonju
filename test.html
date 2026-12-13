@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 14:42:23 339a7e5 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 15:44:24 e27577e · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -1378,7 +1378,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 // ================= 전투 =================
 function realmMul(a,d){return Math.pow(1.7,Math.max(-4,Math.min(4,a-d)));}
-function calc(a,d,mult){const duel=martialDuelPair(a,d);if(duel)markMartialDuel(a,d);const atk=a===P?pAtk(duel):a.atk,def=d===P?pDef(duel):d.def;
+function calc(a,d,mult){const duel=martialDuelPair(a,d);if(duel)markMartialDuel(a,d);const atk=a===P?pAtk(duel):a.atk,rawDef=d===P?pDef(duel):d.def,def=duel?martialDuelDefense(rawDef):rawDef;
   let v=atk*mult*(.9+Math.random()*.2)*(duel?martialDuelRealmMultiplier(a,d):realmMul(a.realm,d.realm))*60/(60+def)*(duel?martialDuelDamageFactor(d):1),crit=false;
   if(Math.random()<(a===P?pCrit():a.crit||0)){v*=1.8;crit=true;}return {v:Math.max(1,Math.round(v)),crit};}
 function canFight(){if(INT)return false;if(inBase(P.x,P.y)&&!mobs.some(e=>!e.dead&&!e.npc&&(dist(e,P)<240||e===P.target||e===hoverMob))){if(time-lastWarn>1.5){toast('본진에서는 칼을 뽑을 수 없다','#bfe6cf');lastWarn=time;}return false;}return true;}
@@ -3377,7 +3377,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 14:42:23 339a7e5 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 15:44:24 e27577e · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -11000,13 +11000,22 @@ const combatAccuracy=entity=>Math.round((entity.realm||0)*2+
 const combatEvasion=entity=>Math.round((entity.realm||0)*2+
   (entity===P?gear('eva'):entity.eva??(entity.boss?6:entity.elite?2:0)));
 const combatHitChance=(attacker,defender,bonus=0)=>Math.max(.35,Math.min(.99,
-  .90+(combatAccuracy(attacker)-combatEvasion(defender))*.008+bonus));
+  .90+combatAccuracyGap(attacker,defender)*.008+bonus));
 const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.chapter8Enemy||
   entity.human&&!['trav','merc','gwb'].includes(entity.type));
 function martialDuelPair(attacker,defender){
   if(!attacker||!defender||WAR||CS||attacker.otherworldType||defender.otherworldType||
     attacker?.riftPhase!=null||defender?.riftPhase!=null)return false;
   return (attacker===P||martialOpponent(attacker))&&(defender===P||martialOpponent(defender));
+}
+function combatAccuracyGap(attacker,defender){
+  const gap=combatAccuracy(attacker)-combatEvasion(defender);
+  if(!martialDuelPair(attacker,defender))return gap;
+  const weaponAccuracy=attacker===P?ITEMS[P.equip.weapon]?.acc:attacker.weaponAccuracy;
+  return gap-.8*(weaponAccuracy||0);
+}
+function martialDuelDefense(value){
+  return value<=150?value:150+(value-150)*.45;
 }
 function martialDuelRealmMultiplier(attacker,defender){
   const gap=(attacker.realm??0)-(defender.realm??0);
@@ -11057,7 +11066,7 @@ function protectMartialAction(actor,action,skill,interval){
       if(action.staggerTargets.has(defender))return;
       action.staggerTargets.add(defender);
     }
-    const accuracy=combatAccuracy(attacker)-combatEvasion(defender);
+    const accuracy=combatAccuracyGap(attacker,defender);
     const style=duel?(action?.skillKind==='pow'?.23:action?.skillKind==='spd'?-.16:0):0;
     const chance=Math.max(.05,Math.min(.9,.5+(duel?Math.max(-8,Math.min(8,accuracy)):accuracy)*.012+style));
     if(Math.random()>=chance||duel&&spendMartialGuard(defender))return;
@@ -13596,7 +13605,7 @@ function livingFactionPower(faction){
       maxHp:Math.round((2600+gear('hp')+Math.min(1600,masteryProgress*110))*(1+realm*.045)),
       atk:(28+gear('atk')+Math.min(85,masteryProgress*5))*(1+realm*.032),
       def:Math.round((8+gear('def')+Math.min(30,masteryProgress*1.5))*(1+realm*.04)),
-      acc:gear('acc'),eva:gear('eva'),crit:Math.min(.8,.12+gear('crit')/100+realm*.007),
+      acc:gear('acc'),weaponAccuracy:ITEMS[prefix+person.line]?.acc||0,eva:gear('eva'),crit:Math.min(.8,.12+gear('crit')/100+realm*.007),
       interval:skill.spd/speed};
   }
   function defeat(unit,winner){
