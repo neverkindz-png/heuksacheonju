@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 22:47:20 7983488 · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 22:56:50 21fc73a · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3376,7 +3376,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 22:47:20 7983488 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 22:56:50 21fc73a · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -8066,13 +8066,13 @@ for(const [key,name] of Object.entries(trueJewels)){
 }
 ITEMS.T_armor={...ITEMS.R_armor,id:'T_armor',name:'진(眞) 흑천도포',g:trueWeaponGrade,relic:0,uniq:1,
   robe:'#14151c',trim:'#525765',def:(ITEMS.R_armor.def||0)+8,hp:(ITEMS.R_armor.hp||0)+220,
-  desc:'흑천 무기 다섯 종과 장신구 네 종을 모으면 얻는 유광 흑색 도포.'};
+  desc:'무극경 초월 이상 · 무량 갑의 세 벌을 합쳐 만드는 흑천도포.'};
 const trueCollection=Object.keys(trueWeaponNames).map(key=>'T_'+key);
 function trueBlackLook(){return CLT[clIdx()]?.p==='T_';}
 function grantTrueArmor(){
-  if(ownsItem('T_armor')||!trueCollection.every(ownsItem))return;
+  if(!(P.realmCap>=trueWeaponRealm)||ownsItem('T_armor')||Q.cl?.includes('T_armor')||!trueCollection.every(ownsItem))return;
   (Q.cl||=[]).push('T_armor');
-  toast('흑천 장비 아홉 종 수집 · 흑천도포 획득');
+  toast('흑천 무기 다섯 종 수집 · 흑천도포 획득');
   save();
 }
 {
@@ -8102,7 +8102,7 @@ function grantTrueArmor(){
   };
   const oldSource=sourceOf2;
   sourceOf2=function(it){
-    if(it?.id==='T_armor')return ['흑천 무기 5종과 장신구·옥패 4종 보유'];
+    if(/^T_(armor|hat|pants|shoes)$/.test(it?.id||""))return ['무극경 초월 이상 · 같은 부위 무량 의복 3개'];
     if(it&&Object.hasOwn(trueJewels,it.id.slice(2))&&it.id.startsWith('T_'))return ['해당 검성 유품 보유 · 무극경 초월 · 해당 절세전설 장신구 3개'];
     return oldSource(it);
   };
@@ -8851,19 +8851,19 @@ function nonArmorSetDrop(level){
     }finally{ctx=null;}
   };
 
-  /* 조합: 천원 · 은 같은 부위 3개 → 태허 → 건곤 → 무량. 무량 삿갓·바지·신 3개 → 흑천 */
+  /* 조합: 천원 · 은 같은 부위 3개 → 태허 → 건곤 → 무량. 무량 의복 각 부위 3개 → 흑천 */
   const oldGroup=upgradeGroup;
   upgradeGroup=function(it){
     if(it&&it.gset!=null){if(it.gset!==5)return null;return [it.slot,it.slot==='weapon'?it.weapon:'','3','S'].join('|');}
     if(it&&it.gacc){if(it.gacc!=='A2')return null;return [it.slot==='ring2'?'ring':it.slot,'','3','S'].join('|');}
-    if(it&&/^Z_(hat|pants|shoes)$/.test(it.id))return [it.slot,'','5','T'].join('|');
+    if(it&&/^Z_(hat|armor|pants|shoes)$/.test(it.id))return [it.slot,'','5','T'].join('|');
     return oldGroup(it);
   };
   const oldRecipe=upgradeRecipe;
   upgradeRecipe=function(key,levels){
     const [slot,line,raw,tag]=key.split('|');
     if(tag==='S'){if(!Number.isInteger(levels)||levels<1||levels>3)return null;const r=ITEMS[['L_','U_','Z_'][levels-1]+(line||slot)];return r?{result:r,slot,line,grade:3,count:3**levels}:null;}
-    if(tag==='T'){if(levels!==1)return null;const r=ITEMS['T_'+slot];return r?{result:r,slot,line,grade:6,count:3}:null;}
+    if(tag==='T'){if(levels!==1||!(P.realmCap>=trueWeaponRealm))return null;const r=ITEMS['T_'+slot];return r?{result:r,slot,line,grade:6,count:3}:null;}
     /* 옛 일반 장비는 신품까지만 합친다. 태허(전설)는 천원 · 은으로만 만든다 */
     if(Number(raw)<4&&Number(raw)+levels>3)return null;
     return oldRecipe(key,levels);
@@ -8895,7 +8895,7 @@ function nonArmorSetDrop(level){
   sourceOf2=function(it){
     if(it&&it.gset!=null){const lv=it.gset,where=lv===0?(it.slot==='armor'?'필드 보스':'필드의 몹 · 필드 보스 (아직 없는 부위가 먼저 나온다)'):(DNAME(lv)||GSETS[lv].from);return [it.slot==='armor'&&lv>0?where+' 보스':where];}
     if(it&&it.gacc)return ['필드 몹 · 던전 몹'+(it.gacc==='A2'?' (조금 드묾)':'')];
-    if(it&&/^T_(hat|pants|shoes)$/.test(it.id))return ['무량 '+GSET_PN[it.slot]+' 3개 합성'];
+    if(it&&/^T_(hat|armor|pants|shoes)$/.test(it.id))return ['무극경 초월 이상 · 무량 '+GSET_PN[it.slot]+' 3개 합성'];
     if(it&&it.starter)return ['처음 받는 기본 무기 · 잃으면 잡몹에게서 다시 나온다'];
     if(it&&/^L_/.test(it.id))return ['천원 '+(it.slot==='weapon'?GSET_WN[it.weapon]:GSET_PN[it.slot==='ring2'?'ring':it.slot])+' 3개 합성'+(['neck','ring','acc'].includes(it.slot)?' (장신구는 은 '+GSET_PN[it.slot]+' 3개)':'')];
     if(it&&/^U_/.test(it.id))return ['태허 같은 부위 3개 합성'];
@@ -8966,7 +8966,7 @@ function nonArmorSetDrop(level){
         t.nodeValue=chip++?'':(s==='신품'?(acc?'은 ':'천원 '):MAP[s]+' ');}
     }
     const p=box.querySelector('section p');
-    if(p)p.textContent='같은 부위 3개를 합치면 다음 단계가 된다: 천원(장신구는 은) → 태허 → 건곤 → 무량 → 흑천. 9개면 두 단계, 27개면 세 단계까지.';
+    if(p)p.textContent='같은 부위 3개를 합치면 다음 단계가 된다: 천원(장신구는 은) → 태허 → 건곤 → 무량 → 흑천. 9개면 두 단계, 27개면 세 단계까지. 흑천 의복은 무극경 초월부터 같은 부위 무량 의복 3개를 합성한다.';
     return r;
   };
 }
