@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 12:32:14 e453322 · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 12:53:28 d91cb2b · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -2501,9 +2501,9 @@ function drawTags(){let prompted=false;
  const list=INT?INT.npcs:M===WORLD?npcs:[];
  for(const n of list){if(n.away||!INT&&courtInside(n))continue;if(n.quiet&&n!==hoverNpc&&n!==P.sel&&Math.hypot(n.x-P.x,n.y-P.y)>170)continue;const [sx,sy]=toS(n.x,n.y);if(!onScreen(sx,sy))continue;const s=(n.look.s||1);
   const lord=lordRealmHidden(n);
-  const hiddenLord=lord&&!chapterSevenRealmRevealed();
+  const trackedRealm=namedCultivationFor(n.id); const hiddenLord=lord&&!chapterSevenRealmRevealed()&&(!trackedRealm||n.id==="hermit");
   const showRealm=lord||!n.hideRealm&&n.realm!=null;
-  const realm=lord&&!hiddenLord?npcTrueRealm(n):n.realm;
+  const realm=trackedRealm?.realm??(lord&&!hiddenLord?npcTrueRealm(n):n.realm);
   tagText(sx,sy-(INT?115:94),n.name+(showRealm?' · '+(hiddenLord?'??':realm<0?'???':npcRealmLabel(realm)):''),showRealm&&!hiddenLord?realmColor(realm):'#dfdacc',(n.title||'')+(n.shop?' (상점)':''));}
  if(P.alive){const [px,py]=toS(P.x,P.y);playerTag(px,py-(INT?110:96)-floatH()-(P.gong?16:0));}
  if(!INT&&M===WORLD){for(const f of folk){if(f!==hoverNpc&&dist(f,P)>140)continue;const [sx,sy]=toS(f.x,f.y);if(onScreen(sx,sy))tagText(sx,sy-90,f.name,'#e0d8c8');}
@@ -3376,7 +3376,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 12:32:14 e453322 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 12:53:28 d91cb2b · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -4328,9 +4328,9 @@ for(const f of ['drawTags','drawQuestMarker','drawSideMarks','drawBaseTags','dra
 {const _v9=c4Vanguard;c4Vanguard=function(){if(!warPending()&&!WAR)_v9();};const _i9=infilTick;infilTick=function(dt){if(Q.step===27&&(warPending()||WAR))return;_i9(dt);};}
 {const _c5t=c5Tick;c5Tick=function(){if(WAR||CS||warPending())return;_c5t();};}
 
-function warBossMk(w,c,h){const p=at(w.o,h||200,0),s=npcs.find(n=>n.id===c.src),b=makeBoss({id:c.id,human:true,name:c.name,realm:c.realm,hp:c.hp,atk:c.atk,def:c.def,x:p[0]/T-.5,y:p[1]/T-.5,look:s?s.look:{robe:'#1c1630',weapon:'sword',s:1},col:c.col,desc:c.desc});if(s){b.art=s.art;b.tall=s.tall;}b.src7=c.src;b.warBoss=b.duel=b.talked=b.awake=b.met=true;mobs.push(b);engagedBoss=b;w.boss=b;P.target=b;return b;}
+function warBossMk(w,c,h){const p=at(w.o,h||200,0),s=npcs.find(n=>n.id===c.src),b=makeBoss({id:c.id,human:true,name:c.name,realm:c.src==="hermit"?c.realm:(namedCultivationFor(c.src)?.realm??c.realm),hp:c.hp,atk:c.atk,def:c.def,x:p[0]/T-.5,y:p[1]/T-.5,look:s?s.look:{robe:'#1c1630',weapon:'sword',s:1},col:c.col,desc:c.desc});if(s){b.art=s.art;b.tall=s.tall;}b.src7=c.src;b.warBoss=b.duel=b.talked=b.awake=b.met=true;mobs.push(b);engagedBoss=b;w.boss=b;P.target=b;return b;}
 /* 검마: 낮 · 밤 · 새벽 세 번 싸운다 */
-function gmBoss(w,k){const b=warBossMk(w,{id:'war_geomma',src:'geomma',name:['검마','검마 · 밤의 검','검마 · 새벽의 검'][k],realm:7,hp:[34000,38000,42000][k],atk:[104,112,120][k],def:22,col:'#b07aff',desc:'흑월궁의 1인자 · 자연경'});b.spd=[180,200,215][k];if(k)b.p2=true;return b;}
+function gmBoss(w,k){const b=warBossMk(w,{id:'war_geomma',src:'geomma',name:['검마','검마 · 밤의 검','검마 · 새벽의 검'][k],realm:7,hp:[34000,38000,42000][k],atk:[104,112,120][k],def:22,col:'#b07aff',desc:'흑월궁의 1인자'});b.spd=[180,200,215][k];if(k)b.p2=true;return b;}
 function meA(o,h,v,wound){const p=at(o,h,v),lk=heroLookKey(),base=(lk&&ART[lk+'0_0'])?lk+'0_0':(PACK_WPN[PL.weapon]||'heroSword')+'0_0',st=lk&&ART[lk+'_strike_'+(PL.weapon||'fist')]?lk+'_strike_'+(PL.weapon||'fist'):null;return mkA({x:p[0],y:p[1],name:ME,side:0,big:true,spd:340,hp:9999,maxHp:9999,face:faceH(h<0),art:base,artA:st,tall:1,wound:wound||0});}
 {const _ht=hostTick;hostTick=function(dt){if(WAR||CS)return;_ht(dt);};}
 /* ---------- 장면 ---------- */
@@ -13468,21 +13468,27 @@ function livingFactionPower(faction){
     return [from[0]+(to[0]-from[0])*f,from[1]+(to[1]-from[1])*f];
   }
   function profile(person,baseRealm){
-    const saved=livingState().people[person.id],hours=livingState().seconds/3600;
-    const trained=hours*(.8+person.seed%7*.09)+(saved?.wins||0)*.08;
+    const world=livingState(),saved=world.people[person.id];
+    const resumed=Q.namedCultivation?.riftSince;
+    const rate=.8+person.seed%7*.09;
+    const firstPhase=(resumed??world.seconds)/3600*rate+(saved?.wins||0)*.08;
+    const secondPhase=resumed==null?0:Math.max(0,world.seconds-resumed)/3600*rate;
+    const trained=Math.min(19,firstPhase)+secondPhase;
+    const named=namedCultivationFor(person.id);
     const veteran=person.seed%29===0;
-    const realm=Math.min(baseRealm==null?(veteran?9:5+person.seed%3):Math.max(baseRealm,11),
-      (baseRealm??(veteran&&Q.step>=59?6:1+Number(person.seed%12===0)))+Math.floor(Math.log2(1+trained)));
-    const master=Math.min(.9999,.18+trained*.035);
-    const tier=Math.min(6,Math.floor(trained/1.6)+(realm>=4?2:0));
+    const realm=named?.realm??Math.min(baseRealm==null?(veteran?9:5+person.seed%3):Math.max(baseRealm,11),
+      (baseRealm??(1+Number(person.seed%12===0)+(veteran?Math.min(3,Math.floor(secondPhase/3)):0)))+Math.floor(Math.log2(1+trained)));
+    const masteryProgress=named?named.wongi/170:trained;
+    const master=Math.min(.9999,.18+masteryProgress*.035);
+    const tier=Math.min(6,Math.floor(masteryProgress/1.6)+(realm>=4?2:0));
     const prefix=['C0_','C1_','C2_','C3_','C4_','L_','U_'][tier];
     const items=[ITEMS[prefix+person.line],...['hat','armor','pants','shoes'].filter((_,i)=>(person.seed+i+Math.floor(trained))%5!==0).map(s=>ITEMS[prefix+s])].filter(Boolean);
     const gear=stat=>items.reduce((sum,item)=>sum+(item[stat]||0),0);
     const skill=MG[person.line+(realm>=6?8:person.seed%6)]||MG[person.line+'0'];
     return {realm,skill,master,
-      maxHp:Math.round((2600+gear('hp')+Math.min(1600,trained*110))*(1+realm*.045)),
-      atk:(28+gear('atk')+Math.min(85,trained*5))*(1+realm*.032),
-      def:Math.round((8+gear('def')+Math.min(30,trained*1.5))*(1+realm*.04)),
+      maxHp:Math.round((2600+gear('hp')+Math.min(1600,masteryProgress*110))*(1+realm*.045)),
+      atk:(28+gear('atk')+Math.min(85,masteryProgress*5))*(1+realm*.032),
+      def:Math.round((8+gear('def')+Math.min(30,masteryProgress*1.5))*(1+realm*.04)),
       acc:gear('acc'),eva:gear('eva'),crit:Math.min(.8,.12+gear('crit')/100+realm*.007),
       interval:skill.spd/((.85+.45*Math.min(1,master*.65+realm*.03))*(1+gear('aspd')/100))};
   }
@@ -13695,7 +13701,7 @@ function livingFactionPower(faction){
     if(!options.id?.startsWith('duel_'))return unit;
     const id=options.id.slice(5),npc=npcs.find(n=>n.id===id);
     if(!npc)return unit;
-    const line=livingWeapons[id]||npc.look?.weapon;
+    const line=livingWeapons[id]||npc.look?.weapon||'sword';
     if(!livingLines.includes(line))return unit;
     const base=Math.max(1,npcTrueRealm(npc));
     Object.assign(unit,profile({id,seed:id.length,line},base),{streetDuel:true});
@@ -13781,6 +13787,129 @@ function livingFactionPower(faction){
     }else{
       if(M===WORLD)expedition=null;
       else dungeonEncounter();
+    }
+    return result;
+  };
+}
+
+/* ===== Claude: 62_named_cultivation ===== */
+/* 주요 무림인의 무혼은 캐릭터 저장마다 쌓이며 순위와 비무에 같이 쓰인다. */
+const namedCultivationPlan=Object.freeze({
+  chunggae:{start:410,gate:330,rate:91,early:1369,late:2464},
+  magyoju:{start:345,gate:330,rate:100,early:1369,late:2580},
+  e4:{start:235,gate:200,rate:57,early:1369,late:2464},
+  bingju:{start:255,gate:200,rate:81,early:1300,late:2350},
+  yeoncheong:{start:230,gate:200,rate:83,early:1300,late:2380},
+  heukyeom:{start:820,gate:0,rate:42,early:1369,late:2464},
+  yeonju:{start:940,gate:0,rate:29,early:1480,late:2510},
+  general:{start:865,gate:0,rate:37,early:1490,late:2510},
+  hermit:{start:1110,gate:0,rate:27,early:1580,late:2690},
+  geomma:{start:1125,gate:0,rate:41,early:1609,late:2799}
+});
+function namedRealmForWongi(wongi){
+  let realm=0;
+  while(realm+1<REALM_AT.length&&wongi>=REALM_AT[realm+1])realm++;
+  return realm;
+}
+function namedCultivationFor(id){
+  const plan=namedCultivationPlan[id];
+  if(!plan)return null;
+  const entry=Q.namedCultivation?.people[id];
+  let wongi=Math.round(entry?.wongi??plan.start);
+  if(Q.step>=31&&(id==='e4'||id==='heukyeom')){
+    const partner=id==='e4'?'heukyeom':'e4';
+    wongi=Math.max(wongi,namedCultivationPlan.heukyeom.start,Math.round(Q.namedCultivation?.people[partner]?.wongi||0));
+  }
+  return {wongi,realm:namedRealmForWongi(wongi)};
+}
+{
+  const phase=()=>Q.riftStory?.phase||0;
+  const riftStarted=()=>phase()>=1;
+  const lowerBound=id=>{
+    if(Q.step>=31&&(id==='e4'||id==='heukyeom'))return 820;
+    if(Q.step>=50&&id==='hermit')return 1150;
+    return namedCultivationPlan[id].start;
+  };
+  function updateNamedCultivation(){
+    const seconds=Math.max(0,Number(Q.livingWorld?.seconds)||0);
+    const playerWongi=Math.max(0,Number(P.wongi)||0);
+    let state=Q.namedCultivation;
+    if(!state){
+      state=Q.namedCultivation={lastSeconds:seconds,peak:playerWongi,rift:riftStarted(),riftSince:riftStarted()?seconds:null,people:{}};
+      for(const [id,plan] of Object.entries(namedCultivationPlan)){
+        const eligible=state.peak>=plan.gate;
+        // Existing saves use recorded time only. The pre-rift cap is applied before opening the new tier.
+        const historical=eligible?Math.min(96,seconds/3600)*plan.rate:0;
+        state.people[id]={wongi:Math.min(plan.early,Math.max(lowerBound(id),plan.start+historical)),
+          unlocked:eligible,wins:Q.livingWorld?.people[id]?.wins||0};
+      }
+    }
+    const elapsed=Math.max(0,seconds-state.lastSeconds)/3600;
+    const unlockRift=riftStarted()&&!state.rift;
+    if(unlockRift)state.riftSince=seconds;
+    state.rift||=riftStarted();
+    state.lastSeconds=seconds;
+    state.peak=Math.max(state.peak,playerWongi);
+    for(const [id,plan] of Object.entries(namedCultivationPlan)){
+      const entry=state.people[id],wins=Q.livingWorld?.people[id]?.wins||0;
+      const cap=state.rift?plan.late:plan.early;
+      const earned=entry.unlocked&&!unlockRift?elapsed*plan.rate+Math.max(0,wins-entry.wins)*6:0;
+      entry.unlocked||=state.peak>=plan.gate;
+      entry.wins=wins;
+      const lead=id==='chunggae'&&Q.step<31?state.peak+35:0;
+      entry.wongi=Math.min(cap,Math.max(entry.wongi+earned,lowerBound(id),lead));
+    }
+    if(Q.step>=31){
+      const {e4,heukyeom}=state.people;
+      e4.wongi=heukyeom.wongi=Math.max(e4.wongi,heukyeom.wongi);
+    }
+  }
+  const oldRealm=npcTrueRealm;
+  npcTrueRealm=function(npc,...args){
+    return namedCultivationFor(npc?.id)?.realm??oldRealm(npc,...args);
+  };
+  const oldWongi=npcWongi;
+  npcWongi=function(npc,...args){
+    return namedCultivationFor(npc?.id)?.wongi??oldWongi(npc,...args);
+  };
+  const oldLabel=npcRealmLabel;
+  npcRealmLabel=function(realm,...args){
+    return realm===8?REALMS[8]:oldLabel(realm,...args);
+  };
+  const oldList=rankList;
+  rankList=function(...args){
+    if(running)updateNamedCultivation();
+    const rows=oldList(...args);
+    for(const row of rows){
+      const record=namedCultivationFor(row.n?.id);
+      if(record){row.w=record.wongi;row.r=record.realm;}
+    }
+    rows.sort((a,b)=>b.w-a.w||(b.me?1:0)-(a.me?1:0));
+    rows.forEach((row,i)=>{row.rk=i+1;});
+    return rows;
+  };
+  const oldHidden=rankRealmHidden;
+  rankRealmHidden=function(row,player){
+    if(namedCultivationPlan[row.n?.id]&&row.n.id!=='hermit')return false;
+    return oldHidden(row,player);
+  };
+  const oldStart=start;
+  start=function(cont,...args){
+    if(running)return oldStart(cont,...args);
+    if(!cont)delete Q.namedCultivation;
+    const result=oldStart(cont,...args);
+    if(running){updateNamedCultivation();save();}
+    return result;
+  };
+  let lastTick=-1,previousStep=-1,previousRift=-1,seen;
+  const oldUpdate=update;
+  update=function(...args){
+    const result=oldUpdate(...args);
+    const seconds=Q.livingWorld?.seconds||0;
+    if(running&&(seen!==Q.namedCultivation||seconds-lastTick>=4||
+      previousStep!==Q.step||previousRift!==phase())){
+      updateNamedCultivation();
+      seen=Q.namedCultivation;lastTick=seconds;previousStep=Q.step;previousRift=phase();
     }
     return result;
   };
