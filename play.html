@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 12:53:28 d91cb2b · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 12:55:23 a8ee810 · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3376,7 +3376,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 12:53:28 d91cb2b · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-13 12:55:23 a8ee810 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -13258,7 +13258,8 @@ function renderEstateRecovery(win){
       ['설화','다섯이 넘어왔는데 강호가 온통 들썩거렸네요. 보급 창고는 무너졌지만 피난길 끝까지 사람들을 보냈어요.'],
       ['@ME','검마하고도 겨룰 수 있는 사람이 그동안 술이나 따랐으니까.'],
       ['설화','사람들이 잔 앞에서 웃는 게 좋아서 장사를 한 거예요. 수련 빠진 건 인정할게요. 다음에 저것들이 사람들한테 손대면, 누가 오든 제가 먼저 나갈 거고요.'],
-      ['연주','문은 아직 열려 있다. 정파, 사파, 조정, 구연이 각자 지키던 자리를 그대로 맡자.']
+      ['연주','문은 아직 열려 있다. 정파, 사파, 조정, 구연이 각자 지키던 자리를 그대로 맡자.'],
+      ['설화','패산군께선 산으로 돌아가셨어요. 사파의 다음 싸움은 귀검장에서 기다리는 제자 진무진에게 맡기셨답니다.']
     ]
   };
   function dialogue(phase){
@@ -13400,7 +13401,7 @@ const livingLanes=[
   ['cult','wpb','h_shadow'],['cult','jyb','inn'],['cult','wpb','inn'],['cult','jyb','h_lion'],
   ['shinji','seal','bhm'],['shinji','seal','h_golem'],['shinji','sjs','nug'],['shinji','bcd','har']
 ];
-const livingWeapons={chunggae:'spear',hermit:'fist',geomma:'sword',magyoju:'sword',yeonju:'spear',e4:'saber'};
+const livingWeapons={chunggae:'spear',hermit:'fist',geomma:'sword',magyoju:'sword',yeonju:'spear',e4:'saber',pasang_heir:'fist'};
 const livingLines=['fist','sword','saber','spear','axe'];
 const livingHostile=f=>f==='cult'||f==='shinji';
 const livingState=()=>Q.livingWorld||(Q.livingWorld={seconds:0,people:{},factions:{}});
@@ -13734,8 +13735,9 @@ function livingFactionPower(faction){
         const visitors=roster.filter(p=>p.faction!=='shinji'&&profile(p).realm>=required);
         for(const [npcId,line] of Object.entries(livingWeapons)){
           const npc=npcs.find(n=>n.id===npcId);
-          if(!npc||npc.gone7||Q.step<40||npcTrueRealm(npc)<required)continue;
-          const faction=npcId==='magyoju'?'cult':npcId==='hermit'?'unorthodox':npcId==='chunggae'?'orthodox':'union';
+          if(!npc||npc.gone7||Q.step<40||npcTrueRealm(npc)<required||
+            (npcId==='hermit'&&(Q.riftStory?.phase||0)>=6))continue;
+          const faction=npcId==='magyoju'?'cult':['hermit','pasang_heir'].includes(npcId)?'unorthodox':npcId==='chunggae'?'orthodox':'union';
           visitors.push({id:npcId,seed:npcId.length,name:npc.name,faction,line,baseRealm:npcTrueRealm(npc),look:npc.look,art:npc.art});
         }
         expedition.person=visitors.length?visitors[Math.floor(Math.random()*visitors.length)]:null;
@@ -13761,6 +13763,21 @@ function livingFactionPower(faction){
     const npc=npcs.find(n=>n.id==='hermit');
     if(!npc||npc.away)return;
     npc.c6home||=[npc.x,npc.y];
+    if((Q.riftStory?.phase||0)>=6){
+      const [x,y]=npc.c6home;
+      if(Math.hypot(x-npc.x,y-npc.y)<6){npc.wm=false;return;}
+      if(dist(npc,P)>1350&&Math.hypot(x-P.x,y-P.y)>850){npc.x=x;npc.y=y;npc.wm=false;return;}
+      if(!npc.retirementPath&&time>=nextRoute){
+        nextRoute=time+.45;
+        npc.retirementPath=findPath2(npc.x,npc.y,x,y,90000);
+      }
+      const point=npc.retirementPath?.[0];
+      if(point){
+        move(npc,...point,dt,105);
+        if(Math.hypot(npc.x-point[0],npc.y-point[1])<5)npc.retirementPath.shift();
+      }
+      return;
+    }
     const stops=['visit:hermit','visit:inn','visit:hp','visit:gjj'];
     const clock=livingState().seconds;
     const index=Math.floor(clock/540)%stops.length;
@@ -13796,15 +13813,16 @@ function livingFactionPower(faction){
 /* 주요 무림인의 무혼은 캐릭터 저장마다 쌓이며 순위와 비무에 같이 쓰인다. */
 const namedCultivationPlan=Object.freeze({
   chunggae:{start:410,gate:330,rate:91,early:1369,late:2464},
-  magyoju:{start:345,gate:330,rate:100,early:1369,late:2580},
-  e4:{start:235,gate:200,rate:57,early:1369,late:2464},
-  bingju:{start:255,gate:200,rate:81,early:1300,late:2350},
-  yeoncheong:{start:230,gate:200,rate:83,early:1300,late:2380},
-  heukyeom:{start:820,gate:0,rate:42,early:1369,late:2464},
-  yeonju:{start:940,gate:0,rate:29,early:1480,late:2510},
-  general:{start:865,gate:0,rate:37,early:1490,late:2510},
-  hermit:{start:1110,gate:0,rate:27,early:1580,late:2690},
-  geomma:{start:1125,gate:0,rate:41,early:1609,late:2799}
+  magyoju:{start:345,gate:330,rate:100,early:1369,late:2464},
+  e4:{start:235,gate:200,rate:57,early:1369,late:2115},
+  bingju:{start:255,gate:200,rate:81,early:1300,late:2050},
+  yeoncheong:{start:230,gate:200,rate:83,early:1300,late:2080},
+  heukyeom:{start:820,gate:0,rate:42,early:1369,late:2115},
+  yeonju:{start:940,gate:0,rate:29,early:1480,late:2100},
+  general:{start:865,gate:0,rate:37,early:1490,late:2120},
+  hermit:{start:1110,gate:0,rate:27,early:1580,late:2154},
+  geomma:{start:1125,gate:0,rate:41,early:1609,late:2140},
+  pasang_heir:{start:1410,gate:0,rate:78,early:1410,late:2145}
 });
 function namedRealmForWongi(wongi){
   let realm=0;
@@ -13815,10 +13833,11 @@ function namedCultivationFor(id){
   const plan=namedCultivationPlan[id];
   if(!plan)return null;
   const entry=Q.namedCultivation?.people[id];
-  let wongi=Math.round(entry?.wongi??plan.start);
+  const cap=Q.namedCultivation?.rift?plan.late:plan.early;
+  let wongi=Math.min(cap,Math.round(entry?.wongi??plan.start));
   if(Q.step>=31&&(id==='e4'||id==='heukyeom')){
     const partner=id==='e4'?'heukyeom':'e4';
-    wongi=Math.max(wongi,namedCultivationPlan.heukyeom.start,Math.round(Q.namedCultivation?.people[partner]?.wongi||0));
+    wongi=Math.min(cap,Math.max(wongi,namedCultivationPlan.heukyeom.start,Math.round(Q.namedCultivation?.people[partner]?.wongi||0)));
   }
   return {wongi,realm:namedRealmForWongi(wongi)};
 }
@@ -13830,6 +13849,21 @@ function namedCultivationFor(id){
     if(Q.step>=50&&id==='hermit')return 1150;
     return namedCultivationPlan[id].start;
   };
+  function introduceSuccessor(){
+    if(phase()<6||npcs.some(n=>n.id==='pasang_heir'))return;
+    const town=townById('gjj');
+    if(!town)return;
+    const [dx,dy]=placeNear(town,3,4);
+    const heir=addNpc({id:'pasang_heir',name:'진무진',title:'사파 · 패산군의 후계자',
+      town:town.id,dx,dy,realm:namedCultivationFor('pasang_heir').realm,strong:true,
+      look:{robe:'#39272d',trim:'#9b654a',weapon:'fist',hair:'#242028',kind:'musa'},
+      talk:SAY('진무진',['남궁 선생께서 산으로 돌아가셨습니다. 마지막으로 제게 권을 가르쳐 주셨죠.',
+        '귀검장부터 사파의 남은 고개를 살피겠습니다. 이계가 또 넘어오면 이번에는 제가 앞에 서겠습니다.'])});
+    if(!canStand(heir.x,heir.y,14,false)){
+      const [x,y]=c7Open(town.x,town.y,town.r+1,town.r+11,()=>true)||[heir.x,heir.y];
+      heir.x=x;heir.y=y;
+    }
+  }
   function updateNamedCultivation(){
     const seconds=Math.max(0,Number(Q.livingWorld?.seconds)||0);
     const playerWongi=Math.max(0,Number(P.wongi)||0);
@@ -13853,7 +13887,8 @@ function namedCultivationFor(id){
     for(const [id,plan] of Object.entries(namedCultivationPlan)){
       const entry=state.people[id],wins=Q.livingWorld?.people[id]?.wins||0;
       const cap=state.rift?plan.late:plan.early;
-      const earned=entry.unlocked&&!unlockRift?elapsed*plan.rate+Math.max(0,wins-entry.wins)*6:0;
+      const introduced=id!=="pasang_heir"||phase()>=6;
+      const earned=introduced&&entry.unlocked&&!unlockRift?elapsed*plan.rate+Math.max(0,wins-entry.wins)*6:0;
       entry.unlocked||=state.peak>=plan.gate;
       entry.wins=wins;
       const lead=id==='chunggae'&&Q.step<31?state.peak+35:0;
@@ -13863,6 +13898,7 @@ function namedCultivationFor(id){
       const {e4,heukyeom}=state.people;
       e4.wongi=heukyeom.wongi=Math.max(e4.wongi,heukyeom.wongi);
     }
+    introduceSuccessor();
   }
   const oldRealm=npcTrueRealm;
   npcTrueRealm=function(npc,...args){
