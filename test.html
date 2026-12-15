@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-15 23:28:55 81f8397 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-15 23:32:05 3e54a38 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3377,7 +3377,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-15 23:28:55 81f8397 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-15 23:32:05 3e54a38 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -15071,16 +15071,12 @@ function estateBatchClaim(now=Date.now()){
     {title:'설검각',npc:'yeoncheong',goal:'설검각의 서청운에게 검성의 옛 이야기를 묻는다.',
       lines:[[ME_,'서청운. 스승님께서 젊을 때 이계와 싸우신 적이 있다는 말을 들었다.'],
         ['서청운','…이가 빠진 스승님의 검. 그게 그 싸움에서 생긴 것이라고 들었습니다.'],
-        ['서청운','스승님은 늘 말씀하셨습니다. 「그날의 일은 검으로 말하고 입으로는 말하지 않는다」고요. 대신 패산군 어른의 오두막에 장작을 패는 노인이 있습니다. 그분께 물으시면 이야기를 해 주실 겁니다.'],
-        ['서청운','…사형, 그분이 누구인지는 사형이 더 잘 아실 거예요.']]},
-    {title:'이름 없는 노인',npc:'gs_old',goal:'패산군의 오두막에서 장작 패는 노인을 만난다.',
-      lines:[['이름 없는 노인','…문 너머에서 사람이 죽었다고? 그래. 이제 올 것이 왔구나.'],
-        ['이름 없는 노인','내가 젊을 때, 문이 한 번 더 열린 적이 있다. 검 하나 들고 그 앞에 섰지. 상대는 사자(使者)였다. 사람 모양을 한 것이 칼도 뽑지 않고 웃었어.'],
-        ['이름 없는 노인','이가 빠진 건 그날이다. 이기지는 못했다. 다만 한 번 베어 물러나게 했지. 그것이 내가 이계와 싸운 전부다.'],
-        [ME_,'문 너머에서 오는 자들은 무엇을 원합니까.'],
-        ['이름 없는 노인','거래다. 저들은 힘을 내주고, 사람의 무언가를 가져간다. 그 이야기는 나보다 패산군이 더 잘 안다. 오두막 안으로 들어가 보거라.']]},
-    {title:'검마의 진실',npc:'hermit',goal:'패산군 남궁혁에게 검마의 옛 이야기를 듣는다.',
-      lines:[['남궁혁','검마라. 젊을 때 그놈과 한 번 겨뤘다고 했지. 내가 못 이긴 이유를 이제 말해 주마.'],
+        ['서청운','스승님은 늘 말씀하셨습니다. 「그날의 일은 검으로 말하고 입으로는 말하지 않는다」고요. 대신 검성 스승님의 오랜 벗이셨던 패산군 어른께 물으십시오. 그날의 이야기를 아시는 분입니다.'],
+        ['서청운','패산군 어른은 사부님께서 그 문 앞에 서셨던 날을 곁에서 보셨다고 들었습니다.']]},
+    {title:'검마의 진실',npc:'hermit',goal:'패산군 남궁혁에게 검성의 옛 싸움과 검마의 이야기를 듣는다.',
+      lines:[['남궁혁','…문 너머에서 사람이 죽었다지. 이제 올 것이 왔구나. 검성이 살아 있었다면 직접 말했을 일이다.'],
+        ['남궁혁','그 친구가 젊을 때 문 앞에 검 하나 들고 섰다. 상대는 사자(使者)였지. 칼도 뽑지 않고 웃는 놈이었어. 검성의 이가 빠진 건 그날이다. 이기지는 못했고, 한 번 베어 물러나게 했을 뿐이다.'],
+        ['남궁혁','그리고 검마. 나도 그놈과 한 번 겨뤘다. 내가 못 이긴 이유를 이제 말해 주마.'],
         ['남궁혁','검마도 처음엔 악한 놈이 아니었다. 사파의 의인이었지. 문 너머에서 사람을 구하려다 힘을 받아 왔다. 지치지 않는 몸. 대가는 나중에 알게 됐지.'],
         ['남궁혁','힘은 그를 천천히 삼켰다. 신지를 지배한 건 야심이 아니라 힘이 시킨 일이다. 마지막 날 그놈이 「내려놓은 것 같다」고 한 건, 이계의 힘이 그놈에게서 떨어져 나갔기 때문이야.'],
         [ME_,'…이계는 힘을 거래하는 문이군요.'],
@@ -15107,14 +15103,13 @@ function estateBatchClaim(now=Date.now()){
   };
   Object.assign(stages[4],{direct:true,spot:courtSpot,scene:talkScene({title:'임금',sub:'천령조정',card:['king_full','임금','left'],lines:()=>stages[4].lines})});
   Object.assign(stages[5],{direct:true,spot:courtSpot,scene:talkScene({title:'조정 서고',sub:'천 년의 기록',pic:'archive_library',lines:()=>stages[5].lines})});
-  const state=()=>Q.ch9||(Q.ch9={phase:0});
+  const state=()=>{ const s=Q.ch9||(Q.ch9={phase:0}); if(!s.m2){ s.m2=1; if(s.phase>7)s.phase--; } return s; };
   const riftDone=()=>Q.step>=59&&(Q.riftStory?.phase||0)>=6;
   const active=()=>running&&riftDone()&&state().phase<stages.length;
   const waiting=()=>running&&riftDone()&&state().phase>=stages.length;
   const current=()=>stages[state().phase];
   const ready=()=>M===WORLD&&!INT&&!DLG&&!WAR&&!CS&&P.alive;
   function ensureNpc(id){
-    if(id==='gs_old'&&!npcs.find(n=>n.id==='gs_old')&&typeof gsOldAdd==='function')gsOldAdd();
     return npcs.find(n=>n.id===id);
   }
   function preload(){ if(SCENE9_ART&&running&&Q.step>=59)loadArt9(); }
