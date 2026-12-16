@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-15 23:57:02 bff60d8 · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-16 21:29:18 1c6794a · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3376,7 +3376,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-15 23:57:02 bff60d8 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-16 21:29:18 1c6794a · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -14929,7 +14929,7 @@ function estateBatchClaim(now=Date.now()){
     yield ck.say('주곤','끝이 없습니다, 대장. 지평선이 안 보여요. 이게 정말 세상 하나입니까.',spear);
     yield ck.say('목강','소리 죽여라. 길목의 놈들만 치우고 돌아간다. 깊이는 들어가지 않는다.',lead);
     /* 순찰하는 이계 병사들 */
-    const guards=[soldier('jiang',1,at(o,380,-40)[0],at(o,380,-40)[1],{name:'이계 순찰병',still:true}),soldier('jiang',1,at(o,430,40)[0],at(o,430,40)[1],{name:'이계 순찰병',still:true})];guards.forEach(g=>{g.tall=(g.tall||1)*1.28;});
+    const guards=[soldier('jiang',1,at(o,380,-40)[0],at(o,380,-40)[1],{name:'이계 순찰병',still:true}),soldier('jiang',1,at(o,430,40)[0],at(o,430,40)[1],{name:'이계 순찰병',still:true})];guards.forEach(g=>{g.art='rift_patrol';g.artA=null;g.artH=null;g.dset=undefined;});
     yield ck.cam(160,0,1.15,1.6);yield 1.4;
     guards.forEach((g,i)=>ck.go(g,260+i*60,-20+i*70,70));
     yield artShow('cut9_hide',4);
@@ -14940,6 +14940,7 @@ function estateBatchClaim(now=Date.now()){
     ck.tint('rgba(40,8,30,.46)');
     /* 한 사람이 나타난다 */
     const stranger=mkA({x:at(o,760,-10)[0],y:at(o,760,-10)[1],name:'낯선 강자',big:true,side:1,hp:99999,maxHp:99999,spd:240,face:faceH(true),aura:'150,100,255',look:{robe:'#2a1838',trim:'#8a5cff',hair:'#d8d8e4',longhair:true,weapon:'spear',s:1.5,hood:false,kind:'musa'}});
+    if(ART.rift_envoy){stranger.art='rift_envoy';}
     yield ck.cam(300,0,1.05,1.4);ck.go(stranger,260,0,210);yield 1.6;
     yield artShow('cut9_found',4);card9('rift_stranger_full','낯선 강자',true,'right');
     yield ck.say('','바위 위에서 내려다보던 그의 시선이 정확히 숨은 곳으로 내려앉았다.');
@@ -15182,6 +15183,224 @@ function estateBatchClaim(now=Date.now()){
   const _u=update;
   update=function(dt){ _u(dt); if(running&&gone())clear(); };
 })();
+/* ===== Claude: 77_rift_art ===== */
+/* 77: GPT가 그린 이계 인물을 게임 속 모습으로 (art9/*.png, 배경을 뺀 그림) · 「9장 다시 보기」 */
+{
+  const RIFT_ART={rift_soldier:1.3,rift_patrol:1.5,rift_brute:1.9,rift_envoy:1.75,rift_king:2.5};
+  for(const k of [...Object.keys(RIFT_ART),'cut10_throne']){
+    const im=new Image();im.onload=()=>{ART[k]=im;};
+    im.src='art9/'+k+(k.startsWith('cut')?'.jpg':'.png');
+  }
+  /* 8장 이계전 · 이계 던전의 적 */
+  const FOE={ash:'rift_soldier',clay:'rift_brute',basalt:'rift_brute'};
+  const prevKey=paintedKey;
+  paintedKey=function(e){
+    const k=e&&!e.npc&&FOE[e.type];
+    return k&&ART[k]?k:prevKey(e);
+  };
+  const prevCast=drawPaintedCast;
+  drawPaintedCast=function(e,x,y,s=1){
+    const key=e&&paintedKey(e),f=RIFT_ART[key];
+    if(!f||!ART[key])return prevCast(e,x,y,s);
+    const big=Object.create(e,{tall:{value:f*s,writable:true},beast:{value:false,writable:true},dset:{value:null,writable:true}});
+    return prevCast(big,x,y,s);
+  };
+  /* 이야기(J) 창: 9장 다시 보기 */
+  const prevQL=renderQL;
+  renderQL=function(){
+    prevQL();
+    const list=$('qlwlist');
+    if(!list||!Q||Q.step<59||!(Q.ch9&&Q.ch9.phase>0))return;
+    const row=document.createElement('div');row.className='it';
+    row.innerHTML='<div class="l"><b style="color:#d9a0ff">제9장 이계의 정체</b><div class="st">원정대 잠입 장면부터 다시 본다 (무공·경지·재물은 그대로)</div></div><div class="r"></div>';
+    const b=document.createElement('button');b.className='ghost sm';b.textContent='9장 다시 보기';
+    b.onclick=()=>{
+      if(!confirm('제9장을 처음부터 다시 봅니다. 진행할까요?'))return;
+      Q.ch9={phase:0,m2:1};
+      P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;
+      save();toast('제9장을 처음부터 다시 시작한다 · 흑사천에서 이어진다','#d9a0ff');renderQL();
+    };
+    row.querySelector('.r').append(b);
+    list.appendChild(row);
+  };
+}
+
+/* ===== Claude: 78_chapter10 ===== */
+/* 78: 제10장 「원무제」. 9장을 마친 뒤 열린다. 상태는 Q.ch10 하나만 쓴다.
+   비문 → 원무제 이야기(왕과 열 사람의 존재) → 태초무공서 5권 → 사파의 급보 → 진무진의 첫 등장 → 연주
+   태초무공: 절세 위. 무극경 극한(realmCap 13)부터 읽고 익힌다. 수련은 절세의 0.4배 속도. */
+{
+  /* ---------- 태초무공 5권 ---------- */
+  const TAECHO={fist:'태초개벽권',sword:'태초무극검',saber:'태초멸월도',spear:'태초관천창',axe:'태초파악부'};
+  const BASE=LINE_ORDER.map(l=>MG[l+'18']);
+  const K=1.2*Math.max(...BASE.map(g=>g.pow/Math.max(.05,g.spd)));
+  for(const line of LINE_ORDER){
+    const b=MG[line+'18'],id=line+'24';
+    MG[id]=Object.assign({},b,{id,name:TAECHO[line],tier:3,taecho:true,kind:'bal',pow:+(K*b.spd).toFixed(2),rng:b.rng+20,d:'원무제가 남긴 태초무공. 무극경 극한에 이른 몸만 견딘다.'});
+    ITEMS['bk_'+id]={id:'bk_'+id,slot:'book',name:`「${TAECHO[line]}」 태초무공서`,g:3,learn:id,taecho:1,price:0,desc:`${LINES[line].n} 태초무공. 무극경 극한에 올라야 읽을 수 있다.`};
+  }
+  const IDX=[0,1,2,8,9,10,16,17,18,24];
+  activeMartial=function(g){return !!g&&IDX.includes(martialIndex(g));};
+  martialList=function(line,tier){return IDX.map(i=>MG[line+i]).filter(g=>g&&(!tier||g.tier===tier));};
+  const prevUse=useItem;
+  useItem=function(i){
+    const it=ITEMS[P.bag[i]];
+    if(it&&it.taecho&&(P.realmCap||0)<13){toast('몸이 견디지 못한다 · 무극경 극한에 올라야 읽을 수 있다','#ffb347');return;}
+    if(!it||!it.taecho)return prevUse.apply(this,arguments);
+    /* 태초무공은 다른 조건 없이 무극경 극한이면 익힌다 */
+    if(P.learned.includes(it.learn)){toast('이미 익힌 무공이다');return;}
+    P.learned.push(it.learn);P.mast[it.learn]=TEST_MODE?99.99:0;P.mg[MG[it.learn].line]=it.learn;P.bag.splice(i,1);
+    calcRealm();showTitle('태초무공 · '+MG[it.learn].name,LINES[MG[it.learn].line].n);burst(P.x,P.y,40,'#ffd08a',500);if(typeof renderInv==='function'&&ui.inv)renderInv();save();
+  };
+  const prevGain=mastGain;
+  mastGain=function(g,e){return prevGain(g,e)*(g&&g.taecho?.4:1);};
+  /* 극에 이른 태초무공은 절세보다 무혼을 더 준다 (권당 +20) */
+  const prevCalc=calcRealm;
+  calcRealm=function(){
+    let up=prevCalc();
+    let extra=0;for(const line of LINE_ORDER){const id=line+'24';if((P.learned||[]).includes(id))extra+=Math.min(99.99,P.mast[id]||0)/99.99*20;}
+    if(extra){P.wongi+=Math.round(extra);const r=realmForWongi(P.wongi);if(r>canonicalRealm(P.realmCap??r)){P.realmCap=r;P.realmSel=r;P.realm=r;up=true;}}
+    return up;
+  };
+
+  /* ---------- 장면 ---------- */
+  const JIN='jin10';
+  const worldSpot=(tx,ty)=>{ try{const q=c7Open(tx,ty,0,14,(px,py)=>canStand(px,py,22,true));if(q)return q;}catch(e){} return [tx*T,ty*T]; };
+  const spot=(id,dx=3,dy=3)=>()=>{const d=DUNGEONS[id];return worldSpot((d?d.x:395)+dx,(d?d.y:173)+dy);};
+  const hill=()=>{const t=TOWNS.find(x=>x.id==='hermit');return worldSpot(t?t.x-6:200,t?t.y+6:200);};
+  const jinLook={robe:'#1c2430',trim:'#7fb0d8',hair:'#141414',longhair:true,weapon:'sword',blade:'#dce8f0',kind:'musa',s:1.08};
+
+  function* sceneWonmu(o){
+    ck.tint('rgba(30,10,20,.3)');CS.black=1;ck.black(1);yield .4;ck.black(0);
+    yield ck.title('원무제','천 년 전');
+    yield ck.say('남궁혁','천 년도 더 전, 문이 처음 열린 날이 있었다. 강호에는 그때 천하제일이라는 말도 없었지.');
+    yield ck.say('남궁혁','한 사람이 홀로 문 앞에 섰다. 원무. 그가 문 너머를 들여다보고 본 것은 땅이 아니었다.');
+    if(ART.cut10_throne)ck.pic('cut10_throne',150);
+    yield ck.say('','붉은 달 아래 옥좌가 있었다. 옥좌에 앉은 자의 좌우로 열 사람이 서 있었다.');
+    yield ck.say('남궁혁','문 너머의 왕, 그리고 왕을 모시는 열. 비문에는 그렇게만 적혀 있다. 이름은 아무도 모른다.');
+    yield ck.say(ME,'…저자들이 아직 저기에 있습니까.');
+    yield ck.say('남궁혁','원무는 왕을 베지 못했다. 문을 닫았을 뿐이다. 그러니 아직 있겠지.');
+    $('cspic').style.opacity=0;ck.black(1);yield .8;
+  }
+
+  function* sceneJin(o){
+    const mk=(name,h,v,ex)=>mkA(Object.assign({x:at(o,h,v)[0],y:at(o,h,v)[1],name,big:true,side:1,hp:9999,maxHp:9999,spd:120,face:faceH(true),look:{s:1}},ex));
+    ck.tint('rgba(70,20,24,.3)');CS.black=1;ck.black(1);ck.cam(60,0,1.0);yield .5;ck.black(0);
+    yield ck.title('사파의 산길','문이 다시 흔들리다');
+    const foes=[mk('이계 병사',300,-70,{art:'rift_soldier'}),mk('이계 병사',340,10,{art:'rift_soldier'}),mk('이계 병사',300,90,{art:'rift_soldier'}),mk('이계 순찰병',460,-30,{art:'rift_patrol'}),mk('이계 거수',520,60,{art:'rift_brute'})];
+    const folk=[mk('사파 무사',-200,-50,{side:0,face:faceH(false),look:{robe:'#3a2a24',trim:'#8a5a3a',weapon:'saber',kind:'musa',s:1}}),mk('사파 무사',-240,60,{side:0,face:faceH(false),look:{robe:'#2e2a30',trim:'#8a5a3a',weapon:'spear',kind:'musa',s:1}})];
+    foes.forEach((f,i)=>ck.go(f,70+i*55,-70+(i%3)*75,80));
+    yield ck.cam(140,0,1.05,1.6);yield 1.6;
+    yield ck.say('사파 무사','물러서라! 저건 사람이 아니야. 산길을 내주면 아랫마을이 끝장이다!',folk[0]);
+    folk.forEach(f=>ck.go(f,-60,f.y-at(o,0,0)[1],260));
+    yield .8;
+    folk.forEach(f=>{f.wound=3;});knock(folk[1]);
+    yield .7;
+    const jin=mk('진무진',-520,0,{side:0,spd:560,face:faceH(false),look:jinLook});
+    ck.go(jin,-10,0,560);yield ck.cam(20,0,1.15,1);yield 1;
+    yield ck.say('진무진','비켜 계시오. 이 길은 내가 막겠소.',jin);
+    for(const f of foes){
+      ck.go(jin,f.x-at(o,0,0)[0]-46,f.y-at(o,0,0)[1],700);yield .35;
+      jin.act=.3;jin.face=Math.atan2(f.y-jin.y,f.x-jin.x);
+      ck.slash(jin,f.art==='rift_brute'?230:150,'150,200,255');yield .16;
+      ck.boom(f.x,f.y,f.art==='rift_brute'?170:90,'150,200,255');knock(f);yield .3;
+    }
+    yield ck.cam(200,0,1.1,1.2);yield 1;
+    yield ck.say('사파 무사','…혼자서. 저 거수까지. 당신은 누구요?',folk[0]);
+    yield ck.say('진무진','진무진이라 하오. 산에서 내려온 지 얼마 안 됐소.',jin);
+    ck.black(1);yield 1;
+    yield ck.title('진무진','사파에 새 이름이 났다');yield 2;
+  }
+
+  const talkScene=fn=>fn;
+  const STAGES=[
+    {title:'비문',npc:'e4',goal:'천하객잔의 설화를 찾아간다.',
+      lines:[['설화','천주님, 문 근처에서 돌판 하나를 주웠어요. 이계 쪽 흙이 묻어 있더라고요.'],
+        ['설화','글자가 다 닳았는데 두 글자는 읽혀요. 「원무」.'],
+        [ME,'…문을 닫았던 사람의 이름이다. 이 비문을 읽을 만한 분이 있다.'],
+        ['설화','패산군 어른께 가져가세요. 검성 어른의 벗이셨으니 아실 거예요.']]},
+    {title:'원무제의 이야기',npc:'hermit',goal:'패산군 남궁혁에게 비문을 보여 준다.',scene:sceneWonmu,spot:hill,
+      lines:[['남궁혁','이 돌을 어디서 났느냐. …앉아라. 긴 이야기다.']]},
+    {title:'태초무공서',npc:'hermit',goal:'패산군에게 원무의 무공서를 받는다.',reward:true,
+      lines:[['남궁혁','원무는 문을 닫으며 다섯 권을 남겼다. 주먹, 검, 도, 창, 도끼. 검성이 맡았다가 내게 맡겼지.'],
+        ['남궁혁','지금 읽으려 들면 몸이 터진다. 무극경 극한에 오른 몸이라야 견딘다. 그 밖의 조건은 없다.'],
+        [ME,'다른 사람도 익힐 수 있습니까.'],
+        ['남궁혁','몸이 견디면 누구든. 네 것만이 아니다. 그 경지에 닿은 무림인에게는 베껴 주어라.']]},
+    {title:'사파의 급보',npc:'heukyeong',goal:'흑사천의 강무영에게 급보를 듣는다.',
+      lines:[['강무영','천주님, 사파의 산길에 이계 놈들이 넘어왔습니다. 병사 여럿에 거수 하나입니다.'],
+        [ME,'지킬 사람은.'],['강무영','사파 무사 몇이 버티고 있습니다. 서둘러야 합니다.']]},
+    {title:'진무진',npc:'hermit',goal:'사파의 산길(패산군의 오두막 아래)로 간다.',scene:sceneJin,spot:hill,
+      lines:[['남궁혁','산길 쪽에서 칼 소리가 난다. 가 보자.']]},
+    {title:'새 이름',npc:'yeonju',goal:'구연맹의 연주에게 사파의 일을 전한다.',
+      lines:[[ME,'사파의 산길은 진무진이라는 젊은이가 막았습니다.'],
+        ['연주','진무진이라. 처음 듣는 이름이오. 그런 자가 지금 나타난 것이 다행이오.'],
+        ['남궁혁','나는 이제 산에서 쉬련다. 사파에는 저 아이가 있으니 됐다.'],
+        ['연주','문은 또 열릴 것이오. 정파, 사파, 구연, 조정이 문마다 사람을 세워야 하오.']]}
+  ];
+  const state=()=>Q.ch10||(Q.ch10={phase:0});
+  const ch9Done=()=>Q.step>=59&&(Q.ch9?.phase||0)>=10;
+  const active=()=>running&&ch9Done()&&state().phase<STAGES.length;
+  const done=()=>running&&ch9Done()&&state().phase>=STAGES.length;
+  const current=()=>STAGES[state().phase];
+  const ready=()=>M===WORLD&&!INT&&!DLG&&!WAR&&!CS&&P.alive;
+  function giveBooks(){
+    for(const line of LINE_ORDER){const id='bk_'+line+'24';
+      if(!P.learned.includes(line+'24')&&!P.bag.includes(id)&&!(P.store||[]).includes(id))P.bag.push(id);}
+    showTitle('태초무공서 다섯 권','소지품에 담겼다 · 무극경 극한에서 읽는다');
+  }
+  function advance(phase){
+    if(state().phase!==phase)return;
+    if(STAGES[phase].reward)giveBooks();
+    state().phase++;
+    if(state().phase>=5)setupNpcs();
+    P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;
+    save();
+    if(state().phase<STAGES.length){if(!STAGES[phase].reward)showTitle(STAGES[state().phase].title,STAGES[state().phase].goal);}
+    else showTitle('제10장 완료 · 원무제','문은 또 열린다');
+  }
+  function play(phase){
+    const st=STAGES[phase];
+    say(st.lines,()=>{
+      if(!st.scene){advance(phase);return;}
+      const o=st.spot();
+      WA=[];P.x=o[0];P.y=o[1];
+      csPlay(st.scene(o),o,()=>advance(phase));
+    });
+  }
+  const prevSetup=setupNpcs;
+  setupNpcs=function(...args){
+    const r=prevSetup.apply(this,args);
+    if((Q.ch10?.phase||0)>=5&&!npcs.some(n=>n.id===JIN))addNpc({id:JIN,name:'진무진',title:'사파의 새 이름',town:'hermit',dx:-3,dy:2,realm:11,look:jinLook});
+    return r;
+  };
+  const prevTalk=talkTo;
+  talkTo=function(npc,...args){
+    if(active()&&npc?.id===current().npc&&!DLG){play(state().phase);return;}
+    return prevTalk.apply(this,[npc,...args]);
+  };
+  const prevTarget=questTarget;
+  questTarget=function(){
+    if(active()&&M===WORLD&&!INT)return npcPos(current().npc);
+    return prevTarget();
+  };
+  const prevText=questText;
+  questText=function(...args){
+    if(active()){const s=current();return '<b>제10장 · 원무제</b><div class="sub">'+s.title+'</div><div class="sub">'+s.goal+'</div>';}
+    if(done())return '<b>제10장 완료 · 원무제</b><div class="sub">자유 탐색</div><div class="sub">다음 이야기: 제11장 (준비 중)</div>';
+    return prevText.apply(this,args);
+  };
+  const prevGo=goMain;
+  goMain=function(...args){
+    if(!active())return prevGo.apply(this,args);
+    if(!ready()){toast('바깥에서 제10장을 진행하세요.');return;}
+    const s=current(),npc=npcs.find(n=>n.id===s.npc);
+    if(!npc){toast('지금은 만날 수 없다');return;}
+    const [x,y]=npcPos(s.npc);
+    if(Math.hypot(P.x-x,P.y-y)<85){talkTo(npc);return;}
+    routeTo2({x,y,npc},s.goal);
+  };
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
