@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-16 21:29:18 1c6794a · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-16 21:46:12 da8fcaa · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3376,7 +3376,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-16 21:29:18 1c6794a · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-16 21:46:12 da8fcaa · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -15399,6 +15399,104 @@ function estateBatchClaim(now=Date.now()){
     if(Math.hypot(P.x-x,P.y-y)<85){talkTo(npc);return;}
     routeTo2({x,y,npc},s.goal);
   };
+}
+
+/* ===== Claude: 79_enhance ===== */
+/* 79: 흑천 세트 강화 (사용자 2026-12-16). 같은 흑천 장비를 하나 더 가지면 그것을 써서 +1, 최대 +4.
+   강화 단계는 Q.tEnh[id]. 단계마다 그 장비의 공격 · 방어 · 체력 +8% */
+{
+  const PARTS=GSET_PARTS.map(p=>'T_'+p).filter(id=>ITEMS[id]);
+  const MAX=4,STEP=.08,STATS=[['atk','공격'],['def','방어'],['hp','체력']];
+  const BASE=Object.fromEntries(PARTS.map(id=>[id,ITEMS[id].name]));
+  const lv=id=>Math.max(0,Math.min(MAX,(typeof Q!=='undefined'&&Q&&Q.tEnh&&Q.tEnh[id])|0));
+  const count=(L,id)=>(L||[]).filter(x=>x===id).length;
+  const worn=id=>Object.values(P.equip||{}).includes(id)||(Q.cl||[]).includes(id);
+  /* 재료로 쓸 수 있는 여벌: 몸에 걸친 것(옷장 포함)이 없으면 하나는 남긴다 */
+  const spare=id=>Math.max(0,count(P.bag,id)+count(P.store,id)-(worn(id)?0:1));
+  const owned=id=>worn(id)||count(P.bag,id)+count(P.store,id)>0;
+  const bonus=(id,k,n)=>Math.round((ITEMS[id][k]||0)*STEP*n);
+  const prevGear=gear;
+  gear=function(k){
+    let v=prevGear(k);
+    if(k==='atk'||k==='def'||k==='hp')for(const id of Object.values(P.equip||{}))if(id&&BASE[id]&&lv(id))v+=bonus(id,k,lv(id));
+    return v;
+  };
+  const rename=()=>{for(const id of PARTS)ITEMS[id].name=BASE[id]+(lv(id)?' +'+lv(id):'');};
+
+  const style=document.createElement('style');
+  style.textContent=`
+    #eh-panel{box-sizing:border-box;width:min(795px,calc(100vw - 26px));max-height:calc(100vh - 24px);overflow:auto;padding:0;color:#ece6f0;
+      background:linear-gradient(160deg,#241a30,#0e0b14 72%);border:1px solid #8d6fb4;border-radius:7px;box-shadow:0 20px 70px #000d,inset 0 0 0 3px #18111f}
+    #eh-panel::backdrop{background:#09060cba}
+    #eh-panel .tr-heading{background:linear-gradient(#3c2a55,#221733);border-bottom:1px solid #8d6fb4}
+    #eh-panel .tr-heading h2{color:#e8dafa}
+    #eh-panel .tr-funds{color:#cdbbe4}
+    #eh-panel .tr-card{border-color:#57437a;background:linear-gradient(145deg,#2c2040,#140f1e 65%)}
+    #eh-panel .tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:0 12px 14px}
+    #eh-panel .tr-card{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:left;padding:10px;min-width:0}
+    #eh-panel .tr-funds{padding:0 14px}
+    #eh-panel .tr-name{color:#f0e6ff}
+    #eh-panel .tr-card small{color:#bfb2d2}
+    #eh-panel .tr-card>button,#eh-panel .tr-heading button{color:#efe6fb;border-color:#9a7cc4;background:#2a1e3c}
+  `;
+  document.head.append(style);
+  const panel=document.createElement('dialog');panel.id='eh-panel';panel.setAttribute('aria-labelledby','eh-title');
+  const head=document.createElement('header');head.className='tr-heading';
+  const title=document.createElement('h2');title.id='eh-title';title.textContent='강화 · 흑천 세트';
+  const closeBtn=document.createElement('button');closeBtn.type='button';closeBtn.textContent='닫기 (Esc)';closeBtn.onclick=()=>panel.close();
+  head.append(title,closeBtn);
+  const body=document.createElement('div');body.className='tr-body';
+  panel.append(head,body);document.body.append(panel);
+  panel.addEventListener('keydown',e=>e.stopPropagation());
+  panel.addEventListener('keyup',e=>{keys[e.code]=false;e.stopPropagation();});
+
+  function ehDo(id){
+    const n=lv(id);
+    if(n>=MAX||!spare(id))return;
+    if(!confirm(`${BASE[id]} 여벌 하나를 써서 +${n+1}강으로 만듭니다. 쓴 장비는 사라집니다. 진행할까요?`))return;
+    const L=P.bag.includes(id)?P.bag:P.store;
+    const i=L.lastIndexOf(id);if(i<0)return;
+    L.splice(i,1);
+    (Q.tEnh||(Q.tEnh={}))[id]=n+1;
+    rename();onGear();save();
+    showTitle(`${BASE[id]} +${n+1}`,'강화 성공');
+    ehRender();
+  }
+  function ehRender(){
+    const info=document.createElement('p');info.className='tr-funds';
+    info.textContent='같은 흑천 장비를 하나 더 가지면 그것을 재료로 강화합니다. 한 단계마다 그 장비의 공격 · 방어 · 체력 +8%, 최대 4강.';
+    const grid=document.createElement('div');grid.className='tr-grid';
+    for(const id of PARTS){
+      const n=lv(id),have=owned(id),extra=spare(id);
+      const card=document.createElement('div');card.className='tr-card';
+      const nm=document.createElement('b');nm.className='tr-name';nm.textContent=`${BASE[id]} ${'★'.repeat(n)}${'☆'.repeat(MAX-n)}`;
+      const st=document.createElement('small');st.textContent=have?`${n}강 · 여벌 ${extra}개`:'아직 없음';
+      const eff=document.createElement('small');
+      eff.textContent=STATS.filter(([k])=>ITEMS[id][k]).map(([k,t])=>`${t} +${bonus(id,k,n)}`+(n<MAX?` → +${bonus(id,k,n+1)}`:'')).join(' · ');
+      const btn=document.createElement('button');btn.type='button';btn.className='sm';btn.dataset.eh=id;
+      btn.textContent=n>=MAX?'4강 완료':!have?'장비 필요':extra?`${n+1}강 하기`:'여벌 필요';
+      btn.disabled=n>=MAX||!extra;btn.onclick=()=>ehDo(id);
+      card.append(nm,st,eff,btn);grid.append(card);
+    }
+    body.replaceChildren(info,grid);
+  }
+  function ehOpen(){
+    if(!running||hardPause()||panel.open)return;
+    closeOthers();rename();ehRender();panel.showModal();
+  }
+  const button=document.createElement('button');
+  button.type='button';button.id='benhance';button.textContent='강화';button.dataset.menuMark='强';button.onclick=ehOpen;
+  const show=()=>!!(running&&Q&&(Q.step>=59||PARTS.some(owned)));
+  const place=()=>{
+    button.hidden=!show();
+    const anchor=$('byeongong')?.isConnected?$('byeongong'):$('btraining')||$('bforge');
+    if(!button.isConnected&&anchor){if(MOB)button.className=anchor.className;anchor.after(button);}
+  };
+  const prevCol=sideCol;
+  sideCol=function(...args){const r=prevCol(...args);place();return r;};
+  let t=0;
+  const prevHud=drawHud;
+  drawHud=function(...args){const r=prevHud(...args);if(--t<=0){t=30;place();if(running)rename();}return r;};
 }
 
 requestAnimationFrame(frame);
