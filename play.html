@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-16 23:41:54 3dc0773 · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-16 23:51:17 6cf1955 · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3376,7 +3376,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-16 23:41:54 3dc0773 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-16 23:51:17 6cf1955 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -15468,10 +15468,11 @@ function estateBatchClaim(now=Date.now()){
 
 /* ===== Claude: 79_enhance ===== */
 /* 79: 흑천 세트 강화 (사용자 2026-12-16). 같은 흑천 장비를 하나 더 가지면 그것을 써서 +1, 최대 +4.
-   강화 단계는 Q.tEnh[id]. 단계마다 그 장비의 공격 · 방어 · 체력 +8% */
+   강화 단계는 Q.tEnh[id]. 그 장비의 공격 · 방어 · 체력: 1강 +10% · 2강 +20% · 3강 +32% · 4강 +50%.
+   다섯 부위를 모두 입고 있으면 가장 낮은 단계로 세트 효과와 연출이 켜진다 (80_ 이 아니라 이 파일 아래쪽) */
 {
   const PARTS=GSET_PARTS.map(p=>'T_'+p).filter(id=>ITEMS[id]);
-  const MAX=4,STEP=.08,STATS=[['atk','공격'],['def','방어'],['hp','체력']];
+  const MAX=4,GAIN=[0,.10,.20,.32,.50],STATS=[['atk','공격'],['def','방어'],['hp','체력']];
   const BASE=Object.fromEntries(PARTS.map(id=>[id,ITEMS[id].name]));
   const lv=id=>Math.max(0,Math.min(MAX,(typeof Q!=='undefined'&&Q&&Q.tEnh&&Q.tEnh[id])|0));
   const count=(L,id)=>(L||[]).filter(x=>x===id).length;
@@ -15479,7 +15480,7 @@ function estateBatchClaim(now=Date.now()){
   /* 재료로 쓸 수 있는 여벌: 몸에 걸친 것(옷장 포함)이 없으면 하나는 남긴다 */
   const spare=id=>Math.max(0,count(P.bag,id)+count(P.store,id)-(worn(id)?0:1));
   const owned=id=>worn(id)||count(P.bag,id)+count(P.store,id)>0;
-  const bonus=(id,k,n)=>Math.round((ITEMS[id][k]||0)*STEP*n);
+  const bonus=(id,k,n)=>Math.round((ITEMS[id][k]||0)*GAIN[n]);
   const prevGear=gear;
   gear=function(k){
     let v=prevGear(k);
@@ -15529,7 +15530,9 @@ function estateBatchClaim(now=Date.now()){
   }
   function ehRender(){
     const info=document.createElement('p');info.className='tr-funds';
-    info.textContent='같은 흑천 장비를 하나 더 가지면 그것을 재료로 강화합니다. 한 단계마다 그 장비의 공격 · 방어 · 체력 +8%, 최대 4강.';
+    info.textContent='같은 흑천 장비를 하나 더 가지면 그것을 재료로 강화합니다. 그 장비의 공격 · 방어 · 체력: 1강 +10% · 2강 +20% · 3강 +32% · 4강 +50%.';
+    const eff4=document.createElement('p');eff4.className='tr-funds';const now=setLv();
+    eff4.innerHTML=`<b>세트 효과</b> · 흑천 다섯 부위를 모두 입고, 가장 낮은 강화 단계까지 켜집니다 (지금 ${now}강)<br>`+SETFX.map((s,i)=>`<span style="opacity:${now>i?1:.5}">${now>i?'●':'○'} ${i+1}강 · ${s}</span>`).join('<br>');
     const grid=document.createElement('div');grid.className='tr-grid';
     for(const id of PARTS){
       const n=lv(id),have=owned(id),extra=spare(id);
@@ -15543,7 +15546,7 @@ function estateBatchClaim(now=Date.now()){
       btn.disabled=n>=MAX||!extra;btn.onclick=()=>ehDo(id);
       card.append(nm,st,eff,btn);grid.append(card);
     }
-    body.replaceChildren(info,grid);
+    body.replaceChildren(info,eff4,grid);
   }
   function ehOpen(){
     if(!running||hardPause()||panel.open)return;
@@ -15562,6 +15565,91 @@ function estateBatchClaim(now=Date.now()){
   let t=0;
   const prevHud=drawHud;
   drawHud=function(...args){const r=prevHud(...args);if(--t<=0){t=30;place();if(running)rename();}return r;};
+
+  /* ---------- 세트 효과와 연출 (사용자 2026-12-16). 반짝임 없이 검은 기운과 궤적만 ---------- */
+  const SETFX=['휘두른 자리에 검보라 궤적 · 치명타 피해 +10%','발밑의 검은 안개 · 이동 속도 +8%','몸에서 피어오르는 검은 기운 · 공격 속도 +6%','등 뒤의 흑룡 · 10초마다 「흑룡참」(그 타격의 8배로 앞의 적들을 휩쓺)'];
+  function setLv(){
+    if(typeof Q==='undefined'||!Q||!Q.tEnh||!P.equip)return 0;
+    let n=MAX,slots=0;const seen={};
+    for(const id of Object.values(P.equip)){if(!id||!BASE[id])continue;const s=ITEMS[id].slot;if(!seen[s]){seen[s]=1;slots++;}n=Math.min(n,lv(id));}
+    return slots>=5?n:0;
+  }
+  window.blackSetLv=setLv;
+  const prevCrit=critPower;critPower=function(){return prevCrit()+(setLv()>=1?.1:0);};
+  const prevMv=mvMul;mvMul=function(){return prevMv()*(setLv()>=2?1.08:1);};
+  const prevAs=aspdMul;aspdMul=function(g){return prevAs(g)*(setLv()>=3?1.06:1);};
+
+  /* 흑룡 그림: GPT 그림(art9/black_dragon.png)이 있으면 그것을, 없으면 코드로 그린 형상을 쓴다 */
+  const dragonIm=new Image();dragonIm.src='art9/black_dragon.png';
+  function dragon(x,y,dir,s,a){
+    ctx.save();ctx.translate(x,y);ctx.scale(dir*s,s);ctx.globalAlpha=a;
+    if(dragonIm.naturalWidth){const w=190,h=w*dragonIm.naturalHeight/dragonIm.naturalWidth;ctx.drawImage(dragonIm,-w*.55,-h*.6,w,h);ctx.restore();return;}
+    const pts=[];for(let i=0;i<=26;i++){const k=i/26;pts.push([-110+k*165,Math.sin(k*7.2+time*2.4)*19*(1-k*.45)-k*30,3+k*13]);}
+    for(const [px,py,r] of pts){ctx.fillStyle='rgba(20,8,32,.92)';ctx.beginPath();ctx.arc(px,py,r,0,7);ctx.fill();}
+    ctx.strokeStyle='rgba(150,90,200,.85)';ctx.lineWidth=2;ctx.beginPath();pts.forEach(([px,py,r],i)=>i?ctx.lineTo(px,py-r):ctx.moveTo(px,py-r));ctx.stroke();
+    const [hx,hy]=pts[26];
+    ctx.fillStyle='rgba(20,8,32,.96)';ctx.beginPath();ctx.moveTo(hx-8,hy-14);ctx.lineTo(hx+34,hy-6);ctx.lineTo(hx+14,hy+1);ctx.lineTo(hx+30,hy+11);ctx.lineTo(hx-6,hy+13);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.moveTo(hx-2,hy-13);ctx.lineTo(hx-30,hy-34);ctx.moveTo(hx+6,hy-11);ctx.lineTo(hx-12,hy-40);ctx.moveTo(hx+20,hy+6);ctx.quadraticCurveTo(hx+40,hy+22,hx+22,hy+32);ctx.stroke();
+    ctx.fillStyle='#d9486a';ctx.beginPath();ctx.arc(hx+9,hy-4,2.4,0,7);ctx.fill();
+    ctx.restore();
+  }
+
+  let trail=null,slash=null,ready=0,inSlash=false;
+  const prevHit=hitEnemy;
+  hitEnemy=function(e,mult,kb){
+    const n=setLv();
+    if(n&&!inSlash&&!e.dead){
+      const [ax,ay]=toS(P.x,P.y),[bx,by]=toS(e.x,e.y);
+      if(!trail||time-trail.t>.12)trail={t:time,a:Math.atan2(by-ay,bx-ax),f:trail?-trail.f:1};
+    }
+    const basic=typeof hitByBasic!=='undefined'&&!!hitByBasic;
+    const r=prevHit.apply(this,arguments);
+    if(n>=4&&basic&&!inSlash&&!e.dummy&&time>=ready){
+      ready=time+10;inSlash=true;
+      const face=Math.atan2(e.y-P.y,e.x-P.x),keep=hitByBasic;hitByBasic=null;
+      slash={t:time,dir:toS(e.x,e.y)[0]>=toS(P.x,P.y)[0]?1:-1,x:P.x,y:P.y,a:face};
+      try{
+        for(const m of mobs.slice()){
+          if(m.dead||Math.hypot(m.x-P.x,m.y-P.y)>320)continue;
+          const da=Math.atan2(m.y-P.y,m.x-P.x)-face;
+          if(Math.abs(Math.atan2(Math.sin(da),Math.cos(da)))<1.1)prevHit(m,(mult||1)*8,420);
+        }
+      }finally{hitByBasic=keep;inSlash=false;}
+      showTitle('흑룡참','黑 龍 斬');shake=Math.max(shake,9);
+    }
+    return r;
+  };
+
+  const prevDraw=drawEnt;
+  drawEnt=function(e){
+    const n=e===P?setLv():0;
+    if(!n)return prevDraw.apply(this,arguments);
+    const [x,y]=toS(P.x,P.y);
+    ctx.save();
+    if(n>=4)dragon(x-4,y-62,-1,.85,.5);
+    if(n>=2){
+      for(let i=0;i<7;i++){const k=(time*.35+i/7)%1,ang=i*2.4+time*.6,rx=14+k*30;
+        ctx.fillStyle=`rgba(34,10,52,${.38*(1-k)})`;ctx.beginPath();ctx.ellipse(x+Math.cos(ang)*rx*.7,y+2+Math.sin(ang)*rx*.3,15+k*10,6+k*4,0,0,7);ctx.fill();}
+    }
+    ctx.restore();
+    const r=prevDraw.apply(this,arguments);
+    ctx.save();ctx.lineCap='round';
+    if(n>=3){
+      for(let i=0;i<6;i++){const k=(time*.55+i/6)%1,bx=x+Math.sin(i*2.7)*16,by=y-6-k*70;
+        ctx.strokeStyle=`rgba(62,22,92,${.55*(1-k)})`;ctx.lineWidth=5*(1-k)+1;ctx.beginPath();ctx.moveTo(bx,by);ctx.quadraticCurveTo(bx+Math.sin(time*3+i)*12,by-12,bx+Math.sin(time*2+i*2)*7,by-26);ctx.stroke();}
+    }
+    if(trail&&time-trail.t<.22){
+      const k=(time-trail.t)/.22,a0=trail.a-1.2*trail.f,a1=a0+2.4*trail.f*Math.min(1,k*1.8);
+      for(const [rad,w,col] of [[52,11,`rgba(52,14,82,${.7*(1-k)})`],[57,3,`rgba(170,105,225,${.9*(1-k)})`]]){
+        ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.arc(x,y-28,rad,a0,a1,trail.f<0);ctx.stroke();}
+    }
+    ctx.restore();
+    if(slash&&time-slash.t<.7){
+      const k=(time-slash.t)/.7,[sx,sy]=toS(slash.x+Math.cos(slash.a)*k*300,slash.y+Math.sin(slash.a)*k*300);
+      dragon(sx,sy-34,slash.dir,1.5,k<.75?.95:.95*(1-k)/.25);
+    }
+    return r;
+  };
 }
 
 /* ===== Claude: 80_talk_guard ===== */
