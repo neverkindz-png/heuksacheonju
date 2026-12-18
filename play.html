@@ -14516,7 +14516,7 @@ function estateBatchClaim(now=Date.now()){
     const key=folder+"/"+motion;
     if(!motions.has(key)){
       const image=new Image();
-      image.src=patchArtUrl(key+'.png?rev=women1');
+      image.src=patchArtUrl(key+'.png?rev='+(folder==='seolhwa'?'innkeeper2':'women1'));
       motions.set(key,image);
     }
     return motions.get(key);
