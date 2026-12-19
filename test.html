@@ -14525,20 +14525,22 @@ function estateBatchClaim(now=Date.now()){
 
   const painted=drawPaintedCast;
   drawPaintedCast=function(actor,x,y,scale=1){
-    const appearance=cast[actor.living?.id??actor.npc?.id??actor.id];
+    const actorId=actor.living?.id??actor.npc?.id??actor.id;
+    const storySeolhwa=actor.art==='seolhwa'||actor.art==='seolhwaBattle';
+    const appearance=storySeolhwa?cast.e4:cast[actorId];
     if(!appearance)return painted(actor,x,y,scale);
     const [folder,weapon]=appearance;
     const action=actor.martialAction;
     const progress=action?.shownFor>0?(time-action.startedAt)/action.shownFor:Infinity;
-    const wind=actor.state==='wind',recover=actor.state==='recover';
-    const attacking=wind||recover||(progress>=0&&progress<1);
+    const wind=actor.state==='wind',recover=actor.state==='recover',strike=storySeolhwa&&actor.state==='act';
+    const attacking=wind||recover||strike||(progress>=0&&progress<1);
     const moving=actor.wm||actor.moving||actor.charging||actor.state==='chase';
     const motion=attacking?weapon:moving?'walk':'stand';
     const image=spriteFor(folder,motion);
     if(!image.complete||image.naturalWidth!==800||image.naturalHeight!==600)return painted(actor,x,y,scale);
 
     const [,direction]=faceDir(actor.face||0),row=direction===3?1:direction;
-    const frame=attacking?(wind?1:recover?2+Number(actor.st<.15):Math.min(3,Math.floor(progress*4))):
+    const frame=attacking?(strike?2:wind?1:recover?2+Number(actor.st<.15):Math.min(3,Math.floor(progress*4))):
       moving?Math.floor(Math.max(0,actor.walk||0)*1.6)%4:Math.floor(time*2)%4;
     const size=200*.47*scale;
     ctx.save();
