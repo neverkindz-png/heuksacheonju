@@ -13158,9 +13158,19 @@ const PRIMARY_MARTIALS=new Set();
   }
 }
 function martialPrimaryLabel(g){
+  if(g.taecho)return '<span class="mg-taecho-label">태초 · </span>';
   return PRIMARY_MARTIALS.has(g.id)
     ? '<span class="mg-primary-label" style="color:#ffd179;font-size:.88em">주력 · </span>'
     : '';
+}
+{
+  const style=document.createElement('style');
+  style.textContent=`
+    #mglist .mg-taecho-label{color:#7adccc;font-size:.88em}
+    #mglist .mgi:has(.mg-taecho-label)>small{color:#9ce8db!important}
+    #mglist .mgi:has(.mg-taecho-label) .mb>i{background:#55ac9e}
+  `;
+  document.head.append(style);
 }
 
 /* ===== Claude: 57_golden_corps ===== */
