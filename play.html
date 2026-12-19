@@ -15220,10 +15220,17 @@ function estateBatchClaim(now=Date.now()){
   /* 왕궁 서고의 지하 봉인고. 지도 공개 목록에는 올리지 않는다. */
   const vaultId='royal_archive_vault';
   const vaultName='왕궁 서고 지하 봉인고';
-  const vaultTheme=8;
-  const vaultGuards=[[8,12],[13,14],[18,12]];
-  const inVault=()=>M?.id===vaultId;
-  let enteringVault=false;
+  const truthId='demon_sword_pact_cave';
+  const encounters={
+    [vaultId]:{phase:5,key:'archiveVault',theme:8,n:29,start:[3,13],end:[24,13],
+      rooms:[[2,10,9,16],[8,11,21,15],[20,8,26,18]],guards:[[8,12],[13,14],[18,12]],
+      guardName:'봉인고 파수병',guardArt:'rift_patrol',ground:'#847a70'},
+    [truthId]:{phase:7,key:'truthCave',theme:6,n:34,start:[4,22],end:[27,10],
+      rooms:[[2,18,10,26],[9,19,16,24],[13,10,19,23],[17,9,24,15],[23,5,31,16]],
+      guards:[[9,21],[15,17],[22,12]],guardName:'계약문 파수병',guardArt:'rift_soldier',ground:'#75647b'}
+  };
+  const dungeonStory=()=>encounters[M?.id];
+  let enteringStoryDungeon=false;
   let enteringStoryPalace=false;
 
   function enterStoryPalace(){
@@ -15245,37 +15252,45 @@ function estateBatchClaim(now=Date.now()){
   }
 
   function updateArchiveAudience(){
-    if(enteringVault||!active()||!current().indoor||INT?.b!==palace()||P.qa?.k!=='main'||DLG||CS||!P.alive)return;
+    if(enteringStoryDungeon||!active()||!current().indoor||INT?.b!==palace()||P.qa?.k!=='main'||DLG||CS||!P.alive)return;
     const king=INT.npcs.find(n=>n.id===KING);
     if(king)routeToArchiveKing(king);
   }
 
   Object.defineProperty(DUNGEONS,vaultId,{value:{
-    name:vaultName,x:0,y:0,theme:vaultTheme,floors:1,mobs:[['ash',1]],
+    name:vaultName,x:0,y:0,theme:encounters[vaultId].theme,floors:1,mobs:[['ash',1]],
     boss:{name:'봉인고 수문장',realm:7,hp:24500,atk:258,def:56,range:104,wind:.8,
       aggro:470,col:'#a88c7c',spin:true,art:'rift_brute',s:1.84,ch9VaultGuardian:true,
       look:{robe:'#322925',trim:'#ad9883',kind:'musa',weapon:'axe'}}
   }});
 
+  Object.defineProperty(DUNGEONS,truthId,{value:{
+    name:'옛 계약 동굴',x:0,y:0,theme:encounters[truthId].theme,floors:1,mobs:[['ash',1]],
+    boss:{name:'계약문의 잔영',realm:8,hp:25500,atk:269,def:58,range:121,wind:.72,
+      aggro:470,col:'#a581d4',spin:true,art:'rift_envoy',s:1.75,ch9VaultGuardian:true,
+      look:{robe:'#2c2139',trim:'#baa7cc',kind:'musa',weapon:'saber'}}
+  }});
+
   const baseVaultMap=genDungeon;
   genDungeon=function(id,floor){
-    if(id!==vaultId)return baseVaultMap(id,floor);
+    const config=encounters[id];
+    if(!config)return baseVaultMap(id,floor);
     INT=null;
-    const n=29,tiles=new Uint8Array(n*n).fill(TL.MOUNT);
-    const reg=new Uint8Array(n*n).fill(vaultTheme);
+    const {n}=config,tiles=new Uint8Array(n*n).fill(TL.MOUNT);
+    const reg=new Uint8Array(n*n).fill(config.theme);
     const dist=new Int16Array(n*n).fill(-1);
-    const start=13*n+3,end=13*n+24;
-    for(const [x0,y0,x1,y1] of [[2,10,9,16],[8,11,21,15],[20,8,26,18]]){
+    const start=config.start[1]*n+config.start[0],end=config.end[1]*n+config.end[0];
+    for(const [x0,y0,x1,y1] of config.rooms){
       for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
         tiles[y*n+x]=TL.GROUND;
-        dist[y*n+x]=Math.abs(x-3)+Math.abs(y-13);
+        dist[y*n+x]=Math.abs(x-config.start[0])+Math.abs(y-config.start[1]);
       }
     }
     tiles[start]=TL.UP;
     const img=mkCanvas(n,n),map=img.getContext('2d');
     for(let i=0;i<tiles.length;i++){
       const t=tiles[i];
-      map.fillStyle=t===TL.MOUNT?'#1b1818':t===TL.UP?'#f0d278':'#847a70';
+      map.fillStyle=t===TL.MOUNT?'#1b1818':t===TL.UP?'#f0d278':config.ground;
       map.fillRect(i%n,Math.floor(i/n),1,1);
     }
     return {kind:'dungeon',id,fl:floor,n,tiles,reg,start,end,dist,armed:false,img};
@@ -15283,14 +15298,16 @@ function estateBatchClaim(now=Date.now()){
 
   const baseVaultMobLimit=dungeonMobLimit,baseVaultPack=dungeonPackTiles;
   dungeonMobLimit=function(floor){
-    return inVault()?(enteringVault?vaultGuards.length:0):baseVaultMobLimit(floor);
+    const config=dungeonStory();
+    return config?(enteringStoryDungeon?config.guards.length:0):baseVaultMobLimit(floor);
   };
   dungeonPackTiles=function(count){
-    return inVault()?vaultGuards.map(([x,y])=>y*M.n+x):baseVaultPack(count);
+    const config=dungeonStory();
+    return config?config.guards.map(([x,y])=>y*M.n+x):baseVaultPack(count);
   };
   const baseDungeonQuestTick=dunTick;
   dunTick=function(dt){
-    if(!inVault())return baseDungeonQuestTick(dt);
+    if(!dungeonStory())return baseDungeonQuestTick(dt);
   };
 
   const baseUpdateVaultBoss=updBoss;
@@ -15303,13 +15320,17 @@ function estateBatchClaim(now=Date.now()){
   };
 
   function enterArchiveVault(){
-    if(enteringVault||M!==WORLD||INT?.b!==palace()||!P.alive)return;
-    enteringVault=true;
+    if(enteringStoryDungeon||M!==WORLD||INT?.b!==palace()||!P.alive)return;
     const d=DUNGEONS[vaultId],b=palace();
     d.x=b.doorX-.5;d.y=b.doorY-2.15;
+    startChapterDungeon(vaultId);
+  }
+
+  function startChapterDungeon(id){
+    enteringStoryDungeon=true;
     P.auto=false;P.farm=null;P.huntType=null;P.route=null;P.rgoal=null;
     P.moveTo=null;P.target=null;P.talkTo=null;P.enterTo=null;
-    enterDungeon(vaultId,1);
+    enterDungeon(id,1);
   }
 
   function speakArchive(){
@@ -15327,19 +15348,77 @@ function estateBatchClaim(now=Date.now()){
     });
   }
 
+  /* 패산군이 일러 준 굴. 9장 7단계에서만 문을 연다. */
+  let caveEntrance=null;
+  const truth=()=>active()&&state().phase===7?state().truthCave:null;
+  function truthEntrance(){
+    if(caveEntrance)return caveEntrance;
+    const hut=townById('hermit');
+    for(const [dx,dy] of [[9,3],[8,-4],[-9,4],[-7,-5]]){
+      const point=c7Open(hut.x+dx,hut.y+dy,0,7,(x,y)=>!townAt(x,y,1)&&canStand(x,y,28,true));
+      if(point)return caveEntrance=point;
+    }
+    return caveEntrance=worldSpot(hut.x+7,hut.y+2);
+  }
+
+  function speakTruth(){
+    const progress=truth();
+    if(progress?.cleared){
+      say([
+        [ME,'굴의 돌에 새긴 계약문을 봤습니다. 검마가 힘을 받으며 남긴 이름이 있었습니다.'],
+        ['남궁혁','그 옆의 더 오래된 글을 보았겠지. 검성이 찾으려 했던, 문을 닫은 자의 이름이다.'],
+        fixMe(stages[7].lines).at(-1)
+      ],()=>advance(7));
+      return;
+    }
+    if(progress){toast('오두막 너머의 옛 계약 동굴에서 흔적을 찾으시오.');return;}
+    say([
+      ...fixMe(stages[7].lines).slice(0,-1),
+      ['남궁혁','오두막 너머 바위굴에 그 거래의 글자가 남아 있다. 돌에 새겨진 것을 직접 보고 와라.']
+    ],()=>{
+      state().truthCave={cleared:false};
+      save();
+      showTitle('옛 계약 동굴','검마가 힘을 받아 온 흔적을 찾는다');
+      if(P.qa?.k==='main')qaLater(()=>goMain(),.6);
+    });
+  }
+
+  function atTruthEntrance(){
+    if(!truth()||truth().cleared||!ready())return false;
+    const [x,y]=truthEntrance();
+    return Math.hypot(P.x-x,P.y-y)<118;
+  }
+
+  function enterTruthCave(){
+    if(enteringStoryDungeon||!atTruthEntrance())return false;
+    const [x,y]=truthEntrance(),d=DUNGEONS[truthId];
+    d.x=x/T-.5;d.y=y/T-2.5;
+    startChapterDungeon(truthId);
+    return true;
+  }
+
+  document.addEventListener('click',event=>{
+    if(!event.target.closest?.('[data-q="ch9-cave"]'))return;
+    if(!enterTruthCave())goMain();
+  });
+  addEventListener('keydown',event=>{
+    if(event.code==='KeyE'&&!event.repeat&&!paused()&&atTruthEntrance()&&enterTruthCave())event.preventDefault();
+  });
+
   function vaultPoint(tile){return [(tile%M.n+.5)*T,(Math.floor(tile/M.n)+.5)*T];}
 
   function updateVault(){
-    if(!inVault())return;
-    if(enteringVault){
-      enteringVault=false;
+    const config=dungeonStory();
+    if(!config)return;
+    if(enteringStoryDungeon){
+      enteringStoryDungeon=false;
       for(const enemy of mobs)if(!enemy.boss){
-        enemy.name='봉인고 파수병';
-        enemy.art='rift_patrol';
+        enemy.name=config.guardName;
+        enemy.art=config.guardArt;
         enemy.ch9VaultGuard=true;
       }
     }
-    if(!P.alive||DLG||WAR||CS||P.qa?.k!=='main'||state().archiveVault?.cleared)return;
+    if(!P.alive||DLG||WAR||CS||P.qa?.k!=='main'||state()[config.key]?.cleared)return;
     const next=mobs.filter(e=>!e.dead&&e.ch9VaultGuard).sort((a,b)=>dist(a,P)-dist(b,P))[0]||
       mobs.find(e=>e.ch9VaultGuardian&&!e.dead);
     if(!next)return;
@@ -15349,7 +15428,7 @@ function estateBatchClaim(now=Date.now()){
 
   function openVaultExit(){
     const routeOut=P.qa?.k==='main';
-    state().archiveVault.cleared=true;
+    state()[dungeonStory().key].cleared=true;
     M.bossT=0;
     M.tiles[M.end]=TL.UP;
     const map=M.img.getContext('2d');
@@ -15422,8 +15501,9 @@ function estateBatchClaim(now=Date.now()){
   }
   const beforeGateKill=killEnemy;
   killEnemy=function(enemy,...args){
-    if(inVault()&&enemy.ch9VaultGuardian&&state().phase===5&&state().archiveVault){
-      if(enemy.dead||state().archiveVault.cleared)return;
+    const config=dungeonStory();
+    if(config&&enemy.ch9VaultGuardian&&state().phase===config.phase&&state()[config.key]){
+      if(enemy.dead||state()[config.key].cleared)return;
       const result=beforeGateKill(enemy,...args);
       if(enemy.dead)openVaultExit();
       return result;
@@ -15446,6 +15526,7 @@ function estateBatchClaim(now=Date.now()){
     if(state().phase!==phase)return;
     const auto=P.qa?.k==='main';
     if(phase===5)delete state().archiveVault;
+    if(phase===7)delete state().truthCave;
     state().phase++;
     P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;
     save();
@@ -15479,6 +15560,7 @@ function estateBatchClaim(now=Date.now()){
     if(active()&&npc?.id===current().npc&&!DLG){
       if(defense()){toast('구소를 쫓아온 이계 병사는 '+gateLabel+'에 있다.');return;}
       if(state().phase===5)speakArchive();
+      else if(state().phase===7)speakTruth();
       else play(state().phase);
       return;
     }
@@ -15486,22 +15568,30 @@ function estateBatchClaim(now=Date.now()){
   };
   const baseTarget=questTarget;
   questTarget=function(){
-    if(inVault()&&state().phase===5)return vaultPoint(M.end);
+    if(dungeonStory()?.phase===state().phase)return vaultPoint(M.end);
+    if(ready()&&truth()&&!truth().cleared)return truthEntrance();
     if(defense()&&M===WORLD&&!INT)return gatePoint();
     if(active()&&M===WORLD&&!INT)return current().indoor?door():npcPos(current().npc);
     return baseTarget();
   };
   function vaultGoal(){
     const archive=state().archiveVault;
-    if(inVault())return archive?.cleared?'열린 출구에서 던전 나가기를 누른다.':'가장 안쪽에서 봉인고 수문장을 쓰러뜨린다.';
+    if(M?.id===vaultId)return archive?.cleared?'열린 출구에서 던전 나가기를 누른다.':'가장 안쪽에서 봉인고 수문장을 쓰러뜨린다.';
     if(archive?.cleared)return '북천왕궁 대전의 임금에게 돌아가 고서를 확인한다.';
     return archive?'북천왕궁의 임금에게 돌아가 지하 봉인고로 다시 들어간다.':'북천왕궁 대전의 임금에게 지하 봉인고의 봉인을 풀겠다고 청한다.';
+  }
+  function truthGoal(){
+    const progress=truth();
+    if(!progress)return stages[7].goal;
+    if(M?.id===truthId)return progress.cleared?'열린 출구에서 던전 나가기를 누른다.':'계약문에 깃든 사자의 잔영을 쓰러뜨린다.';
+    if(progress.cleared)return '패산군에게 돌아가 계약문의 이름을 전한다.';
+    return '이름 없는 오두막 너머 옛 계약 동굴로 간다.';
   }
   const baseText=questText;
   questText=function(...args){
     const fight=defense();
     if(fight)return '<b>제9장 · 이계의 정체</b><div class="sub">성문 방어전</div><div class="sub">'+gateLabel+' · 이계 추격병 처치 '+fight.defeated.length+'/'+gateTotal+'</div><button class="ghost sm qbtn" data-q="main">'+(P.qa?.k==='main'?'■ 자동 진행 멈춤':'▶ 퀘스트 자동 진행')+(MOB?'':' (T)')+'</button>';
-    if(active()){const s=current(),goal=state().phase===5?vaultGoal():s.goal;return '<b>제9장 · 이계의 정체</b><div class="sub">'+s.title+'</div><div class="sub">'+goal+'</div><button class="ghost sm qbtn" data-q="main">'+(P.qa?.k==='main'?'■ 자동 진행 멈춤':'▶ 퀘스트 자동 진행')+(MOB?'':' (T)')+'</button>';}
+    if(active()){const s=current(),goal=state().phase===5?vaultGoal():state().phase===7?truthGoal():s.goal;return '<b>제9장 · 이계의 정체</b><div class="sub">'+s.title+'</div><div class="sub">'+goal+'</div>'+(atTruthEntrance()?'<button class="ghost sm qbtn" data-q="ch9-cave">옛 계약 동굴 입장</button>':'')+'<button class="ghost sm qbtn" data-q="main">'+(P.qa?.k==='main'?'■ 자동 진행 멈춤':'▶ 퀘스트 자동 진행')+(MOB?'':' (T)')+'</button>';}
     if(waiting())return '<b>제9장 완료 · 이계의 정체</b><div class="sub">자유 탐색</div><div class="sub">다음 이야기: 제10장 원무 (준비 중)</div>';
     return baseText.apply(this,args);
   };
@@ -15509,13 +15599,14 @@ function estateBatchClaim(now=Date.now()){
   goMain=function(...args){
     if(!active())return baseGo.apply(this,args);
     const stage=current();
-    if(enteringVault)return;
-    if(inVault()&&state().phase===5){
+    if(enteringStoryDungeon)return;
+    const dungeon=dungeonStory();
+    if(dungeon?.phase===state().phase){
       P.qa={k:'main'};
-      if(state().archiveVault?.cleared){
+      if(state()[dungeon.key]?.cleared){
         const [x,y]=vaultPoint(M.end);
         if(Math.hypot(P.x-x,P.y-y)>T)routeTo2({x,y},'열린 출구로 이동한다');
-        else toast('던전 나가기를 누르면 왕궁으로 돌아간다.');
+        else toast('던전 나가기를 누르면 바깥으로 돌아간다.');
       }else updateVault();
       return;
     }
@@ -15536,6 +15627,11 @@ function estateBatchClaim(now=Date.now()){
       if(Math.hypot(P.x-x,P.y-y)>225){routeTo2({x,y},gateLabel);return;}
       updateGate();return;
     }
+    if(truth()&&!truth().cleared){
+      if(enterTruthCave())return;
+      const [x,y]=truthEntrance();
+      routeTo2({x,y},'옛 계약 동굴로 간다');return;
+    }
     if(stage.indoor){
       const [x,y]=door();
       if(Math.hypot(P.x-x,P.y-y)<90){enterStoryPalace();return;}
@@ -15554,6 +15650,7 @@ function estateBatchClaim(now=Date.now()){
     updateGate();
     updateVault();
     updateArchiveAudience();
+    if(P.qa?.k==='main'&&atTruthEntrance())enterTruthCave();
     if(active()&&current().indoor&&P.qa?.k==='main'&&!P.route&&!INT&&M===WORLD&&!DLG&&!CS&&P.alive){
       const [x,y]=door();
       if(Math.hypot(P.x-x,P.y-y)<90)enterStoryPalace();
