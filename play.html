@@ -15165,6 +15165,78 @@ function estateBatchClaim(now=Date.now()){
   function preload(){ if(SCENE9_ART&&running&&Q.step>=59)loadArt9(); }
   const palace=()=>BUILDINGS.find(b=>b.town==='royalcourt'&&b.role==='palace');
   const door=()=>{const b=palace();return [b.doorX*T,b.doorY*T];};
+  /* 구소 보고 뒤 성문 방어전. 기존 phase=1 안에서만 진행한다. */
+  const gateTotal=3;
+  const gateLabel='흑사천 남쪽 길목';
+  let gateLocation,gateEnemies=[],gateAuto=false;
+  const defense=()=>active()&&state().phase===1?state().gateDefense:null;
+  function gatePoint(){
+    const t=townById('hsc');
+    return gateLocation??=(c7Open(t.x,t.y+t.r+1,0,14)||[t.x*T,(t.y+t.r+2)*T]);
+  }
+  function startDefense(){
+    const s=state();
+    if(s.phase!==1||s.gateDefense)return;
+    s.gateDefense={defeated:[]};
+    save();
+    showTitle('성문 방어전','구소를 쫓아온 이계 병사를 막는다');
+    if(P.qa?.k==='main')qaLater(()=>goMain(),.5);
+  }
+  function clearGate(){
+    if(gateEnemies.length){
+      for(const enemy of gateEnemies)enemy.dead=true;
+      mobs=mobs.filter(e=>!gateEnemies.includes(e));
+      if(gateEnemies.includes(P.target))P.target=null;
+      gateEnemies=[];
+    }
+    if(gateAuto){P.auto=false;P.huntType=null;gateAuto=false;}
+  }
+  function spawnGate(fight,[x,y]){
+    for(let index=0;index<gateTotal;index++){
+      if(fight.defeated.includes(index)||gateEnemies.some(e=>e.ch9GateIndex===index&&!e.dead))continue;
+      for(let attempt=0;attempt<24;attempt++){
+        const a=index*2.1+.35*attempt,r=155+4*attempt;
+        const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;
+        if(!canStand(px,py,26,false)||!canStand((x+px)/2,(y+py)/2,22,false)||!lineOk(x,y,px,py,18))continue;
+        if(gateEnemies.some(e=>!e.dead&&Math.hypot(e.x-px,e.y-py)<80))continue;
+        const enemy=makeMob('ash',px,py);
+        enemy.name='이계 추격병';
+        enemy.keep=true;enemy.hostile=true;enemy.tm='h';enemy.aggro=420;enemy.ch9GateIndex=index;
+        gateEnemies.push(enemy);mobs.push(enemy);
+        break;
+      }
+    }
+  }
+  function updateGate(){
+    const fight=defense();
+    if(!fight||M!==WORLD||INT||!P.alive){clearGate();return;}
+    if(DLG||WAR||CS)return;
+    const point=gatePoint();
+    const distance=Math.hypot(P.x-point[0],P.y-point[1]);
+    if(distance>540){clearGate();return;}
+    if(distance>230&&!gateEnemies.length)return;
+    spawnGate(fight,point);
+    if(P.qa?.k==='main'&&gateEnemies.some(e=>!e.dead)){
+      if(!P.auto){P.auto=true;P.autoHome=point;P.autoDummy=false;P.huntType=null;gateAuto=true;}
+      if(gateAuto&&!gateEnemies.includes(P.target))P.target=gateEnemies.find(e=>!e.dead)||null;
+    }else if(gateAuto){P.auto=false;P.huntType=null;gateAuto=false;}
+  }
+  const beforeGateKill=killEnemy;
+  killEnemy=function(enemy,...args){
+    const fight=defense();
+    if(!fight||!gateEnemies.includes(enemy))return beforeGateKill(enemy,...args);
+    const index=enemy.ch9GateIndex;
+    if(fight.defeated.includes(index))return;
+    const result=beforeGateKill(enemy,...args);
+    if(!enemy.dead)return result;
+    fight.defeated.push(index);
+    if(fight.defeated.length<gateTotal){save();return result;}
+    delete state().gateDefense;
+    clearGate();
+    advance(1);
+    return result;
+  };
+
   function advance(phase){ try{card9(null,'',false);}catch(e){}
     if(state().phase!==phase)return;
     const auto=P.qa?.k==='main';
@@ -15178,7 +15250,7 @@ function estateBatchClaim(now=Date.now()){
   }
   function play(phase){
     const st=stages[phase];
-    const finish=()=>advance(phase);
+    const finish=phase===1?startDefense:()=>advance(phase);
     const run=()=>{
       if(!st.scene){finish();return;}
       const o=st.indoor?[P.x,P.y]:st.spot();
@@ -15198,16 +15270,22 @@ function estateBatchClaim(now=Date.now()){
   };
   const baseTalk=talkTo;
   talkTo=function(npc,...args){
-    if(active()&&npc?.id===current().npc&&!DLG){play(state().phase);return;}
+    if(active()&&npc?.id===current().npc&&!DLG){
+      if(defense()){toast('구소를 쫓아온 이계 병사는 '+gateLabel+'에 있다.');return;}
+      play(state().phase);return;
+    }
     return baseTalk.apply(this,[npc,...args]);
   };
   const baseTarget=questTarget;
   questTarget=function(){
+    if(defense()&&M===WORLD&&!INT)return gatePoint();
     if(active()&&M===WORLD&&!INT)return current().indoor?door():npcPos(current().npc);
     return baseTarget();
   };
   const baseText=questText;
   questText=function(...args){
+    const fight=defense();
+    if(fight)return '<b>제9장 · 이계의 정체</b><div class="sub">성문 방어전</div><div class="sub">'+gateLabel+' · 이계 추격병 처치 '+fight.defeated.length+'/'+gateTotal+'</div><button class="ghost sm qbtn" data-q="main">'+(P.qa?.k==='main'?'■ 자동 진행 멈춤':'▶ 퀘스트 자동 진행')+(MOB?'':' (T)')+'</button>';
     if(active()){const s=current();return '<b>제9장 · 이계의 정체</b><div class="sub">'+s.title+'</div><div class="sub">'+s.goal+'</div><button class="ghost sm qbtn" data-q="main">'+(P.qa?.k==='main'?'■ 자동 진행 멈춤':'▶ 퀘스트 자동 진행')+(MOB?'':' (T)')+'</button>';}
     if(waiting())return '<b>제9장 완료 · 이계의 정체</b><div class="sub">자유 탐색</div><div class="sub">다음 이야기: 제10장 원무 (준비 중)</div>';
     return baseText.apply(this,args);
@@ -15224,6 +15302,11 @@ function estateBatchClaim(now=Date.now()){
     if(INT){P.qa={k:'main'};exitBuilding();qaLater(()=>{if(!INT)goMain();},1.6);return;}
     if(!ready()){toast('바깥에서 제9장을 진행하세요.');return;}
     P.qa={k:'main'};
+    if(defense()){
+      const [x,y]=gatePoint();
+      if(Math.hypot(P.x-x,P.y-y)>225){routeTo2({x,y},gateLabel);return;}
+      updateGate();return;
+    }
     if(stage.indoor){
       const [x,y]=door();
       if(Math.hypot(P.x-x,P.y-y)<90){P.noEnterT=0;enterBuilding(palace());return;}
@@ -15239,6 +15322,7 @@ function estateBatchClaim(now=Date.now()){
   const prevUpdate=update;
   update=function(dt){
     const r=prevUpdate(dt);
+    updateGate();
     if(active()&&current().indoor&&P.qa?.k==='main'&&!P.route&&!INT&&M===WORLD&&!DLG&&!CS&&P.alive){
       const [x,y]=door();
       if(Math.hypot(P.x-x,P.y-y)<90){P.noEnterT=0;enterBuilding(palace());}
