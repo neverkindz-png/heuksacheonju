@@ -16561,7 +16561,7 @@ const artUpgrade=(()=>{
     if(sheet==='stand')col=Math.floor(time*1.6+(actor.x||0)*.01)%4;
     else if(sheet==='walk')col=Math.floor(Math.max(0,actor.walk||0)*1.7)%4;
     else if(state==='wind')col=(actor.st??0)>=(actor.wind||.55)*.55?0:1;
-    else if(state==='act'&&actor.ch9VaultGuardian){
+    else if(state==='act'&&(actor.ch9VaultGuardian||actor.ch11Envoy)){
       if(actor.charging)col=2;
       else if(actor.st>1)col=(actor.vaultPoseTime||0)<.24?0:1;
       else col=actor.st>.16?2:3;
@@ -16583,7 +16583,7 @@ const artUpgrade=(()=>{
   const nativeDungeon=drawOtherworldEnemy;
   drawOtherworldEnemy=function(actor,x,y){
     const kind=sceneKinds[actor.art]||dungeonKinds[actor.otherworldType];
-    if(kind&&(!actor.boss||actor.ch9VaultGuardian)){
+    if(kind&&(!actor.boss||actor.ch9VaultGuardian||actor.ch11Envoy)){
       const base=actor.s||actor.look?.s||1.3;
       const size=kind==='brute'?base*1.16:kind==='patrol'?1.5:base;
       if(drawRiftUnit(actor,kind,x,y,size))return true;
@@ -16595,6 +16595,298 @@ const artUpgrade=(()=>{
     const kind=sceneKinds[actor?.art];
     if(kind&&!actor.boss&&!actor.down&&drawRiftUnit(actor,kind,x,y,sceneScale[kind]*scale))return true;
     return nativeCast(actor,x,y,scale);
+  };
+}
+
+/* ===== Claude: 93_chapter11 ===== */
+/* 제11장 · 열리는 문. 제10장 이후 황도 외문을 막고 이계 사자와 맞선다. */
+{
+  const title='제11장 · 열리는 문';
+  const general='general',leader='yeonju';
+  const nextWave=[
+    [['ash','rift_soldier','회백계 선발병'],['ash','rift_soldier','회백계 선발병'],['ash','rift_patrol','이계 순찰병']],
+    [['ash','rift_patrol','이계 순찰병'],['ash','rift_patrol','이계 순찰병'],['basalt','rift_brute','현무암 거령']],
+    [['ash','rift_soldier','회백계 돌격병'],['basalt','rift_brute','현무암 거령'],['clay','rift_brute','적토 거령']]
+  ];
+  const phaseName=['열리는 문','황도의 방패','황도 외문 방어전','낫을 든 사자','무너진 외문'];
+  const holdsFor=24;
+  const bossFloor=.55;
+  const phase=()=>Q.ch11?.phase||0;
+  const unlocked=()=>Q.step>=59&&(Q.ch10?.phase||0)>=6;
+  const active=()=>running&&unlocked()&&phase()<phaseName.length;
+  const ready=()=>running&&P.alive&&M===WORLD&&!INT&&!DLG&&!WAR&&!CS;
+  let position=null,combatants=[],ownsAuto=false,hold=0,nextSpawn=0;
+
+  for(const key of ['court','invasion','breach']){
+    const im=new Image();
+    im.onload=()=>{ART['chapter11_'+key]=im;};
+    im.src=patchArtUrl('chapter11/'+key+'.jpg');
+  }
+  function* royalOrder(){
+    ck.black(1);yield .35;
+    window.CH_FILM.still('chapter11_court');ck.black(0);
+    yield ck.title('열리는 문','붉은 달 아래');
+    yield ck.say('','옥좌 아래 열 사람이 고개를 숙였다.');
+    yield ck.say('열 사람 중 하나','지난번 틈을 통해 길을 확인했습니다. 큰 문 하나와 작은 문 넷이 응답합니다.');
+    yield ck.say('이계의 왕','다섯을 동시에 열어라. 가장 큰 문으로 군을 보내라.');
+    window.CH_FILM.still('chapter11_invasion');
+    yield ck.say('','그날 밤, 강호의 다섯 곳에서 땅이 갈라졌다. 가장 넓은 균열은 황도를 마주 보고 열렸다.');
+  }
+  function* fallenGate(){
+    window.CH_FILM.still('chapter11_breach');
+    yield ck.title('황도 외문','성문 하나를 잃었다');
+    yield ck.say('','낫을 든 사자는 쓰러지지 않았다. 퇴각하는 이계 군을 향해 몸을 돌렸고, 흑사천주는 마지막 피난 수레가 지나갈 때까지 그 뒤를 쫓지 않았다.');
+    yield ck.say('대장군 강태겸','외문은 잃었소. 안쪽 길은 아직 우리가 지킨다. 남은 사람부터 물리시오!');
+  }
+  for(const [name,index,scene] of [['옥좌의 명령',0,royalOrder],['무너진 황도 외문',3,fallenGate]]){
+    (window.CH_REPLAY||(window.CH_REPLAY=[])).push({ch:11,name,seen:()=>phase()>index,scene:()=>scene});
+  }
+
+  function front(){
+    if(position)return position;
+    const t=townById('royalcourt');
+    for(const [dx,dy] of [[0,t.r+9],[t.r+9,5],[-t.r-9,5],[0,-t.r-9]]){
+      const point=c7Open(t.x+dx,t.y+dy,0,12,(x,y)=>!townAt(x,y,3)&&canStand(x,y,34,true)&&
+        [0,Math.PI/2,Math.PI,Math.PI*1.5].filter(a=>lineOk(x,y,x+Math.cos(a)*190,y+Math.sin(a)*190,24)).length>=3);
+      if(point)return position=point;
+    }
+    return position=c7Open(t.x,t.y+t.r+13,0,19,(x,y)=>canStand(x,y,28,true))||[t.x*T,(t.y+t.r+11)*T];
+  }
+
+  function state(){
+    return Q.ch11||(Q.ch11={phase:0,wave:0,defeated:[]});
+  }
+  function clearBattle(){
+    for(const enemy of combatants)enemy.dead=true;
+    if(combatants.includes(P.target))P.target=null;
+    if(combatants.includes(P.sel))P.sel=null;
+    if(combatants.includes(engagedBoss))engagedBoss=null;
+    if(combatants.length){
+      mobs=mobs.filter(e=>!combatants.includes(e));
+      projs=projs.filter(projectile=>!combatants.includes(projectile.src));
+    }
+    combatants=[];hold=0;nextSpawn=0;
+    if(ownsAuto){P.auto=false;P.huntType=null;ownsAuto=false;}
+  }
+  function advance(expected){
+    if(!active()||phase()!==expected)return;
+    const auto=P.qa?.k==='main';
+    clearBattle();
+    state().phase++;
+    P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;
+    save();
+    if(phase()>=phaseName.length)showTitle('제11장 완료 · 열리는 문','다음 이야기 · 네 개의 전선');
+    else showTitle(phaseName[phase()],goal());
+    if(auto&&active()){P.qa={k:'main'};qaLater(()=>goMain(),1.2);}
+  }
+
+  function talkChapter(){
+    if(phase()===0){
+      say([
+        ['연주','지난번 우리가 나눠 맡은 봉화가 오늘 밤 다섯 곳에서 동시에 올랐소. 황도 쪽 봉화 뒤로는 붉은 빛까지 보인다고 하오.'],
+        [ME,'먼저 황도로 가겠습니다. 안으로 들어가기 전에 밖에 남은 사람들을 빼내야 합니다.']
+      ],()=>csPlay(royalOrder(),[P.x,P.y],()=>advance(0)));
+    }else if(phase()===1){
+      say([
+        ['대장군 강태겸','황도 남쪽 길목으로 놈들이 밀려온다. 외문 앞의 피난민이 지나갈 때까지만 길을 내주지 마시오.'],
+        ['구소','저 깃발을 압니다. 문 너머에서 저것을 보고 도망쳤습니다. 저는 이번엔 수레와 함께 남겠습니다.'],
+        [ME,'마지막 수레가 지나가면 손을 들어 주게. 그때까지 내가 막겠네.']
+      ],()=>advance(1));
+    }else{
+      say([
+        ['대장군 강태겸','사람들은 안쪽 성벽까지 물렸소. 놈들이 길을 내려고 외문을 부쉈으나 오늘 안으로는 들이지 않았소.'],
+        ['구소','원정대를 베어 넘긴 그 사자였습니다. 이번에는 우리를 쫓지 않고 자기 군을 거두어 갔습니다.'],
+        ['대장군 강태겸','정찰대의 보고가 도착했소. 문은 큰 것 하나와 작은 것 넷. 큰 문에서 다시 기운을 보내면 작은 문은 막아도 열린다고 하오.'],
+        [ME,'그렇다면 넷을 버텨 줄 전선부터 세워야겠군요. 정파와 사파, 구연과 조정에 소식을 전합시다.']
+      ],()=>advance(4));
+    }
+  }
+
+  function spawnPoint(index,x,y){
+    for(let attempt=0;attempt<20;attempt++){
+      const a=1.2+index*2.16+attempt*.39,r=170+attempt*4;
+      const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;
+      if(canStand(px,py,25,false)&&lineOk(x,y,px,py,20)&&
+         !combatants.some(e=>!e.dead&&Math.hypot(e.x-px,e.y-py)<88))return [px,py];
+    }
+    return null;
+  }
+  function armyRealm(){
+    return canonicalRealm(Math.max(5,(P.realm||0)-2));
+  }
+
+  function spawnWave(x,y){
+    const fight=state(),units=nextWave[fight.wave];
+    if(!units)return;
+    for(const [i,[type,art,name]] of units.entries()){
+      if(fight.defeated.includes(i)||combatants.some(e=>e.chapter11Index===i&&!e.dead))continue;
+      const point=spawnPoint(i,x,y);
+      if(!point)continue;
+      const e=makeMob(type,...point),hp=Math.round(e.maxHp*(.90+fight.wave*.18));
+      Object.assign(e,{art,name,chapter11Index:i,realm:armyRealm(),keep:true,hostile:true,tm:'h',aggro:550,hp,maxHp:hp});
+      combatants.push(e);mobs.push(e);
+    }
+  }
+
+  function spawnEnvoy(x,y){
+    const point=spawnPoint(1,x,y);
+    if(!point)return;
+    const [px,py]=point;
+    const e=makeBoss({id:'ch11_envoy',x:px/T-.5,y:py/T-.5,name:'낫을 든 이계 사자',
+      realm:canonicalRealm(Math.max(7,(P.realm||0)-1)),hp:98000,atk:330,def:80,col:'#ac8ed9',
+      range:122,wind:.72,aggro:500,art:'rift_envoy',s:1.85,desc:'피난 수레가 지나갈 때까지 버틴다',
+      ch11Envoy:true,keep:true,hostile:true});
+    combatants.push(e);mobs.push(e);
+    showTitle('낫을 든 사자','구소를 쫓았던 이계의 무인');
+    toast('구소 · 그날 본 사자입니다! 피난길을 열어 두십시오.','#e6d49e');
+  }
+  function applyAuto(x,y){
+    if(P.qa?.k!=='main'){
+      if(ownsAuto){P.auto=false;P.huntType=null;ownsAuto=false;}
+      return;
+    }
+    if(!P.auto){P.auto=true;P.autoDummy=false;P.huntType=null;ownsAuto=true;}
+    P.autoHome=[x,y];
+    if(!P.target||!combatants.includes(P.target)||P.target.dead)P.target=combatants.find(e=>!e.dead)||null;
+  }
+
+  function finishEnvoy(){
+    clearBattle();
+    /* 구호 수레가 지나간 순간을 저장해, 연출 중 브라우저를 닫아도 전투를 되풀이하지 않는다. */
+    state().breach=true;
+    save();
+    csPlay(fallenGate(),[P.x,P.y],()=>advance(3));
+  }
+
+  const previousKill=killEnemy,previousHit=hitEnemy;
+  killEnemy=function(enemy,...args){
+    if(enemy.ch11Envoy&&combatants.includes(enemy)){
+      enemy.hp=Math.ceil(enemy.maxHp*bossFloor);
+      return;
+    }
+    if(phase()!==2||enemy.chapter11Index==null||!combatants.includes(enemy))return previousKill(enemy,...args);
+    const fight=state(),index=enemy.chapter11Index;
+    if(fight.defeated.includes(index))return;
+    const result=previousKill(enemy,...args);
+    if(!enemy.dead)return result;
+    fight.defeated.push(index);
+    if(fight.defeated.length===nextWave[fight.wave].length){
+      fight.wave++;
+      fight.defeated=[];
+      clearBattle();
+      if(fight.wave===nextWave.length){advance(2);return result;}
+      showTitle((fight.wave+1)+'차 방어전',fight.wave===1?'거령이 뒤따라 넘어온다':'적토 거령이 외문을 노린다');
+    }
+    save();
+    return result;
+  };
+  hitEnemy=function(enemy,...args){
+    const result=previousHit(enemy,...args);
+    if(enemy.ch11Envoy&&!enemy.dead)enemy.hp=Math.max(Math.ceil(enemy.maxHp*bossFloor),enemy.hp);
+    return result;
+  };
+  const previousBossUpdate=updBoss;
+  updBoss=function(boss,dt){
+    if(!boss.ch11Envoy)return previousBossUpdate(boss,dt);
+    const x=boss.x,y=boss.y,[cx,cy]=front();
+    const wasAttacking=boss.state==='act';
+    const result=previousBossUpdate(boss,dt);
+    if(Math.hypot(boss.x-cx,boss.y-cy)>375){
+      boss.x=x;boss.y=y;boss.charging=false;boss.st=.18;
+    }
+    boss.vaultPoseTime=
+      wasAttacking&&boss.state==='act'?(boss.vaultPoseTime||0)+dt:0;
+    return result;
+  };
+
+  const previousUpdate=update;
+  update=function(dt){
+    const result=previousUpdate(dt);
+    if(!active()||!P.alive||M!==WORLD||INT){if(combatants.length)clearBattle();return result;}
+    if(!ready()||![2,3].includes(phase()))return result;
+    const [x,y]=front(),distance=Math.hypot(P.x-x,P.y-y);
+    if(distance>620){if(combatants.length)clearBattle();return result;}
+    if(phase()===3&&state().breach){if(distance<245)finishEnvoy();return result;}
+    if(distance>245&&!combatants.length)return result;
+    if(time>=nextSpawn){
+      nextSpawn=time+.35;
+      if(phase()===2)spawnWave(x,y);
+      else if(!combatants.length)spawnEnvoy(x,y);
+    }
+    applyAuto(x,y);
+    const envoy=phase()===3?combatants[0]:null;
+    if(envoy?.awake&&dist(envoy,P)<335&&distance<475){
+      hold+=dt;
+      if(hold>=holdsFor||(hold>=8&&envoy.hp<=Math.ceil(envoy.maxHp*bossFloor)))finishEnvoy();
+    }
+    return result;
+  };
+
+  function objectiveNpc(){
+    return phase()===0?leader:phase()===1||phase()===4?general:null;
+  }
+  function goal(){
+    if(phase()===0)return '구연맹 연주에게 다섯 봉화의 보고를 듣는다.';
+    if(phase()===1)return '북천왕궁의 대장군 강태겸과 피난 계획을 세운다.';
+    if(phase()===2)return '황도 외문에서 이계의 세 차례 공세를 막는다.';
+    if(phase()===3)return '마지막 수레가 지나갈 때까지 사자의 공격을 버틴다.';
+    return '대장군에게 외문의 피해와 다섯 문의 위치를 보고한다.';
+  }
+
+  const previousTalk=talkTo,previousTarget=questTarget,previousText=questText,previousMain=goMain;
+  talkTo=function(npc,...args){
+    if(active()&&!DLG&&!CS&&npc?.id===objectiveNpc()){talkChapter();return;}
+    return previousTalk.call(this,npc,...args);
+  };
+  questTarget=function(){
+    if(!active()||M!==WORLD||INT)return previousTarget();
+    const id=objectiveNpc();
+    return id?npcPos(id):front();
+  };
+  questText=function(...args){
+    if(!unlocked()||!running)return previousText.apply(this,args);
+    if(!active())return '<b>제11장 완료 · 열리는 문</b><div class="sub">다음 이야기 · 네 개의 전선</div>';
+    let detail='';
+    if(phase()===2){
+      const fight=state(),size=nextWave[fight.wave].length;
+      detail='<div class="sub">'+(fight.wave+1)+' / '+nextWave.length+'차 공세 · '+fight.defeated.length+'/'+size+'</div>';
+    }else if(phase()===3&&!Q.ch11?.breach&&combatants.length){
+      detail='<div class="sub">피난 엄호 '+Math.min(holdsFor,Math.floor(hold))+' / '+holdsFor+'초</div>';
+    }
+    return '<b>'+title+'</b><div class="sub">'+phaseName[phase()]+'</div><div class="sub">'+goal()+
+      '</div>'+detail+'<button class="ghost sm qbtn" data-q="main">'+(P.qa?.k==='main'?'■ 자동 진행 멈춤':'▶ 퀘스트 자동 진행')+(MOB?'':' (T)')+'</button>';
+  };
+  goMain=function(...args){
+    if(!active())return previousMain.apply(this,args);
+    if(INT){P.qa={k:'main'};exitBuilding();qaLater(()=>{if(!INT)goMain();},1.6);return;}
+    if(!ready()){toast('바깥에서 제11장을 진행하세요.');return;}
+    P.qa={k:'main'};
+    const id=objectiveNpc(),[x,y]=id?npcPos(id):front();
+    if(id){
+      const npc=npcs.find(n=>n.id===id);
+      if(Math.hypot(P.x-x,P.y-y)<85){talkTo(npc);return;}
+      routeTo2({x,y,npc},goal());
+    }else if(Math.hypot(P.x-x,P.y-y)>210)routeTo2({x,y},goal());
+  };
+
+  const previousTags=drawTags;
+  drawTags=function(...args){
+    const result=previousTags.apply(this,args);
+    if(!unlocked()||M!==WORLD||INT||phase()<2)return result;
+    const [x,y]=front();
+    if(Math.hypot(P.x-x,P.y-y)>900)return result;
+    const [sx,sy]=toS(x,y);
+    if(!onScreen(sx,sy))return result;
+    ctx.save();
+    const broken=Q.ch11?.breach;
+    if(!broken){
+      const glow=ctx.createRadialGradient(sx,sy-39,5,sx,sy-39,74);
+      glow.addColorStop(0,'rgba(247,89,44,.33)');glow.addColorStop(1,'rgba(175,35,37,0)');
+      ctx.fillStyle=glow;ctx.fillRect(sx-75,sy-113,150,150);
+    }
+    tagText(sx,sy-58,broken?'무너진 황도 외문':'황도 외문 · 큰 문',broken?'#bca995':'#ffad89');
+    ctx.restore();
+    return result;
   };
 }
 
