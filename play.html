@@ -14911,6 +14911,11 @@ function estateBatchClaim(now=Date.now()){
   ART9.push('film9_1','film9_2','film9_3','film9_4','film9_5','film9_6','film9_7');
   ART9.push('archive_king','council_seated','summit_seated','film10_1','film10_2','film10_3','film10_4','film10_5');
   if(SCENE9_ART)loadArt9();
+  for(const key of ['guso_return','guso_aid','guso_memory']){
+    const image=new Image();
+    image.onload=()=>{ART[key]=image;};
+    image.src=patchArtUrl('chapter9/'+key+'.jpg');
+  }
   /* 인물 카드: 컷 위에 그림을 한 장 세운다 (임금·낯선 강자) */
   function card9(key,name,on,side){
     let el=document.getElementById('cs9card');
@@ -15026,6 +15031,16 @@ function estateBatchClaim(now=Date.now()){
     return {act,me};
   }
 
+  /* 구소의 보고: 성문에 도착해 부축을 받고, 문 너머에서 본 일을 회상한다. */
+  function* sceneSurvivor(){
+    const lines=fixMe(stages[1].lines);
+    const cuts={0:'guso_return',2:'guso_aid',4:'guso_memory',6:'guso_aid'};
+    for(const [index,[speaker,line]] of lines.entries()){
+      if(cuts[index])still(cuts[index]);
+      yield ck.say(speaker,line);
+    }
+  }
+
   /* ---------- 장면 2: 구연 대회의 ---------- */
   function* sceneCouncil(o){
     const {act,me}=hallSeat([['yeonju',R_HEAD],['chunggae',R_T1],['e4',R_T2],['yeoncheong',R_T3],['gd_0',R_B1],['heukyeong',R_B2]]);
@@ -15074,6 +15089,7 @@ function estateBatchClaim(now=Date.now()){
         ['강무영','예. 대장 목강이 지금 문으로 떠납니다. 같이 가서 배웅하시겠습니까?']],
       scene:sceneExpedition,spot:riftSpot},
     {title:'돌아온 한 사람',npc:SURVIVOR,goal:'흑사천으로 돌아온 원정대 생존자를 만난다.',
+      direct:true,scene:sceneSurvivor,spot:()=>[P.x,P.y],
       lines:[['','문 앞에 피투성이의 사내 하나가 무릎을 꿇고 있었다. 원정대의 정찰병 구소다.'],
         ['구소','천주님… 돌아왔습니다. 저만… 저만 돌아왔습니다.'],
         [ME_,'숨부터 쉬어라. 무엇을 봤나.'],
