@@ -14916,6 +14916,11 @@ function estateBatchClaim(now=Date.now()){
     image.onload=()=>{ART[key]=image;};
     image.src=patchArtUrl('chapter9/'+key+'.jpg');
   }
+  for(const key of ['library','search','erased','king']){
+    const image=new Image();
+    image.onload=()=>{ART['archive_cut_'+key]=image;};
+    image.src=patchArtUrl('chapter9-archive/'+key+'.jpg');
+  }
   /* 인물 카드: 컷 위에 그림을 한 장 세운다 (임금·낯선 강자) */
   function card9(key,name,on,side){
     let el=document.getElementById('cs9card');
@@ -15185,7 +15190,18 @@ function estateBatchClaim(now=Date.now()){
   };
   /* 임금 알현: 대전 안의 임금에게 말을 걸면 GPT 임금 그림을 띄우고 이야기를 듣는다 */
   Object.assign(stages[4],{direct:true,scene:talkScene({title:'임금',sub:'북천왕궁 대전',pic:'film9_king',lines:()=>stages[4].lines})});
-  Object.assign(stages[5],{scene:talkScene({title:'조정 서고',sub:'천 년의 기록',pic:'archive_king',lines:()=>stages[5].lines})});
+  function* sceneArchive(){
+    const lines=fixMe(stages[5].lines);
+    const cuts=['library','search','erased','erased','king'];
+    yield ck.title('조정 서고','천 년의 기록');
+    for(const [i,[speaker,line]] of lines.entries()){
+      const key='archive_cut_'+cuts[i];
+      const fallback=i<4?'archive_library':'archive_king';
+      if(i!==3)still(ART[key]?key:fallback);
+      yield ck.say(speaker,line);
+    }
+  }
+  Object.assign(stages[5],{direct:true,scene:sceneArchive});
   /* 영상만 다시 보기 (83_replay.js): 진행 상태는 건드리지 않는다. n = 그 장면이 있는 단계 번호 */
   for(const [n,name,scene,spot] of [[0,'원정대의 이계 잠입',()=>sceneExpedition,riftSpot],[2,'구연 대회의',()=>sceneCouncil,councilSpot],[4,'임금 알현',()=>stages[4].scene,null],[5,'조정 서고',()=>stages[5].scene,null],[9,'대표자 회의',()=>sceneSummit,councilSpot]])
     (window.CH_REPLAY||(window.CH_REPLAY=[])).push({ch:9,name,seen:()=>(Q.ch9?.phase||0)>n,scene,spot});
