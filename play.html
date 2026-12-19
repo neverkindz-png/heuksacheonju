@@ -15453,10 +15453,22 @@ function estateBatchClaim(now=Date.now()){
       csPlay(st.scene(o),o,()=>advance(phase));
     });
   }
+  function reconcileJin(){
+    const index=npcs.findIndex(n=>n.id===JIN);
+    if((Q.ch10?.phase||0)>=4){
+      if(index<0)addNpc({id:JIN,name:'진무진',title:'패산군의 제자',town:'hermit',dx:-3,dy:2,realm:3,look:jinLook});
+    }else if(index>=0)npcs.splice(index,1);
+  }
   const prevSetup=setupNpcs;
   setupNpcs=function(...args){
     const r=prevSetup.apply(this,args);
-    if((Q.ch10?.phase||0)>=4&&!npcs.some(n=>n.id===JIN))addNpc({id:JIN,name:'진무진',title:'패산군의 제자',town:'hermit',dx:-3,dy:2,realm:3,look:jinLook});
+    reconcileJin();
+    return r;
+  };
+  const prevStart=start;
+  start=function(...args){
+    const r=prevStart.apply(this,args);
+    if(running)reconcileJin();
     return r;
   };
   const prevTalk=talkTo;
@@ -15847,6 +15859,35 @@ const artUpgrade=(()=>{
  }
  return {setup,house,paving,wear,training}
 })()
+
+/* ===== Claude: 91_jinmujin_sprite ===== */
+/* 제10장에서 패산군이 데려온 진무진의 어린 시절 외형. */
+{
+  let stand;
+  const previous=drawPaintedCast;
+  drawPaintedCast=function(actor,x,y,scale=1){
+    if(actor?.id!=='jin10')return previous(actor,x,y,scale);
+    if(!stand){
+      stand=new Image();
+      stand.src=patchArtUrl('jinmujin/stand.png');
+    }
+    if(!stand.complete||stand.naturalWidth!==800||stand.naturalHeight!==600)return previous(actor,x,y,scale);
+    const [,direction]=faceDir(actor.face||0);
+    const row=direction===3?1:direction;
+    const column=Math.floor(time*1.6)%4;
+    const size=(INT?124:112)*scale;
+    ctx.save();
+    ctx.fillStyle='rgba(28,24,16,.27)';
+    ctx.beginPath();
+    ctx.ellipse(x,y,11*scale,4*scale,0,0,Math.PI*2);
+    ctx.fill();
+    ctx.translate(x,y);
+    if(direction===3)ctx.scale(-1,1);
+    ctx.drawImage(stand,column*200,row*200,200,200,-size*.5,-size*.95,size,size);
+    ctx.restore();
+    return true;
+  };
+}
 
 requestAnimationFrame(frame);
 setTimeout(boot,60);
