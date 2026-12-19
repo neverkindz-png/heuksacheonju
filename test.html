@@ -14954,24 +14954,58 @@ function estateBatchClaim(now=Date.now()){
     im.style.transform=`scale(${from[0]}) translate(${from[1]}%,${from[2]}%)`;
     return 0;
   }
-  /* 낯선 강자 전신: 머리부터 발끝까지 한 번은 다 보여 준다 */
+  /* 멈춰 선 낯선 강자의 전신과 원정대 앞에서 휘두르는 낫을 보여 준다. */
   const envoyIm=new Image();envoyIm.src='art9/film9_envoy.png';
-  function envoy(on){
+  const envoyMotion=new Map();
+  function prepareEnvoy(){
+    for(const pose of ['stand','walk','strike']){
+      if(envoyMotion.has(pose))continue;
+      const im=new Image();im.src=patchArtUrl('rift-envoy/'+pose+'.png');envoyMotion.set(pose,im);
+    }
+  }
+  function paintEnvoy(dt){
+    const active=CS?.envoy;
+    if(!active)return;
+    const {canvas,pose}=active;
+    active.t+=dt;
+    const im=envoyMotion.get(pose);
+    if(im?.naturalWidth!==800||im.naturalHeight!==600)return;
+    const col=pose==='strike'?Math.min(3,Math.floor(active.t*5)):Math.floor(active.t*(pose==='walk'?5:2))%4;
+    if(col===active.col)return;
+    const ctx=canvas.getContext('2d');
+    ctx.clearRect(0,0,200,200);
+    const row=pose==='walk'?1:0;
+    ctx.drawImage(im,col*200,row*200,200,200,0,0,200,200);
+    active.col=col;canvas.dataset.frame=col;
+    canvas.style.opacity=1;filmEl.querySelector('#cs9envoy').style.opacity=0;
+  }
+  function envoy(pose){
     filmDom();
-    let el=filmEl.querySelector('#cs9envoy');
-    if(!el){el=document.createElement('img');el.id='cs9envoy';el.alt='';el.style.cssText='position:absolute;left:0;top:11%;width:100%;height:72%;object-fit:contain;opacity:0;transition:opacity .5s;filter:drop-shadow(0 0 18px #000)';filmEl.append(el);}
-    if(on&&envoyIm.naturalWidth){el.src=envoyIm.src;el.style.opacity=1;filmImgs.forEach((im,i)=>im.style.opacity=i===filmAt?.28:0);}
-    else{el.style.opacity=0;if(filmImgs[filmAt].src)filmImgs[filmAt].style.opacity=1;}
+    let still=filmEl.querySelector('#cs9envoy'),canvas=filmEl.querySelector('#cs9envoyMotion');
+    if(!still){still=document.createElement('img');still.id='cs9envoy';still.alt='';still.style.cssText='position:absolute;left:0;top:11%;width:100%;height:72%;object-fit:contain;opacity:0;transition:opacity .35s;filter:drop-shadow(0 0 18px #000)';filmEl.append(still);}
+    if(!canvas){canvas=document.createElement('canvas');canvas.id='cs9envoyMotion';canvas.width=200;canvas.height=200;canvas.style.cssText='position:absolute;left:0;top:2%;width:100%;height:94%;object-fit:contain;opacity:0;transition:opacity .2s;filter:drop-shadow(0 0 14px #000)';filmEl.append(canvas);}
+    if(pose){
+      prepareEnvoy();
+      CS.envoy={canvas,pose,t:0,col:-1};canvas.dataset.pose=pose;
+      if(envoyIm.naturalWidth&&canvas.style.opacity!=='1'){still.src=envoyIm.src;still.style.opacity=1;}
+      filmImgs.forEach((im,i)=>im.style.opacity=i===filmAt?.28:0);
+      paintEnvoy(0);
+    }else{
+      CS.envoy=null;canvas.style.opacity=0;still.style.opacity=0;
+      if(filmImgs[filmAt].src)filmImgs[filmAt].style.opacity=1;
+    }
   }
   const prevTick=csTick;
   csTick=function(dt){
     const f=CS&&CS.film;
     if(f){f.t+=dt;const k=Math.min(1,f.t/f.d),v=f.from.map((a,i)=>a+(f.to[i]-a)*k);f.im.style.transform=`scale(${v[0]}) translate(${v[1]}%,${v[2]}%)`;}
+    paintEnvoy(dt);
     return prevTick(dt);
   };
   const prevEnd=csEnd;
-  csEnd=function(){if(filmEl){filmEl.style.display='none';filmImgs.forEach(im=>im.style.opacity=0);const e=filmEl.querySelector('#cs9envoy');if(e)e.style.opacity=0;}return prevEnd();};
+  csEnd=function(){if(filmEl){filmEl.style.display='none';filmImgs.forEach(im=>im.style.opacity=0);for(const e of filmEl.querySelectorAll('#cs9envoy,#cs9envoyMotion'))e.style.opacity=0;}return prevEnd();};
   function* sceneExpedition(o){
+    prepareEnvoy();
     CS.black=1;ck.black(1);yield .4;
     shot(1,[1.18,0,4],[1.02,0,-1],9);ck.black(0);
     yield ck.title('이계','門 너머');
@@ -14985,13 +15019,15 @@ function estateBatchClaim(now=Date.now()){
     yield ck.say('서진','숨소리도 죽여. 다들 아래로.');
     shot(4,[1.02,0,0],[1.22,-6,4],7);
     yield ck.say('','바위 위에서 내려다보던 그의 시선이 정확히 숨은 곳으로 내려앉았다.');
-    envoy(true);
+    envoy('walk');yield .8;
+    envoy('stand');
     yield ck.say('낯선 강자','문 이쪽의 냄새로군. 숨는 법은 아는데, 숨소리를 죽이는 법은 모르는구나.');
     yield 1.5;
     envoy(false);
     shot(5,[1.35,9,0],[1.1,-3,0],7);
     yield ck.say('구소','(…저 눈. 무림에서도 이런 사람은 본 적이 없어.)');
     yield ck.say('목강','흩어져라! 구소, 너는 문으로! 천주께 알려야 한다!');
+    envoy('strike');yield .8;envoy(false);
     ck.flash(1);shot(6,[1.35,0,3],[1.04,0,0],4);
     yield 3.2;
     yield ck.say('목강','…가라, 구소… 가서, 말해…');
@@ -15995,10 +16031,10 @@ const artUpgrade=(()=>{
 /* 이계 병사·순찰병·거수의 움직임. 충돌이나 전투 판정은 원래 적 데이터를 사용한다. */
 {
   const sheets=new Map();
-  const attackSheets={soldier:'spear',patrol:'strike',brute:'strike'};
-  const sceneKinds={rift_soldier:'soldier',rift_patrol:'patrol',rift_brute:'brute'};
+  const attackSheets={soldier:'spear',patrol:'strike',brute:'strike',envoy:'strike'};
+  const sceneKinds={rift_soldier:'soldier',rift_patrol:'patrol',rift_brute:'brute',rift_envoy:'envoy'};
   const dungeonKinds={ash:'soldier',basalt:'brute',clay:'brute'};
-  const sceneScale={soldier:1.3,patrol:1.5,brute:1.9};
+  const sceneScale={soldier:1.3,patrol:1.5,brute:1.9,envoy:1.75};
   const stoneTints={basalt:'grayscale(.8) contrast(1.1)',clay:'sepia(.25) saturate(1.22)'};
   const tinted=new Map();
   function load(kind){
