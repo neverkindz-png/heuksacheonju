@@ -15419,7 +15419,8 @@ function estateBatchClaim(now=Date.now()){
     if(enteringStoryDungeon){
       enteringStoryDungeon=false;
       if(config.progress&&dungeonProgress(config)?.cleared)mobs=[];
-      for(const enemy of mobs)if(!enemy.boss){
+      if(config.configure)mobs=config.configure(mobs);
+      else for(const enemy of mobs)if(!enemy.boss){
         enemy.name=config.guardName;
         enemy.art=config.guardArt;
         enemy.ch9VaultGuard=true;
@@ -15910,6 +15911,8 @@ function estateBatchClaim(now=Date.now()){
     }
     return tombEntrance=worldSpot(hut.x-8,hut.y-6);
   }
+
+  window.WONMU_TOMB_ENTRANCE=entrancePoint;
 
   function nearTomb(){
     const progress=tomb();
@@ -17172,6 +17175,274 @@ const artUpgrade=(()=>{
       ctx.restore();
     }
     return result;
+  };
+}
+
+/* ===== Claude: 95_chapter13 ===== */
+/* 제13장 · 원무의 길. 비문의 조각으로 무덤의 안쪽 시험을 연다. */
+{
+  const title='제13장 · 원무의 길',trialId='wonmu_inner_trial';
+  const weaponLines=[
+    {line:'fist',name:'권의 그림자',range:72,wind:.32,atk:234,spd:186},
+    {line:'sword',name:'검의 그림자',range:104,wind:.43,atk:258,spd:174},
+    {line:'saber',name:'도의 그림자',range:108,wind:.55,atk:285,spd:158},
+    {line:'spear',name:'창의 그림자',range:151,wind:.65,atk:292,spd:153},
+    {line:'axe',name:'부의 그림자',range:113,wind:.84,atk:325,spd:135,spin:true}
+  ];
+  const phase=()=>Q.ch13?.phase||0;
+  const unlocked=()=>Q.step>=59&&(Q.ch12?.phase||0)>=6;
+  const active=()=>running&&unlocked()&&phase()<5;
+  const state=()=>Q.ch13||(Q.ch13={phase:0});
+  const trial=()=>Q.ch13?.trial;
+  const inTrial=()=>M?.id===trialId;
+  const ready=()=>running&&P.alive&&M===WORLD&&!INT&&!DLG&&!WAR&&!CS;
+  let ambushPoint=null,ambushers=[],ownsAuto=false,lastSpawn=0;
+  const assets=new Map(),loadedArt=new Map();
+  const entrance=()=>window.WONMU_TOMB_ENTRANCE();
+
+  for(const key of ['pillars','cups']){
+    const im=new Image();
+    im.onload=()=>{ART['chapter13_'+key]=im;};
+    im.src=patchArtUrl('chapter13/'+key+'.jpg');
+  }
+
+  CH_STORY_DUNGEON.register(trialId,{
+    phase:1,key:'trial',progress:trial,theme:8,n:33,start:[3,16],end:[29,16],
+    rooms:[[2,13,7,19],[6,14,25,18],[10,10,14,21],[17,11,21,22],[24,8,31,23]],
+    guards:[[9,16],[13,14],[18,17],[23,14],[27,17]],
+    guardName:'원무의 그림자',ground:'#756d58',
+    configure(enemies){
+      return enemies.filter(e=>!e.boss).map((e,i)=>{
+        const form=weaponLines[i];
+        return Object.assign(e,form,{ch13Shadow:i,dungeonGuard:true,ch9VaultGuard:true,
+          otherworldType:null,hp:31000+i*3500,maxHp:31000+i*3500,realm:canonicalRealm(Math.max(6,(P.realm||0)-2)),
+          look:{robe:'#3b4047',trim:'#c3b390',weapon:form.line,s:1.25},aggro:375,tm:'h',hostile:true});
+      }).filter(e=>!trial()?.defeated.includes(e.ch13Shadow));
+    }
+  },{
+    name:'원무의 무덤 · 봉인의 시험',x:0,y:0,theme:8,floors:1,mobs:[['ash',1]],
+    boss:{name:'봉인의 표지',realm:5,hp:1,atk:1,def:0,range:5,col:'#aaa'}
+  });
+
+  function pointOutside(){
+    if(ambushPoint)return ambushPoint;
+    const [x,y]=entrance();
+    for(const [dx,dy] of [[4,3],[-3,4],[3,-4],[-4,-3]]){
+      const p=c7Open(Math.round(x/T)+dx,Math.round(y/T)+dy,0,5,(ax,ay)=>
+        !townAt(ax,ay,1)&&canStand(ax,ay,28,true)&&lineOk(x,y,ax,ay,19));
+      if(p)return ambushPoint=p;
+    }
+    return ambushPoint=[x,y];
+  }
+  function nearEntrance(){
+    if(phase()!==1||!trial()||trial().cleared||!ready())return false;
+    const [x,y]=entrance();
+    return Math.hypot(P.x-x,P.y-y)<112;
+  }
+  function enterTrial(){return nearEntrance()&&CH_STORY_DUNGEON.enter(trialId,entrance());}
+  document.addEventListener('click',event=>{
+    if(event.target.closest?.('[data-q="ch13-tomb"]'))enterTrial();
+  });
+  addEventListener('keydown',event=>{
+    if(event.code==='KeyE'&&!event.repeat&&!paused()&&nearEntrance()&&enterTrial())event.preventDefault();
+  });
+
+  function* sealScene(){
+    window.CH_FILM.still('chapter13_pillars');
+    yield ck.title('원무의 길','다섯 기둥');
+    yield ck.say('남궁혁','흔적을 맞추니 비문이 이어진다. 태초에 닿은 다섯이 기둥 하나씩을 맡아 기운을 한곳에 모아야 한다.');
+    yield ck.say(ME,'그 다섯이 문을 닫아도 저쪽 왕이 살아 있으면 다시 열 수 있겠군요.');
+    yield ck.say('진무진','사람들이 지나는 길 말고, 마른 물길이 하나 더 있어요. 거기선 보초들이 저를 못 봤어요. 왕의 성 뒤까지 이어졌어요.');
+    yield ck.say('남궁혁','그 길을 기억해 두어라. 앞으로 네가 말한 길을 쓰게 될 게다.');
+  }
+  function* twoCups(){
+    window.CH_FILM.still('chapter13_cups');
+    yield ck.say('악호','두 잔 남겨 둔 값은 해야지.');
+    yield ck.say(ME,'다섯이 문을 닫는 동안 너와 내가 문 안으로 들어간다. 아이가 기억한 물길을 따라 왕에게 가자.');
+    yield ck.say('악호','왕의 목을 베려면 우선 문 앞부터 되찾아야 해. 네가 길을 열어. 나는 바로 옆에 있을 테니.');
+  }
+  for(const [name,index,scene] of [['다섯 기둥과 진무진의 뒷길',3,sealScene],['남겨 둔 두 잔',4,twoCups]]){
+    (window.CH_REPLAY||(window.CH_REPLAY=[])).push({ch:13,name,seen:()=>phase()>index,scene:()=>scene,spot:()=>npcPos('hermit')});
+  }
+
+  function cleanup(){
+    for(const e of ambushers)e.dead=true;
+    if(ambushers.includes(P.target))P.target=null;
+    if(ambushers.length)mobs=mobs.filter(e=>!ambushers.includes(e));
+    ambushers=[];lastSpawn=0;
+    if(ownsAuto){P.auto=false;P.huntType=null;ownsAuto=false;}
+  }
+  function advance(expected){
+    if(!active()||phase()!==expected)return;
+    const auto=P.qa?.k==='main';
+    cleanup();
+    state().phase++;
+    P.route=null;P.rgoal=null;P.target=null;P.moveTo=null;P.qa=null;
+    save();
+    if(phase()===5)showTitle('제13장 완료 · 원무의 길','다음 이야기 · 총공세');
+    else showTitle(['','봉인의 시험','무덤 밖의 추격대','비문의 뒷길','남겨 둔 두 잔'][phase()],goal());
+    if(auto&&active()){P.qa={k:'main'};qaLater(()=>goMain(),1.2);}
+  }
+
+  function chapterTalk(){
+    if(phase()===0){
+      say([
+        ['설화','객잔 지하에 숨었던 금군이 이걸 맡기고 갔어요. 큰 문이 열릴 때 비문에서 떨어져 나온 조각이래요.'],
+        [ME,'다섯 기둥. 원무의 무덤에서 본 새김과 같다. 조각을 그곳으로 가져가겠습니다.'],
+        ['설화','보관석 뒤에 막힌 길이 있었다면서요. 이번엔 그 길 안쪽까지 보세요.']
+      ],()=>{state().trial={defeated:[],cleared:false};advance(0);});
+      return;
+    }
+    const step=phase(),scene=step===3?sealScene:twoCups;
+    say(step===3?[
+      [ME,'무덤의 시험을 마쳤습니다. 봉인에 새겨진 글을 비문 조각과 함께 가져왔습니다.'],
+      ['남궁혁','진무진아, 같이 보자. 이 문양을 본 적이 있느냐?']
+    ]:[['남궁혁','마교주가 산 아래 너를 기다리고 있다. 대군을 피할 길은 그와 의논해 보거라.']],
+    ()=>{WA=[];csPlay(scene(),[P.x,P.y],()=>advance(step));});
+  }
+
+  function spawnAmbush(x,y){
+    const species=['ash','ash','clay'];
+    for(const [index,type] of species.entries()){
+      if(state().pursuit?.includes(index)||ambushers.some(e=>e.ch13Pursuer===index&&!e.dead))continue;
+      for(let attempt=0;attempt<23;attempt++){
+        const a=index*2.05+attempt*.41,r=155+attempt*4;
+        const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;
+        if(!canStand(px,py,23,false)||!lineOk(x,y,px,py,19)||
+           ambushers.some(e=>!e.dead&&Math.hypot(e.x-px,e.y-py)<82))continue;
+        const e=makeMob(type,px,py);
+        Object.assign(e,{name:index===2?'무덤을 노리는 이계 거령':'이계 추격병',ch13Pursuer:index,
+          art:index===2?'rift_brute':index===1?'rift_patrol':'rift_soldier',keep:true,tm:'h',hostile:true,aggro:475,
+          realm:canonicalRealm(Math.max(6,(P.realm||0)-2))});
+        ambushers.push(e);mobs.push(e);break;
+      }
+    }
+  }
+
+  const oldKill=killEnemy;
+  killEnemy=function(e,...args){
+    const shadow=inTrial()&&phase()===1&&Number.isInteger(e.ch13Shadow)&&mobs.includes(e);
+    const pursuer=phase()===2&&ambushers.includes(e);
+    if(!shadow&&!pursuer)return oldKill(e,...args);
+    const seen=shadow?trial().defeated:(state().pursuit||(state().pursuit=[]));
+    const index=shadow?e.ch13Shadow:e.ch13Pursuer;
+    if(seen.includes(index))return;
+    const result=oldKill(e,...args);
+    if(!e.dead)return result;
+    seen.push(index);
+    if(shadow&&seen.length===5){
+      trial().cleared=true;
+      showTitle('시험을 통과했다','봉인에 새겨진 글을 읽었다 · 열린 출구로 나간다');
+      CH_STORY_DUNGEON.unlockExit();
+    }else if(pursuer&&seen.length===3){
+      advance(2);
+    }else save();
+    return result;
+  };
+
+  const beforeUpdate=update;
+  update=function(dt){
+    const result=beforeUpdate(dt);
+    if(!active()||!P.alive||M!==WORLD||INT){if(ambushers.length)cleanup();return result;}
+    if(!ready())return result;
+    if(phase()===1){
+      if(trial()?.cleared){advance(1);return result;}
+      if(P.qa?.k==='main')enterTrial();
+    }else if(phase()===2){
+      const [x,y]=pointOutside(),distance=Math.hypot(P.x-x,P.y-y);
+      if(distance>570){if(ambushers.length)cleanup();return result;}
+      if(distance>225&&!ambushers.length)return result;
+      if(time>=lastSpawn){lastSpawn=time+.4;spawnAmbush(x,y);}
+      if(P.qa?.k==='main'){
+        if(!P.auto){P.auto=true;P.autoHome=[x,y];P.autoDummy=false;P.huntType=null;ownsAuto=true;}
+        if(!ambushers.includes(P.target)||P.target.dead)P.target=ambushers.find(e=>!e.dead)||null;
+      }else if(ownsAuto){P.auto=false;ownsAuto=false;}
+    }
+    return result;
+  };
+
+  function goal(){
+    if(phase()===0)return '천하객잔의 설화에게 비문의 나머지 조각을 받는다.';
+    if(phase()===1){
+      if(inTrial())return trial()?.cleared?'열린 출구에서 던전 나가기를 누른다.':'원무가 남긴 권·검·도·창·부의 그림자를 쓰러뜨린다.';
+      return '패산군의 오두막 너머 원무의 무덤을 다시 찾는다.';
+    }
+    if(phase()===2)return '원무의 무덤 바깥에서 이계 추격대를 막는다.';
+    if(phase()===3)return '패산군과 진무진에게 봉인에서 알아낸 내용을 전한다.';
+    return '패산군에게 악호와 만날 곳을 묻는다.';
+  }
+  function objectiveNpc(){
+    if(phase()===0)return 'e4';
+    if(phase()>=3)return 'hermit';
+    return null;
+  }
+
+  const oldTalk=talkTo,oldTarget=questTarget,oldText=questText,oldGo=goMain;
+  talkTo=function(npc,...args){
+    if(active()&&!DLG&&!CS&&npc?.id===objectiveNpc()){chapterTalk();return;}
+    return oldTalk.call(this,npc,...args);
+  };
+  questTarget=function(){
+    if(!active()||INT)return oldTarget();
+    if(inTrial())return CH_STORY_DUNGEON.exitPoint();
+    if(M!==WORLD)return oldTarget();
+    if(phase()===1)return entrance();
+    if(phase()===2)return pointOutside();
+    return npcPos(objectiveNpc());
+  };
+  questText=function(...args){
+    if(!unlocked()||!running)return oldText.apply(this,args);
+    if(!active())return '<b>제13장 완료 · 원무의 길</b><div class="sub">다음 이야기 · 총공세</div>';
+    const hint=inTrial()?'<div class="sub">시험 '+(trial()?.defeated.length||0)+' / 5</div>':
+      phase()===2?'<div class="sub">추격대 '+(Q.ch13?.pursuit?.length||0)+' / 3</div>':'';
+    return '<b>'+title+'</b><div class="sub">'+goal()+'</div>'+hint+
+      (nearEntrance()?'<button class="ghost sm qbtn" data-q="ch13-tomb">봉인의 시험 입장</button>':'')+
+      '<button class="ghost sm qbtn" data-q="main">'+(P.qa?.k==='main'?'■ 자동 진행 멈춤':'▶ 퀘스트 자동 진행')+(MOB?'':' (T)')+'</button>';
+  };
+  goMain=function(...args){
+    if(!active())return oldGo.apply(this,args);
+    if(inTrial()&&!DLG&&!WAR&&!CS&&P.alive){
+      P.qa={k:'main'};
+      if(trial().cleared)CH_STORY_DUNGEON.moveToExit();else CH_STORY_DUNGEON.startCombat();
+      return;
+    }
+    if(INT){P.qa={k:'main'};exitBuilding();qaLater(()=>{if(!INT)goMain();},1.6);return;}
+    if(!ready()){toast('바깥에서 제13장을 진행하세요.');return;}
+    P.qa={k:'main'};
+    const [x,y]=questTarget(),id=objectiveNpc();
+    if(id){
+      const npc=npcs.find(n=>n.id===id);
+      if(Math.hypot(P.x-x,P.y-y)<85)talkTo(npc);else routeTo2({x,y,npc},goal());
+    }else if(phase()===1){
+      if(!enterTrial())routeTo2({x,y},goal());
+    }else if(Math.hypot(P.x-x,P.y-y)>205)routeTo2({x,y},goal());
+  };
+
+  function shadowAtlas(file){
+    if(!assets.has(file)){const image=new Image();image.src=patchArtUrl('pungjin/'+file+'.png');assets.set(file,image);}
+    const image=assets.get(file);
+    if(image.naturalWidth!==800||image.naturalHeight!==600)return null;
+    if(!loadedArt.has(file)){
+      const canvas=mkCanvas(800,600),c=canvas.getContext('2d');
+      c.filter='grayscale(.87) brightness(.73) contrast(1.18)';c.drawImage(image,0,0);
+      loadedArt.set(file,canvas);
+    }
+    return loadedArt.get(file);
+  }
+  const previousDraw=drawOtherworldEnemy;
+  drawOtherworldEnemy=function(actor,x,y){
+    if(!Number.isInteger(actor.ch13Shadow))return previousDraw(actor,x,y);
+    const attack=actor.state==='wind'||actor.state==='recover',moving=actor.state==='chase'||actor.wm;
+    const file=attack?weaponLines[actor.ch13Shadow].line:moving?'walk':'stand';
+    const sprite=shadowAtlas(file);
+    if(!sprite)return false;
+    const dir=faceDir(actor.face||0)[1],row=dir===3?1:dir;
+    const col=actor.state==='wind'?(actor.st>actor.wind*.55?0:1):
+      actor.state==='recover'?(actor.st>.16?2:3):moving?Math.floor(actor.walk*1.7)%4:0;
+    ctx.save();ctx.translate(x,y);if(dir===3)ctx.scale(-1,1);
+    if(actor.hitT>0)ctx.filter='brightness(1.13)';
+    ctx.drawImage(sprite,col*200,row*200,200,200,-67,-127,134,134);ctx.restore();
+    return true;
   };
 }
 
