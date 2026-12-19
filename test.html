@@ -11283,7 +11283,7 @@ function protectMartialAction(actor,action,skill,interval){
 }
 
 /* ===== Claude: 33_training ===== */
-/* 은자로 단련하고, 초절정 단련을 마치면 환골탈태를 연다. */
+/* 절정부터 은자로 단련하고, 초절정 단련을 마치면 환골탈태를 준비한다. */
 {
   const disciplines=[
     ['acc','안력','적중',.65],['crit','점혈','치명타 확률',.27],
@@ -11292,17 +11292,19 @@ function protectMartialAction(actor,action,skill,interval){
     ['drain','흡정','적중 때 준 피해만큼 체력 회복',.1]
   ];
   const rewards=new Map(disciplines.map(([key,,,gain])=>[key,gain]));
+  const firstRank=3;
   const baseRank=4;
   const baseLimit=(baseRank+1)*5;
   const breakthroughCost=180000;
   const level=key=>Math.max(0,Math.min(110,Math.floor(Number(Q.training?.levels?.[key])||0)));
   const rank=()=>Math.max(0,P.realmCap||0);
+  const unlocked=()=>rank()>=firstRank;
   /* 환골탈태한 뒤에는 경지에 따라 최대 30단계를 더 올릴 수 있다(자연경에서 +30). 그 위로는 올릴 수 없다 (사용자 2026-12-15) */
   const extraLimit=()=>Q.training?.reborn?Math.round(30*Math.min(rank(),14)/14):0;
-  const limit=()=>5*(1+(Q.training?.reborn?rank():Math.min(rank(),baseRank)))+extraLimit();
+  const limit=()=>unlocked()?5*(1+(Q.training?.reborn?rank():Math.min(rank(),baseRank)))+extraLimit():0;
   const cost=step=>Math.round(100+45*step+20*step**2*(1+Math.floor(step/5)*.13));
   /* 흡정은 5단계 0.5%, 많아야 20단계 2%. 20단계를 채워야 환골탈태가 열린다. 이미 환골탈태한 사람도 20단계까지는 올릴 수 있다. */
-  const keyLimit=key=>key==='drain'?Math.min(20,5*(1+Math.min(rank(),baseRank))):limit();
+  const keyLimit=key=>key==='drain'?Math.min(20,limit()):limit();
   /* 환골탈태 전에 흡정까지 모두 채워야 한다: 모르고 지나치면 다시는 못 올리기 때문 */
   const done=([key])=>level(key)>=(key==='drain'?20:baseLimit);
   const canBreak=()=>rank()>baseRank&&disciplines.every(done);
@@ -11342,6 +11344,7 @@ function protectMartialAction(actor,action,skill,interval){
   };
   let trainingMessage='';
   function buyTraining(stats,all=false){
+    if(!unlocked())return;
     let spent=0;
     for(const key of stats){
       let step=level(key);
@@ -11457,10 +11460,12 @@ function protectMartialAction(actor,action,skill,interval){
   };
 
   function renderTraining(){
+    const locked=!unlocked();
     const capacity=limit();
     const silver=document.createElement('p');
     silver.className='tr-funds';
-    silver.textContent=`은자 ${P.silver.toLocaleString()} · 항목별 한도 ${capacity}단계`;
+    silver.textContent=locked?`단련 해금 · ${realmGateLabel(firstRank)} · 현재 무혼 ${P.wongi.toLocaleString('ko-KR')}`:
+      `은자 ${P.silver.toLocaleString()} · 항목별 한도 ${capacity}단계`;
     const grid=document.createElement('div');
     grid.className='tr-grid';
     for(const [key,name,stat,gain] of disciplines){
@@ -11472,23 +11477,24 @@ function protectMartialAction(actor,action,skill,interval){
       icon.innerHTML=`<svg viewBox="0 0 48 48">${illustrations[key]}</svg>`;
       const title=document.createElement('b');
       title.className='tr-name';
-      title.textContent=`${name} ${current}/${capacity}`;
+      title.textContent=locked?`${name} · ${current}단계`:`${name} ${current}/${capacity}`;
       const label=document.createElement('small');
       label.textContent=stat;
       const meter=document.createElement('div');
       meter.className='tr-meter';
       const progress=document.createElement('i');
-      progress.style.width=`${Math.min(100,current/capacity*100)}%`;
+      progress.style.width=`${capacity?Math.min(100,current/capacity*100):0}%`;
       meter.append(progress);
       const effect=document.createElement('small');
       effect.className='tr-effect';
       const unit=key==='crit'?'%p':key==='drain'?'%':'';
       const bonus=step=>`+${+(step*gain).toFixed(2)}${unit}`;
-      effect.textContent=current>=capacity?`현재 ${bonus(current)} · 최대`:`현재 ${bonus(current)} → 다음 ${bonus(current+1)}`;
+      effect.textContent=locked?`현재 ${bonus(current)}`:current>=capacity?`현재 ${bonus(current)} · 최대`:
+        `현재 ${bonus(current)} → 다음 ${bonus(current+1)}`;
       const buy=document.createElement('button');
       buy.className='sm';
       buy.dataset.training=key;
-      buy.textContent=current>=capacity?'한도 도달':`올리기 · ${price.toLocaleString()} 은자`+
+      buy.textContent=locked?'잠김':current>=capacity?'한도 도달':`올리기 · ${price.toLocaleString()} 은자`+
         (P.silver<price?` · ${(price-P.silver).toLocaleString()} 부족`:'');
       buy.disabled=current>=capacity||P.silver<price;
       buy.onclick=()=>{
@@ -14618,7 +14624,7 @@ function estateBatchClaim(now=Date.now()){
   mastGain=function(g,e){return prevMast(g,e)*(inRift(e)?OTHERWORLD_RATE:1);};
 }
 /* ===== Claude: 71_yeongong ===== */
-/* 연공(煉功): 7장을 마치면 열리는 내공 수련. 은자로 올린다. 단련(몸)과 겹치지 않는 항목만 둔다. (사용자 2026-12-15)
+/* 연공(煉功): 현경에서 열리는 내공 수련. 은자로 올린다. 단련(몸)과 겹치지 않는 항목만 둔다.
    연환 = 기본 공격이 확률로 한 번 더 · 운기 = 공속 · 보법 = 이동 속도 · 단전 = 최대 내공 · 기맥 = 내공 회복 · 심법 = 필살기·비전 재사용 단축
    총 단계가 30·60·90이면 휘두르는 길에 내공의 기운이 서린다(무기 그림을 바꾸지 않고, 은은한 궤적만 그린다). */
 {
@@ -14631,14 +14637,18 @@ function estateBatchClaim(now=Date.now()){
     ['sim','심법','필살기·비전 재사용 시간 단축',.5,70,'%']
   ];
   const AURA_STEPS=[30,60,90];
-  const unlocked=()=>!!running&&(TEST_MODE||!!Q.publicTestProfile||(Q.step||0)>=59);
+  const firstRank=7;
+  const unlocked=()=>!!running&&(P.realmCap||0)>=firstRank;
   const store=()=>(Q.yeongong??={levels:{}});
   const level=key=>Math.max(0,Math.min(120,Math.floor(Number(Q.yeongong?.levels?.[key])||0)));
   const total=()=>ITEMS_Y.reduce((sum,row)=>sum+level(row[0]),0);
-  /* 경지 한도: 생사경 30, 이어서 40·50·70, 자연경 100. 그 위 새 경지도 100에서 멈춘다. 비용은 단련의 5배 */
-  const realmLimit=()=>{const cap=P.realmCap||0,top=REALMS.length-1;
-    if(cap<10)return 0;const table=[30,40,50,70,100];
-    return table[Math.min(table.length-1,cap-10)];};
+  /* 앞당긴 구간에는 기존 첫 한도 30을 사용하고, 기존 경지별 한도는 유지한다. */
+  const existingLimits=[30,40,50,70,100];
+  const realmLimit=()=>{
+    const cap=P.realmCap||0;
+    if(cap<firstRank)return 0;
+    return existingLimits[Math.max(0,Math.min(existingLimits.length-1,cap-10))];
+  };
   const keyLimit=row=>Math.min(row[4],realmLimit());
   const cost=step=>Math.round(5*(100+45*step+20*step**2*(1+Math.floor(step/5)*.13)));
   const amount=row=>level(row[0])*row[3];
@@ -14769,6 +14779,7 @@ function estateBatchClaim(now=Date.now()){
     save();ygRender();
   }
   function ygBuy(keys2,all=false){
+    if(!unlocked())return;
     paid();let spent=0;
     for(const key of keys2){
       const row=ITEMS_Y.find(r=>r[0]===key);let step=level(key);
@@ -14820,8 +14831,8 @@ function estateBatchClaim(now=Date.now()){
     body.replaceChildren(...nodes);
   }
   function ygOpen(){
-    if(!unlocked()){if(running)toast('제7장을 마치면 연공을 익힐 수 있다','#bfe6ff');return;}
-    if(hardPause()||panel.open)return;
+    if(!running||hardPause()||panel.open)return;
+    if(!unlocked()){toast(`연공 해금 · ${realmGateLabel(firstRank)} · 현재 무혼 ${P.wongi.toLocaleString('ko-KR')}`,'#bfe6ff');return;}
     closeOthers();message='';ygRender();panel.showModal();
   }
   const button=document.createElement('button');
@@ -14829,14 +14840,14 @@ function estateBatchClaim(now=Date.now()){
   const placeMenu=sideCol;
   sideCol=function(...args){
     const result=placeMenu(...args),anchor=$('btraining')||$('bforge');
-    button.hidden=!unlocked();
+    button.hidden=!running;
     if(!MOB&&anchor?.parentNode?.id==='sidecol'&&anchor.nextElementSibling!==button)anchor.after(button);
     return result;
   };
   const prevHud=drawHud;
   drawHud=function(...args){
     const result=prevHud(...args);
-    button.hidden=!unlocked();
+    button.hidden=!running;
     if(MOB&&!button.isConnected){
       const anchor=$('btraining')||$('bforge');
       if(anchor){button.textContent='연공';button.className=anchor.className;anchor.after(button);}
