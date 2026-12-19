@@ -10038,7 +10038,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   }
   const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha'],[5,'cheonwon'],[6,'taeheo'],[7,'geongon'],[8,'muryang'],[9,'heukcheon'],[10,'golden-corps']]);
   const variants=new Map([[4,'jeokhaHatOff'],[5,'cheonwonHatOff'],[6,'taeheoHatOff'],[7,'geongonHatOff'],[8,'muryangHoodOff'],[9,'heukcheonSatgatOff'],[10,'goldenCorpsHoodOff']]);
-  const geongonHead={"walk":[[101,40],[101,40],[101,40],[101,40],[96,42],[96,42],[96,42],[96,42],[100,39],[100,39],[100,39],[100,39]],"fist":[[101,40],[101,40],[101,41],[101,40],[94,40],[99,40],[98,41],[98,40],[101,40],[101,40],[101,40],[101,40]],"sword":[[102,45],[101,45],[98,60],[92,45],[100,47],[96,47],[98,60],[89,47],[100,46],[97,47],[80,61],[89,47]],"saber":[[105,62],[102,66],[104,80],[99,66],[102,62],[100,67],[109,81],[102,67],[99,57],[99,65],[100,80],[100,65]],"spear":[[96,50],[94,50],[85,70],[83,50],[89,48],[91,53],[80,71],[75,50],[96,52],[95,52],[76,69],[78,52]],"axe":[[105,72],[105,70],[100,87],[99,70],[104,72],[103,75],[105,89],[99,72],[106,68],[100,78],[100,90],[98,73]],"kick":[[101,44],[102,46],[80,45],[100,44],[90,45],[92,46],[79,45],[96,45],[94,42],[98,45],[82,47],[101,44]],"hurt":[[98,41],[98,42],[95,46],[98,41],[94,39],[93,41],[85,43],[95,40],[100,42],[96,42],[86,45],[100,42]],"idle_fist":[[100,43],[100,43],[100,43],[100,43],[93,43],[93,43],[93,43],[93,43],[101,43],[101,43],[101,43],[101,43]],"idle_sword":[[98,43],[98,43],[98,43],[98,43],[95,40],[95,40],[95,40],[95,40],[99,43],[99,43],[99,43],[99,43]],"idle_saber":[[90,40],[90,40],[90,40],[90,40],[91,39],[91,39],[91,39],[91,39],[104,41],[104,41],[104,41],[104,41]],"idle_spear":[[101,51],[101,51],[101,51],[101,51],[91,49],[91,49],[91,49],[91,49],[99,52],[99,52],[99,52],[99,52]],"idle_axe":[[100,44],[100,44],[100,44],[100,44],[97,45],[97,45],[97,45],[97,45],[101,43],[101,43],[101,43],[101,43]],"idle_unarmed":[[100,43],[100,43],[100,43],[100,43],[93,43],[93,43],[93,43],[93,43],[101,43],[101,43],[101,43],[101,43]]};
+  const geongonHead={"walk":[[101,40],[101,40],[101,40],[101,40],[96,42],[96,42],[96,42],[96,42],[100,39],[100,39],[100,39],[100,39]],"fist":[[101,40],[101,40],[101,41],[101,40],[94,40],[99,40],[98,41],[98,40],[101,40],[101,40],[101,40],[101,40]],"sword":[[102,45],[101,45],[98,60],[92,45],[100,47],[96,47],[98,60],[89,47],[100,46],[97,47],[80,61],[89,47]],"saber":[[105,62],[102,66],[104,80],[99,66],[102,62],[100,67],[109,81],[102,67],[99,57],[99,65],[100,80],[100,65]],"spear":[[96,50],[94,50],[85,70],[83,50],[89,48],[91,53],[80,71],[75,50],[96,52],[95,52],[76,69],[78,52]],"axe":[[105,72],[105,70],[100,87],[99,70],[104,72],[103,75],[105,89],[99,72],[106,68],[100,78],[100,90],[98,73]],"kick":[[101,44],[102,46],[87,46],[100,44],[90,45],[92,46],[79,45],[96,45],[94,42],[98,45],[82,47],[101,44]],"hurt":[[98,41],[98,42],[95,46],[98,41],[94,39],[93,41],[85,43],[95,40],[100,42],[96,42],[86,45],[100,42]],"idle_fist":[[100,43],[100,43],[100,43],[100,43],[93,43],[93,43],[93,43],[93,43],[101,43],[101,43],[101,43],[101,43]],"idle_sword":[[98,43],[98,43],[98,43],[98,43],[95,40],[95,40],[95,40],[95,40],[99,43],[99,43],[99,43],[99,43]],"idle_saber":[[90,40],[90,40],[90,40],[90,40],[91,39],[91,39],[91,39],[91,39],[104,41],[104,41],[104,41],[104,41]],"idle_spear":[[101,51],[101,51],[101,51],[101,51],[91,49],[91,49],[91,49],[91,49],[99,52],[99,52],[99,52],[99,52]],"idle_axe":[[100,44],[100,44],[100,44],[100,44],[97,45],[97,45],[97,45],[97,45],[101,43],[101,43],[101,43],[101,43]],"idle_unarmed":[[100,43],[100,43],[100,43],[100,43],[93,43],[93,43],[93,43],[93,43],[101,43],[101,43],[101,43],[101,43]]};
   const geongonAnchorIndex=new Map([['fist',1],['sword',2],['saber',3],['spear',4],['axe',5]]);
   const muryangHead={
     walk:[[102,36],[99,37],[108,37],[107,37],[97,34],[105,33],[100,37],[103,34],[96,32],[101,33],[98,37],[101,32]],
@@ -10162,7 +10162,6 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     }else if(P.moving&&!ghost){
       /* 걷기는 맨손 걷기 그대로: 상체·하체 합성은 이어진 자리가 보여서 뺐다 (사용자 2026-12-10). walkSheet()는 쓰지 않음 */
       sheet=set.walk;col=Math.floor(P.walk*1.6)%4;
-      if(set.helmet&&row===0)lift=col%2?1.5:0;
       if(P.gong)lean=.07*(mirror?-1:dir===1?1:0);
     }else if(!ghost&&ok(set['idle_'+PL.weapon])){
       /* 무기 든 서기(CX-019): 숨쉬기 4프레임 */
@@ -10187,7 +10186,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(!ghost)previousFrames.set(row,{sheet,col});
     const age=pqPlain()?pqAge():1;
     const k=(INT?94/80:1)*HERO_H/SPR_H*age,s=CELL*k,fl=floatH();
-    const steady=!!(set.guan||set.helmet||set.golden||set.satgat)&&sheet.spriteKey?.startsWith('idle_');
+    const steady=!!(set.guan||set.golden||set.satgat)&&sheet.spriteKey?.startsWith('idle_');
     if(steady)col=0;
     const breathing=steady&&!ghost&&!fly?Math.sin(time*3)*.7:0;
     const y=sy-fl-(fly?lift*(INT?94/80:1):(P.gong&&P.moving?6:0)+lift)+breathing;
@@ -10214,11 +10213,16 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
       const muryang=!!set.hood&&!set.golden;
       const anchors=set.helmet?geongonHead[sheet.spriteKey]:muryang?muryangHead[sheet.spriteKey]:null;
       const legacy=heukcheonHead[key==='kick'?6:geongonAnchorIndex.get(key)??0];
-      const pose=row*4+(idle&&!muryang?0:col);
+      const pose=row*4+(idle&&!muryang&&!set.helmet?0:col);
       const [headX,headY]=anchors?.[pose]??[legacy[2*pose],legacy[2*pose+1]];
       if(set.satgat)g.drawImage(set.satgat,row*48,0,48,38,x+(headX-26)*scale,y+(headY-11)*scale,52*scale,34*scale);
       else if(set.hood)g.drawImage(set.hood,row*32,0,32,38,x+(headX-18)*scale,y+(headY-5)*scale,36*scale,50*scale);
-      else g.drawImage(set.helmet,row*32,0,32,38,x+(headX-17)*scale,y+(headY-5)*scale,34*scale,40*scale);
+      else{
+        const turned=!idle&&row===0&&col===2&&['sword','spear','kick'].includes(key);
+        const helmetRow=turned?1:row,width=helmetRow===2?30:29;
+        const left=headX-width/2-(helmetRow===1?1:0);
+        g.drawImage(set.helmet,helmetRow*32,0,32,38,x+left*scale,y+(headY-6)*scale,width*scale,32*scale);
+      }
       return;
     }
     const anchor=taeheoHeadAnchors[sheet.spriteKey]?.[row*4+col];
