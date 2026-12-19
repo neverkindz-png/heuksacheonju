@@ -9977,7 +9977,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
         ;
       const revision=name==='seokrin'?'?rev=seokrin-motion2':name==='hanwol'?'?rev=hanwol-motion2':name==='noejeong'?'?rev=noejeong-motion2':name==='jeokha'||name==='jeokhaoff'?'?rev=jeokha-motion2':name==='golden-corps'?'?rev=golden3':resizedWeapon?'?rev=r71':name==='muryang'?'?rev=muryang-motion2':
         name==='geongon'&&key==='walk'?'?rev=geongon-walk3':name==='geongon'?'?rev=geongon-motion2':
-        name==='cheonwon'||name==='cheonwonoff'?'?rev=cheonwon-motion2':name==='taeheo'?'?rev=taeheo-motion2':'';
+        name==='cheonwon'&&key==='sword'?'?rev=cheonwon-sword-alpha1':name==='cheonwon'||name==='cheonwonoff'?'?rev=cheonwon-motion2':name==='taeheo'?'?rev=taeheo-motion2':'';
       const replacedMotion=(name==='heukcheon'||name==='golden-corps')&&blackMotionHead[key];
       im.src=patchArtUrl(name+'/'+key+'.png'+(replacedMotion?'?rev=pungjin-late-motion1':revision));
       im.spriteKey=key;
