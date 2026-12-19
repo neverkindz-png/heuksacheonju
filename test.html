@@ -155,7 +155,7 @@ button:disabled{opacity:.4;cursor:default}
 <div id="hud" class="panel" hidden>
   <canvas id="portrait" width="116" height="116"></canvas>
   <div>
-    <div><span class="nm">흑사천주</span><span class="ttl" id="httl"></span><button class="rbtn" id="rdn" title="무혼 낮추기 (-)">▼</button><span class="rl" id="hrl">기천경 초입</span><button class="rbtn" id="rup" title="무혼 올리기 (=)">▲</button></div>
+    <div><span class="nm">흑사천주</span><span class="ttl" id="httl"></span><button class="rbtn" id="rdn" title="무혼 낮추기 (-)">▼</button><span class="rl" id="hrl">화경</span><button class="rbtn" id="rup" title="무혼 올리기 (=)">▲</button></div>
     <div class="bar" id="hpb"><i></i><span></span></div>
     <div class="bar" id="mpb"><i></i><span></span></div>
     <div class="mgl" id="hmg"></div>
@@ -201,7 +201,7 @@ button:disabled{opacity:.4;cursor:default}
 <div id="shop" class="ovl" hidden><div class="win panel"><h2><span id="shopname">상점</span><small id="shopsilver"></small></h2>
   <div class="shopcols"><div><h3>사기</h3><div class="bag" id="buy"></div></div><div><h3>팔기 (원가의 40%)</h3><div class="bag" id="sell"></div></div></div>
   <div style="text-align:right;margin-top:12px"><button class="ghost" id="shopx">닫기 (Esc)</button></div></div></div>
-<div id="wm" class="ovl" hidden><div class="box panel"><canvas id="wmc"></canvas><button class="ghost close" id="wmx">닫기 (M)</button><div class="legend">◆ 금색: 만난 1인자 · ◆ 붉은색: 현재 목표 · ▲ 보라색: 던전 · ■ 흰색: 가 본 문파 · 회색: 아직 가 보지 않은 곳</div></div></div>
+<div id="wm" class="ovl" hidden><div class="box panel"><canvas id="wmc"></canvas><button class="ghost close" id="wmx">닫기 (M)</button><div class="legend">◆ 금색: 만난 칠존 · ◆ 붉은색: 현재 목표 · ▲ 보라색: 던전 · ■ 흰색: 가 본 문파 · 회색: 아직 가 보지 않은 곳</div></div></div>
 <div id="death" class="ovl" hidden><div class="box"><h2>쓰러졌다</h2><p style="color:var(--muted)">흑사천에서 정신을 차린다…</p></div></div>
 <div id="end" class="ovl" hidden><div class="box"><h2>제1장 완료</h2><p id="endtxt"></p><div class="btns"><button id="bfree">자유 탐색 계속</button></div></div></div>
 
@@ -823,7 +823,7 @@ const R={GOV:1,JP:2,SP:3,MA:4,GU:5,SJ:6};
 const RNAME={1:'천령조정 · 황도',2:'강호 · 정파',3:'강호 · 사파',4:'마교 영역',5:'구연',6:'흑월궁'};
 const TL={GROUND:0,ROAD:1,WATER:2,MOUNT:3,TREE:4,BUILD:5,WALL:6,BRIDGE:7,PLAZA:8,BARRIER:9,UP:10,DOWN:11,ENTR:12};
 const BLOCK=[0,0,1,1,1,1,1,0,0,0,0,0,0];
-const REALMS=['삼류','초입경','화경','현경','생사경','기천경 초입','기천경 심화','자연경','자연경','자연경 초월','무극경'];
+const REALMS=['삼류','이류','일류','절정','초절정','화경','화경','현경','현경','현경','생사경'];
 const RCOL={1:[124,122,88],2:[92,112,66],3:[128,104,72],4:[92,62,54],5:[70,102,70],6:[98,96,112],7:[86,74,58],8:[90,88,82],9:[146,166,184],10:[92,42,38]};
 let TEST_MODE=false; // 테스트: 모든 무공 극. 출시할 때는 false (전부 0성에서 시작)
 const $=id=>document.getElementById(id);
@@ -919,7 +919,7 @@ const TPL={
 };
 // 던전 (지역과 상관없는 사냥터)
 const DUNGEONS={
- mandok:{name:'만독동',x:440,y:600,theme:7,floors:3,mobs:[['snake',3],['spider',3],['centipede',.7]],rec:'초입경~화경 독충',boss:{name:'만독지모',beast:'spider',s:2.6,realm:4.5,hp:22000,atk:140,def:16,col:'#7ad050',pal:['#3a5a2a','#1a2a14'],desc:'만독동 3층 · 독충의 어미',drop:'w_mds'}},
+ mandok:{name:'만독동',x:440,y:600,theme:7,floors:3,mobs:[['snake',3],['spider',3],['centipede',.7]],rec:'이류~일류 독충',boss:{name:'만독지모',beast:'spider',s:2.6,realm:4.5,hp:22000,atk:140,def:16,col:'#7ad050',pal:['#3a5a2a','#1a2a14'],desc:'만독동 3층 · 독충의 어미',drop:'w_mds'}},
  gobun:{name:'천년고분',x:200,y:140,theme:8,floors:3,mobs:[['jiang',4],['ghoul',2],['bjiang',.7]],rec:'강시·혈귀',boss:{name:'고분의 묘주',realm:4.5,hp:24000,atk:145,def:18,look:{robe:'#3a3020',trim:'#e0c060',weapon:null,zombie:true,gwan:true,s:1.6,aura:'#e0c060'},col:'#e0c060',desc:'천년고분 3층 · 잠들지 못한 왕',drop:'h_mj'}},
  bingok:{name:'빙옥동',x:870,y:90,theme:9,floors:3,mobs:[['iwolf',3],['bear',1.5],['tiger',.6]],rec:'설랑·흑곰·백호',boss:{name:'빙백요왕',beast:'tiger',s:2.5,realm:4.5,hp:24000,atk:145,def:18,col:'#a8e0ff',pal:['#e8f6ff','#9ac8e8'],desc:'빙옥동 3층 · 얼음의 요왕',drop:'w_bbd'}},
  hyeolma:{name:'혈마굴',x:150,y:850,theme:10,floors:3,mobs:[['ghoul',3],['jiang',2],['bjiang',1]],rec:'혈귀·혈강시',boss:{name:'혈귀왕',realm:5,hp:30000,atk:160,def:20,look:{robe:'#5a0808',trim:'#ff3020',weapon:null,zombie:true,longhair:true,s:1.7,aura:'#ff2010'},col:'#ff3020',desc:'혈마굴 3층 · 피의 왕',drop:'w_hry'}},
@@ -1198,7 +1198,7 @@ const LSK={
  saber:[['도기','wave',30,2.8,3.2],['회전베기','whirl',40,4,1.6],['내려찍기','smash',55,5.5,4.2]],
  spear:[['돌격찌르기','lunge',30,2.6,3.4],['회선창','whirl',40,4,1.6],['창강','pierce',60,6,3.8]],
  axe:[['내려찍기','smash',35,3.5,4.4],['회전부','whirl',45,4.5,1.8],['대지가르기','quake',65,7,2.6]]};
-// 무혼 기준 (올극 = 1400 = 무극경)
+// 무혼 기준 (올극 = 1400 = 생사경)
 const REALM_AT=[0,100,200,330,470,620,780,950,1120,1280,1400];
 
 // ================= 아이템 =================
@@ -1293,7 +1293,7 @@ const ET={
  ghoul:{name:'혈귀',realm:2,hp:900,atk:72,def:8,spd:190,r:15,range:46,wind:.35,aggro:400,tm:'h',leap:true,look:{robe:'#3a0a0a',trim:'#c02018',weapon:null,zombie:true,longhair:true,hair:'#1a0808'},silver:[20,34]},
  bjiang:{name:'혈강시',realm:3,hp:4200,atk:112,def:12,spd:140,r:18,range:88,wind:.55,aggro:400,tm:'h',spin:true,elite:true,look:{robe:'#4a0e0e',trim:'#e0a030',weapon:null,zombie:true,hat2:true,s:1.2,aura:'#c0201a'},silver:[60,100]},
  sw:{name:'흑월궁 무인',realm:2,hp:900,atk:75,def:9,spd:170,r:16,range:48,wind:.4,aggro:380,tm:'h',human:true,leap:true,silver:[25,40],look:{robe:'#4a4466',trim:'#c9c2e6',weapon:'sword',blade:'#dcd8f0'}},
- // 각 지역 사람들 (중립. 현경 미만은 바로 칠 수 있고, 현경 이상은 대화 후 R)
+ // 각 지역 사람들 (중립. 절정 미만은 바로 칠 수 있고, 절정 이상은 대화 후 R)
  jpm:{name:'정파 무사',realm:1,hp:280,atk:46,def:5,spd:150,r:15,range:46,wind:.4,aggro:300,tm:'n',human:true,leap:true,silver:[8,15],look:{robe:'#d8dce2',trim:'#3a6aa0',weapon:'sword',blade:'#dfe6ec',kind:'dopo'}},
  jpg:{name:'정파 고수',realm:2,hp:1200,atk:78,def:9,spd:165,r:16,range:50,wind:.4,aggro:320,tm:'n',human:true,leap:true,silver:[25,40],look:{robe:'#eceae2',trim:'#2a4a7a',weapon:'sword',blade:'#e8eef4',kind:'jangsam',gwan:'#2a2a2a'}},
  spn:{name:'사파 낭인',realm:1,hp:260,atk:44,def:4,spd:160,r:15,range:44,wind:.4,aggro:300,tm:'n',human:true,leap:true,silver:[8,15],look:{robe:'#4e3a4a',trim:'#9a3b2a',weapon:'sword',blade:'#c8ccd0',hat:true,kind:'musa'}},
@@ -1319,7 +1319,7 @@ const BOSSES=[
  {id:'baekho',name:'설원의 백호왕',realm:4,hp:16000,atk:125,def:15,x:150,y:90,beast:'tiger',s:2.1,col:'#cfe0ff',desc:'천령조정 북방 · 요수왕',drop:'a_bh'},
  {id:'yoho',name:'천년 요호',realm:4,hp:16000,atk:125,def:15,x:90,y:590,beast:'fox',tails:9,s:2,col:'#ffa040',desc:'정파 서남 · 요수왕',drop:'s_gm'},
  {id:'hyeolsi',name:'혈시왕',realm:4.5,hp:24000,atk:145,def:18,x:200,y:690,look:{robe:'#5a0a0a',trim:'#e0b040',weapon:null,zombie:true,hat2:true,s:1.6,aura:'#c0201a'},col:'#c0201a',desc:'마교 변경 · 요물',drop:'w_hsd'},
- {id:'gwangroe',human:true,name:'흑월궁 12대표 광뢰',realm:4.5,hp:26000,atk:150,def:18,x:781,y:700,look:{robe:'#24204a',trim:'#9fd2ff',weapon:'sword',blade:'#e8f4ff',glow:'#8fc8ff',s:1.5,longhair:true,aura:'#8fc8ff'},col:'#8fc8ff',desc:'흑월궁 12대표 · 생사경 이상',drop:'w_crg'},
+ {id:'gwangroe',human:true,name:'흑월궁 12대표 광뢰',realm:4.5,hp:26000,atk:150,def:18,x:781,y:700,look:{robe:'#24204a',trim:'#9fd2ff',weapon:'sword',blade:'#e8f4ff',glow:'#8fc8ff',s:1.5,longhair:true,aura:'#8fc8ff'},col:'#8fc8ff',desc:'흑월궁 12대표 · 초절정 이상',drop:'w_crg'},
 ];
 
 // ================= 상태 =================
@@ -1347,7 +1347,7 @@ const mastTxt=m=>m>=99.99?'극':m.toFixed(2)+'%';
 function calcRealm(){let s=0;for(const id in MG){const g=MG[id];if(!activeMartial(g))continue;if(g.tier>1&&!(P.learned||[]).includes(id))continue;s+=Math.min(99.99,P.mast[id]||0)/99.99*(g.tier===3?40:g.tier===2?25:10)*martialWeight(g);}P.wongi=Math.round(s+(TEST_MODE?600:Math.min(600,Q.gi||0)));const r=realmForWongi(P.wongi);const up=r>canonicalRealm(P.realmCap??r);P.realmCap=r;if(P.realmSel==null||up)P.realmSel=r;P.realmSel=canonicalRealm(P.realmSel);P.realm=Math.min(P.realmSel,r);return up;}
 // 무혼 조절: 경지를 한 단계씩 낮추거나 올린다 (최대치는 무혼이 정한다)
 function setRealm(d){const n=Math.max(0,Math.min(P.realmCap,P.realm+d));if(n===P.realm){toast(d>0?'무혼을 더 끌어올릴 수 없다':'이보다 무혼을 낮출 수 없다');return;}P.realmSel=n;P.realm=n;PL=playerLook();LOOKBY[ME]=PL;drawPortrait();
- showTitle(`${REALMS[n]}`,d>0?'무혼을 끌어올린다':'무혼을 갈무리한다');shake=d>0?8:0;burst(P.x,P.y,d>0?30:10,d>0?'#ffd36a':'#8a8aa0',d>0?400:160);save();}
+ showTitle(currentRealmName(),d>0?'무혼을 끌어올린다':'무혼을 갈무리한다');shake=d>0?8:0;burst(P.x,P.y,d>0?30:10,d>0?'#ffd36a':'#8a8aa0',d>0?400:160);save();}
 function playerLook(){const w=ITEMS[P.equip.weapon],a=ITEMS[P.equip.armor],h=ITEMS[P.equip.hat],j=ITEMS[P.equip.acc],s=ITEMS[P.equip.shoes];
   const o={robe:a?a.robe:'#4a4440',trim:a?a.trim:'#6a5a4a',kind:a?a.kind:'musa',weapon:w?w.weapon:'fist',blade:w?.blade,glow:w?.glow,jade:j?.jade,boot:s?s.boot:'#17110e',scarf:'#a0261e',ribbon:'#a0261e',pants:(ITEMS[P.equip.pants]&&ITEMS[P.equip.pants].pant)||'#1a1614'};
   if(h){if(h.kind==='jukrip')o.hat=true;else if(h.kind==='gat')o.gat=true;else if(h.kind==='dugeon')o.dugeon=h.col;else if(h.kind==='band')o.band=h.col;else if(h.kind==='gwan')o.gwan=h.col;}
@@ -1634,7 +1634,7 @@ function setupNpcs(){
  addNpc({id:'e4',name:'설화',title:'흑사천 4장로 · 천하객잔 주루',town:'inn',dx:2,dy:-2,realm:4,look:{robe:'#2a1a2a',trim:'#c03050',weapon:'sword',blade:'#e8e0f0',glow:'#ff6080',female:true,longhair:true,hair:'#120c10',kind:'jangsam'},talk:SAY('설화',['어머, 천주. 여기까지 웬일이에요?','천하객잔 주루는 제 가게예요. 정파 놈이든 사파 놈이든 술값은 똑같이 받죠.','요즘 마교 소문 때문에 손님이 반으로 줄었어요. …이러다 정말 전쟁 나서 내 가게까지 건드리면, 나 화날 거예요.','황금단? 구연맹에서 몇 번이나 찾아왔죠. 거절했어요. 칼 들고 결계나 지키는 것보다 강호에서 장사하는 게 제 체질이거든요.'])});
  addNpc({id:'e11',name:'정유현',title:'흑사천 11장로 · 도박장',town:'gjj',dx:2,dy:2,realm:3,look:Object.assign({},ELD,{weapon:'sword',blade:'#c8ccd0',kind:'musa'}),talk:SAY('정유현',['귀검장 앞 도박장은 제 담당입니다. 사파 놈들 돈이 잘 굴러들어 오지요.','단혼협 끝이 바로 이 근처입니다. 결계가 깨지면 여기가 제일 먼저 피바다가 될 겁니다.'])});
  addNpc({id:'e12',name:'백우겸',title:'흑사천 12장로 · 문서',town:'hsc',dx:3,dy:3,realm:2,look:Object.assign({},ELD,{robe:'#2a2a24',weapon:null,gat:true,kind:'jangsam'}),talk:SAY('백우겸',['흑사천의 문서와 장부는 제가 지킵니다.','열두 장로가 다 모인 지도 오래되었습니다. 다들 강호 곳곳에 흩어져 장사하느라 바쁘지요.'])});
- addNpc({id:'yeonju',name:'백연도',title:'구연의 1인자',lord:true,town:'gym',dx:0,dy:-3,realm:-1,look:{robe:'#ece6d8',trim:'#5f8f74',hair:'#e8e8e8',weapon:'staff',beard:true,aura:'#bfe6cf',kind:'jangsam',gwan:'#c8b070'},talk:SAY('연주',['오셨소, 천주?',[ME,'연주님, 무탈하십니까?'],'단혼협 결계가 요즘 밤마다 우오. 흑월궁 놈들이 안에서 두드리는 게지.','흑월궁이 노리는 건 구연이 아니오. 결계를 풀고 협곡을 따라 강호로 빠져나가려는 게지.','회의각에 문주들이 모였소. 한번 들러 보시오.'])});
+ addNpc({id:'yeonju',name:'백연도',title:'구연 연주 · 칠존',lord:true,town:'gym',dx:0,dy:-3,realm:-1,look:{robe:'#ece6d8',trim:'#5f8f74',hair:'#e8e8e8',weapon:'staff',beard:true,aura:'#bfe6cf',kind:'jangsam',gwan:'#c8b070'},talk:SAY('연주',['오셨소, 천주?',[ME,'연주님, 무탈하십니까?'],'단혼협 결계가 요즘 밤마다 우오. 흑월궁 놈들이 안에서 두드리는 게지.','흑월궁이 노리는 건 구연이 아니오. 결계를 풀고 협곡을 따라 강호로 빠져나가려는 게지.','회의각에 문주들이 모였소. 한번 들러 보시오.'])});
  addNpc({id:'gushop',name:'구연 상단',title:'상점',town:'gym',dx:3,dy:2,realm:0,shop:['potion','w_hc','w_bcc','a_ur','a_hcu','h_gat','s_by','j_by'],look:{robe:'#5a7a64',trim:'#e0d4b0',weapon:null,hat:true}});
  addNpc({id:'e10',name:'소연화',title:'흑사천 10장로 · 회계',town:'gym',dx:-3,dy:2,realm:2,look:Object.assign({},ELD,{female:true,longhair:true,weapon:null}),talk:SAY('소연화',['구연맹 회계를 돕고 있어요. 상단 문파들 손실이 커서 회의가 시끄럽답니다.','회의각에 한번 들러 보세요. 문주님들이 모여 계세요.'])});
  addNpc({id:'cwj_m',name:'청운장주',title:'구연 · 청운장',town:'cwj',dx:0,dy:0,realm:4,look:{robe:'#c8d8e0',trim:'#3a6a8a',weapon:'sword',beard:true,hair:'#555555',kind:'dopo',gat:true},talk:SAY('청운장주',['구연이 중립을 지켰기에 흑월궁를 막을 수 있었던 거요.','북쪽 빙옥동은 한여름에도 얼어 있소. 안에 요왕이 산다더군.'])});
@@ -1642,7 +1642,7 @@ function setupNpcs(){
  addNpc({id:'mgs_m',name:'만금상단주',title:'구연 · 만금상단',town:'mgs',dx:0,dy:0,realm:3,look:{robe:'#6a4a1a',trim:'#e0c070',weapon:null,hat:true,beard:true},talk:SAY('만금상단주',['강호 쪽 점포들이 반 토막이 났소! 마교가 강호를 삼키면 우리 장사도 끝이오.','차라리 정파·사파 편에 서서 마교를 막자는 말이 상단 문파들 사이에서 나오고 있소.'])});
  addNpc({id:'umg_m',name:'운무곡주',title:'구연 · 운무곡',town:'umg',dx:0,dy:0,realm:4,look:{robe:'#8a9aa8',trim:'#3a4a5a',weapon:'staff',female:true,longhair:true},talk:SAY('운무곡주',['안개 속에서 듣기로는… 흑월궁가 서남쪽과 서신을 주고받는다 하더군요.'])});
  addNpc({id:'guard',name:'결계 수호무사',title:'구연 · 단혼협',tx:781,ty:592,realm:3,look:{robe:'#44604e',trim:'#d6d0b8',weapon:'spear',helm:true,kind:'gap'},talk:SAY('결계 수호무사',['천주님! 이 결계 너머가 흑월궁입니다.','결계가 뚫리면 이 협곡이 곧장 강호로 이어집니다. 흑월궁 놈들은 구연을 칠 필요도 없지요.','그래서 구연이 여기를 지킵니다. 이 결계는 구연 문주들이 함께 친 것입니다.'])});
- addNpc({id:'general',name:'강태겸',title:'대장군 · 철혈군신 · 천령조정의 1인자',lord:true,town:'royalcourt',dx:0,dy:-5,realm:5,wongi:REALM_AT[5],look:{robe:'#6a5426',trim:'#e0b84a',weapon:'spear',helm:true,s:1.15,aura:'#e0b84a',kind:'gap'},talk:SAY('대장군',['구연의 흑사천주가 황도까지 무슨 일인가.',[ME,'지나가는 길입니다, 대장군.'],'강호의 일은 강호에서 끝내라. 황도의 담을 넘는 순간, 그땐 내가 직접 상대하겠다.','다만… 강호가 무너지면 황도도 무사하지 못하겠지. 그때 군을 움직일지는 폐하께서 정하실 일이다.'])});
+ addNpc({id:'general',name:'강태겸',title:'대장군 · 철혈군신 · 칠존',lord:true,town:'royalcourt',dx:0,dy:-5,realm:5,wongi:REALM_AT[5],look:{robe:'#6a5426',trim:'#e0b84a',weapon:'spear',helm:true,s:1.15,aura:'#e0b84a',kind:'gap'},talk:SAY('대장군',['구연의 흑사천주가 황도까지 무슨 일인가.',[ME,'지나가는 길입니다, 대장군.'],'강호의 일은 강호에서 끝내라. 황도의 담을 넘는 순간, 그땐 내가 직접 상대하겠다.','다만… 강호가 무너지면 황도도 무사하지 못하겠지. 그때 군을 움직일지는 폐하께서 정하실 일이다.'])});
  addNpc({id:'hwshop',name:'황도 보물상',title:'상점',town:'hwang',dx:3,dy:3,realm:0,shop:['potion','w_mr','w_yac','w_bwd','a_gs','a_cj','h_gw','s_ds'],look:{robe:'#7a2a2a',trim:'#e0c070',weapon:null,gat:true}});
  addNpc({id:'e6',name:'소진석',title:'흑사천 6장로 · 임대',town:'hwang',dx:-3,dy:3,realm:3,look:Object.assign({},ELD,{weapon:null,gat:true,kind:'dopo'}),talk:SAY('소진석',['황도 동문 쪽 점포 스무 칸이 우리 임대 물건입니다.','대장군께서 군을 정비하신다는 소문이 돕니다. 마교 때문이겠지요.'])});
  addNpc({id:'gwy_m',name:'표한겸',title:'북방 금위영 대장',town:'gwy',dx:0,dy:0,realm:4,look:{robe:'#5a2a24',trim:'#c9a043',weapon:'spear',helm:true,s:1.1,kind:'gap'},talk:SAY('표한겸',['북방 설원의 백호왕이 내려와 순찰병이 셋이나 다쳤소.','대장군께서는 강호 일에 손대지 말라 하셨지만, 요물이라면 이야기가 다르지.'])});
@@ -1653,7 +1653,7 @@ function setupNpcs(){
  addNpc({id:'bwm_m',name:'허운재',title:'백운문주 · 정파 5대문파',town:'bwm',dx:0,dy:0,realm:4,look:{robe:'#f4f4f0',trim:'#4a6a8a',weapon:'staff',beard:true,hair:'#dddddd',kind:'jangsam',gwan:'#2a2a2a'},talk:SAY('허운재',['구름은 흐르되 머물지 않소. 구연도 그러하길 바라오.','마교가 움직이면 5대문파는 하나가 될 것이오. 사파와도 손잡을 수밖에.'])});
  addNpc({id:'thg_m',name:'진현석',title:'태허관주 · 정파 5대문파',town:'thg',dx:0,dy:0,realm:4,look:{robe:'#3a3a4a',trim:'#c9b070',weapon:'sword',beard:true,kind:'dopo',gwan:'#c9b070'},talk:SAY('진현석',['태허관의 도는 고요함에 있소. 그런데 요즘 강호가 너무 시끄럽구려.'])});
  addNpc({id:'ggj_m',name:'담무량',title:'금강장주 · 정파 5대문파',town:'ggj',dx:0,dy:0,realm:4,look:{robe:'#c88a3a',trim:'#6a2a1a',weapon:'fist',blade:'#c8a040',hair:'#c8a080',s:1.15,kind:'musa'},talk:SAY('담무량',['아미타불… 서남쪽 숲의 천년 요호 때문에 마을이 시끄럽소.','권은 가장 빠르고 가장 가볍소. 그 대신 끝없이 칠 수 있지.'])});
- addNpc({id:'chunggae',name:'청연',title:'정파의 1인자 · 청죽문',lord:true,town:'ogr',dx:0,dy:0,realm:-1,look:{robe:'#4c6a86',trim:'#22303e',weapon:'staff',patch:true,ribbon:'#2a4a6a',aura:'#9fc8e0',kind:'musa'},talk:SAY('청연',['오, 흑사천주. 오랜만이야. 이 청죽문까지 웬일이야?',[ME,'정파 제일이 5대문파도 아닌 청죽문에 틀어박혀 있으니 찾기 힘들군.'],'제일은 무슨. 사파 남쪽 산의 그 노인이 나보다 낫다는 말도 있잖아. …언젠가 한번 겨뤄 보고 싶긴 해.','마교가 강호에 발을 못 들이는 게 나랑 그 노인 때문이라더라. 웃기지?','그런데 그 젊은 교주 녀석, 요즘 심상치 않아. 호법들도 교주 못지않고. 구연은 끝까지 중립을 지킬 거야?',[ME,'…지켜볼 뿐이다.']])});
+ addNpc({id:'chunggae',name:'청연',title:'정파 · 칠존 · 청죽문',lord:true,town:'ogr',dx:0,dy:0,realm:-1,look:{robe:'#4c6a86',trim:'#22303e',weapon:'staff',patch:true,ribbon:'#2a4a6a',aura:'#9fc8e0',kind:'musa'},talk:SAY('청연',['오, 흑사천주. 오랜만이야. 이 청죽문까지 웬일이야?',[ME,'정파 제일이 5대문파도 아닌 청죽문에 틀어박혀 있으니 찾기 힘들군.'],'제일은 무슨. 사파 남쪽 산의 그 노인이 나보다 낫다는 말도 있잖아. …언젠가 한번 겨뤄 보고 싶긴 해.','마교가 강호에 발을 못 들이는 게 나랑 그 노인 때문이라더라. 웃기지?','그런데 그 젊은 교주 녀석, 요즘 심상치 않아. 호법들도 교주 못지않고. 구연은 끝까지 중립을 지킬 거야?',[ME,'…지켜볼 뿐이다.']])});
  addNpc({id:'e9',name:'석강우',title:'흑사천 9장로 · 약재',town:'ogr',dx:2,dy:2,realm:2,look:Object.assign({},ELD,{weapon:null,beard:true,kind:'jangsam'}),talk:SAY('석강우',['약재 상단을 하고 있습니다. 청연 대협 덕에 이 동네는 조용하지요.','청연 대협이 천주님보다 한두 살 위라던가요. 두 분 다 지존감이라는 말이 돕니다.'])});
  addNpc({id:'innkeeper',name:'객잔 주인',title:'천하객잔',town:'inn',dx:1,dy:0,realm:0,look:{robe:'#8a6a4a',trim:'#e0d0b0',weapon:null,band:'#e0d0b0',kind:'musa'},talk:SAY('객잔 주인',['어서 옵쇼! …아이고, 흑사천 분이시구먼.','요즘 사파 놈들이 폐사찰 얘기를 자주 해요. 흑풍채 적혈채주가 뭔가 알고 있다던데.','서남쪽 산맥 너머에 마교 총단이 있다는 소문도 있지요. 가 본 놈은 못 돌아왔지만.'])});
  addNpc({id:'innshop',name:'떠돌이 상인',title:'잡화',town:'inn',dx:-2,dy:1,realm:0,shop:['potion','w_cg','w_yy','w_cgg','w_bcc','w_gsb','a_hm','a_cp','h_jr','h_dg','s_mh','j_by'],look:{robe:'#6a5a3a',trim:'#3a2a1a',weapon:null,hat:true}});
@@ -1664,11 +1664,11 @@ function setupNpcs(){
  addNpc({id:'hrg_m',name:'구련목',title:'혈랑곡주',town:'hrg',dx:0,dy:0,realm:4,look:{robe:'#3a2a2a',trim:'#a03020',weapon:'axe',blade:'#b0a8a0',band:'#a03020',s:1.15,kind:'gap'},talk:SAY('구련목',['낭왕 구련목다. 흑사천주가 무슨 일로.','사파가 정파랑 손을 잡는다고? 마교가 오면 그럴 수밖에 없겠지. 내키진 않지만.'])});
  addNpc({id:'dub_m',name:'당유옥',title:'독운방주',town:'dub',dx:0,dy:0,realm:4,look:{robe:'#3a5a3a',trim:'#a0d060',weapon:'saber',blade:'#5a8a4a',female:true,longhair:true,hair:'#0a140a'},talk:SAY('당유옥',['독수낭자 당유옥이에요. 남쪽 만독동 독충들, 실은 내가 키운 게 아니랍니다.','만독동 깊은 곳의 만독지모는 독충의 어미래요. 그 독침으로 만든 수갑이 있다던데.'])});
  addNpc({id:'gjj_m',name:'유막진',title:'귀검장주',town:'gjj',dx:0,dy:0,realm:4,look:{robe:'#2a2a30',trim:'#8a8aa0',weapon:'sword',blade:'#6a6a7a',glow:'#8a8aff',mask:true},talk:SAY('유막진',['…검성의 제자인가. 내 스승은 사파의 그 노인에게 검을 배웠다고 했지.','동쪽 단혼협 끝이 바로 우리 장원 옆이다. 결계가 깨지면 흑월궁 놈들이 제일 먼저 우리 문을 두드리겠지.'])});
- addNpc({id:'magyoju',name:'악호',title:'마교주 · 마교의 1인자',lord:true,town:'magyo',dx:0,dy:-4,realm:-1,look:{robe:'#2a0a0e',trim:'#c4202a',hair:'#0b0b0b',weapon:'sword',blade:'#2a1a1a',glow:'#ff2a2a',longhair:true,s:1.1,aura:'#c4202a'},talk:SAY('마교주',['…이게 누구야. 검성의 제자 아니신가.',[ME,'여전하군. 결국 교주가 되었다고 들었다.'],'옛 친구를 이런 데서 보다니. 사부님 밑에서 굴러먹던 시절이 그립군. 그 노인네, 아직 살아 있으려나.','충고 하나 하지, 친구. 당분간 구연 밖으로 나돌지 마라.',[ME,'(…이 녀석과 칼을 맞대는 날이 오지 않기를.)']])});
+ addNpc({id:'magyoju',name:'악호',title:'마교주 · 칠존',lord:true,town:'magyo',dx:0,dy:-4,realm:-1,look:{robe:'#2a0a0e',trim:'#c4202a',hair:'#0b0b0b',weapon:'sword',blade:'#2a1a1a',glow:'#ff2a2a',longhair:true,s:1.1,aura:'#c4202a'},talk:SAY('마교주',['…이게 누구야. 검성의 제자 아니신가.',[ME,'여전하군. 결국 교주가 되었다고 들었다.'],'옛 친구를 이런 데서 보다니. 사부님 밑에서 굴러먹던 시절이 그립군. 그 노인네, 아직 살아 있으려나.','충고 하나 하지, 친구. 당분간 구연 밖으로 나돌지 마라.',[ME,'(…이 녀석과 칼을 맞대는 날이 오지 않기를.)']])});
  addNpc({id:'heukyeom',name:'흑련호법',title:'마교 2인자',town:'magyo',dx:0,dy:9,realm:-1,strong:true,look:{robe:'#140808',trim:'#ff5a1e',weapon:'spear',s:1.35,hood:true,mask:true,aura:'#ff5a1e',kind:'gap'},talk:SAY('흑련호법',['…흑사천주. 교주님의 벗이라 해서 이 문을 지나게 둔다.','교에 칼을 겨누는 날이 오면, 교주님 앞에 내가 먼저 서 있을 것이다.'])});
  addNpc({id:'wpb_m',name:'흑우사자',title:'서풍분타주',town:'wpb',dx:0,dy:0,realm:4,look:{robe:'#2a1010',trim:'#b0281e',weapon:'saber',hood:true},talk:SAY('흑우사자',['분타 근처 강시들은 우리 짓이 아니다. 교 안에도 아는 놈이 없어.','남쪽 혈마굴은 교에서도 금지다.'])});
  addNpc({id:'jyb_m',name:'홍련마녀',title:'적염분타주',town:'jyb',dx:0,dy:0,realm:4,look:{robe:'#5a1010',trim:'#ff8040',weapon:'sword',blade:'#ff8060',glow:'#ff5020',female:true,longhair:true},talk:SAY('홍련마녀',['구연의 천주님이 여기까지. 교주님께 안부 전해 드릴까요?','호법님들은 교주님 못지않아요. 강호가 그걸 알면 잠을 못 잘걸요.'])});
- addNpc({id:'geomma',name:'검마',title:'흑월궁의 1인자',lord:true,sj:true,town:'sjs',dx:0,dy:-4,realm:-1,look:{robe:'#1c1630',trim:'#9a7aff',weapon:'sword',blade:'#d8d0ff',glow:'#9a7aff',longhair:true,s:1.15,aura:'#8a6aff'},talk:SAY('검마',['구연의 개가 흑월궁까지 기어들어 왔군.',[ME,'결계를 두드리는 게 너희냐.'],'열두 놈이 내 자리를 노리느라 바쁘지. 그 녀석들을 하나로 묶어 둘 먹잇감이 필요하던 참이다. 강호 말이다.'])});
+ addNpc({id:'geomma',name:'검마',title:'흑월궁 · 칠존',lord:true,sj:true,town:'sjs',dx:0,dy:-4,realm:-1,look:{robe:'#1c1630',trim:'#9a7aff',weapon:'sword',blade:'#d8d0ff',glow:'#9a7aff',longhair:true,s:1.15,aura:'#8a6aff'},talk:SAY('검마',['구연의 개가 흑월궁까지 기어들어 왔군.',[ME,'결계를 두드리는 게 너희냐.'],'열두 놈이 내 자리를 노리느라 바쁘지. 그 녀석들을 하나로 묶어 둘 먹잇감이 필요하던 참이다. 강호 말이다.'])});
  addNpc({id:'seolmuk',name:'진설암',title:'흑월궁 12대표 · 빙천동',sj:true,town:'bcd',dx:0,dy:0,realm:4,look:{robe:'#d8e4f0',trim:'#3a5a8a',weapon:'sword',blade:'#e8f4ff',glow:'#a0d8ff',longhair:true,hair:'#c8d8e8'},talk:SAY('진설암',['구연 놈이 빙천동까지? 마침 잘 왔다.','검마의 자리. 열두 대표 중 그 자리를 노리지 않는 자는 없지. 네 목은 좋은 디딤돌이 되겠군.'])});
  addNpc({id:'gwiyoung',name:'야운백',title:'흑월궁 12대표 · 흑암령',sj:true,town:'har',dx:0,dy:0,realm:4,look:{robe:'#141420',trim:'#6a4aa0',weapon:'saber',blade:'#3a3048',glow:'#8a5aff',hood:true,mask:true},talk:SAY('야운백',['…흑사천주. 암살자끼리는 말이 필요 없지.','검마가 결계를 깨면 그다음은 우리 차례다. 검마의 자리 말이야.'])});
  addNpc({id:'nug_m',name:'뇌운곡 수문장',title:'흑월궁 · 뇌운곡',town:'nug',dx:0,dy:0,realm:2,look:{robe:'#2a2a4a',trim:'#9fd2ff',weapon:'spear'},talk:SAY('뇌운곡 수문장',['곡주 광뢰님은 결계로 가는 길목에 나가 계시다. 검마님 자리를 노리는 분이니 조심해라.'])});
@@ -1735,14 +1735,14 @@ const paused=()=>!!DLG||ui.inv||ui.map||ui.mg||ui.char||!!ui.shop||!$('end').hid
 
 function questText(){return questText0()+sideHTML();}
 function questText0(){
- const lords=['general','chunggae','yeonju','magyoju','geomma'],met=lords.filter(l=>Q.met.includes(l)).length;
+ const met=SEVEN_NPC_IDS.filter(id=>Q.met.includes(id)).length;
  const s=[['강무영에게 말을 건다','흑사천 광장 · 클릭해서 대화'],['흑풍채의 적혈채주를 만난다','서쪽 고개 너머 사파 본진'],['폐사찰의 요물을 처치한다','흑풍채에서 남쪽'],['설검각의 백설린를 찾아간다','정파 제일 문파 · 천검문 북동쪽'],['남쪽 깊은 산의 노인을 찾는다','폐사찰 뒤편 산길'],
   ['구연맹의 연주를 찾아간다','결계가 심상치 않다'],['단혼협 결계 수호무사에게 간다','흑월궁·구연 경계의 결계'],[`결계를 넘어온 흑월궁 잠입자 처치 (${Q.k2||0}/10)`,'단혼협 협곡 안'],['흑월궁에 잠입한 하은서을 만난다','결계 너머 흑월궁 동쪽 끝'],['광뢰를 쓰러뜨리고 밀서를 빼앗는다','흑월궁 · 결계로 가는 길목'],['연주에게 밀서를 전한다','구연맹'],
   ['마교 총단의 마교주를 만난다','서남쪽 산맥 너머'],['천검문주 윤지헌을 만난다','정파 · 정사 연합의 소문'],['흑풍채의 적혈채주를 만난다','사파의 뜻을 듣는다'],['북천왕궁의 대장군을 찾아간다','천령조정의 군대 · 황궁 앞마당'],...QSX][Math.min(Q.step,59)];
  const nt=TITLES.find(t=>P.kills<t.k);
  const guideId=QNPC[Q.step], guide=npcs.find(n=>n.id===guideId);
  const where=guide?.court&&courtInside(guide)?bName(guide.court)+' · 입구에서 E · 안에서 문주와 대화':s[1];
- return `<b>${Q.step<5?'제1장 · 검성의 유품':Q.step<11?'제2장 · 구연의 결계':Q.step<15?'제3장 · 마교 대전의 전야':Q.step<21?'외전 · 요괴 토벌':Q.step<31?'제4장 · 마교 대전':Q.step<40?'제5장 · 강호대전':Q.step<50?'제6장 · 돌아온 스승':Q.step<59?'제7장 · 검마':'제7장 완료'}</b>${s[0]}<div class="sub">${where}</div><div class="sub">만난 1인자 ${met}/5 · 가 본 곳 ${Q.seen.length}/${TOWNS.length}</div>${nt?`<div class="sub">다음 별호 「${nt.n}」 ${P.kills}/${nt.k}</div>`:''}`;}
+ return `<b>${Q.step<5?'제1장 · 검성의 유품':Q.step<11?'제2장 · 구연의 결계':Q.step<15?'제3장 · 마교 대전의 전야':Q.step<21?'외전 · 요괴 토벌':Q.step<31?'제4장 · 마교 대전':Q.step<40?'제5장 · 강호대전':Q.step<50?'제6장 · 돌아온 스승':Q.step<59?'제7장 · 검마':'제7장 완료'}</b>${s[0]}<div class="sub">${where}</div><div class="sub">만난 칠존 ${met}/${SEVEN_NPC_IDS.length} · 가 본 곳 ${Q.seen.length}/${TOWNS.length}</div>${nt?`<div class="sub">다음 별호 「${nt.n}」 ${P.kills}/${nt.k}</div>`:''}`;}
 function courtHall(n){return n?.court?n.court:null;}
 function courtInside(n){return !!(n.court&&(n.alwaysIn||(INT?.b===n.court?INT.courtPresent:Math.floor((time+n.courtOffset)/38)%5!==4)));}
 function npcPos(id){const n=npcs.find(n=>n.id===id),b=courtHall(n);return b&&courtInside(n)?[b.doorX*T,b.doorY*T]:[n.x,n.y];}
@@ -1799,7 +1799,7 @@ const QTALK={
  eunwol:{8:()=>say([['하은서','단장님! 결계 밖에서 소란이 있었다고 들었습니다.'],['하은서','흑월궁 12대표 광뢰가 마교에서 온 밀서를 지니고 다닙니다. 결계로 가는 길목을 지키고 있지요.'],['하은서','그 밀서만 손에 넣으면 흑월궁와 마교가 무엇을 꾸미는지 알 수 있습니다.'],[ME,'광뢰라… 길목에서 기다리고 있겠군.']],()=>{Q.step=9;save();})},
  magyoju:{11:()=>say([['마교주','…왔구나, 친구. 올 줄 알았다.'],[ME,'흑월궁와 손잡았더군. 강호를 칠 생각인가.'],['마교주','강호는 썩었어. 정파든 사파든. 누군가는 갈아엎어야 해.'],['마교주','구연은 빠져 있어라. 너와 칼을 맞대고 싶지 않다.'],[ME,'…나도 마찬가지다. 하지만 결계가 열리면, 구연은 가만히 있을 수 없다.'],['흑련호법','교주님. 손님이 너무 오래 머무십니다.'],['마교주','가라, 친구. 다음에 만날 땐… 전장일지도 모르겠군.']],()=>{Q.step=12;save();showTitle('제3장','마교 대전의 전야');})},
  cgmaster:{12:()=>say([['윤지헌','흑사천주. 마교가 움직인다는 소식, 들었소?'],['윤지헌','5대문파는 사파와 손을 잡기로 했소. 설검각의 백설린님이 앞장서시고, 청죽문의 청연도 나설 거요.'],['윤지헌','정사 연합. 내 평생 이런 날이 올 줄은 몰랐소. 흑풍채의 적혈채주도 뜻을 함께한다 했으니 한번 만나 보시오.']],()=>{Q.step=13;save();})},
- hyeolsu:{13:()=>say([['적혈채주 백무진','그래, 정파 놈들이랑 손잡았소. 마교가 오는데 별수 있나.'],['적혈채주 백무진','그런데 말이오… 마교의 힘이 생각보다 훨씬 크오. 호법 하나하나가 1인자급이라던데.'],['적혈채주 백무진','정파 쪽에선 황도의 군대를 빌리자는 말까지 나오고 있소. 대장군이 움직여 줄지 모르겠지만.']],()=>{Q.step=14;save();})},
+ hyeolsu:{13:()=>say([['적혈채주 백무진','그래, 정파 놈들이랑 손잡았소. 마교가 오는데 별수 있나.'],['적혈채주 백무진','그런데 말이오… 마교의 힘이 생각보다 훨씬 크오. 호법 하나하나가 칠존급이라던데.'],['적혈채주 백무진','정파 쪽에선 황도의 군대를 빌리자는 말까지 나오고 있소. 대장군이 움직여 줄지 모르겠지만.']],()=>{Q.step=14;save();})},
  general:{14:()=>say([['대장군','흑사천주. 강호가 군대를 빌려 달라 하더군.'],['대장군','강호의 일은 강호에서 끝내라 했건만… 마교가 강호를 삼키면 다음은 황도다.'],['대장군','폐하께 아뢰었다. 군을 움직인다. 다만 구연은 어떻게 할 텐가?'],[ME,'…구연은 아직 중립입니다. 하지만 흑월궁가 결계를 넘는 순간, 구연 전체가 칼을 뽑을 겁니다.'],['대장군','그날이 머지않았군.']],()=>{Q.step=15;save();setTimeout(()=>showEnd(3),400);})},
 };
 function spawnInfil(){for(let k=0;k<10;k++){const s=.15+k*.075,x=(CJ[0]+(CX[0]-CJ[0])*s+.5+(Math.random()-.5)*3)*T,y=(CJ[1]+(CX[1]-CJ[1])*s+.5+(Math.random()-.5)*3)*T;const m=makeMob('sjinf',x,y);m.keep=true;mobs.push(m);}}
@@ -1842,8 +1842,8 @@ function renderCharOld(){const eq=$('ceq');eq.innerHTML='';const pos={weapon:[1,
  for(const [c,r,txt] of [[1,5,'비급 '+P.learned.length+'/30'],[1,6,'환단 '+P.potions],[2,6,'은자 '+P.silver.toLocaleString()],[3,6,'처치 '+P.kills],[4,6,'별호 '+(curTitle()||'-')]]){const d=document.createElement('div');d.className='eqs2';d.style.gridColumn=c;d.style.gridRow=r;d.innerHTML=`<div><small>${txt}</small></div>`;eq.appendChild(d);}
  const cp=document.createElement('canvas');cp.id='cport';cp.width=260;cp.height=300;eq.appendChild(cp);const g=cp.getContext('2d');
  drawEquipmentStage(cp);
- const a=pAtk(),df=pDef(),gm=curMG();$('crealm').textContent=REALMS[P.realm];$('ctitle').textContent=`흑사천 · ${playerRole()}`;
- const rows=[['나이','35'],['경지',REALMS[P.realm]],['최고 경지',REALMS[P.realmCap]],['체력',pMaxHp()],['내공',pMaxMp()],['공격',Math.round(a)],['방어',df],
+ const a=pAtk(),df=pDef(),gm=curMG();$('crealm').textContent=currentRealmName();$('ctitle').textContent=`흑사천 · ${playerRole()}`;
+ const rows=[['나이','35'],['경지',currentRealmName()],['최고 경지',visibleRealmName(P.realmCap)],['체력',pMaxHp()],['내공',pMaxMp()],['공격',Math.round(a)],['방어',df],
   ['몸통 공격',Math.round(a*1.0)],['몸통 방어',df*4],['머리 공격',Math.round(a*.16)],['머리 방어',Math.round(df*.7)],['팔 공격',Math.round(a*.19)],['팔 방어',Math.round(df*.9)],['다리 공격',Math.round(a*.18)],['다리 방어',Math.round(df*.85)],
   ['치명타',Math.round(pCrit()*100)+'%'],['회피',psOn('bobeop')?'상':'중'],['경공',`+${gear('spd')+(psOn('bobeop')?15:0)}%`],['무공',`${gm.name}`],['수련도',mastTxt(P.mast[gm.id])],['상시 무공',PASS.filter(p=>psOn(p.id)).map(p=>p.name).join('·')||'-']];
  $('cstat').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');}
@@ -1854,7 +1854,7 @@ $('invx').onclick=toggleInv;$('wmx').onclick=toggleMap;$('mgx').onclick=toggleMG
 // ----- 무공 창 -----
 let mgTab='sword';
 const pips=(n)=>'●'.repeat(n)+'○'.repeat(5-n);
-function renderMGOld(){calcRealm();const cp=P.realmCap;$('mgsum').textContent=`최고 ${REALMS[cp]} · 지금 ${currentRealmName()}${cp<REALM_AT.length-1?` · 다음 경지 ${REALMS[realmAbove(cp)]}`:' · 올극'}`;
+function renderMGOld(){calcRealm();const next=nextVisibleRealm();$('mgsum').textContent=`최고 ${visibleRealmName(P.realmCap)} · 지금 ${currentRealmName()}${next?` · 다음 경지 ${next.name} · 무혼 ${next.threshold.toLocaleString('ko-KR')}`:''}`;
  const tabs=$('mgtabs');tabs.innerHTML='';for(const l of [...LINE_ORDER,'spec']){const b=document.createElement('button');b.className='tab'+(mgTab===l?' on':'');b.textContent=l==='spec'?'특수 무공':LINES[l].n+(weaponLine()===l?' (장착)':'');b.onclick=()=>{mgTab=l;renderMG();};tabs.appendChild(b);}
  const list=$('mglist');list.innerHTML='';
  if(mgTab==='spec'){const info=document.createElement('div');info.className='mtx';info.style.marginBottom='6px';info.textContent='켜 두는 무공이다. 극이어야 켤 수 있다.';list.appendChild(info);
@@ -1921,7 +1921,7 @@ addEventListener('keydown',e=>{keys[e.code]=true;if(!running)return;
  if(paused())return;
  if(e.code==='Digit2')useSkill(0);if(e.code==='Digit3')useSkill(1);if(e.code==='Digit4')useSkill(2);if(e.code==='KeyU')useUlt();
  if(e.code==='KeyQ'){P.gongToggle=!P.gongToggle;toast(P.gongToggle?'경공 상시 켜짐':'경공 상시 꺼짐','#bcd4f4');}
- if(e.code==='KeyR'){if(duelable(P.sel))declareDuel(P.sel);else toast('결투할 현경 이상의 고수를 먼저 클릭하라 (현경 미만은 그냥 공격하면 된다)');}
+ if(e.code==='KeyR'){if(duelable(P.sel))declareDuel(P.sel);else toast('결투할 절정 이상의 고수를 먼저 클릭하라 (절정 미만은 그냥 공격하면 된다)');}
  if(e.code==='KeyH')startRecall();if(e.code==='KeyZ')toggleAuto();
  if(e.code==='Space'){dash();e.preventDefault();}if(e.code==='KeyF')potion();
  if(e.code==='KeyG'){if(nearNpc)talkTo(nearNpc);else toast('말 걸 사람 가까이에서 G를 누른다');}if(e.code==='BracketLeft')cycleAutoRange(-1);if(e.code==='BracketRight')cycleAutoRange(1);
@@ -1947,7 +1947,7 @@ const k=c=>!!keys[c];
 let nearNpc=null;
 function talkTo(n){if(mobs.includes(n)){if(needDuel(n))encounter(n);else if(n.human&&!n.aggro2){n.face=Math.atan2(P.y-n.y,P.x-n.x);n.wm=false;n.wt=3;say([[n.name,pick(ROAM_TALK[regionAt(n.x,n.y)]||['…무슨 일이오.']),n.look]]);}return;}if(n.away)return;
  if(n.folk){P.sel=n;n.face=Math.atan2(P.y-n.y,P.x-n.x);n.wm=false;n.wt=3;const lines=ROAM_TALK[n.region]||['…안녕하시오.'];say([[n.name,pick(lines),n.look]]);return;}
- if(n.lord&&!Q.met.includes(n.id)){Q.met.push(n.id);toast(`1인자를 만났다: ${n.title} ${n.name}`,'#d6aa4f');save();}n.face=Math.atan2(P.y-n.y,P.x-n.x);P.face=Math.atan2(n.y-P.y,n.x-P.x);P.vx=P.vy=0;P.moveTo=null;
+ n.face=Math.atan2(P.y-n.y,P.x-n.x);P.face=Math.atan2(n.y-P.y,n.x-P.x);P.vx=P.vy=0;P.moveTo=null;
  const qt=QTALK[n.id]&&QTALK[n.id][Q.step];const mainHere=qt||QNPC[Q.step]===n.id;
  if(mainHere&&!mainGateOk()){say([[n.name,'…아직 그대에게 맡길 일은 아니오.'],['',`(본편을 이어가려면 무혼을 더 쌓아야 한다 · ${gateText()})`],]);return;}
  if(qt){qt();return;}
@@ -2673,7 +2673,7 @@ function postFX(){const w=VW,h=VH;ctx.save();
   if(t>.7&&t<1.1){ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(170,90,255,${(1.1-t)*.9})`;ctx.fillRect(0,0,w,h);}
   if(t<.8){const [px,py]=toS(ULTFX.x,ULTFX.y);ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(px,py-40,4,px,py-40,60+t*200);g.addColorStop(0,'rgba(200,120,255,.8)');g.addColorStop(1,'rgba(80,0,120,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py-40,60+t*200,0,7);ctx.fill();}}
  ctx.restore();}
-// ----- 경지별 외형: 오를수록 기운이 짙어지고, 생사경부터는 떠서 움직인다 -----
+// ----- 경지별 외형: 오를수록 기운이 짙어지고, 초절정부터는 떠서 움직인다 -----
 function realmLook(o){const r=P.realm,l=Object.assign({},o);if(r>=6)l.trim='#d6aa4f';if(r>=8)l.hair='#d6d6e2';if(r>=10)l.scarf='#e8c060';if(r>=5)l.glowEye=true;if(isGS()){Object.assign(l,{robe:'#fbfaf6',trim:'#e9e4d6',inner:'#ffffff',scarf:'#ffffff',ribbon:'#ffffff',pants:'#f3f0ea',boot:'#efebe2',kind:'jangsam',longhair:true,hair:'#141414',gwan:'#f6f2e6',band:null,gat:false,hat:false,dugeon:null,blade:'#ffffff',glow:'#eaf6ff',jade:'#ffffff',shadow:false,glowEye:false,beard:false});}else if(zFull()){l.robe='#8a0c08';l.trim='#ff4a1a';l.scarf='#ff3a1a';l.pants='#5a0604';l.glowEye=true;}else if(r>=14){l.shadow=true;l.glowEye=true;l.trim='#ff3a1a';l.scarf='#1a0606';}return l;}
 function floatH(){return 0;/* 경지가 올라도 발은 땅에 붙인다 · 기운 효과만 달라진다 */}
 function drawRealmAura(sx,sy,r,fl,front){if(isGS()){drawSage(sx,sy,fl,front);return;}if(zFull()){drawRed(sx,sy,fl,front);return;}{const sk=heroLookKey();if(sk==='legendV2'||sk==='ascendV2'){drawSoftSet(sx,sy,fl,front,sk==='legendV2'?'214,168,74':'150,96,214');return;}}if(r>=13)drawHigh(sx,sy,r,fl,front);ctx.save();ctx.globalCompositeOperation='lighter';const cy=sy-40-fl;
@@ -2768,13 +2768,13 @@ function drawWorldMap(){const c=$('wmc'),r=locRect(c);c.width=r.width*DPR;c.heig
  for(const z of HUNTS){if(fogged(z.x,z.y))continue;const [x,y]=m(z.x,z.y);g.strokeStyle='rgba(255,140,90,.8)';g.lineWidth=1.5;g.setLineDash([4,3]);g.beginPath();g.ellipse(x,y,z.r*k*1.414,z.r*k*.707,0,0,7);g.stroke();g.setLineDash([]);lab(z.x,z.y,z.name,'#ffb090',12,'700');}
  for(const id in DUNGEONS){const d=DUNGEONS[id],[x,y]=m(d.x,d.y);if(fogged(d.x,d.y))continue;g.fillStyle='#d090ff';g.beginPath();g.moveTo(x,y-8);g.lineTo(x+7,y+5);g.lineTo(x-7,y+5);g.closePath();g.fill();lab(d.x,d.y-8,d.name,'#e0c0ff',12,'700');}
  {const [x,y]=m(BAR[0],BAR[1]);g.fillStyle='#e0a0ff';g.beginPath();g.arc(x,y,4,0,7);g.fill();lab(BAR[0]+8,BAR[1]+8,'결계','#e0c0ff',12,'700');}
- for(const n of npcs){if(!n.lord||!Q.met.includes(n.id))continue;const [x,y]=m(n.x/T,n.y/T);g.fillStyle='#ffd060';g.beginPath();g.moveTo(x,y-9);g.lineTo(x+7,y);g.lineTo(x,y+9);g.lineTo(x-7,y);g.closePath();g.fill();lab(n.x/T,n.y/T+14,n.title.split(' · ')[0],'#ffd884',11,'700');}
+ for(const n of npcs){if(!isSevenHonored(n)||!Q.met.includes(n.id))continue;const [x,y]=m(n.x/T,n.y/T);g.fillStyle='#ffd060';g.beginPath();g.moveTo(x,y-9);g.lineTo(x+7,y);g.lineTo(x,y+9);g.lineTo(x-7,y);g.closePath();g.fill();lab(n.x/T,n.y/T+14,n.title.split(' · ')[0],'#ffd884',11,'700');}
  const tg=questTarget();if(tg){const [x,y]=m(tg[0]/T,tg[1]/T);g.fillStyle='#ff4a3a';g.beginPath();g.moveTo(x,y-9);g.lineTo(x+7,y);g.lineTo(x,y+9);g.lineTo(x-7,y);g.closePath();g.fill();if(Q.step===4){g.strokeStyle='rgba(255,74,58,.6)';g.lineWidth=2;g.beginPath();g.ellipse(x,y,40*k*1.4,20*k*1.4,0,0,7);g.stroke();}}
  const [wx,wy]=wpos();const [px,py]=m(wx/T,wy/T);
  mapPlayerPin(g,px,py,INT?bName(INT.b):townAt(wx,wy,0)?.name);}
 
 // ================= 3D판과 같은 진행: 경지 · 장비 · 의뢰 · 황금단 · 검성의 유품 =================
-REALMS.push('무극경','무극경 초월','무극경 극한','무극천존');
+REALMS.push('생사경','자연경','자연경','자연경');
 REALM_AT.splice(0,REALM_AT.length,0,100,200,330,470,620,780,950,1150,1370,1610,1870,2155,2465,2800);
 (function(){const st=document.createElement('style');st.textContent='.g5{color:#ff6a3a}.g6{color:#ff3a8a}.g7{color:#fff4b0;text-shadow:0 0 6px rgba(255,244,176,.7)}#quest{pointer-events:auto}body.mob #quest{overflow-x:hidden!important;scrollbar-width:none}body.mob #quest::-webkit-scrollbar{display:none}.sqi{cursor:pointer;margin-top:3px}.sqi:hover{text-decoration:underline}.qbtn{margin-top:5px;width:100%}.dtab{width:100%;border-collapse:collapse;font-size:13px}.dtab td{border-bottom:1px solid rgba(214,170,79,.25);padding:5px 6px;vertical-align:top}.dh{margin:10px 0 4px;color:#d6aa4f;font-weight:700;border-bottom:1px solid rgba(214,170,79,.3)}.src{font-size:11px;color:#cfe0b0;margin-top:3px}';document.head.appendChild(st);})();
 GRADE.push({n:'상승전설'},{n:'절세전설'},{n:'검성유품'});GCOL.push('#ff6a3a','#ff3a8a','#fff4b0');
@@ -2869,11 +2869,11 @@ function freshReal2D(){TEST_MODE=false;P.equip={weapon:'w_cg',armor:'a_hm',hat:n
  for(const id in MG)P.mast[id]=0;for(const p of PASS)P.mast[p.id]=0;P.ps={paljin:false,osun:false,gangsin:true,bobeop:true};for(const l of LINE_ORDER){P.mg[l]=l+'0';}P.silver=500;P.potions=20;P.mpUp=0;P.realmSel=null;P.realmCap=0;P.hermitWins=0;P.sq={};P.act=[];P.sqTotal=0;P.bookIdx=0;}
 function testMax2(){TEST_MODE=true;for(const id in MG){if(MG[id].tier>1&&!P.learned.includes(id))P.learned.push(id);P.mast[id]=99.99;}for(const p of PASS)P.mast[p.id]=99.99;
  P.equip=Object.assign({pants:'p_cj',neck:'n_hy',ring:'r_ho',ring2:'r_gg'},P.equip);P.realmSel=null;if(P.silver<10000000)P.silver=10000000;}
-function realIntro2(){say([['','검성의 첫째 제자. 스승의 곁을 떠나 홀로 강호를 떠돈 지 여러 해.'],['','그는 구연의 한 자락에 터를 잡고, 흑사천(黑蛇天)이라는 이름을 걸었다.'],['','아직은 이름뿐인 문파. 따르는 이는 강무영 하나, 가진 것은 낡은 검 한 자루뿐이다.'],['','구연에 터를 잡은 검성의 첫째 제자는 흑사천을 세웠다.'],[ME,'…여기서부터 시작이다.'],['','(실전으로 무공을 극까지 올리고, 강무영에게 말을 걸어 봉인부터 풀자 · 본편은 기천경 초입부터 열린다 · J 이야기 · O 드랍 도감)']]);}
+function realIntro2(){say([['','검성의 첫째 제자. 스승의 곁을 떠나 홀로 강호를 떠돈 지 여러 해.'],['','그는 구연의 한 자락에 터를 잡고, 흑사천(黑蛇天)이라는 이름을 걸었다.'],['','아직은 이름뿐인 문파. 따르는 이는 강무영 하나, 가진 것은 낡은 검 한 자루뿐이다.'],['','구연에 터를 잡은 검성의 첫째 제자는 흑사천을 세웠다.'],[ME,'…여기서부터 시작이다.'],['','(실전으로 무공을 극까지 올리고, 강무영에게 말을 걸어 봉인부터 풀자 · 본편은 화경부터 열린다 · J 이야기 · O 드랍 도감)']]);}
 /* 본편 조건 · 외전 */
 function MAINREQ(q){return q<=0?{sq:0,realm:0}:q<=2?{sq:q*2,realm:0}:q<=4?{sq:q*2,realm:1}:q<=10?{sq:4+q*2,realm:3}:q<=14?{sq:8+q*2,realm:4}:{sq:40,realm:5};}
 function mainGateOk(){if(TEST_MODE||Q.jump)return true;const r=MAINREQ(Q.step);return(P.sqTotal||0)>=r.sq&&(P.realmCap||0)>=r.realm;}
-function gateText(){const r=MAINREQ(Q.step);return`의뢰 ${P.sqTotal||0}/${r.sq}${r.realm?` · 경지 ${REALMS[r.realm]} 이상`:''}`;}
+function gateText(){const r=MAINREQ(Q.step);return`의뢰 ${P.sqTotal||0}/${r.sq}${r.realm?` · ${realmGateLabel(r.realm)}`:''}`;}
 const QNPC={0:'heukyeong',1:'hyeolsu',3:'bingju',4:'hermit',5:'yeonju',6:'guard',8:'eunwol',10:'yeonju',11:'magyoju',12:'cgmaster',13:'hyeolsu',14:'general',20:'e4',21:'chunggae'};
 const QSX=[['그림자 숲의 그림자 장수를 쓰러뜨린다','외전 · 강호 남쪽 숲'],['만독동의 만독지모를 쓰러뜨린다','외전 · 던전 3층 (E로 들어간다)'],['천년고분의 묘주를 잠재운다','외전 · 던전 3층'],['빙옥동의 빙백요왕을 쓰러뜨린다','외전 · 던전 3층'],['혈마굴의 혈귀왕을 쓰러뜨린다','외전 · 던전 3층'],['천하객잔의 설화를 만난다','외전 · 4장로의 소식'],['청죽문의 청연에게 간다','제4장 · 정사 연합의 첫 격돌'],['자유 탐색','제4장 · 단혼협에 새 기척이 감돈다']];
 const DUNORD=['mandok','gobun','bingok','hyeolma'];
@@ -2890,12 +2890,12 @@ QTALK.chunggae={21:()=>say([
  ['','함성이 멀어졌다. 청연가 다시 눈을 떴을 때, 봉 끝에는 맑은 옥빛만 고여 있었다.'],
  ['청연','한 번이면 충분하오. 모두 뒤로 물러서시오.',null,'chunggaeAwake_face'],
  ['','봉이 지나간 자리에 길이 열렸다. 설원검후가 그 틈으로 부상자들을 데리고 나왔다.'],
- [ME,'자연경… 청연가 이 싸움에서 벽을 넘었군.']
+ [ME,'현경… 청연가 이 싸움에서 벽을 넘었군.']
  ],()=>{
    Q.step=22;
    restoreChunggaeAwakening();
    save();
-   showTitle('자연경','청죽문 · 취선개');
+   showTitle('현경','청죽문 · 취선개');
  })};
 function restoreChunggaeAwakening(){
  if(Q.step<22)return;
@@ -2944,7 +2944,7 @@ function portSetup(){worldSetup();
  for(const n of npcs){const m=/^e(\d+)$/.exec(n.id);if(m)n.realm=m[1]==='4'?6:+m[1]<=3?4:3;}
  {const e4=npcs.find(n=>n.id==='e4');if(e4){e4.strong=true;e4.title='흑사천 4장로 · 천하객잔 주루';}const bj=npcs.find(n=>n.id==='bingju');if(bj){bj.realm=5.5;bj.strong=true;bj.title='설검각 문주 「설원검후」';}}
  const hy=npcs.find(n=>n.id==='heukyeong');if(hy){hy.realm=4;hy.title='흑사천 부단주 · 황금단 부단장';}
- const cg=npcs.find(n=>n.id==='chunggae');if(cg){cg.realm=7;cg.awakenRealm=8;/* 마교 대전에서 각성해 자연경이 된다 */cg.lord=true;cg.title='정파의 1인자 「취선개」 · 청죽문';}
+ const cg=npcs.find(n=>n.id==='chunggae');if(cg){cg.realm=7;cg.awakenRealm=8;/* 마교 대전에서 각성해 현경이 된다 */cg.lord=true;cg.title='정파 · 칠존 「취선개」 · 청죽문';}
  for(const n of npcs)if(['cwj_m','bhm_m','umg_m','mgs_m'].includes(n.id)&&n.realm>4)n.realm=4;
  for(const id of['geumrang','eunwol'])(npcs.find(n=>n.id===id)||{}).realm=4;
  gdSetup();
@@ -3017,13 +3017,13 @@ function wmClick(e,right){if(!running||!WMK||M!==WORLD||INT)return;const r=locRe
  if(right||!TEST_MODE){toggleMap();mapGo(wx,wy);return;}
  toggleMap();fade(()=>{let px=wx,py=wy;for(let k=0;k<40&&!canStand(px,py,16,true);k++){px=wx+(Math.random()-.5)*k*T;py=wy+(Math.random()-.5)*k*T;}P.x=px;P.y=py;P.vx=P.vy=0;cwx=P.x;cwy=P.y;P.route=null;P.target=null;showTitle('순간이동','시험 모드');});}
 /* 검성의 유품 · 패산군 남궁혁 */
-function hermitBoss(b){const w=P.hermitWins||0;b.hp=b.maxHp=Math.round(150000*(1+.8*w+.12*w*w));b.atk=Math.round(420*(1+.45*w));const worn=Math.max(0,9-relicN());b.hp=b.maxHp=Math.round(b.hp*(1+.3*worn));b.atk=Math.round(b.atk*(1+.3*worn));b.def=30;b.realm=8;b.spd=260+Math.min(80,w*12);b.name=`「패산군」 남궁혁${w?' · '+(w+1)+'번째':''}`;b.desc=`사파 최강자 · 자연경 · 검성의 유물 ${worn}점 착용`;b.col='#ff5a3a';
+function hermitBoss(b){const w=P.hermitWins||0;b.hp=b.maxHp=Math.round(150000*(1+.8*w+.12*w*w));b.atk=Math.round(420*(1+.45*w));const worn=Math.max(0,9-relicN());b.hp=b.maxHp=Math.round(b.hp*(1+.3*worn));b.atk=Math.round(b.atk*(1+.3*worn));b.def=30;b.realm=8;b.spd=260+Math.min(80,w*12);b.name=`「패산군」 남궁혁${w?' · '+(w+1)+'번째':''}`;b.desc=`사파 최강자 · 현경 · 검성의 유물 ${worn}점 착용`;b.col='#ff5a3a';
  showTitle('邪覇天 · 남궁혁',w?`${w+1}번째 전투 · 더 강해졌다`:'사파 최강자');shake=14;burst(b.x,b.y,50,'#ff5a3a',600);
  later(.2,()=>say([['남궁혁',w?['또 왔느냐. 이번엔 나도 손속에 사정을 두지 않으마.','검성의 물건을 하나 더 가져가겠다고? 그럼 하나 더 많은 목숨을 걸어라.','이제야 몸이 풀리는구나. 와라.'][Math.min(2,w-1)]:Q.step>=38?'그 녀석의 물건을 받을 손인지, 이번엔 네 검을 직접 보자꾸나.':'…나무꾼 노인? 허허. 사파에서 나를 그렇게 부르는 놈은 없다. 패산군 남궁혁이다.']]));}
-function revealHermit(){const n=npcs.find(x=>x.id==='hermit');if(n&&hermitKnown()){n.name='남궁혁';n.title='사파 최강자 「패산군」 · 검성의 유물을 두른 자';n.realm=8;n.hideRealm=false;LOOKBY['남궁혁']=n.look;}}
+function revealHermit(){const n=npcs.find(x=>x.id==='hermit');if(n&&hermitKnown()){n.name='남궁혁';n.title='사파 · 칠존 「패산군」 · 검성의 유물을 두른 자';n.realm=8;n.hideRealm=false;LOOKBY['남궁혁']=n.look;}}
 function hermitWon(b){const n=b.npc;P.hermitWins=(P.hermitWins||0)+1;revealHermit();const rl=nextRelic();dropItem(b.x,b.y,rl||pickGear(3));P.silver+=5000*P.hermitWins;if(rl)showTitle('劍聖遺品',ITEMS[rl].name);
  say([['패산군 남궁혁',P.hermitWins>1?'…허허, 또 졌구나. 다음엔 정말 이 늙은 몸을 다 태워서 상대해 주마.':'…허허. 그 녀석 제자가 이만큼 컸구나.'],['패산군 남궁혁','가져가거라. 내가 맡아 두던 물건이다. 아홉을 모두 갖추면 비로소 검성의 길이 보일 게다.'],['',`(전투 승리 · 은자 +${(5000*P.hermitWins).toLocaleString()})`]]);save();}
-/* 무극천존 · 검성 외형 (2D) */
+/* 자연경 · 검성 외형 (2D) */
 function drawRed(sx,sy,fl,front){ctx.save();if(!front){const g=ctx.createRadialGradient(sx,sy-40-fl,8,sx,sy-40-fl,110);g.addColorStop(0,'rgba(170,16,29,.16)');g.addColorStop(1,'rgba(255,0,0,0)');ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(sx,sy-40-fl,80,110,0,0,7);ctx.fill();}
  else{ctx.globalCompositeOperation='lighter';for(let k=0;k<4;k++){const t=(time*.35+k*.25)%1;ctx.fillStyle=`rgba(220,70,65,${Math.sin(t*Math.PI)*.32})`;ctx.fillRect(sx+Math.sin(k*2.3+time)*19,sy-8-fl-t*38,2,2);}}ctx.restore();}
 function drawHigh(sx,sy,r,fl,front){if(zFull()&&!(r>=14&&isGS()))return;const gs=isGS();ctx.save();
@@ -3039,7 +3039,7 @@ function sourceOf2(it){if(!it)return[];const S=[];if(it.relic)return['남쪽 깊
  if(it.id.startsWith('U_'))return['흑사천 병기고(석백로) 합성: 같은 부위 전설 3개 → 상승전설'];if(it.id.startsWith('Z_'))return['흑사천 병기고(석백로) 합성: 같은 부위 상승전설 3개 → 절세전설'];
  for(const B of BOSSES)if(B.drop===it.id)S.push(`${B.name} 처치 (확정) · ${B.desc}`);for(const id in DUNGEONS){const b=DUNGEONS[id].boss;if(b.drop===it.id)S.push(`${b.name} 처치 (확정) · ${DUNGEONS[id].name} 3층`);}
  if(it.id.startsWith('L_'))S.push('흑사천 병기고(석백로) 합성: 같은 부위 신품 3개 → 전설');
- if(it.learnPass)return it.learnPass==='osun'?['현경부터 · 모든 몹 0.4% (던전 1%) · 보스 35%']:['기천경 초입부터 · 모든 몹 0.15% (던전 0.4%) · 보스 12%'];
+ if(it.learnPass)return it.learnPass==='osun'?['절정부터 · 모든 몹 0.4% (던전 1%) · 보스 35%']:['화경부터 · 모든 몹 0.15% (던전 0.4%) · 보스 12%'];
  if(it.learn){const g=MG[it.learn];if(g.tier===2)return['해당 계열 일반 3종 극 달성 후 몬스터·보스 드랍','속공 → 균형 → 강공 순서로 획득'];return['본편의 장을 끝낼 때마다 한 권','해당 계열 상승 3종 극 달성 후 던전에서만: 던전 몹 0.3% · 던전 보스 50%'];}
  if(!EQS2.includes(it.slot))return S;
  if(it.g<=3&&!it.leg&&!it.uniq){const rows=[[0,0],[1,0],[2,0],[2,1]].map(([t,inD])=>{const{ch,w}=dropTable(t,inD);return[t,inD,ch*w[it.g]/w.reduce((a,b)=>a+b,0)];}).filter(r=>r[2]>0);
@@ -3060,7 +3060,7 @@ function renderDrops2(){const tabs=$('dropwtabs');tabs.innerHTML='';$('dropwsub'
   for(const id in DUNGEONS){const d=DUNGEONS[id];row(`<b style="color:#ff9a8a">${d.boss.name}</b> <span class="st">${d.name} ${d.floors}층 · 던전은 체력 3배</span><div class="st">${d.rec}</div><div>${nm(d.boss.drop)}</div>`,(d.x+.5)*T,(d.y+1.2)*T);}
   if(hermitKnown()||Q.step>=5){const hm=townById('hermit');row(`<b style="color:#fff4b0">${hermitKnown()?'「패산군」 남궁혁':'이름 없는 노인'}</b> <span class="st">전투(R) · 이길수록 강해진다</span><div class="st">이길 때마다 검성의 유품 하나</div><div>${RELICS.map(nm).join(' · ')}</div>`,(hm.x+.5)*T,(hm.y+2)*T);}
   else row('<b style="color:#fff4b0">???</b><div class="st">본편을 진행하면 알게 된다. 검성의 유품을 가진 자가 어딘가에 있다.</div>');}
- if(dropTab2==='rule'){const R0=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;L.insertAdjacentHTML('beforeend',`<table class="dtab">${R0('<b>범품 · 상품</b>','어느 몹이나 · 상점')}${R0('<b class="g2">명품</b>','중급·상급 몹, 던전, 보스 60% · 상점')}${R0('<b class="g3">신품</b>','보스 고유 장비(확정) · 상급 몹 0.08% · 던전 0.35% · 문주급 비무 · 명품 3개 합성')}${R0('<b class="g4">전설</b>','석백로 합성: 같은 부위 신품 3개')}${R0('<b class="g5">상승전설</b>','석백로 합성: 전설 3개')}${R0('<b class="g6">절세전설</b>','석백로 합성: 상승전설 3개')}${R0('<b class="g7">검성의 유품</b>','숨은 고수와의 전투에서만 (9점)')}${R0('<b>상승 비급</b>','성장 이야기 · 본편 보상(순서대로) · 몹 0.5% · 던전 1.2% · 보스 60%')}${R0('<b>절세 비급</b>','본편 보상 · 던전 몹 0.3% · 던전 보스 50%')}${R0('<b>전방쇄진 · 천지휩쓸기</b>','전방쇄진: 현경부터 몹 0.4% · 던전 1% · 보스 35%<br>천지휩쓸기: 기천경 초입부터 몹 0.15% · 던전 0.4% · 보스 12%')}${R0('<b>은자</b>','모든 몹 · 의뢰 · 비무 · 보스 2,500')}</table><div class="st" style="margin-top:8px">장비 이름 아래에 그 장비를 어디서 얻는지 나온다.</div>`);}}
+ if(dropTab2==='rule'){const R0=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;L.insertAdjacentHTML('beforeend',`<table class="dtab">${R0('<b>범품 · 상품</b>','어느 몹이나 · 상점')}${R0('<b class="g2">명품</b>','중급·상급 몹, 던전, 보스 60% · 상점')}${R0('<b class="g3">신품</b>','보스 고유 장비(확정) · 상급 몹 0.08% · 던전 0.35% · 문주급 비무 · 명품 3개 합성')}${R0('<b class="g4">전설</b>','석백로 합성: 같은 부위 신품 3개')}${R0('<b class="g5">상승전설</b>','석백로 합성: 전설 3개')}${R0('<b class="g6">절세전설</b>','석백로 합성: 상승전설 3개')}${R0('<b class="g7">검성의 유품</b>','숨은 고수와의 전투에서만 (9점)')}${R0('<b>상승 비급</b>','성장 이야기 · 본편 보상(순서대로) · 몹 0.5% · 던전 1.2% · 보스 60%')}${R0('<b>절세 비급</b>','본편 보상 · 던전 몹 0.3% · 던전 보스 50%')}${R0('<b>전방쇄진 · 천지휩쓸기</b>','전방쇄진: 절정부터 몹 0.4% · 던전 1% · 보스 35%<br>천지휩쓸기: 화경부터 몹 0.15% · 던전 0.4% · 보스 12%')}${R0('<b>은자</b>','모든 몹 · 의뢰 · 비무 · 보스 2,500')}</table><div class="st" style="margin-top:8px">장비 이름 아래에 그 장비를 어디서 얻는지 나온다.</div>`);}}
 /* 합성 (흑사천 병기고 석백로) */
 function synthHTML(box){const groups={};P.bag.forEach((id,i)=>{const it=ITEMS[id];if(!EQS2.includes(it.slot)||it.relic||it.g>=6||(it.leg&&it.g<4))return;const k=(it.slot==='ring2'?'ring':it.slot)+'|'+it.g;(groups[k]=groups[k]||[]).push(i);});
  box.insertAdjacentHTML('beforeend',`<h3 style="margin-top:12px">합성</h3><div class="st">같은 부위 · 같은 등급 장비 셋을 녹여 한 등급 위 장비 하나로 만든다. 신품 셋은 <b class="g4">전설</b>, 전설 셋은 <b class="g5">상승전설</b>, 상승전설 셋은 <b class="g6">절세전설</b>이 된다.</div>`);let any=false;
@@ -3223,8 +3223,8 @@ function renderInv(){calcRealm();$('invsilver').textContent=`은자 ${P.silver.t
  const doll=$('pdoll');doll.querySelectorAll('.eqi').forEach(e=>e.remove());
  for(const k of EQS2){const it=ITEMS[P.equip[k]],d=document.createElement('div');d.className='eqi s_'+k+(invSel&&invSel.from==='eq'&&invSel.k===k?' sel':'');d.dataset.item=it?it.id:'';if(it){d.style.borderColor=GCOL[it.cg??it.g];d.style.boxShadow='0 0 8px '+GCOL[it.cg??it.g]+'55';}
   d.innerHTML=it?`<img src="${drawIcon(it)}"><small style="color:${GCOL[it.cg??it.g]}">${esc2(it.name)}</small>`:`<span class="ph">${SLOTN[k]}</span>`;d.onclick=()=>{invSel=it?{from:'eq',k}:null;renderInv();};doll.appendChild(d);}
- const g=curMG(),nx=P.realmCap<REALM_AT.length-1?`다음 ${REALMS[realmAbove(P.realmCap)]}까지 ${REALM_AT[realmAbove(P.realmCap)]-P.wongi}`:'최고 경지';
- const rows=[['소속','구연 · 흑사천'],['직책',playerRole()],['경지',REALMS[P.realm]],['최고 경지',REALMS[P.realmCap]],['체력',pMaxHp()],['내공',pMaxMp()],['공격',Math.round(pAtk())],['방어',pDef()],['치명타',Math.round(pCrit()*100)+'%'],['경공','+'+gear('spd')+'%'],
+ const g=curMG(),nx=nextVisibleRealm()?`다음 ${nextVisibleRealm().name}까지 ${(nextVisibleRealm().threshold-P.wongi).toLocaleString('ko-KR')}`:'최고 경지';
+ const rows=[['소속','구연 · 흑사천'],['직책',playerRole()],['경지',currentRealmName()],['최고 경지',visibleRealmName(P.realmCap)],['체력',pMaxHp()],['내공',pMaxMp()],['공격',Math.round(pAtk())],['방어',pDef()],['치명타',Math.round(pCrit()*100)+'%'],['경공','+'+gear('spd')+'%'],
   ['무공',`${LINES[g.line].n} · ${g.name}`],['수련도',mastTxt(P.mast[g.id])],['상시 무공',PASS.filter(p=>psOn(p.id)).map(p=>p.name).join('·')||'-'],['상승무공',`${P.learned.filter(id=>MG[id].tier===2).length}/15`],['절세무공',`${P.learned.filter(id=>MG[id].tier===3).length}/15`],['검성 유품',`${relicN()}/9`],['병력',`${P.troops||0}명`],['처치',P.kills]];
  $('istats').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc2(v)}</dd>`).join('');
  $('itabs').innerHTML='';for(const [k,n] of[['bag',`가방 ${stackOf(P.bag).length}칸`],['store',`보관함 ${stackOf(P.store).length}/60`]]){const b=document.createElement('button');b.className='tab'+(invTab===k?' on':'');b.textContent=n;b.onclick=()=>{invTab=k;invSel=null;renderInv();};$('itabs').appendChild(b);}
@@ -3248,7 +3248,7 @@ function drawEquipmentStage(c){
   g.imageSmoothingEnabled=true;g.drawImage(image,(w-ww)/2,h*.854-hh,ww,hh);drawStageHat(g,image,(w-ww)/2,h*.854-hh,ww,hh);
  }else drawFig(g,w/2,h*.86,Object.assign({},realmLook(PL),{s:h/135,aura:null}),{face:.35});
  g.font='bold '+Math.floor(w*.058)+'px serif';g.textAlign='center';g.fillStyle='#e7c698';
- g.fillText(REALMS[P.realm],w/2,h*.949);
+ g.fillText(currentRealmName(),w/2,h*.949);
 }
 function drawDoll(){const c=$('dollc');if(c)drawEquipmentStage(c);}
 /* 검성: 산신령의 옷을 입은 젊은 검객. 은은한 흰 기운과 발밑 안개만 */
@@ -3266,7 +3266,7 @@ function bulkSellUI(box){const w=worseList();if(!w.length)return;const tot=w.red
  b.onclick=()=>{if(P.sellArm!==w.length){P.sellArm=w.length;b.textContent=`한 번 더 누르면 ${w.length}개를 판다`;return;}P.sellArm=null;for(const o of w.sort((a,c)=>c.i-a.i))P.bag.splice(o.i,1);P.silver+=tot;toast(`${w.length}개를 팔았다 · 은자 +${tot.toLocaleString()}`,'#ffe0a0');onGear();};box.prepend(b);}
 /* 무공 창 */
 let mgSel=null;const MGTABN={fist:'권법',sword:'검법',saber:'도법',spear:'창법',axe:'부법',spec:'특수'};
-function renderMG(){calcRealm();const cp=P.realmCap;$('mgsum').textContent=`최고 ${REALMS[cp]} · 지금 ${currentRealmName()}${cp<REALM_AT.length-1?` · 다음 경지 ${REALMS[realmAbove(cp)]}`:' · 올극'}`;
+function renderMG(){calcRealm();const next=nextVisibleRealm();$('mgsum').textContent=`최고 ${visibleRealmName(P.realmCap)} · 지금 ${currentRealmName()}${next?` · 다음 경지 ${next.name} · 무혼 ${next.threshold.toLocaleString('ko-KR')}`:''}`;
  const tabs=$('mgtabs');tabs.innerHTML='';for(const l of[...LINE_ORDER,'spec']){const b=document.createElement('button');b.className='tab'+(mgTab===l?' on':'');b.textContent=MGTABN[l]+(weaponLine()===l?' ●':'');b.onclick=()=>{mgTab=l;mgSel=null;renderMG();};tabs.appendChild(b);}
  const list=$('mglist');list.innerHTML='<div class="st2" style="margin-bottom:6px">무공을 누르면 바로 쓰고, 가방에 있는 그 계열 무기로 저절로 바꿔 든다. 선택한 무공 유지 옵션이 꺼져 있으면 극 달성 후 다음 무공으로 넘어간다.</div>';const grid=document.createElement('div');grid.className='mgrid';list.appendChild(grid);const det=document.createElement('div');det.className='idet';list.appendChild(det);
  if(mgTab==='spec'){for(const s of PASS){const m=P.mast[s.id]||0,on=psOn(s.id),c=document.createElement('div');c.className='mgi'+(on?' cur':'')+(m<99.99?' lock':'')+(mgSel===s.id?' sel':'');c.innerHTML=`<div class="med">${PASSICON[s.id]}</div><div class="mb"><i style="width:${m/99.99*100}%"></i></div><small>${s.name}</small><span class="mg-mastery-value">${shortMastery(m)}</span>`;c.onclick=()=>{mgSel=s.id;renderMG();};grid.appendChild(c);}
@@ -3468,11 +3468,11 @@ function bigTpl(R,hallUse,ring1Use,ring2Use,towerUse){const out=[],use=[];const 
  const sj=townById('sjs');sj.r=55;sj.tpl='SJB';}
 /* 넓어진 남쪽 땅: 마교 · 흑월궁 분타 */
 for(const [id,name,x,y,style,parent] of[['ma_s1','혈풍분타',120,1120,'ma','mawol'],['ma_s2','흑월분타',262,1085,'ma','yugok'],['ma_s3','천마분원',60,1060,'ma','heuksae'],['sj_s1','은린곡',860,1115,'sj','saryu'],['sj_s2','현월곡',1050,1070,'sj','amcheon'],['sj_s3','묵영곡',1110,930,'sj','mukhyeon']]){TOWNS.push({id,name,x,y,style,r:12,tpl:'SECTM',base:true,added:true});NEW_SECTS.push([id,name,x,y,style,parent]);}
-/* 무극천존 · 무극경 극한 고유 색 */
+/* 자연경 · 자연경 고유 색 */
 realmColors[13]='#7ff0ff';realmColors[14]='#ff4a5a';
 /* 황도 성벽 */
 function buildWalls(t){for(let a=0;a<Math.PI*2;a+=.004)for(const rr of[t.r-2.6,t.r-2]){const x=Math.round(t.x+Math.cos(a)*rr),y=Math.round(t.y+Math.sin(a)*rr),dx=x-t.x,dy=y-t.y;if(Math.abs(dx)<3||Math.abs(dy)<3)continue;const o=tv(x,y);if(o===TL.BUILD||o===TL.WATER)continue;tset(x,y,TL.WALL);}NAV=null;if(M)navReset();}
-/* 천령조정 군대 · 마교와 흑월궁의 하나뿐인 기천경 심화 */
+/* 천령조정 군대 · 마교와 흑월궁의 하나뿐인 화경 */
 function armySetup(){srand(5150);const t=townById('hwang');if(!t)return;
  const gen=npcs.find(n=>n.id==='general');if(gen){gen.realm=-1;gen.lord=true;}
  let k=0;for(let row=0;row<12;row++)for(let col=-12;col<=12;col+=3){const [dx,dy]=placeNear(t,col,30+row*2.4);addNpc({id:'army_'+(k++),name:row===0&&col===0?'천부장 '+genName(false):'황도 금군',title:row===0?'금군 선두':'황도 금군',town:t.id,dx,dy,realm:row===0?3:row<3?2:1,quiet:1,face:Math.PI*.5,art:row===0&&col===0?'commander':'soldier',look:{robe:'#6a2a24',trim:'#c9a043',weapon:'spear',helm:true,kind:'gap'},talk:SAY('황도 금군',['정렬! …수상한 자는 들이지 마라.','대장군께서 사열을 나오신다 했다.'])});}
@@ -3481,7 +3481,7 @@ function armySetup(){srand(5150);const t=townById('hwang');if(!t)return;
  for(let a=0,i=0;a<Math.PI*2;a+=Math.PI/40,i++){const dx=Math.round(Math.cos(a)*(t.r-6)),dy=Math.round(Math.sin(a)*(t.r-6));const [x,y]=placeNear(t,dx,dy);addNpc({id:'wallg_'+i,name:'성벽 수비병',title:'황도 성벽',town:t.id,dx:x,dy:y,realm:1,quiet:1,face:a,art:'royalguard',look:{robe:'#413638',weapon:'spear',helm:true,kind:'gap'},talk:SAY('성벽 수비병',['성문 출입은 낮에만 된다.'])});}
  const hb=npcs.filter(n=>/^ma_hb\d$/.test(n.id));hb.forEach((n,i)=>n.realm=i===0?6:5);
  {const mg=townById('magyo'),hall=BUILDINGS.find(b=>b.town==='magyo'&&b.role==='hall'),mj=npcs.find(n=>n.id==='magyoju');
-  if(mj){mj.look=Object.assign({},mj.look,{robe:'#050405',trim:'#160606',inner:'#000000',hair:'#030303',longhair:true,beard:false,s:1.4,aura:'#3a0000',glowEye:true,weapon:'sword',blade:'#0c0a0a',glow:'#ff1a1a',kind:'dopo',scarf:'#000000',ribbon:'#1a0000'});LOOKBY[mj.name]=mj.look;mj.title='마교의 1인자 · 천마(天魔)';mj.realm=7;if(hall){mj.court=hall;mj.alwaysIn=true;}}
+  if(mj){mj.look=Object.assign({},mj.look,{robe:'#050405',trim:'#160606',inner:'#000000',hair:'#030303',longhair:true,beard:false,s:1.4,aura:'#3a0000',glowEye:true,weapon:'sword',blade:'#0c0a0a',glow:'#ff1a1a',kind:'dopo',scarf:'#000000',ribbon:'#1a0000'});LOOKBY[mj.name]=mj.look;mj.title='마교주 · 칠존 · 천마(天魔)';mj.realm=7;if(hall){mj.court=hall;mj.alwaysIn=true;}}
   const h0=hb[0];if(h0&&hall){h0.court=hall;h0.alwaysIn=true;h0.title='마교 4대 호법 「혈영」 · 교주 호위';}
   if(hall)hb.slice(1).forEach((n,i)=>{const [dx,dy]=placeNear(mg,...doorSpot(mg,hall,i?2.4:-2.4));n.x=(mg.x+dx)*T+T/2;n.y=(mg.y+dy)*T+T/2;n.title+=' · 교주전 수문';});}
  {const hs=npcs.find(n=>n.id==='hyeolsu');if(hs)hs.realm=5;}
@@ -3562,8 +3562,8 @@ function treeW(k,o){const v=hash(o.tx,o.ty,8),w=TREE_W[k]||[110,40];return w[0]+
 function propKey(o){if(hash(o.tx,o.ty,8)<.24)return 'boulder';if(!ART.n_flower_red)return null;const L=['n_flower_red','n_flower_white','n_rock_cluster','n_stump','n_log','n_rock_spire','n_flower_white','n_flower_red',null,null];return L[Math.floor(hash(o.tx,o.ty,9)*L.length)];}
 function drawPropArt(o){const k=propKey(o);if(!k||!ART[k])return false;const pw=PROP_W[k]||[60,14],w=pw[0]+hash(o.tx,o.ty,10)*pw[1];return inkProp(k,o.cx+(hash(o.tx,o.ty,71)-.5)*44,o.cy+8,w);}
 /* 머리 위: 문파 · 칭호 · 이름 · 경지 */
-function playerTag(px,py){const ttl=['흑사천주'];if(isGS())ttl.push('검성');const ct=curTitle();if(ct&&!ttl.includes(ct))ttl.push(ct);tagText(px,py,ME+' · '+REALMS[P.realm],realmColor(P.realm),ttl.join(' · '));ctx.font='600 11px "Noto Sans KR",sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText('흑사천',px,py-28);ctx.fillStyle='#c9b0ff';ctx.fillText('흑사천',px,py-28);}
-/* 주인공: 무기별 6프레임 · 경공 달리기 · 피격 · 쓰러짐 · 특수 외형(검성 · 절세전설 · 무극천존) */
+function playerTag(px,py){const ttl=['흑사천주'];if(isGS())ttl.push('검성');const ct=curTitle();if(ct&&!ttl.includes(ct))ttl.push(ct);tagText(px,py,ME+' · '+currentRealmName(),realmColor(P.realm),ttl.join(' · '));ctx.font='600 11px "Noto Sans KR",sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText('흑사천',px,py-28);ctx.fillStyle='#c9b0ff';ctx.fillText('흑사천',px,py-28);}
+/* 주인공: 무기별 6프레임 · 경공 달리기 · 피격 · 쓰러짐 · 특수 외형(검성 · 절세전설 · 자연경) */
 const PACK_WPN={sword:'heroSword',fist:'heroFist',saber:'heroSaber',spear:'heroSpear',axe:'heroAxe'};
 function faceDir(face){const a=Math.atan2((Math.cos(face)+Math.sin(face))/2,Math.cos(face)-Math.sin(face));return [a,[1,0,3,2][((Math.round(a/(Math.PI/2))%4)+4)%4]];}
 function heroLookKey(){
@@ -3678,7 +3678,7 @@ function lore4Setup(){
  /* 이름이 겹치는 사람 정리 (대사 속 이름까지 바꾼다) */
  for(const [id,nn] of [['ma_s2_master','구양척'],['ma_ma_s1_0','사도혁']])renameNpc(npcs.find(n=>n.id===id),nn);
  dedupeNames();
- const gen=npcs.find(n=>n.id==='general');if(gen){gen.realm=6;gen.lord=true;gen.title='철혈군신 · 천령조정의 1인자';}
+ const gen=npcs.find(n=>n.id==='general');if(gen){gen.realm=6;gen.lord=true;gen.title='대장군 · 철혈군신 · 칠존';}
  const hy=npcs.find(n=>n.id==='heukyeom');if(hy){hy.realm=6.5;hy.strong=true;hy.title='마교 2인자 · 흑련호법';}
  rankBuild();
  const mb=document.querySelector('#mmwrap .mbtn');if(mb&&!$('brank')){const b=document.createElement('button');b.className='ghost sm';b.id='brank';b.textContent='무혼 순위';b.onclick=()=>{if(running)toggleRank();};mb.appendChild(b);}}
@@ -3717,10 +3717,10 @@ function toggleRank(){let o=$('rankw');if(!o){o=document.createElement('div');o.
 function renderRank(){const tabs=['전체','정파','사파','마교','흑월궁','구연','천령조정'];$('ranktabs').innerHTML=tabs.map(t=>`<button class="ghost sm${t===rankTab?' on':''}" data-t="${t}" style="${t===rankTab?'border-color:#d6aa4f;color:#ffe08a':''}">${t}</button>`).join(' ');
  $('ranktabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{rankTab=b.dataset.t;renderRank();});
  const all=rankList(),list=rankTab==='전체'?all:all.filter(x=>x.fac===rankTab),mine=all.find(x=>x.me);
- $('ranksub').textContent=`내 순위 ${mine.rk}위 · 무혼 ${P.wongi} · 등재 ${all.length}명 (초입경 이상)`;
+ $('ranksub').textContent=`내 순위 ${mine.rk}위 · 무혼 ${P.wongi} · 등재 ${all.length}명 (이류 이상)`;
  const td='padding:4px 8px;border-bottom:1px solid rgba(214,170,79,.15);white-space:nowrap';
- const row=x=>{const hid=rankRealmHidden(x,mine);const rc=hid?'#c7bfcf':realmColor(x.r);const realm=hid?'??':npcRealmLabel(x.r);const w=hid?'??':x.w;
-  return `<tr style="${x.me?'background:rgba(214,170,79,.18);':''}"><td style="${td};color:#ffe08a;text-align:right">${x.rk}</td><td style="${td}">${escR(x.fac)}</td><td style="${td}">${escR(x.sect)}${x.post?`<small style="color:#9a8a6a"> · ${escR(x.post)}</small>`:''}</td><td style="${td};color:#fff0c8">${escR(x.name)}${x.lord?' <small style="color:#d6aa4f">1인자</small>':''}</td><td style="${td};color:${rc}">${realm}</td><td style="${td};text-align:right">${w}</td></tr>`;};
+ const row=x=>{const hid=rankRealmHidden(x,mine);const rc=hid?'#c7bfcf':realmColor(x.r);const realm=hid?'??':x.me?currentRealmName():npcRealmLabel(x.r);const w=hid?'??':x.w;
+  return `<tr style="${x.me?'background:rgba(214,170,79,.18);':''}"><td style="${td};color:#ffe08a;text-align:right">${x.rk}</td><td style="${td}">${escR(x.fac)}</td><td style="${td}">${escR(x.sect)}${x.post?`<small style="color:#9a8a6a"> · ${escR(x.post)}</small>`:''}</td><td style="${td};color:#fff0c8">${escR(x.name)}${(x.me&&!pqPlain()||isSevenHonored(x.n)&&(x.n.id!=='hermit'||hermitKnown()))?' <small style="color:#d6aa4f">칠존</small>':''}</td><td style="${td};color:${rc}">${realm}</td><td style="${td};text-align:right">${w}</td></tr>`;};
  const top=list.slice(0,300);const extra=!top.includes(mine)&&(rankTab==='전체'||rankTab==='구연')?row(mine):'';
  $('ranklist').innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="color:#d6aa4f;text-align:left"><th style="${td};text-align:right">순위</th><th style="${td}">소속</th><th style="${td}">문파</th><th style="${td}">이름</th><th style="${td}">경지</th><th style="${td};text-align:right">무혼</th></tr></thead><tbody>${top.map(row).join('')}${extra}</tbody></table>${list.length>300?`<div class="st2" style="margin-top:6px">상위 300명까지 표시 · 전체 ${list.length}명</div>`:''}`;}
 function escR(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -4006,7 +4006,7 @@ Object.assign(QNPC,{31:'heukyeong',32:'bingju',35:'e4',36:'general',37:'chunggae
 const C5={34:{id:'war_gwiyoung',src:'gwiyoung',name:'흑월궁 12대표 야운백',at:[CX[0],CX[1]],realm:5,hp:60000,atk:200,def:23,desc:'흑월궁 12대표 · 흑암령',
   say:()=>[['','횃불이 차례로 꺼졌다. 남은 빛 하나 앞에 그림자 하나가 서 있었다.'],['흑월궁 12대표 야운백','구연이 칼을 뽑았다더니, 겨우 너 하나냐.'],[ME,'흑사천의 이름이 왜 흑사천인지 아느냐. 어둠은 우리 쪽이 먼저다.']],
   dead:()=>[['흑월궁 12대표 야운백','그림자가… 베이다니.'],['','야운백은 어둠 속으로 흩어지듯 물러났다. 단혼협 어귀가 조용해졌다.']]},
- 38:{id:'war_hyeokwol',src:'sj_dae0',name:'흑월궁 12대표 수석 혁월',at:[BAR[0],BAR[1]-14],realm:6,hp:78000,atk:190,def:24,desc:'흑월궁 12대표 · 귀월각 · 기천경 심화',
+ 38:{id:'war_hyeokwol',src:'sj_dae0',name:'흑월궁 12대표 수석 혁월',at:[BAR[0],BAR[1]-14],realm:6,hp:78000,atk:190,def:24,desc:'흑월궁 12대표 · 귀월각 · 화경',
   say:()=>[['흑월궁 12대표 수석 혁월','검마께서는 아직 움직이지 않으신다. 나 하나로 족하다 하셨지.'],[ME,'흑월궁는 강호로 나가려는 것뿐이라 들었다. 그 길에 사람을 밟고 가는 이유는 뭐냐.'],['흑월궁 12대표 수석 혁월','갇혀 본 적 없는 자의 물음이군. 검으로 답하마.']],
   dead:()=>[['흑월궁 12대표 수석 혁월','…좋은 검이다. 검마께 전하지. 오늘 길은 닫혔다고.'],['','혁월이 물러나자 구연의 문주들이 갈라진 결계 앞에 다시 늘어섰다.'],[ME,'검마는 아직 나오지도 않았다.']]}};
 {const _q5=questTarget2;questTarget2=function(){if(Q.step<31)return _q5();if(Q.step===33)return[(CX[0]+.5)*T,(CX[1]+.5)*T];if(C5[Q.step]){const p=c5Spot(Q.step);return p;}const id=QNPC[Q.step];return id?npcPos(id):null;};}
@@ -4014,8 +4014,8 @@ function c5Spot(st){const [u,v]=C5[st].at;for(let r=0;r<12;r++)for(let a=0;a<6.2
 c4Add('heukyeong',{31:()=>say([['강무영','천주님. 장로들과 황금단이 모두 모였습니다. 서른 명이 한자리에 선 건 처음입니다.'],['강무영','하은서에게서 전갈이 왔습니다. 흑월궁가 단혼협 어귀로 병력을 모으고 있답니다.'],[ME,'백설린님이 북쪽 들판을 맡고 계시지. 먼저 그쪽 형세를 보고 어귀로 간다.'],['강무영','흑사천, 출정하겠습니다.']],c4Go(32,'제5장','강호대전'))});
 c4Add('bingju',{32:()=>say([['','들판 하나가 통째로 얼어 있었다. 수백의 마교도가 칼을 든 채 멈춰 섰다.'],['백설린','숨은 붙어 있어요. 봄이 오면 녹겠지요. 그때까지는 움직이지 못합니다.'],[ME,'…설원검후라는 이름을 이제야 알겠습니다.'],['백설린','정파는 여기서 한 걸음도 물러서지 않아요. 천주는 단혼협을 맡아 주세요.']],()=>{Q.step=33;Q.k2=0;c5Wave();save();showTitle('설원검후','단혼협 어귀로');})});
 c4Add('e4',{35:()=>say([['','객잔 앞 돌길이 길게 그을려 있었다. 검은 불꽃의 흔적이었다.'],['설화','흑련호법이 다녀갔어요. 사흘 낮밤을 싸웠답니다.'],[ME,'이겼습니까.'],['설화','아뇨. 저도 지지 않았고요. 새벽에 둘 다 웃고 말았어요. 그이가 그러더군요. 이 길로는 다시 오지 않겠다고.'],['설화','객잔 값은 교주에게 받아 낼 거예요. 대장군께 가 보세요. 황도 쪽이 급하답니다.']],c4Go(36,'설화','북천왕궁으로'))});
-c4Add('general',{36:()=>say([['대장군','금군이 강을 사이에 두고 마교의 본대를 붙들고 있다. 이기지는 못한다. 다만 무너지지도 않는다.'],[ME,'그거면 충분합니다.'],['대장군','숫자로 벌 수 있는 건 시간뿐이다. 그 시간 안에 1인자들이 끝을 내야 한다.'],['대장군','서쪽 전선이 무너졌다. 2인자 흑련호법에게 정파와 사파가 쓸려 나가고 있다. 청연가 갔다. 따라가라.']],c4Go(37,'황도의 방패','서쪽 전선으로'))});
-c4Add('chunggae',{37:()=>say([['청연','교주와 한나절을 마주 앉아 있었소. 서로 한 수도 내지 않았지.'],[ME,'어째서요.'],['청연','먼저 움직이는 쪽이 강호를 부순다는 걸 둘 다 알았으니까.'],['청연','헤어질 때 그가 천주 이야기를 하더군. 네가 흑월궁를 막아 낸다면, 그때 한 번 더 이야기하고 싶다고.'],['청연','무너진 결계에 12대표의 수석이 나왔소. 그자만 막으면 흑월궁는 물러날 거요.']],c4Go(38,'두 1인자','무너진 결계로'))});
+c4Add('general',{36:()=>say([['대장군','금군이 강을 사이에 두고 마교의 본대를 붙들고 있다. 이기지는 못한다. 다만 무너지지도 않는다.'],[ME,'그거면 충분합니다.'],['대장군','숫자로 벌 수 있는 건 시간뿐이다. 그 시간 안에 칠존들이 끝을 내야 한다.'],['대장군','서쪽 전선이 무너졌다. 2인자 흑련호법에게 정파와 사파가 쓸려 나가고 있다. 청연가 갔다. 따라가라.']],c4Go(37,'황도의 방패','서쪽 전선으로'))});
+c4Add('chunggae',{37:()=>say([['청연','교주와 한나절을 마주 앉아 있었소. 서로 한 수도 내지 않았지.'],[ME,'어째서요.'],['청연','먼저 움직이는 쪽이 강호를 부순다는 걸 둘 다 알았으니까.'],['청연','헤어질 때 그가 천주 이야기를 하더군. 네가 흑월궁를 막아 낸다면, 그때 한 번 더 이야기하고 싶다고.'],['청연','무너진 결계에 12대표의 수석이 나왔소. 그자만 막으면 흑월궁는 물러날 거요.']],c4Go(38,'두 칠존','무너진 결계로'))});
 c4Add('magyoju',{39:()=>say([['','악호는 가슴에 붕대를 감고 앉아 있었다. 붕대는 아직 붉었다.'],['악호','보다시피 이 꼴이다. 사부님은 여전히 강하시더군.'],[ME,'남쪽 산의 그 노인이… 네 사부였나.'],['악호','얼굴을 보이기 싫어하셨지. 네게도 끝내 소개하지 못했고. …흑월궁를 막았다지. 혁월까지.'],[ME,'시체 들판을 보았다. 정파도 사파도, 네 사람들도 그렇게 많이 죽었다.'],['악호','…내가 명한 싸움이다. 변명하지 않는다.'],[ME,'약속대로 나는 네 군 앞에 서지 않았다. 대신 흑월궁를 막았지.'],['악호','…흑월궁는 처음부터 강호로 나갈 문만 원했다. 나를 쓴 거지. 나도 그들을 썼고.'],[ME,'군을 물려라. 아직 늦지 않았다.'],['악호','군은 멈춘다. 하지만 강호가 썩었다는 내 생각은 그대로다.'],['악호','흑월궁는 네게 맡기마. 약속은 아직 그대로다. 내 앞에는 서지 마라, 친구.'],[ME,'서지 않는다. 네가 먼저 어기지 않는 한.'],['','(전선의 북소리가 그쳤다. 끝난 것은 아니었다. 다만, 멈추었다.)']],()=>{Q.step=40;save();setTimeout(()=>showEnd(5),400);})});
 function c5Wave(){const left=Math.min(10,20-(Q.k2||0)),have=mobs.filter(m=>m.type==='sjinf'&&!m.dead).length;for(let k=have;k<left;k++){let x=0,y=0,t=0;do{const a=Math.random()*6.28,d=2+Math.random()*7;x=(CX[0]+.5+Math.cos(a)*d)*T;y=(CX[1]+.5+Math.sin(a)*d)*T;}while(!canStand(x,y,14,true)&&t++<40);const m=makeMob('sjinf',x,y);m.keep=true;mobs.push(m);}}
 {const _k5=killEnemy;killEnemy=function(e){_k5(e);if(e.type==='sjinf'&&Q.step===33){Q.k2=(Q.k2||0)+1;if(Q.k2>=20){Q.step=34;later(.5,()=>say([['','마지막 하나가 쓰러지자, 어귀의 횃불이 저절로 흔들렸다.'],[ME,'…누가 더 있군.']]));}save();}};}
@@ -4280,7 +4280,7 @@ function* clash(a,b,n,o={}){const cA=o.ca||'255,210,140',cB=o.cb||'255,110,90';f
 
 /* ---------- 전장 ---------- */
 ET.warfoe={name:'마교도',realm:3,hp:4300,atk:104,def:10,spd:185,r:16,range:52,wind:.42,aggro:1000,tm:'h',leap:true,silver:[15,30],look:{robe:'#3a1414',trim:'#b0281e',weapon:'saber',blade:'#b0a8a0',kind:'musa'}};
-function warFoe(kind,x,y,o){const k=SOLD[kind],m=makeMob('warfoe',x,y);Object.assign(m,{name:k.nm,keep:true,hostile:true,hunt:0},o||{});const w=warArt(kind);if(w&&ART[w+'0']){m.art=w+'0';m.tall=1;}else if(k.dset)m.dset=['disM',k.dset];else m.art=k.art;if(kind==='jiang')m.look=ET.bjiang.look;m.kind=kind;/* 전장의 병사는 주인공보다 한 경지 아래로 맞춘다 (생사경~기천경 심화) */m.realm=Math.max(m.realm,Math.min(6,P.realm-1)+(m.elite?.4:0));m.hp=m.maxHp=Math.round(m.hp*1.35);mobs.push(m);return m;}
+function warFoe(kind,x,y,o){const k=SOLD[kind],m=makeMob('warfoe',x,y);Object.assign(m,{name:k.nm,keep:true,hostile:true,hunt:0},o||{});const w=warArt(kind);if(w&&ART[w+'0']){m.art=w+'0';m.tall=1;}else if(k.dset)m.dset=['disM',k.dset];else m.art=k.art;if(kind==='jiang')m.look=ET.bjiang.look;m.kind=kind;/* 전장의 병사는 주인공보다 한 경지 아래로 맞춘다 (초절정~화경) */m.realm=Math.max(m.realm,Math.min(6,P.realm-1)+(m.elite?.4:0));m.hp=m.maxHp=Math.round(m.hp*1.35);mobs.push(m);return m;}
 {const _pk9=paintedKey;paintedKey=function(e){if(e.type==='warfoe'&&e.art&&ART[e.art]){const a1=e.art.replace(/0$/,'1');if(/^war/.test(e.art)&&ART[a1]&&(e.state==='wind'||e.state==='recover')){e.tall=poseK(a1);return a1;}if(/^war/.test(e.art))e.tall=1;return e.art;}if(e.warBoss&&e.src7==='heukyeom'&&ART.heukyeomBattle&&ART.u_heukyeom){const on=e.state==='act';e.tall=on?poseK('heukyeomBattle')*1.14:1.14;return on?'heukyeomBattle':'u_heukyeom';}if(e.warBoss&&e.src7==='geomma'&&ART.geommaBattle){const on=e.state==='act';e.tall=1.1*(on?poseK('geommaBattle'):1);return on?'geommaBattle':ART.u_geomma?'u_geomma':'geomma';}if(e.id==='gwangroe'&&e.boss&&ART.u_gwangroe)return'u_gwangroe';if(e.id===C7_ID&&e.state==='act'&&!e.charging&&ART.demonlord35Battle)return'demonlord35Battle';return _pk9(e);};}
 function warSpawn(){const w=WAR,alive=mobs.filter(m=>m.type==='warfoe'&&!m.dead).length,left=w.need-w.kills-alive;let n=Math.min(left,w.cap-alive,w.t<1?99:alive<w.cap*.4?5:2);for(let t=0;t<90&&n>0;t++){const h=(w.dir||1)*(260+Math.random()*330),v=(Math.random()-.5)*300,p=at(w.o,h,v);if(!canStand(p[0],p[1],16,true)||!lineOk(p[0],p[1],w.o[0],w.o[1],12)){if(t<70)continue;p[0]=w.o[0]+(Math.random()-.5)*200;p[1]=w.o[1]+(Math.random()-.5)*200;if(!canStand(p[0],p[1],14,true))continue;}
   const el=w.elite&&Math.random()<w.elite;warFoe(w.foe,p[0],p[1],el?{name:w.eliteName||'혈위대',realm:4,hp:6500,maxHp:6500,atk:130,def:13,spin:true,range:84,elite:true,look:Object.assign({},ET.warfoe.look,{s:1.12})}:w.stat);n--;}}
@@ -4336,7 +4336,7 @@ for(const f of ['drawTags','drawQuestMarker','drawSideMarks','drawBaseTags','dra
 
 function warBossMk(w,c,h){const p=at(w.o,h||200,0),s=npcs.find(n=>n.id===c.src),b=makeBoss({id:c.id,human:true,name:c.name,realm:c.src==="hermit"?c.realm:(namedCultivationFor(c.src)?.realm??c.realm),hp:c.hp,atk:c.atk,def:c.def,x:p[0]/T-.5,y:p[1]/T-.5,look:s?s.look:{robe:'#1c1630',weapon:'sword',s:1},col:c.col,desc:c.desc});if(s){b.art=s.art;b.tall=s.tall;}b.src7=c.src;b.warBoss=b.duel=b.talked=b.awake=b.met=true;mobs.push(b);engagedBoss=b;w.boss=b;P.target=b;return b;}
 /* 검마: 낮 · 밤 · 새벽 세 번 싸운다 */
-function gmBoss(w,k){const b=warBossMk(w,{id:'war_geomma',src:'geomma',name:['검마','검마 · 밤의 검','검마 · 새벽의 검'][k],realm:7,hp:[34000,38000,42000][k],atk:[104,112,120][k],def:22,col:'#b07aff',desc:'흑월궁의 1인자'});b.spd=[180,200,215][k];if(k)b.p2=true;return b;}
+function gmBoss(w,k){const b=warBossMk(w,{id:'war_geomma',src:'geomma',name:['검마','검마 · 밤의 검','검마 · 새벽의 검'][k],realm:7,hp:[34000,38000,42000][k],atk:[104,112,120][k],def:22,col:'#b07aff',desc:'흑월궁 · 칠존'});b.spd=[180,200,215][k];if(k)b.p2=true;return b;}
 function meA(o,h,v,wound){const p=at(o,h,v),lk=heroLookKey(),base=(lk&&ART[lk+'0_0'])?lk+'0_0':(PACK_WPN[PL.weapon]||'heroSword')+'0_0',st=lk&&ART[lk+'_strike_'+(PL.weapon||'fist')]?lk+'_strike_'+(PL.weapon||'fist'):null;return mkA({x:p[0],y:p[1],name:ME,side:0,big:true,spd:340,hp:9999,maxHp:9999,face:faceH(h<0),art:base,artA:st,tall:1,wound:wound||0});}
 {const _ht=hostTick;hostTick=function(dt){if(WAR||CS)return;_ht(dt);};}
 /* ---------- 장면 ---------- */
@@ -4424,7 +4424,7 @@ const WAREV=[
  done(){Q.step=55;save();showTitle('늙은 검','서청운을 만나라');},
  *intro(o){/* 1막: 잠입 */
   const y=hero('yeonju',o,-420,40,{side:0,spd:420}),gs=[[-150,-90],[60,90],[230,-60]].map(([h,v])=>{const p=at(o,h,v),a=soldier('sj',1,p[0],p[1]);a.still=true;return a;});
-  ck.tint('rgba(4,4,50,.52)');CS.black=1;ck.black(1);ck.cam(-330,20,1.25);yield .3;ck.black(0);yield ck.title('흑월궁 잠입','연주 홀로');yield ck.say('','달도 없는 밤. 구연의 1인자가 홀로 결계를 넘었다.');
+  ck.tint('rgba(4,4,50,.52)');CS.black=1;ck.black(1);ck.cam(-330,20,1.25);yield .3;ck.black(0);yield ck.title('흑월궁 잠입','연주 홀로');yield ck.say('','달도 없는 밤. 구연의 연주가 홀로 결계를 넘었다.');
   ck.go(y,-190,-60,520);yield ck.cam(-150,-40,1.3,.9);yield .2;ck.slash(y,80,'200,220,255');knock(gs[0]);yield .5;ck.go(y,20,60,620);yield .5;knock(gs[1]);ck.go(y,200,-40,700);yield .5;knock(gs[2]);yield .4;yield ck.on(y,1.5,.5);yield ck.say('연주','셋. …예전 같았으면 숨도 차지 않았을 텐데.',y);ck.black(1);yield .9;
   /* 2막: 검마와 단둘이 */
   WA=[];const a=hero('yeonju',o,-260,0,{side:0}),g=hero('geomma',o,120,0,{side:1,aura:'150,100,255'});ck.tint('rgba(20,4,60,.46)');ck.cam(60,0,1.35);ck.black(0);yield ck.pic('csYeonju',3.2);yield ck.say('검마','발소리가 익숙하다 했더니. 결계를 친 손이 직접 왔군.',g);ck.go(a,-100,0,120);yield ck.cam(0,0,1.3,1.4);
@@ -4539,7 +4539,7 @@ let forgeTab='combine';function forgeMenu(){let d=$('forgew');if(!d){d=document.
  const tabs=[['combine','장비 합성'],...Object.keys(MATS).map(k=>[k,DUNGEONS[k].name])];for(const [k,n] of tabs){const b=document.createElement('button');b.className='tab'+(forgeTab===k?' on':'');b.textContent=n;b.onclick=()=>{forgeTab=k;forgeMenu();};$('fgt').appendChild(b);}
  const L=$('fgl');if(forgeTab==='combine'){synthHTML(L);d.hidden=false;return;}const all=forgeRows(),sel=all.filter(r=>MATS[forgeTab]?r.c[forgeTab]&&Object.keys(r.c).filter(k=>MATS[k]).length===1:forgeTab==='L'?/^전설/.test(r.t):forgeTab==='U'?/^상승전설/.test(r.t):/^절세전설/.test(r.t));
  if(MATS[forgeTab]){const r=document.createElement('div');r.className='it';const l=document.createElement('div');l.className='l';l.textContent=`${DUNGEONS[forgeTab].name}에서 재료를 모은다 (잡몹 38% · 요왕 20개와 핵)`;const b=document.createElement('button');b.className='sm';b.textContent=P.farm===forgeTab?'반복 사냥 멈춤':'자동 반복 사냥';b.onclick=()=>{d.hidden=true;farmToggle(forgeTab);};r.append(l,b);L.appendChild(r);}
- for(const r of sel){const e=document.createElement('div');e.className='it';const l=document.createElement('div');l.className='l';const nd=r.need&&r.need(),locked=r.minimumRealm!=null&&(P.realmCap||0)<r.minimumRealm,ok=!locked&&Object.entries(r.c).every(([k,v])=>(k==='silver'?P.silver:m[k])>=v)&&(!nd||P.bag.includes(nd))&&!(r.once&&ownsItem(r.once));const output=ITEMS[r.f()];if(output)l.append(forgeGearLabel(output));else l.textContent=r.t;const s=document.createElement('div');s.className='st';s.textContent=costTxt(r.c)+(locked?' · '+REALMS[r.minimumRealm]+' 이상 필요':'')+(nd?` · 가방의 ${ITEMS[nd].name}`:'')+(r.once&&ownsItem(r.once)?' · 이미 지녔다':'');if(nd)s.style.color=GCOL[ITEMS[nd].cg??ITEMS[nd].g];l.appendChild(s);const b=document.createElement('button');b.className='sm';b.textContent='제련';b.disabled=!ok;b.onclick=()=>{if(r.minimumRealm!=null&&(P.realmCap||0)<r.minimumRealm||r.once&&ownsItem(r.once)||!forgePay(r.c))return;if(nd)P.bag.splice(P.bag.indexOf(nd),1);const id=r.f();P.bag.push(id);showTitle('제련',ITEMS[id].name);save();forgeMenu();};e.append(l,b);L.appendChild(e);}d.hidden=false;}
+ for(const r of sel){const e=document.createElement('div');e.className='it';const l=document.createElement('div');l.className='l';const nd=r.need&&r.need(),locked=r.minimumRealm!=null&&(P.realmCap||0)<r.minimumRealm,ok=!locked&&Object.entries(r.c).every(([k,v])=>(k==='silver'?P.silver:m[k])>=v)&&(!nd||P.bag.includes(nd))&&!(r.once&&ownsItem(r.once));const output=ITEMS[r.f()];if(output)l.append(forgeGearLabel(output));else l.textContent=r.t;const s=document.createElement('div');s.className='st';s.textContent=costTxt(r.c)+(locked?' · '+realmGateLabel(r.minimumRealm):'')+(nd?` · 가방의 ${ITEMS[nd].name}`:'')+(r.once&&ownsItem(r.once)?' · 이미 지녔다':'');if(nd)s.style.color=GCOL[ITEMS[nd].cg??ITEMS[nd].g];l.appendChild(s);const b=document.createElement('button');b.className='sm';b.textContent='제련';b.disabled=!ok;b.onclick=()=>{if(r.minimumRealm!=null&&(P.realmCap||0)<r.minimumRealm||r.once&&ownsItem(r.once)||!forgePay(r.c))return;if(nd)P.bag.splice(P.bag.indexOf(nd),1);const id=r.f();P.bag.push(id);showTitle('제련',ITEMS[id].name);save();forgeMenu();};e.append(l,b);L.appendChild(e);}d.hidden=false;}
 /* 던전 자동 반복 사냥 */
 let farmT=0,farmGo=0;function farmToggle(id){if(P.farm){P.farm=null;P.auto=false;P.target=null;P.moveTo=null;toast('던전 반복 사냥을 멈췄다');return;}if(INT||WAR||CS||!P.alive){toast('지금은 시작할 수 없다');return;}P.farm=id;P.qa=null;P.auto=false;farmGo=0;toast(`${DUNGEONS[id].name} 반복 사냥을 시작한다 (이동키를 누르면 멈춤)`,'#ffe0a0');if(M===WORLD){const d=DUNGEONS[id];routeTo2({x:(d.x+.5)*T,y:(d.y+1.6)*T},DUNGEONS[id].name+'(으)로 간다');}}
 function farmTick(dt){if(!P.farm||DLG||!P.alive||INT)return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>keys[k])){farmToggle();return;}farmGo-=dt;
@@ -4555,29 +4555,29 @@ nextRelic=function(){const own=[...Object.values(P.equip),...P.bag,...(P.store||
 {const _so=sourceOf2;sourceOf2=function(it){if(it&&it.relic)return[RELSRC[it.id]||'강호 곳곳'];if(it&&it.drag){const d=Object.keys(MATS).filter(k=>MATS[k].d===it.drag);return[d.map(k=>DUNGEONS[k].name).join(' · ')+' 요왕 · 제련 · 요수왕'];}return _so(it);};}
 /* 8) 지역 이야기: 경지 수련 · 토벌 · 재료 · 대화. 끝낼 때마다 무공과 능력치가 오른다 */
 const ARCS=[
-/* 초반 성장 이야기: 기천경 초입까지. 봉인을 하나씩 푼다 (사용자 2026-12-04) */
+/* 초반 성장 이야기: 화경까지. 봉인을 하나씩 푼다 (사용자 2026-12-04) */
 {id:'g1',name:'첫째 봉인',where:'흑사천',npc:'heukyeong',at:[690,380],r:[26,70],reward:{atk:2,hp:80,item:'j_by'},end:[['강무영','봉인이 하나 풀리셨습니다. 마당의 새들이 전부 날아갔습니다.'],[ME,'시끄럽다고 전해.']],q:[
  {k:'kill',m:'wolf',n:40,t:'흑사천 둘레의 늑대를 쫓는다',s:[['강무영','천주님, 몸이 무거우시지요. 스스로 거신 봉인 때문입니다. 뒷산 늑대부터 치우시면서 몸을 푸시지요.'],[ME,'내가 늑대를 잡아야 하나.'],['강무영','어린 자객들이 물렸습니다.'],[ME,'…어디야.']]},
  {k:'kill',m:'snake',n:50,t:'우물가의 독사를 치운다',s:[['강무영','이번엔 우물에 독사가 들었습니다. 물을 못 긷습니다.']]},
- {k:'realm',r:1,t:'초입경까지 수련한다',s:[['강무영','첫 봉인은 초입경에서 풀립니다. 조금만 더 움직이시지요.'],[ME,'다섯 살 때는 이게 하루였는데.']]}]},
+ {k:'realm',r:1,t:'이류까지 수련한다',s:[['강무영','첫 봉인은 이류에서 풀립니다. 조금만 더 움직이시지요.'],[ME,'다섯 살 때는 이게 하루였는데.']]}]},
 {id:'g2',name:'둘째 봉인',where:'흑사천 병기고',npc:'smith',at:[690,440],r:[8,70],reward:{atk:3,hp:120,item:'w_hc'},end:[['석백로','망치 소리가 가벼워졌습니다. 천주님 기운에 쇠가 먼저 달아오릅니다.'],[ME,'편하겠네.']],q:[
  {k:'kill',m:'boar',n:45,t:'숯가마를 들이받는 멧돼지를 잡는다',s:[['석백로','천주님, 숯이 없으면 칼도 없습니다. 멧돼지 놈들이 가마를 죄다 무너뜨립니다.'],[ME,'돼지까지.'],['석백로','오늘 저녁은 고기입니다.'],[ME,'가자.']]},
  {k:'mast',n:14,t:'무공 열네 가지를 극으로 올린다',s:[['석백로','손이 무기를 잊으셨습니다. 하나씩 끝까지 익히셔야 병기도 따라옵니다.']]},
  {k:'kill',m:'spider',n:50,t:'쇳돌 굴의 독거미를 치운다',s:[['석백로','쇳돌 굴에 독거미가 줄을 쳤습니다. 일꾼들이 들어가질 못합니다.']]},
- {k:'realm',r:2,t:'화경까지 수련한다',s:[['석백로','둘째 봉인은 화경에서 풀린다 들었습니다.']]}]},
+ {k:'realm',r:2,t:'일류까지 수련한다',s:[['석백로','둘째 봉인은 일류에서 풀린다 들었습니다.']]}]},
 {id:'g3',name:'셋째 봉인',where:'흑사천',npc:'heukyeong',at:[740,400],r:[8,70],reward:{atk:4,hp:160,def:3,item:'j_hy'},end:[['강무영','이제 기척을 숨기셔도 자객들이 먼저 고개를 듭니다.'],[ME,'숨긴 적 없는데.']],q:[
- {k:'kill',m:'bear',n:50,t:'산길을 막은 흑곰을 물리친다',s:[['강무영','흑곰입니다. 저희로는 좀 벅찹니다.'],[ME,'너는 생사경이잖아.'],['강무영','곰이 귀엽습니다.'],[ME,'…내가 할게.']]},
+ {k:'kill',m:'bear',n:50,t:'산길을 막은 흑곰을 물리친다',s:[['강무영','흑곰입니다. 저희로는 좀 벅찹니다.'],[ME,'너는 초절정이잖아.'],['강무영','곰이 귀엽습니다.'],[ME,'…내가 할게.']]},
  {k:'kill',m:'jiang',n:60,t:'밤마다 내려오는 강시를 잠재운다',s:[['강무영','마교 쪽에서 흘러든 강시입니다. 밤마다 담을 넘습니다.']]},
- {k:'realm',r:3,t:'현경까지 수련한다',s:[['강무영','셋째 봉인은 현경입니다. 전방쇄진의 비급이 세상에 도는 것도 그 무렵이지요.']]}]},
-{id:'g4',name:'넷째 봉인',where:'흑사천',npc:'e1',at:[760,330],r:[8,70],reward:{atk:5,hp:220,def:4,item:'c_dh'},end:[['진묵하','장부에 적겠습니다. 천주님, 생사경. 비고란은 비워 두지요.'],[ME,'게으름이라고 써.']],q:[
+ {k:'realm',r:3,t:'절정까지 수련한다',s:[['강무영','셋째 봉인은 절정입니다. 전방쇄진의 비급이 세상에 도는 것도 그 무렵이지요.']]}]},
+{id:'g4',name:'넷째 봉인',where:'흑사천',npc:'e1',at:[760,330],r:[8,70],reward:{atk:5,hp:220,def:4,item:'c_dh'},end:[['진묵하','장부에 적겠습니다. 천주님, 초절정. 비고란은 비워 두지요.'],[ME,'게으름이라고 써.']],q:[
  {k:'kill',m:'fox',n:40,t:'상단을 홀리는 요호를 벤다',s:[['진묵하','임대 물건으로 가던 상단이 세 번째 사라졌습니다. 여우한테 홀렸다 합니다.'],[ME,'상단이 문제야, 여우가 문제야.'],['진묵하','임대료가 문제입니다.']]},
  {k:'mast',n:30,t:'무공 서른 가지를 극으로 올린다',s:[['진묵하','무공도 장부와 같습니다. 빈 줄이 많으면 티가 납니다.']]},
  {k:'kill',m:'tiger',n:40,t:'북쪽 고개의 백호를 잡는다',s:[['진묵하','이번에는 백호입니다. 가죽값은 제가 챙기겠습니다.']]},
- {k:'realm',r:4,t:'생사경까지 수련한다',s:[['진묵하','넷째 봉인은 생사경입니다. 무리는 마십시오.']]}]},
-{id:'g5',name:'다섯째 봉인',where:'흑사천',npc:'geumrang',at:[716,551],r:[4,50],reward:{atk:8,hp:350,def:6,item:'c_dh'},end:[['서금람','단장님, 기천경 초입이십니다. 황금단 서른이 동시에 검을 떨궜습니다.'],[ME,'주워.'],['서금람','예. …그리고 강무영 부단주가 본채 지붕에서 찾고 있습니다.']],q:[
+ {k:'realm',r:4,t:'초절정까지 수련한다',s:[['진묵하','넷째 봉인은 초절정입니다. 무리는 마십시오.']]}]},
+{id:'g5',name:'다섯째 봉인',where:'흑사천',npc:'geumrang',at:[716,551],r:[4,50],reward:{atk:8,hp:350,def:6,item:'c_dh'},end:[['서금람','단장님, 화경이십니다. 황금단 서른이 동시에 검을 떨궜습니다.'],[ME,'주워.'],['서금람','예. …그리고 강무영 부단주가 본채 지붕에서 찾고 있습니다.']],q:[
  {k:'kill',m:'ghoul',n:55,t:'접경에 떠도는 혈귀를 벤다',s:[['서금람','단혼협 가까이 혈귀가 떠돕니다. 황금단이 막고 있지만 끝이 없습니다.'],[ME,'몸도 풀 겸 가지.']]},
  {k:'kill',m:'shadow',n:70,t:'그림자 병사를 흩어 놓는다',s:[['서금람','이번에는 그림자입니다. 베어도 소리가 없습니다.']]},
- {k:'realm',r:5,t:'기천경 초입까지 수련한다',s:[['서금람','마지막 봉인입니다. 기천경 초입에 드시면, 그때부터는 강호의 일이 단장님을 찾을 겁니다.'],[ME,'귀찮겠네.']]}]}];
+ {k:'realm',r:5,t:'화경까지 수련한다',s:[['서금람','마지막 봉인입니다. 화경에 드시면, 그때부터는 강호의 일이 단장님을 찾을 겁니다.'],[ME,'귀찮겠네.']]}]}];
 const ARCBY={};ARCS.forEach(a=>ARCBY[a.id]=a);
 function arcSt(id){Q.arc=Q.arc||{};return Q.arc[id]=Q.arc[id]||{i:0,c:0,on:false};}
 function arcDone(id){return !!(Q.arc&&Q.arc[id]&&Q.arc[id].i>=ARCBY[id].q.length);}
@@ -4608,7 +4608,7 @@ function chReq(){let r=null;for(const c of CHREQ)if(Q.step>=c[0])r=c;return r;}
 function chMiss(){if(TEST_MODE||Q.jump||Q.step>=59)return null;const r=chReq();if(!r||(P.wongi||0)>=r[1])return null;return{need:[],w:r[1]};}
 mainGateOk=function(){return !chMiss();};
 const wRealm=w=>{let r=0;REALM_AT.forEach((v,i)=>{if(w>=v)r=i;});return REALMS[r];};
-gateText=function(){const m=chMiss();return m?`무혼 ${P.wongi||0}/${m.w} (${wRealm(m.w)})`:'';};{const _gm2=goMain;goMain=function(){const m=chMiss();if(!WAR&&!INT&&M===WORLD&&!TEST_MODE&&!Q.jump&&arcCur()){goArc();return;}if(m&&!WAR&&!INT&&M===WORLD){trainGo(m);return;}if(0&&m&&!WAR&&!INT&&M===WORLD){if(m.need.length){goArc();return;}/* 경지만 모자라면 마지막 이야기 터에서 자동 수련 */const a=ARCS[Math.min(m.r[1],ARCS.length)-1],[x,y]=arcSpot(a);toast(`${REALMS[m.r[2]]}까지 수련한다`,'#ffe0a0');const ty=a.q.filter(z=>z.k==='kill').pop().m;if(Math.hypot(x-P.x,y-P.y)<260)startHunt(ty);else{P.qa={k:'train'};routeTo2({x,y,hunt:ty},'수련 터로 간다');}return;}_gm2();};}
+gateText=function(){const m=chMiss();return m?`필요 무혼 ${m.w.toLocaleString('ko-KR')} (${wRealm(m.w)}) · 현재 무혼 ${(P.wongi||0).toLocaleString('ko-KR')}`:'';};{const _gm2=goMain;goMain=function(){const m=chMiss();if(!WAR&&!INT&&M===WORLD&&!TEST_MODE&&!Q.jump&&arcCur()){goArc();return;}if(m&&!WAR&&!INT&&M===WORLD){trainGo(m);return;}if(0&&m&&!WAR&&!INT&&M===WORLD){if(m.need.length){goArc();return;}/* 경지만 모자라면 마지막 이야기 터에서 자동 수련 */const a=ARCS[Math.min(m.r[1],ARCS.length)-1],[x,y]=arcSpot(a);toast(`${REALMS[m.r[2]]}까지 수련한다`,'#ffe0a0');const ty=a.q.filter(z=>z.k==='kill').pop().m;if(Math.hypot(x-P.x,y-P.y)<260)startHunt(ty);else{P.qa={k:'train'};routeTo2({x,y,hunt:ty},'수련 터로 간다');}return;}_gm2();};}
 {const _sh=sideHTML;sideHTML=function(){const a=arcCur();let h='';if(a&&!TEST_MODE){const s=arcSt(a.id),q=a.q[Math.min(s.i,a.q.length-1)],p=arcProg(a);h=`<div class="sub" style="color:#ffd36a">성장 이야기 「${a.name}」 · ${a.where}</div><div class="sub">${s.on?(arcOk(a)?npcs.find(n=>n.id===a.npc).name+'에게 돌아간다':`${q.t} (${Math.min(p[0],p[1])}/${p[1]})`):npcs.find(n=>n.id===a.npc).name+'을(를) 만난다'} · ${s.i}/${a.q.length}</div>`;if(!MOB)h+=`<button class="ghost sm qbtn" data-q="arc">${P.qa&&P.qa.k==='arc'?'■ 성장 이야기 멈춤':'▶ 성장 이야기 자동 진행'}</button>`;}return h+_sh();};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-q="arc"]');if(!b||!running)return;e.stopPropagation();if(P.qa&&P.qa.k==='arc'){P.qa=null;P.auto=false;P.route=null;}else goArc();},true);
 {const _cd=csDom;csDom=function(){_cd();if($('bforge'))return;const mb=document.querySelector('#mmwrap .mbtn');if(mb){const b=document.createElement('button');b.id='bforge';b.className='ghost sm';b.textContent='제련 · 던전';b.onclick=()=>{if(running)forgeMenu();};mb.appendChild(b);}};}
@@ -4650,7 +4650,7 @@ QTALK.hyeolsu[13]=()=>say([['','피난민이 다리 앞에 늘어서 있었다. 
 QTALK.general[14]=()=>say([['대장군','정파가 군을 빌려 달라 하더군.'],['대장군','그런데 그 전에 폐하께서 먼저 이르셨소. 요즘 밖이 시끄럽다니 가볍게 살펴보고 오라고.'],[ME,'가볍게.'],['대장군','가볍게. 하하, 나라의 군대를 끌고 말이오.'],['대장군','천주는 어찌할 셈이오?'],[ME,'시끄러우면 나가고, 조용하면 자고.'],['대장군','부럽구려.']],()=>{Q.step=15;save();setTimeout(()=>showEnd(3),400);});
 QTALK.e4[20]=()=>say([['설화','어머, 천주. 굴마다 요왕을 재우셨다면서요?'],[ME,'시끄러워서.'],['설화','청죽문에 마교 깃발이 떴대요. 거기 청연라는 분, 문도 안 열어 준다던데요.']],go2(21,'막간의 끝','청죽문로'));
 /* 제4장 */
-QTALK.chunggae[21]=()=>say([['','마교의 검은 깃발이 청죽문를 덮었다. 청연는 문 앞에 앉아 눈을 감고 있었다.'],['마교 선봉장','길을 열어라, 거지.'],['청연','…시끄럽다.'],['','봉이 한 번 움직였다. 깃발이 있던 길 하나가 사라졌다.',null,'chunggaeAwake_face'],['','아무 소리도 나지 않았다. 청연는 다시 앉았다.'],[ME,'자연경이네.'],['청연','…낮잠을 깨웠을 뿐이다.'],[ME,'고맙다는 말 들으러 사람들이 올 텐데.'],['청연','문 닫는다. 가라.']],()=>{Q.step=22;restoreChunggaeAwakening();save();showTitle('자연경','청연');});
+QTALK.chunggae[21]=()=>say([['','마교의 검은 깃발이 청죽문를 덮었다. 청연는 문 앞에 앉아 눈을 감고 있었다.'],['마교 선봉장','길을 열어라, 거지.'],['청연','…시끄럽다.'],['','봉이 한 번 움직였다. 깃발이 있던 길 하나가 사라졌다.',null,'chunggaeAwake_face'],['','아무 소리도 나지 않았다. 청연는 다시 앉았다.'],[ME,'현경이네.'],['청연','…낮잠을 깨웠을 뿐이다.'],[ME,'고맙다는 말 들으러 사람들이 올 텐데.'],['청연','문 닫는다. 가라.']],()=>{Q.step=22;restoreChunggaeAwakening();save();showTitle('현경','청연');});
 c4Add('general',{22:()=>say([['대장군','마교가 사람을 앞세워 걷게 하고, 쓰러지면 강시로 일으킨다 하오.'],['대장군','가볍게 살필 일이 아니게 되었소. 금군이 나가오.'],[ME,'다녀오세요.'],['대장군','천주는 남 일처럼 말하는구려.'],[ME,'아직은 남 일이라서요. 연주님이 부르신다던데.']],go2(23,'금군','구연맹으로')),
 36:()=>say([['대장군','가볍게 살펴보라 하셨으니, 가볍게 쓸어 보았소.'],[ME,'피곤해 보이시는데요.'],['대장군','가볍게 피곤하오. 서쪽은 무너졌소. 흑련호법이라는 자가 사람을 먹이처럼 다루더군. 청연가 문을 열고 나갔다 하오.'],[ME,'청연가 문을 열어?'],['대장군','시끄러웠던 모양이오.']],go2(37,'황도의 방패','서쪽 전선으로'))});
 c4Add('magyoju',{24:()=>say([[OC,'또 왔네. 두 번이나 오다니, 내가 그렇게 보고 싶었나.'],[ME,'마지막이야.'],[OC,'…그래. 부탁 하나만 하자. 그날 내 앞에는 서지 마라. 질까 봐가 아니라, 재미가 없을까 봐.'],[ME,'네가 내 마당에 안 들어오면.'],[OC,'검마를 조심해라. 그건 사람이 아니야. 나 같은 놈이 하는 말이니 믿어도 된다.'],[ME,'너도 청연는 건드리지 마라.'],[OC,'내가 질 것 같은가?'],[ME,'오래전에 검을 맞댄 적이 있다. 그놈은 우리보다 셀 수도 있어.'],['','악호는 웃지 않았다. 두 사람은 더 말하지 않고 잔을 비웠다.']],go2(25,'마지막 잔','천하객잔에서 급보가 왔다'))});
@@ -5211,7 +5211,7 @@ function tenTick(dt){const n=npcs.find(n=>n.id==='hermit'),on=WAR&&WAR.id==='ten
 {const _r=realIntro2;realIntro2=function(){const go=()=>{warMark('pro',2);save();later(.2,_r);};if(CS||WAR||DLG)return _r();csPlay(WAREV.find(e=>e.id==='pro').intro(),[P.x,P.y],go);};}
 function ch1Play(id){const e=EVBY(id);if(CS||WAR||INT||M!==WORLD)return;warPlay(e);}
 {const _b=talkBingju;talkBingju=function(){if(Q.step===3)return ch1Play('tea');_b();};const _h=talkHermit;talkHermit=function(){if(Q.step===4)return ch1Play('ten');_h();};}
-/* ================= v69 천하제일 무술대회: 생사경 이상 열여섯이 겨루고 흑사천주는 관전한다 ================= */
+/* ================= v69 천하제일 무술대회: 초절정 이상 열여섯이 겨루고 흑사천주는 관전한다 ================= */
 const TNF={magyoju:['magyoju','demonlord35Battle','demonlord35Hurt',7.2,'#c0392b'],chunggae:['chunggaeAwake|u_chunggae','chunggaeBattle','chunggaeHurt',7.2,'#5fa86a'],heukyeom:['u_heukyeom','heukyeomBattle','heukyeomHurt',6.5,'#8a4ad0'],general:['general','generalBattle',null,6.2,'#c9a043'],e4:['seolhwa','seolhwaBattle',null,6.1,'#d0506a'],ma_hb0:['hyeolyeong',null,null,6,'#a02020'],bingju:['bingju',null,null,5.8,'#8fd0f0'],gd_0:['jeokun','jeokunBattle',null,5.3,'#d0683a'],hyeolsu:['u_hyeolsu',null,null,5.1,'#b03a3a'],ma_hb1:['u_ma_hb1',null,null,5,'#6a9a3a'],ma_hb2:['u_ma_hb2',null,null,5,'#7a7a9a'],heukyeong:['heukyeong',null,null,4.6,'#6a5a8a'],cgmaster:['u_cgmaster',null,null,4.4,'#5a8ac0'],geumrang:['u_geumrang',null,null,4.3,'#c8a850'],gd_1:['u_gd_1',null,null,4.3,'#4a7ac0'],gd_3:['u_gd_3',null,null,4.3,'#9a8a70']};
 const TNR=['16강','8강','4강','결승'];
 const TNS={
@@ -5267,7 +5267,7 @@ function tnDraw(){const m=TN,c=$('tnc'),W1=SW(),H1=SH(),D=Math.min(MOB?1.5:2,win
  for(const f of m.fxs){const q=f.t/f.max;g.save();g.globalAlpha=1-q;if(f.k==='ring'){g.strokeStyle=f.c;g.lineWidth=5*(1-q)+1;g.beginPath();g.ellipse(f.x,f.y,f.r*q+8,(f.r*q+8)*.42,0,0,7);g.stroke();}else if(f.k==='slash'){g.translate(f.x,f.y);g.scale(f.f,1);g.rotate(f.a);g.lineCap='round';for(const [lw,cl] of [[15,f.c],[6,'#fff6e0']]){g.strokeStyle=cl;g.lineWidth=lw*(1-q*.7);g.beginPath();g.arc(-f.r*.35,0,f.r,-1.15+q*.5,-.2+q*1.2);g.stroke();}}else{g.globalAlpha=.4*(1-q);g.fillStyle='#b8a888';g.beginPath();g.arc(f.x,f.y,f.r*(1+q),0,7);g.fill();}g.restore();}
  /* 글자 */g.setTransform(D,0,0,D,0,0);g.textAlign='center';const small=H1<460,fs=small?13:16,tx=(t,x,y,f,col,al)=>{g.font=f;g.textAlign=al||'center';g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.85)';g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y);};
  const ft='"Nanum Myeongjo",serif',fn='"Noto Sans KR",sans-serif';tx('天下第一 武術大會',W1/2,small?24:36,`800 ${small?17:24}px ${ft}`,'#e8c37a');
- if(m.phase==='intro'){tx('생사경을 넘은 열여섯이 비무대에 오른다',W1/2,H1*.36,`800 ${small?20:30}px ${ft}`,'#f4e4c0');tx('흑사천주는 자리에 앉아 지켜본다',W1/2,H1*.36+(small?26:38),`500 ${fs}px ${fn}`,'#d8c8a8');}
+ if(m.phase==='intro'){tx('초절정을 넘은 열여섯이 비무대에 오른다',W1/2,H1*.36,`800 ${small?20:30}px ${ft}`,'#f4e4c0');tx('흑사천주는 자리에 앉아 지켜본다',W1/2,H1*.36+(small?26:38),`500 ${fs}px ${fn}`,'#d8c8a8');}
  else if(m.phase==='end'){tx('천하제일',W1/2,H1*.24,`800 ${small?18:26}px ${ft}`,'#e8c37a');tx(m.champ.n,W1/2,H1*.24+(small?32:48),`800 ${small?30:46}px ${ft}`,'#fff3d4');tx(`예상 ${m.right} / ${m.hits} 적중${m.first?' · 첫 관전 은자 5,000':''}`,W1/2,H1*.24+(small?54:80),`500 ${fs}px ${fn}`,'#d8c8a8');}
  else{tx(`${TNR[m.round]} · ${m.mi+1} / ${m.list.length/2} 대전`,W1/2,small?42:62,`500 ${fs}px ${fn}`,'#d8c8a8');const bw=Math.min(W1*.28,330),y=small?52:78;m.F.forEach((f,i)=>{const x=i?W1/2+14:W1/2-14-bw;g.fillStyle='rgba(10,8,6,.75)';g.fillRect(x-2,y-2,bw+4,12);g.fillStyle='#b8322a';const w=bw*f.hp;g.fillRect(i?x:x+bw-w,y,w,8);tx(f.n+(m.pick===i?' ◀ 예상':''),i?x:x+bw,y+(small?25:30),`700 ${fs}px ${fn}`,'#fff0d0',i?'left':'right');});}
  if(m.banner){const q=Math.min(1,m.bannerT*4);g.globalAlpha=q;tx(m.banner,W1/2,H1*.42,`800 ${(small?30:48)*(1.3-.3*q)}px ${ft}`,'#ffe6a8');g.globalAlpha=1;}
@@ -5334,7 +5334,7 @@ function clStat(){const o={};for(const s of CLS){const it=ITEMS[P.equip[s]];for(
 function clPanel(det){const at=clIdx(),top=clTop();det.innerHTML='';const h=document.createElement('div');h.innerHTML=`<b style="color:#d6aa4f;font-size:15px">옷 · ${CLT[at].n}</b><div class="st2">${clStat()}</div><div class="st2">무혼이 오르면 옷이 저절로 좋아진다. 어떤 모습을 골라도 능력치는 가장 강한 것을 유지한다.</div>`;det.appendChild(h);
  const g=document.createElement('div');g.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:8px';det.appendChild(g);const add=(nm,k,v,ok,on,sub)=>{const b=document.createElement('button');b.className='sm';b.style.cssText='display:flex;flex-direction:column;align-items:center;gap:3px;width:96px;min-height:118px;padding:6px 4px;white-space:normal;line-height:1.25;'+(on?'border-color:#ffd36a;color:#ffd36a;':'')+(ok?'':'opacity:.45;');const im=k&&ART[k+'0_0']||ART.heroSword0_0;if(im){const c=mkCanvas(60,76),x=c.getContext('2d');x.imageSmoothingQuality='high';const s=Math.min(58/im.width,74/im.height);x.drawImage(im,(60-im.width*s)/2,76-im.height*s,im.width*s,im.height*s);if(!ok){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(8,6,5,.82)';x.fillRect(0,0,60,76);}b.appendChild(c);}const t=document.createElement('span');t.textContent=nm;b.appendChild(t);if(sub){const s=document.createElement('small');s.textContent=sub;s.style.color='#a3957c';b.appendChild(s);}b.disabled=!ok;b.onclick=()=>{setLook(v);toast(`모습: ${nm}`);};g.appendChild(b);};
  const art=c=>{const k=c.look;return k&&(ART[k.replace(/V2$/,'S')+'0_0']&&/^dragon/.test(k)?k.replace(/V2$/,'S'):k);};
- add('자동',art(CLT[top]),null,true,Q.look==null,'가장 높은 모습');CLT.forEach((c,i)=>{const ok=clHas(i);add(c.n,art(c),i,ok,Q.look===i,ok?'':c.p==='T_'?'흑천 9종 수집':REALMS[c.r]+'부터');});}
+ add('자동',art(CLT[top]),null,true,Q.look==null,'가장 높은 모습');CLT.forEach((c,i)=>{const ok=clHas(i);add(c.n,art(c),i,ok,Q.look===i,ok?'':c.p==='T_'?'흑천 9종 수집':realmGateLabel(c.r));});}
 {const _r=renderInv;renderInv=function(){const cl=invSel&&invSel.from==='cl';_r();const D=$('pdoll');for(const s of ['pants','shoes','hat'])D.querySelectorAll('.s_'+s).forEach(e=>e.remove());const a=D.querySelector('.s_armor');if(a){const c=CLT[clIdx()];a.querySelector('small')&&(a.querySelector('small').textContent='옷 · '+c.n);a.dataset.item='';a.classList.toggle('sel',!!cl);a.onclick=()=>{invSel={from:'cl'};renderInv();const d=document.querySelector('#bag .idet');d&&d.scrollIntoView&&d.scrollIntoView({block:'nearest'});};}
  if(cl){const d=document.querySelector('#bag .idet');if(d){clPanel(d);d.parentNode.prepend(d);}}else{const b=document.createElement('button');b.className='sm';b.style.cssText='margin:0 6px 6px 0;border-color:#d6aa4f;color:#f0cf8a';b.textContent=`옷 · ${CLT[clIdx()].n} (모습 고르기)`;b.onclick=()=>{invSel={from:'cl'};renderInv();};$('bag').prepend(b);}};}
 
@@ -5353,7 +5353,7 @@ function stackOf(L){const o={},r=[];L.forEach((id,i)=>{if(o[id])o[id].n++;else r
 for(const k in SQ)delete SQ[k];
 /* 극 무공이 하나 늘 때마다 공격이 조금씩 오른다 */
 let mxKey='',mxAtk=0;{const _c=calcRealm;calcRealm=function(){const r=_c();let a=0;for(const id in MG){const g=MG[id];if(activeMartial(g)&&(g.tier===1||P.learned.includes(id))&&(P.mast[id]||0)>=99.99)a+=(g.tier===3?1.2:g.tier===2?.9:.6)*martialWeight(g);}mxAtk=TEST_MODE?0:a;return r;};const _g=gear;gear=function(k){return _g(k)+(k==='atk'?mxAtk:0);};}
-/* 기천경 심화부터는 던전에서 무기 · 장신구를 갖출수록 무혼이 잘 쌓인다 */
+/* 화경부터는 던전에서 무기 · 장신구를 갖출수록 무혼이 잘 쌓인다 */
 const GEARN=['','','','신품','전설','상승전설','절세전설'];
 function gearNeed(){const c=P.realmCap||0;return c<6?0:c<8?3:c<10?4:c<12?5:6;}
 function gearHave(){const nd=gearNeed();let n=0;for(const s of ['weapon','acc','neck','ring','ring2']){const it=ITEMS[P.equip[s]];if(it&&Math.max(it.g||0,it.drag?4:0)>=nd)n++;}return n;}
@@ -5375,19 +5375,19 @@ let bandR=-1,bandT=0;
 {const _u=update;update=function(dt){_u(dt);if(!running||!worldReady)return;for(const e of mobs)if(!e.tuned)tuneMob(e);
  if(TEST_MODE)return;
  if((bandT-=dt)<=0){bandT=1;if(M===WORLD&&!INT&&P.alive){const r=regionAt(P.x,P.y);if(r!==bandR){bandR=r;const B=BAND[r];if(B&&B[0]>(P.realmCap||0)+.4)toast(`이 땅의 적은 ${REALMS[Math.floor(B[0])]} 수준이다 · 지금은 위험하다`,'#ff9a7a');}}
-  /* 기천경 초입: 남은 성장 이야기를 접고 그 힘만 받는다 */if((P.realmCap||0)>=5&&!Q.gEnd&&!DLG&&!Q.jump){Q.gEnd=1;Q.st=Q.st||{};for(const a of ARCS)if(!arcDone(a.id))for(const k of ['atk','hp','def'])if(a.reward[k])Q.st[k]=(Q.st[k]||0)+a.reward[k];showTitle('기천경 초입','모든 봉인이 풀렸다 · 이제 본편이 시작된다');onGear();save();}
+  /* 화경: 남은 성장 이야기를 접고 그 힘만 받는다 */if((P.realmCap||0)>=5&&!Q.gEnd&&!DLG&&!Q.jump){Q.gEnd=1;Q.st=Q.st||{};for(const a of ARCS)if(!arcDone(a.id))for(const k of ['atk','hp','def'])if(a.reward[k])Q.st[k]=(Q.st[k]||0)+a.reward[k];showTitle('화경','모든 봉인이 풀렸다 · 이제 본편이 시작된다');onGear();save();}
   /* 이야기로 얻던 유품 */for(const [st,id] of [])if(Q.step>=st&&!Q.jump&&!ownsItem(id)){P.bag.push(id);showTitle('劍聖遺品',ITEMS[id].name);save();break;}
   if(P.qa&&P.qa.k==='train'&&!chMiss()&&!DLG){P.auto=false;P.huntType=null;P.target=null;P.qa={k:'main'};qaLater(goMain,1.2);}}};}
-/* 본편이 막히면: 기천경 심화 전에는 사냥터에서 수련, 그 뒤로는 던전에서 스스로 준비한다 */
+/* 본편이 막히면: 화경 전에는 사냥터에서 수련, 그 뒤로는 던전에서 스스로 준비한다 */
 function trainGo(m){if((P.realmCap||0)>=6){P.qa=null;P.auto=false;toast(`다음 장은 ${gateText()} · 던전에서 무기와 장신구를 갖추며 무혼을 쌓자 (제련 · 던전)`,'#ffd08a');return;}const h=HUNTS.find(z=>z.id==='h_shadow'),x=(h.x+.5)*T,y=(h.y+.5)*T;toast(`다음 장은 ${gateText()} · ${h.name}에서 수련한다`,'#ffe0a0');if(Math.hypot(x-P.x,y-P.y)<360){startHunt('shadow');P.qa={k:'train'};}else{routeTo2({x,y,hunt:'shadow'},h.name+'(으)로 간다');P.qa={k:'train'};}}
 {const _c=c5Tick;c5Tick=function(){if(mainGateOk())_c();};}
 {const _s=sideHTML;sideHTML=function(){let h=_s();const nd=gearNeed();if(nd&&!TEST_MODE){const n=gearHave();h=`<div class="sub" style="color:#9fe0c8">던전 수련 · ${GEARN[nd]} 이상 무기 · 장신구 ${n}/5 · 무혼 ×${(.4+.15*n).toFixed(2)}</div>`+h;}return h;};}
-renderQL=function(){$('qlwsub').textContent=`무혼 ${P.wongi} · ${REALMS[P.realmCap||0]}`;$('qlwtabs').innerHTML='';const L=$('qlwlist');const row=(a,b,c)=>{const d=document.createElement('div');d.className='it';d.innerHTML=`<div class="l"><b style="color:${c||'#d6aa4f'}">${a}</b><div class="st">${b}</div></div><div class="r"></div>`;L.appendChild(d);};L.innerHTML='';
+renderQL=function(){$('qlwsub').textContent=`무혼 ${P.wongi} · ${visibleRealmName(P.realmCap||0)}`;$('qlwtabs').innerHTML='';const L=$('qlwlist');const row=(a,b,c)=>{const d=document.createElement('div');d.className='it';d.innerHTML=`<div class="l"><b style="color:${c||'#d6aa4f'}">${a}</b><div class="st">${b}</div></div><div class="r"></div>`;L.appendChild(d);};L.innerHTML='';
  row('본편',questLine()+(mainGateOk()?'':` · <span style="color:#ff9a7a">${gateText()}에서 열린다</span>`));
- for(const a of ARCS){const s=arcSt(a.id),dn=arcDone(a.id);row('성장 이야기 · '+a.name,dn?'끝냈다':(P.realmCap||0)>=5&&arcCur()!==a?'기천경 초입에 올라 지나갔다 (힘은 받았다)':`${a.where} · ${s.i}/${a.q.length}${s.on?' · '+a.q[s.i].t:''}`,dn?'#8fe08a':null);}
+ for(const a of ARCS){const s=arcSt(a.id),dn=arcDone(a.id);row('성장 이야기 · '+a.name,dn?'끝냈다':(P.realmCap||0)>=5&&arcCur()!==a?'화경에 올라 지나갔다 (힘은 받았다)':`${a.where} · ${s.i}/${a.q.length}${s.on?' · '+a.q[s.i].t:''}`,dn?'#8fe08a':null);}
  const nm=['제1장','제2장','제3장','외전','제4장','제5장','제6장','제7장'];CHREQ.forEach((c,i)=>row(nm[i],`무혼 ${c[1]} · ${wRealm(c[1])}`,(P.wongi||0)>=c[1]?'#8fe08a':'#8a8070'));};
 /* ================= v71 서막: 검성의 뜰에서 흑사천까지 (사용자 2026-12-04) =================
-   새로 시작하면 검성의 제자로 시작한다. 뜰에서 자라 기천경 초입으로 세상에 나오고, 강호를 거쳐 구연에 흑사천을 세운 뒤 본편 제1장이 열린다. */
+   새로 시작하면 검성의 제자로 시작한다. 뜰에서 자라 화경으로 세상에 나오고, 강호를 거쳐 구연에 흑사천을 세운 뒤 본편 제1장이 열린다. */
 TOWNS.push({id:'gsy',name:'검성의 뜰',x:370,y:880,r:7,style:'hut',tpl:'GSY'});
 TPL.GSY=[[-5,-6,6,4,1,'house'],[3,-4,3,3,1,'hut']];
 const PQ=[
@@ -5494,7 +5494,7 @@ function pqStep(){pqHomeSet();pqPlace();
 const PQ_FILTER='saturate(1.12) brightness(1.09)';
 {const wrapK=fn=>function(sx,sy,...r){if(!pqPlain())return fn(sx,sy,...r);const k=pqAge();ctx.save();ctx.translate(sx,sy);ctx.scale(k,k);ctx.translate(-sx,-sy);ctx.filter=PQ_FILTER;let o;try{o=fn(sx,sy,...r);}finally{ctx.restore();}return o;};packHero=wrapK(packHero);inkHero=wrapK(inkHero);}
 
-{const _pt=playerTag;playerTag=function(px,py){if(!pqPlain())return _pt(px,py);tagText(px,py,ME+' · '+REALMS[P.realm],realmColor(P.realm),arcDone('p5')?'검성의 첫째 제자 · 강호를 떠돈다':'검성의 첫째 제자');};}
+{const _pt=playerTag;playerTag=function(px,py){if(!pqPlain())return _pt(px,py);tagText(px,py,ME+' · '+currentRealmName(),realmColor(P.realm),arcDone('p5')?'검성의 첫째 제자 · 강호를 떠돈다':'검성의 첫째 제자');};}
 /* 퀘스트 창 */
 mainGateOk=(_mg=>function(){return !pqOn()&&_mg();})(mainGateOk);
 {const _gt=gateText;gateText=function(){return pqOn()?'서막을 마친 뒤':_gt();};}
@@ -5565,7 +5565,7 @@ for(const k in arcSpotC)delete arcSpotC[k];
 {const _um=updMob;updMob=function(e,dt){_um(e,dt);if(e.dummy||e.boss||M!==WORLD||e.state==='chase'||e.state==='wind'||e.state==='recover')return;const dc=dumC(),d=Math.hypot(e.x-dc[0],e.y-dc[1]);if(d<DUM_R+T){e.wa=Math.atan2(e.y-dc[1],e.x-dc[0]);e.wm=true;e.wt=Math.max(e.wt||0,1.2);}};}
 
 /* 걸음 · 경공 속도: 처음엔 느리고, 무혼와 경공(유풍보) 수련도가 오를수록 빨라진다.
-   예전의 처음 속도(0.72)는 기천경 초입(무혼 620)에 경공을 다 익혔을 때 — 검성의 뜰을 떠날 때의 속도다 */
+   예전의 처음 속도(0.72)는 화경(무혼 620)에 경공을 다 익혔을 때 — 검성의 뜰을 떠날 때의 속도다 */
 mvMul=function(){const w=P.wongi||0,b=Math.min(1,((P.mast&&P.mast.bobeop)||0)/99.99);
   const early=.40+.20*Math.min(1,w/620)+.12*b;
   return early+.44*Math.pow(Math.max(0,Math.min(1,(w-620)/2180)),.7);};
@@ -5601,13 +5601,13 @@ pqClName=function(){const pl=!!pqPlain();if(pl===pqClK)return;pqClK=pl;CLT[0].n=
   if(ui.inv)renderInv();};pqClK=null;
 
 /* ================= v74 · 사용자 수정 14가지 (2026-12-05) =================
-   한 번에 입기 없앰 · 길의 몹은 생사경까지 · 보라 이상 팔기 · 소지품 닫기 위로 · 제련 창에 합성 · 도감 고침 · 세트 효과 없앰
+   한 번에 입기 없앰 · 길의 몹은 초절정까지 · 보라 이상 팔기 · 소지품 닫기 위로 · 제련 창에 합성 · 도감 고침 · 세트 효과 없앰
    귀환 · 범위 등은 지도 왼쪽 세로 줄 · 궁극기 재사용 숫자 · 검성의 무기는 이름 없는 노인(검성)에게서 · 초상화 아래 표시 · 흑사천은 세운 뒤에 · 던전 반복 사냥은 3층 보스부터 */
 
 /* 1) 세트 한 번에 입기 버튼을 없앤다 (삿갓 쓰고 벗기만 남긴다) */
 setButtons=function(box){const h=document.createElement('button');h.className='sm';h.style.cssText='margin:0 6px 6px 0';h.textContent=Q.hatOff?'삿갓 쓰기':'삿갓 벗기';h.onclick=()=>{Q.hatOff=!Q.hatOff;toast(Q.hatOff?'삿갓을 벗었다 (능력치는 그대로)':'삿갓을 썼다');save();renderInv();};box.appendChild(h);};
 
-/* 2) 길에 널린 몹은 어느 땅이든 생사경까지 (이야기 인물 · 보스 · 비무 상대는 그대로) */
+/* 2) 길에 널린 몹은 어느 땅이든 초절정까지 (이야기 인물 · 보스 · 비무 상대는 그대로) */
 const MOB_CAP=4.6;
 {const _tm=tuneMob;tuneMob=function(e){_tm(e);if(M!==WORLD||e.boss||e.npc||e.dummy||e.arc||e.warBoss||e.keep||e.type==='warfoe'||!(e.realm>MOB_CAP))return;
   const d=e.realm-MOB_CAP,fr=e.hp/e.maxHp;e.realm=MOB_CAP;e.maxHp=Math.max(1,Math.round(e.maxHp/Math.pow(1.3,d)));e.hp=e.maxHp*fr;e.atk=Math.round(e.atk/Math.pow(1.14,d));};}
@@ -5647,24 +5647,24 @@ let rareArm=0;
   if(forgeTab==='SYN'){const L=$('fgl');L.innerHTML='';synthHTML(L);}};}
 {const _s2=synth2;synth2=function(a,b,c,d){_s2(a,b,c,d);save();const w=$('forgew');if(w&&!w.hidden)forgeMenu();};}
 
-/* 6 · 10) 도감: 검성의 무기는 패산군 곁의 이름 없는 노인(검성)에게서. 옷은 무혼을 따라 자란다 */
+/* 6 · 10) 도감: 검성의 무기는 패산군 곁의 이름 없는 노인(검성)에게서. */
 const RWPN=['R_sword','R_fist','R_saber','R_spear','R_axe'];
-{const _so=sourceOf2;sourceOf2=function(it){if(it&&RWPN.includes(it.id))return['패산군 남궁혁 곁의 이름 없는 노인(검성)과 전투 · 무극경부터 · 이기면 다섯 무기를 한꺼번에'];
-  if(it&&it.relic&&CLS.includes(it.slot))return['옷은 따로 얻지 않는다 · 무혼이 무극천존에 이르면 옷이 검성의 유품이 된다'];return _so(it);};}
-const DROPFIX=[['숨은 고수와의 전투에서만 (9점)','무기 다섯: 패산군 곁의 이름 없는 노인(검성)과 전투 · 무극경부터 한 번에 · 장신구: 이야기와 던전 · 옷: 무혼을 따라'],['이길 때마다 검성의 유품 하나','이길 때마다 은자와, 검성의 옥패가 없으면 옥패(있으면 신품) · 무극경이 되면 곁의 이름 없는 노인(검성)이 검성의 무기 다섯을 걸고 겨룬다'],['석백로 합성','합성(제련 창 · 석백로)'],['흑사천 병기고(석백로) 합성','합성(제련 · 던전 창의 합성 칸 · 석백로)']];
+{const _so=sourceOf2;sourceOf2=function(it){if(it&&RWPN.includes(it.id))return['패산군 남궁혁 곁의 이름 없는 노인(검성)과 전투 · 생사경(무혼 1,610)부터 · 이기면 다섯 무기를 한꺼번에'];
+  if(it&&it.relic&&CLS.includes(it.slot))return['검성의 옷은 형상변환으로 적용한다'];return _so(it);};}
+const DROPFIX=[['숨은 고수와의 전투에서만 (9점)','무기 다섯: 패산군 곁의 이름 없는 노인(검성)과 전투 · 생사경(무혼 1,610)부터 한 번에 · 장신구: 이야기와 던전 · 옷: 무혼을 따라'],['이길 때마다 검성의 유품 하나','이길 때마다 은자와, 검성의 옥패가 없으면 옥패(있으면 신품) · 생사경이 되면 곁의 이름 없는 노인(검성)이 검성의 무기 다섯을 걸고 겨룬다'],['석백로 합성','합성(제련 창 · 석백로)'],['흑사천 병기고(석백로) 합성','합성(제련 · 던전 창의 합성 칸 · 석백로)']];
 function fixTextIn(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){let v=n.nodeValue,o=v;for(const [a,b] of DROPFIX)if(v.includes(a))v=v.split(a).join(b);if(v!==o)n.nodeValue=v;}}
 {const _rd=renderDrops2;renderDrops2=function(){_rd();fixTextIn($('dropw'));};}
 
-/* 10) 이름 없는 노인 = 검성. 무극경이 되어 패산군을 찾아가면 이야기가 열린다. 이기면 검성의 무기 다섯을 한꺼번에 */
+/* 10) 이름 없는 노인 = 검성. 생사경이 되어 패산군을 찾아가면 이야기가 열린다. 이기면 검성의 무기 다섯을 한꺼번에 */
 const GS_R=10;
 function gsOldAdd(){if(npcs.find(n=>n.id==='gs_old'))return;const g=npcs.find(n=>n.id==='gs_m'),look=Object.assign({},g?g.look:{robe:'#b8b2aa',trim:'#2a2826',hair:'#e6e6e6',weapon:'sword',longhair:true,beard:true});
   addNpc({id:'gs_old',name:'이름 없는 노인',title:'패산군의 오두막 · 장작 패는 노인',town:'hermit',dx:2,dy:1,realm:-1,hideRealm:true,art:'u_geomseong',look,quiet:false,talk:()=>talkGsOld()});}
 function talkGsOld(){const S='이름 없는 노인';
   if(Q.gsWon)say([[S,'칼은 쓰라고 있는 것이다. 아끼지 말거라.']]);
-  else if((P.realmCap||0)<GS_R)say([[S,'…아직 칼이 무겁구나. 무극경이 되면 다시 오너라.']]);
-  else say([[S,'칼 다섯 자루가 있다. 하나씩 나눠 줄 생각은 없다.'],[S,'이기면 다섯 모두 가져가거라. 지면… 다시 오면 되고.'],['','(R로 결투를 신청한다 · 무극경부터)']]);}
+  else if((P.realmCap||0)<GS_R)say([[S,'…아직 칼이 무겁구나. 생사경이 되면 다시 오너라.']]);
+  else say([[S,'칼 다섯 자루가 있다. 하나씩 나눠 줄 생각은 없다.'],[S,'이기면 다섯 모두 가져가거라. 지면… 다시 오면 되고.'],['','(R로 결투를 신청한다 · 생사경 · 무혼 1,610 이상)']]);}
 {const _th=talkHermit;talkHermit=function(){if((P.realmCap||0)>=GS_R&&!Q.gsq){const H=hermitKnown()?'남궁혁':'나무꾼 노인';Q.gsq=1;gsOldAdd();
-   say([[H,'…그 경지까지 왔구나. 그럼 나 말고 저 늙은이를 보거라.'],['','(오두막 처마 밑에서 이름 없는 노인 하나가 장작을 패고 있다.)'],[H,'검성의 물건 가운데 칼붙이는 내가 맡은 게 아니다. 저 사람이 쥐고 있지.'],[H,'무극경이 아니면 상대도 안 해 준다더군.'],[ME,'…저 노인은 누굽니까.'],[H,'이름 없는 노인. 그렇게만 알아 두거라.']],()=>{toast('이름 없는 노인에게 결투(R)를 신청한다 · 이기면 검성의 무기 다섯','#fff4b0');save();});return;}
+   say([[H,'…그 경지까지 왔구나. 그럼 나 말고 저 늙은이를 보거라.'],['','(오두막 처마 밑에서 이름 없는 노인 하나가 장작을 패고 있다.)'],[H,'검성의 물건 가운데 칼붙이는 내가 맡은 게 아니다. 저 사람이 쥐고 있지.'],[H,'생사경이 아니면 상대도 안 해 준다더군.'],[ME,'…저 노인은 누굽니까.'],[H,'이름 없는 노인. 그렇게만 알아 두거라.']],()=>{toast('이름 없는 노인에게 결투(R)를 신청한다 · 이기면 검성의 무기 다섯','#fff4b0');save();});return;}
   _th();};}
 {const _du=duelable;duelable=function(x){if(x&&x.id==='gs_old')return npcs.includes(x)&&!x.away&&!x.dead&&Q.gsq>=1&&!Q.gsWon&&(P.realmCap||0)>=GS_R;return _du(x);};}
 {const _sd=startNpcDuel;startNpcDuel=function(n){_sd(n);if(n.id!=='gs_old')return;const b=mobs.find(m=>m.npc===n);if(!b)return;
@@ -5692,7 +5692,7 @@ let ctopV=-1,qtopV=-1;function chipsFix(){const h=$('hud'),c=$('chips');if(!h||!
 const HSC_NM={hsc:['흑사천','서쪽 언덕의 빈 장원'],y_hsc:['흑사천 수련장','빈 장원 뒷마당']};
 function hscName(){const pl=!!(typeof pqPlain==='function'&&pqPlain());for(const id in HSC_NM){const t=townById(id);if(t)t.name=HSC_NM[id][pl?1:0];}
   const s=npcs.find(n=>n.id==='e4');if(s){if(s._t0==null)s._t0=s.title;s.title=pqOn()&&!arcDone('p10')?'술동이를 인 여인':s._t0;}}
-{const _pt=playerTag;playerTag=function(px,py){if(!(typeof pqPlain==='function'&&pqPlain()))return _pt(px,py);const ct=curTitle();tagText(px,py,ME+' · '+REALMS[P.realm],realmColor(P.realm),ct||'');ctx.font='600 11px "Noto Sans KR",sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText('검성 문하',px,py-28);ctx.fillStyle='#d8c8a0';ctx.fillText('검성 문하',px,py-28);};}
+{const _pt=playerTag;playerTag=function(px,py){if(!(typeof pqPlain==='function'&&pqPlain()))return _pt(px,py);const ct=curTitle();tagText(px,py,ME+' · '+currentRealmName(),realmColor(P.realm),ct||'');ctx.font='600 11px "Noto Sans KR",sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText('검성 문하',px,py-28);ctx.fillStyle='#d8c8a0';ctx.fillText('검성 문하',px,py-28);};}
 
 /* 13) 던전 자동 반복 사냥: 바로 3층(가장 깊은 곳)으로 가서 보스부터, 보스가 없으면 가까운 몹부터 */
 {const _ed=enterDungeon;enterDungeon=function(id,fl){const D=DUNGEONS[id];if(P.farm===id&&D&&fl<D.floors)fl=D.floors;return _ed(id,fl);};}
@@ -5770,8 +5770,8 @@ $('bnew').onclick=()=>start(false,true);$('btest').onclick=()=>start(false,true)
 /* 휴대용 통합판 */
 const chapter8Ids=['war8_sinji','war8_magyo'];
 const chapter8Bosses=[
-  {name:'검마',npcId:'geomma',realm:10,hp:58000,atk:210,def:26,col:'#bb8aff',desc:'흑월궁의 우두머리 · 무극경'},
-  {name:'마교주 악호',npcId:'magyoju',realm:10,hp:68000,atk:230,def:28,col:'#ff6956',desc:'마교의 우두머리 · 무극경'}
+  {name:'검마',npcId:'geomma',realm:10,hp:58000,atk:210,def:26,col:'#bb8aff',desc:'흑월궁의 우두머리 · 생사경'},
+  {name:'마교주 악호',npcId:'magyoju',realm:10,hp:68000,atk:230,def:28,col:'#ff6956',desc:'마교의 우두머리 · 생사경'}
 ];
 const war8=()=>chapter8Ids.includes(M?.id);
 const chapter8State=()=>chapter8Drill||Q.mobileWar||(Q.mobileWar={front:0,floor:1,fallen:{},slain:{},health:{}});
@@ -6389,7 +6389,7 @@ const rivalSections=[
   {id:'sp',name:'사파',town:'hp',start:72,rate:6,robe:'#743c34'},
   {id:'royal',name:'천령조정군',town:'hwang',start:155,rate:10,robe:'#826232'}
 ];
-const armyRealm=['','','화경','현경','생사경','기천경 초입'];
+const armyRealm=['','','일류','절정','초절정','화경'];
 const armyTrainCost=[0,0,480,1250,5200,14800];
 const armyTrainTime=[0,0,28,55,120,240];
 const rivalCycle=180000;
@@ -6415,7 +6415,7 @@ function armyRecruit(count){
     rare+=talent>=4?1:0;
     a.soldiers.push({id:++a.serial,realm:1,talent,rank:0});
   }
-  toast('병사 '+count+'명 모집'+(rare?' · 생사경 이상 잠재력 '+rare+'명':''));
+  toast('병사 '+count+'명 모집'+(rare?' · 초절정 이상 잠재력 '+rare+'명':''));
   save();renderEstate();return true;
 }
 function armyComplete(now=Date.now()){
@@ -6558,12 +6558,12 @@ function armyPresence(){
 }
 function renderEstateForces(win){
   const e=estateState(),a=estateArmy(),busy=a.soldiers.filter(s=>s.training||s.post).length;
-  const top=estateSection(win,'병력 모집과 수련','병사 '+a.soldiers.length+'/'+armyLimit()+'명 · 활동 중 '+busy+'명 · 생사경 잠재력 1% · 기천경 초입 잠재력 0.1%');
+  const top=estateSection(win,'병력 모집과 수련','병사 '+a.soldiers.length+'/'+armyLimit()+'명 · 활동 중 '+busy+'명 · 초절정 잠재력 1% · 화경 잠재력 0.1%');
   top.append(estateButton(armyRecruitLabel(a),armyRecruit,!!a.recruitment||!armyRecruitCount(a)||P.silver<armyRecruitCount(a)*armyRecruitPrice));
   const trainable=a.soldiers.filter(s=>!s.wounded&&!s.post&&!s.training&&!estateRecruitBusy(s.id)&&s.realm<s.talent);
   const total=trainable.reduce((sum,s)=>sum+armyTrainCost[s.realm+1],0);
   top.append(estateButton('가능한 병사 '+trainable.length+'명 일괄 자동 수련 · '+estateCurrency(total),()=>armyTrain(trainable.map(s=>s.id)),!trainable.length||P.silver<total));
-  for(const [key,label] of [['all','최근 병사'],['talent','생사경 이상 재능'],['active','수련·파견 중'],['trained','현경 이상']]){
+  for(const [key,label] of [['all','최근 병사'],['talent','초절정 이상 재능'],['active','수련·파견 중'],['trained','절정 이상']]){
     top.append(estateButton(label,()=>{armyFilter=key;armyPage=0;renderEstate();},armyFilter===key));
   }
   const filtered=a.soldiers.filter(s=>armyFilter==='talent'?s.talent>=4:armyFilter==='active'?s.training||s.post:armyFilter==='trained'?s.realm>=3:true).reverse();
@@ -6580,7 +6580,7 @@ function renderEstateForces(win){
   for(const s of roster){
     const remain=t=>Math.max(0,Math.ceil((t-Date.now())/1000));
     const status=estateRecruitBusy(s.id)?' · 채집 파견 중':s.training?' · 수련 '+remain(s.training.until)+'초':s.post?' · '+commandRegions.find(r=>r.id===s.post.region).name+' 파견 '+missionClock(remain(s.post.due)):'';
-    const row=estateSection(win,armyRole(s)+' '+s.id,(armyRealm[s.realm]||'초입경')+' · 한계 '+armyRealm[s.talent]+status);
+    const row=estateSection(win,armyRole(s)+' '+s.id,(armyRealm[s.realm]||'이류')+' · 한계 '+armyRealm[s.talent]+status);
     if(s.wounded){row.append(document.createTextNode("부상 · 전후 복구에서 치료 가능"));continue;} if(s.training||estateRecruitBusy(s.id))continue;
     if(s.post){row.append(estateButton('파견 보상 '+estateCurrency(s.post.pay),()=>armyClaim(s.id),!!remain(s.post.due)));continue;}
     if(s.realm<s.talent)row.append(estateButton('자동 수련 시작 · '+estateCurrency(armyTrainCost[s.realm+1]),()=>armyTrain([s.id]),P.silver<armyTrainCost[s.realm+1]));
@@ -6606,7 +6606,7 @@ function renderEstateRivals(win){
   const rivals=rivalRead();
   for(const f of rivalSections){
     const r=rivals.groups[f.id];
-    estateSection(win,f.name+' · 병력 '+estateCurrency(r.troops)+'명','화경 이상 '+r.hwa+' · 현경 이상 '+r.hyeon+' · 생사경 이상 '+r.saeng+' · 기천경 초입 '+r.hae+' / 3분마다 육성');
+    estateSection(win,f.name+' · 병력 '+estateCurrency(r.troops)+'명','일류 이상 '+r.hwa+' · 절정 이상 '+r.hyeon+' · 초절정 이상 '+r.saeng+' · 화경 '+r.hae+' / 3분마다 육성');
   }
 }
 {
@@ -7068,7 +7068,7 @@ const originalTrueCraft=makeTrueWeapon;
 makeTrueWeapon=function(line){
   const c=trueWeaponChecks(line);
   if(!c.relics||!c.realm||!c.silver||c.count<3){
-    toast('검성 무기 5종 · 무극경 초월 · 같은 계열 무기 (절세전설 3개 또는 동등한 하위 장비) · 은자 5,000이 필요합니다.');
+    toast('검성 무기 5종 · 자연경 · 같은 계열 무기 (절세전설 3개 또는 동등한 하위 장비) · 은자 5,000이 필요합니다.');
     return false;
   }
   P.silver-=trueWeaponFee;
@@ -7084,13 +7084,13 @@ synthHTML=function(box){
   const c=trueWeaponChecks('sword'),owned=RWPN.filter(id=>ownsItem(id)).length;
   const requirements=document.createElement('p');
   requirements.style.color='#dbcaeb';
-  requirements.textContent='검성 무기 '+owned+'/5종 보유 · 무극경 초월 이상 '+(c.realm?'충족':'미달')+' · 은자 5,000';
+  requirements.textContent='검성 무기 '+owned+'/5종 보유 · 자연경 이상 '+(c.realm?'충족':'미달')+' · 은자 5,000';
   section.insertBefore(requirements,section.querySelector('button'));
   for(const button of section.querySelectorAll('button'))if(!c.relics||!c.realm||!c.silver)button.disabled=true;
 };
 const truePreSource=sourceOf2;
 sourceOf2=function(it){
-  if(it?.id?.startsWith('T_'))return ['검성 무기 5종 보유 · 무극경 초월 이상 · 같은 계열 무기 (절세전설 3개 또는 동등한 하위 장비) · 은자 5,000'];
+  if(it?.id?.startsWith('T_'))return ['검성 무기 5종 보유 · 자연경 이상 · 같은 계열 무기 (절세전설 3개 또는 동등한 하위 장비) · 은자 5,000'];
   return truePreSource(it);
 };
 /* 검성 장신구는 대응 절세전설보다 모든 능력치가 같거나 높다. */
@@ -7381,10 +7381,10 @@ const releaseLanguages={
   '남궁혁':['Namgung Hyeok','南宫赫'],'검마':['Sword Demon','剑魔'],'설화':['Seolhwa','尹雪荷'],'강무영':['Gang Muyeong','姜无影'],
   '서청운':['Seo Cheongun','徐青云'],'진묵하':['Jin Mukha','秦墨河'],'하은서':['Ha Eunseo','夏银书'],'단운혁':['Dan Unhyeok','段云赫'],
   '흑련호법':['Black Lotus Guardian','黑莲护法'],'적련호법':['Crimson Lotus Guardian','赤莲护法'],'진하운':['Jin Haun','秦河云'],'석백로':['Seok Baekro','石白炉'],
-  '생사경':['Soulbound','冥魂境'],'기천경 초입':['Veilbreaker','破界境'],'기천경 심화':['Tranquil Void','虚静境'],'자연경':['Mystic Sky','玄天境'],
-  '자연경':['Empty Heart','心空境'],'자연경 초월':['Myriad Forms','万象境'],'무극경':['Limitless · Entry','无极境·初期'],
-  '무극경':['Beyond Heaven','天外境'],'무극경 초월':['Limitless · Late','无极境·后期'],'무극경 극한':['Stellar Void','星虚境'],'무극천존':['Great Void Apex','太虚极'],
-  '삼류':['Novice','初学'],'초입경':['Initiate','初入境'],'화경':['Transformation','化境'],'현경':['Mystic Realm','玄境'],
+  '삼류':['Third Rate','三流'],'이류':['Second Rate','二流'],'일류':['First Rate','一流'],
+  '절정':['Peak','绝顶'],'초절정':['Beyond the Peak','超绝顶'],'화경':['Transformation','化境'],
+  '현경':['Mystic Realm','玄境'],'생사경':['Life and Death','生死境'],'자연경':['Nature Realm','自然境'],
+  '공허경':['Void Realm','空虚境'],
   '전방쇄진':['Frontal Breaker','前阵破'],'천지휩쓸기':['Heaven-and-Earth Sweep','横扫天地'],'철맥':['Iron Meridians','铁脉'],'유풍보':['Drifting Wind Step','流风步'],
   '검성':['Sword Saint','剑圣'],'이름 없는 노인':['Nameless Elder','无名老人'],'나무꾼 노인':['Old Woodcutter','老樵夫'],
   '검성의 첫째 제자. 스승의 곁을 떠나 홀로 강호를 떠돈 지 여러 해.':['The Sword Saint’s first disciple has wandered alone for years since leaving his master.','剑圣首徒离开师父后，独自闯荡江湖已有多年。'],
@@ -7509,7 +7509,7 @@ tuneMob=function(e){
     else if(P.realm<=5){h=HUNTS.find(v=>v.id==='h_bear');monster='흑곰 · 산림 내부';}
     else {h=HUNTS.find(v=>v.id==='h_golem');monster='돌거인 · 협곡';}
     if(!h)return;
-    const p=document.createElement('div');p.className='it';p.textContent='추천 사냥 · '+REALMS[P.realm]+' · '+monster+' ';
+    const p=document.createElement('div');p.className='it';p.textContent='추천 사냥 · '+currentRealmName()+' · '+monster+' ';
     p.append(estateButton('현재 위치에서 길 안내',()=>{
       $('dropw').hidden=true;routeTo2({x:(h.x+.5)*T,y:(h.y+.5)*T},h.name);
     },M!==WORLD||!!INT));
@@ -7777,7 +7777,18 @@ function shortMastery(m){
 }
 
 /* 표시 경지와 전투 수치. 저장된 정수 경지 및 해금 ID는 유지한다. */
-const entryRealmNames=['삼류','이류','일류'];
+const VOID_REALM = Object.freeze({id:15,name:'공허경',threshold:3280,max:4180});
+const SEVEN_NPC_IDS = ['magyoju','geomma','chunggae','yeonju','general','hermit'];
+function isSevenHonored(npc){return SEVEN_NPC_IDS.includes(npc?.id);}
+function visibleRealmId(rank, wongi=P.wongi){
+  return rank===REALMS.length-1&&wongi>=VOID_REALM.threshold?VOID_REALM.id:rank;
+}
+function visibleRealmName(rank, wongi=P.wongi){
+  return visibleRealmId(rank,wongi)===VOID_REALM.id?VOID_REALM.name:REALMS[rank];
+}
+function realmGateLabel(rank){
+  return REALMS[rank]+' · 무혼 '+REALM_AT[rank].toLocaleString('ko-KR')+' 이상';
+}
 const entryRealmThresholds=[0,33,67];
 function earnedEntryRank(){
   return P.wongi>=entryRealmThresholds[2]?2:P.wongi>=entryRealmThresholds[1]?1:0;
@@ -7786,17 +7797,18 @@ function selectedEntryRank(){
   return Math.min(earnedEntryRank(),Math.max(0,Q.entryRealm??earnedEntryRank()));
 }
 function currentRealmName(){
-  return P.realm===0?entryRealmNames[selectedEntryRank()]:REALMS[P.realm];
+  return visibleRealmName(P.realm);
 }
 function currentRealmStrength(){
   return P.realm===0?selectedEntryRank():realmStep(P.realm)+2;
 }
 function realmLadderRows(){
-  const entries=entryRealmNames.map((name,i)=>({name,threshold:entryRealmThresholds[i],key:'entry'+i}));
-  for(let i=1;i<REALMS.length;i++){
+  const entries=[];
+  for(let i=0;i<REALMS.length;i++){
     if(REALMS[i-1]===REALMS[i])continue;
     entries.push({name:REALMS[i],threshold:REALM_AT[i],key:REALMS[i]});
   }
+  entries.push({name:VOID_REALM.name,threshold:VOID_REALM.threshold,key:VOID_REALM.name});
   return entries;
 }
 function nextVisibleRealm(){
@@ -7810,8 +7822,8 @@ function drawCharacterLadder(){
   const bar=document.createElement('h3');bar.textContent='경지별 무혼 기준';
   const detail=document.createElement('p');detail.textContent='현재 '+currentRealmName()+' · 보유 무혼 '+P.wongi.toLocaleString();
   const list=document.createElement('ol');
-  const currentKey=P.realm===0?'entry'+selectedEntryRank():REALMS[P.realm];
-  const highestKey=P.realmCap===0?'entry'+earnedEntryRank():REALMS[P.realmCap];
+  const currentKey=visibleRealmName(P.realm);
+  const highestKey=visibleRealmName(P.realmCap);
   for(const row of realmLadderRows()){
     const li=document.createElement('li');
     const name=document.createElement('span');name.textContent=row.name;
@@ -7843,8 +7855,8 @@ function drawCharacterLadder(){
       showTitle(currentRealmName(),'현재 경지를 조절했다');
     }else{
       let target=P.realm+delta;
-      while(target>0&&target<=P.realmCap&&(canonicalRealm(target)!==target||REALMS[target]===REALMS[P.realm]))target+=delta;
-      if(delta>0)while(target>0&&target<P.realmCap&&canonicalRealm(target+1)===target+1&&REALMS[target+1]===REALMS[target])target++; if(target>=0&&target<=P.realmCap)oldSet(target-P.realm);
+      while(target>0&&target<=P.realmCap&&canonicalRealm(target)!==target)target+=delta;
+      if(target>=0&&target<=P.realmCap)oldSet(target-P.realm);
       if(rawBefore===1&&P.realm===0)Q.entryRealm=earnedEntryRank();
     }
     if(currentRealmStrength()!==before){
@@ -7870,7 +7882,7 @@ function playerRole(){
 }
 playerTag=function(px,py){
   ctx.save();
-  tagText(px,py,ME+' · '+currentRealmName(),realmColor(P.realm),playerRole());
+  tagText(px,py,ME+' · '+currentRealmName(),realmColor(P.realm),playerRole()+(pqPlain()?'':' · 칠존'));
   ctx.font='600 11px "Noto Sans KR",sans-serif';
   ctx.fillStyle='#c9b0ff';
   const faction=pqPlain()?'검성 문하':'흑사천';
@@ -8057,7 +8069,7 @@ function martialNumbers(g){
     seconds:g.spd/aspdMul(g)*(P.gangsin>0?.9:1)};
 }
 function npcRealmLabel(realm){
-  return Math.floor(realm)===8?'자연경 초월':REALMS[Math.floor(realm)];
+  return REALMS[Math.floor(realm)];
 }
 function tavernVisualScale(b){
   if(b.town!=='inn'||b.use!=='객잔')return 1;
@@ -8072,7 +8084,7 @@ for(const [key,name] of Object.entries(trueJewels)){
 }
 ITEMS.T_armor={...ITEMS.R_armor,id:'T_armor',name:'진(眞) 흑천도포',g:trueWeaponGrade,relic:0,uniq:1,
   robe:'#14151c',trim:'#525765',def:(ITEMS.R_armor.def||0)+8,hp:(ITEMS.R_armor.hp||0)+220,
-  desc:'무극경 초월 이상 · 무량 갑의 세 벌을 합쳐 만드는 흑천도포.'};
+  desc:'자연경 · 무혼 2,155 이상 · 무량 갑의 세 벌을 합쳐 만드는 흑천도포.'};
 const trueCollection=Object.keys(trueWeaponNames).map(key=>'T_'+key);
 function trueBlackLook(){return CLT[clIdx()]?.p==='T_';}
 function grantTrueArmor(){
@@ -8108,14 +8120,14 @@ function grantTrueArmor(){
   };
   const oldSource=sourceOf2;
   sourceOf2=function(it){
-    if(/^T_(armor|hat|pants|shoes)$/.test(it?.id||""))return ['무극경 초월 이상 · 같은 부위 무량 의복 3개'];
-    if(it&&Object.hasOwn(trueJewels,it.id.slice(2))&&it.id.startsWith('T_'))return ['해당 검성 유품 보유 · 무극경 초월 · 해당 절세전설 장신구 3개'];
+    if(/^T_(armor|hat|pants|shoes)$/.test(it?.id||""))return ['자연경 이상 · 같은 부위 무량 의복 3개'];
+    if(it&&Object.hasOwn(trueJewels,it.id.slice(2))&&it.id.startsWith('T_'))return ['해당 검성 유품 보유 · 자연경 · 해당 절세전설 장신구 3개'];
     return oldSource(it);
   };
   const oldSynth=synthHTML;
   synthHTML=function(box){
     oldSynth(box);
-    if(!Object.keys(trueJewels).length)return;const section=estateSection(box,'흑천 장신구 합성','해당 검성 유품 보유 · 무극경 초월 이상 · 같은 부위 절세전설 3개');
+    if(!Object.keys(trueJewels).length)return;const section=estateSection(box,'흑천 장신구 합성','해당 검성 유품 보유 · 자연경 · 무혼 2,155 이상 · 같은 부위 절세전설 3개');
     for(const key of Object.keys(trueJewels)){
       const id='Z_'+(key==='ring2'?'ring':key),result=ITEMS['T_'+key];
       const ready=()=>ownsItem('R_'+key)&&P.realmCap>=trueWeaponRealm&&P.bag.filter(item=>item===id).length>=3;
@@ -8876,7 +8888,7 @@ function nonArmorSetDrop(level){
   };
 
   /* 옷도 다시 아이템이다: 삿갓 · 갑의 · 바지 · 신이 떨어지고, 입은 것을 그대로 입는다.
-     경지에 따라 저절로 바뀌는 것은 기본 무명 도복(C0~C2)과 겉모습뿐. 검성의 유품 옷은 무극천존에서 그대로 받는다. */
+     경지에 따라 저절로 바뀌는 것은 기본 무명 도복(C0~C2)과 겉모습뿐. 검성의 유품 옷은 자연경에서 그대로 받는다. */
   isCl=id=>/^C\d_/.test(id||'');
   const baseCl=id=>/^C\d_/.test(id||'');
   clBest=function(sl){
@@ -8901,7 +8913,7 @@ function nonArmorSetDrop(level){
   sourceOf2=function(it){
     if(it&&it.gset!=null){const lv=it.gset,where=lv===0?(it.slot==='armor'?'필드 보스':'필드의 몹 · 필드 보스 (아직 없는 부위가 먼저 나온다)'):(DNAME(lv)||GSETS[lv].from);return [it.slot==='armor'&&lv>0?where+' 보스':where];}
     if(it&&it.gacc)return ['필드 몹 · 던전 몹'+(it.gacc==='A2'?' (조금 드묾)':'')];
-    if(it&&/^T_(hat|armor|pants|shoes)$/.test(it.id))return ['무극경 초월 이상 · 무량 '+GSET_PN[it.slot]+' 3개 합성'];
+    if(it&&/^T_(hat|armor|pants|shoes)$/.test(it.id))return ['자연경 · 무혼 2,155 이상 · 무량 '+GSET_PN[it.slot]+' 3개 합성'];
     if(it&&it.starter)return ['처음 받는 기본 무기 · 잃으면 잡몹에게서 다시 나온다'];
     if(it&&/^L_/.test(it.id))return ['천원 '+(it.slot==='weapon'?GSET_WN[it.weapon]:GSET_PN[it.slot==='ring2'?'ring':it.slot])+' 3개 합성'+(['neck','ring','acc'].includes(it.slot)?' (장신구는 은 '+GSET_PN[it.slot]+' 3개)':'')];
     if(it&&/^U_/.test(it.id))return ['태허 같은 부위 3개 합성'];
@@ -8975,7 +8987,7 @@ function nonArmorSetDrop(level){
         t.nodeValue=chip++?'':(s==='신품'?(acc?'은 ':'천원 '):MAP[s]+' ');}
     }
     const p=box.querySelector('section p');
-    if(p)p.textContent='같은 부위 3개를 합치면 다음 단계가 된다: 천원(장신구는 은) → 태허 → 건곤 → 무량 → 흑천. 9개면 두 단계, 27개면 세 단계까지. 흑천 의복은 무극경 초월부터 같은 부위 무량 의복 3개를 합성한다.';
+    if(p)p.textContent='같은 부위 3개를 합치면 다음 단계가 된다: 천원(장신구는 은) → 태허 → 건곤 → 무량 → 흑천. 9개면 두 단계, 27개면 세 단계까지. 흑천 의복은 자연경부터 같은 부위 무량 의복 3개를 합성한다.';
     return r;
   };
 }
@@ -8999,7 +9011,7 @@ function nonArmorSetDrop(level){
       boss:{name:'적하 사자왕',beast:'lion',s:2.6,realm:5,hp:36000,atk:176,def:24,col:'#ff8050',pal:['#c05a30','#5a2010'],desc:'적하평원 · 노을빛 갈기의 사자왕',drop:null}},
     cheonwon:{name:'천원심연',x:420,y:900,theme:1,floors:1,lay:'abyss',from:'hermit',pw:1.8,
       minRealm:4,mobHpBoost:1.7,mobAtkBoost:1.15,
-      mobs:[['shadowG',1],['bjiang',1],['golemK',.5],['ghoul',2]],rec:'생사경 이상 · 천원 세트 · 그림자 장수 · 혈강시 · 바위왕',
+      mobs:[['shadowG',1],['bjiang',1],['golemK',.5],['ghoul',2]],rec:'초절정 · 무혼 470 이상 · 천원 세트 · 그림자 장수 · 혈강시 · 바위왕',
       boss:{name:'천원 수호신장',realm:5.5,hp:46000,atk:200,def:28,look:{robe:'#f0e0b0',trim:'#ffd060',weapon:'saber',s:1.9,aura:'#fff0a0'},col:'#ffd060',desc:'천원심연 한가운데 · 하늘의 으뜸을 지키는 신장',drop:null}},
   };
   Object.assign(DUNGEONS,NEW);
@@ -9011,7 +9023,7 @@ function nonArmorSetDrop(level){
       P.moveTo=null;
       if(P.farm===id)P.farm=null;
       if(P.rgoal?.dun===id){P.route=null;P.rgoal=null;P.qa=null;}
-      toast(`${dungeon.name} · ${REALMS[dungeon.minRealm]} 이상부터 입장할 수 있습니다.`,'#ffd36a');
+      toast(`${dungeon.name} · ${realmGateLabel(dungeon.minRealm)}부터 입장할 수 있습니다.`,'#ffd36a');
       return false;
     }
     return previousEnter(id,...args);
@@ -9680,7 +9692,7 @@ window.GPT_SET_IMG={
 
 /* ===== Claude: 19_world ===== */
 /* 살아 있는 강호 3 (사용자 2026-12-08 묶음 5)
-   1) 각 지역의 문주 · 고수는 처음엔 화경 · 현경에서 시작해, 흑사천주가 장을 넘길 때마다 함께 성장한다.
+   1) 각 지역의 문주 · 고수는 처음엔 일류 · 절정에서 시작해, 흑사천주가 장을 넘길 때마다 함께 성장한다.
    2) 그들도 문도를 모은다 (칭호에 「문도 N명」, 장마다 늘어난다). 문파 근처에는 순찰 문도가 돌며 짐승을 잡는다.
    3) 마을의 이름 있는 사람들도 제자리에만 서 있지 않고 집 근처를 거닌다. */
 {
@@ -11271,7 +11283,7 @@ function protectMartialAction(actor,action,skill,interval){
 }
 
 /* ===== Claude: 33_training ===== */
-/* 은자로 단련하고, 생사경 단련을 마치면 환골탈태를 연다. */
+/* 은자로 단련하고, 초절정 단련을 마치면 환골탈태를 연다. */
 {
   const disciplines=[
     ['acc','안력','적중',.65],['crit','점혈','치명타 확률',.27],
@@ -11280,12 +11292,12 @@ function protectMartialAction(actor,action,skill,interval){
     ['drain','흡정','적중 때 준 피해만큼 체력 회복',.1]
   ];
   const rewards=new Map(disciplines.map(([key,,,gain])=>[key,gain]));
-  const baseRank=REALMS.indexOf('생사경');
+  const baseRank=4;
   const baseLimit=(baseRank+1)*5;
   const breakthroughCost=180000;
   const level=key=>Math.max(0,Math.min(110,Math.floor(Number(Q.training?.levels?.[key])||0)));
   const rank=()=>Math.max(0,P.realmCap||0);
-  /* 환골탈태한 뒤에는 경지에 따라 최대 30단계를 더 올릴 수 있다(무극천존에서 +30). 그 위로는 올릴 수 없다 (사용자 2026-12-15) */
+  /* 환골탈태한 뒤에는 경지에 따라 최대 30단계를 더 올릴 수 있다(자연경에서 +30). 그 위로는 올릴 수 없다 (사용자 2026-12-15) */
   const extraLimit=()=>Q.training?.reborn?Math.round(30*Math.min(rank(),14)/14):0;
   const limit=()=>5*(1+(Q.training?.reborn?rank():Math.min(rank(),baseRank)))+extraLimit();
   const cost=step=>Math.round(100+45*step+20*step**2*(1+Math.floor(step/5)*.13));
@@ -11498,7 +11510,7 @@ function protectMartialAction(actor,action,skill,interval){
       breakLine.textContent='환골탈태 완료 · 경지에 따라 단련 한도가 늘어납니다.';
     }else{
       const ready=disciplines.filter(done).length;
-      breakLine.textContent=`환골탈태 · 기천경 초입 이상 · 여섯 항목 ${baseLimit}단계 + 흡정 20단계 (${ready}/${disciplines.length})`;
+      breakLine.textContent=`환골탈태 · ${realmGateLabel(baseRank+1)} · 여섯 항목 ${baseLimit}단계 + 흡정 20단계 (${ready}/${disciplines.length})`;
       const rebirth=document.createElement('button');
       rebirth.className='sm';
       rebirth.id='training-rebirth';
@@ -11743,7 +11755,7 @@ function drawOtherworldEnemy(enemy,sx,sy){
     const base=otherworldSpecies[type];
     GDUN[id]=5;
     DUNGEONS[id]={name,x,y,theme,floors:1,lay:'abyss',mobs:[[type,1]],
-      rec:`${REALMS[rank]} 이상 · ${base.name}`,
+      rec:`${realmGateLabel(rank)} · ${base.name}`,
       boss:{...base,name:base.name+' · 우두머리',otherworldType:type,realm:base.realm+.6,
         hp:base.hp*2,atk:base.atk*1.19,desc:'이계의 우두머리',col:'#bb9c80'}};
   }
@@ -11764,7 +11776,7 @@ function drawOtherworldEnemy(enemy,sx,sy){
     const site=otherworldById.get(id);
     if(site&&(P.realmCap||0)<site[3]){
       P.enterDun=null;P.moveTo=null;
-      toast(`${site[1]} · ${REALMS[site[3]]}부터 들어갈 수 있다`);
+      toast(`${site[1]} · ${realmGateLabel(site[3])}부터 들어갈 수 있다`);
       return false;
     }
     return enter(id,...args);
@@ -11819,7 +11831,7 @@ function drawOtherworldEnemy(enemy,sx,sy){
     panel.appendChild(title);
     for(const [id,name,type,rank] of otherworldSites){
       const d=DUNGEONS[id],row=document.createElement('div');
-      row.textContent=`${name} · ${otherworldSpecies[type].name} · ${REALMS[rank]} 이상 `;
+      row.textContent=`${name} · ${otherworldSpecies[type].name} · ${realmGateLabel(rank)} `;
       row.append(estateButton('길 안내',()=>{
         $('dropw').hidden=true;
         routeTo2({x:(d.x+.5)*T,y:(d.y+.5)*T,dun:id},name);
@@ -12248,7 +12260,7 @@ let resetTestSecret=null;
 /* 신규 획득 경로만 제한한다. 예전 저장의 ITEMS 항목은 유지한다. */
 const basicMerchantWeapons=['w_cgg','w_cg','w_yy','w_bcc','w_gsb'];
 const sageJewels=Object.values(MATS).map(material=>material.R);
-const sageJewelUnlockRealm=REALMS.indexOf('생사경');
+const sageJewelUnlockRealm=4;
 const fourJewels=['J_valley','J_adept','J_ash'];
 function sageJewelsUnlocked(){
   return (P.realmCap||0)>=sageJewelUnlockRealm;
@@ -12359,7 +12371,7 @@ function storyEquipmentReward(id){
   sourceOf2=function(it){
     if(sageJewels.includes(it?.id)){
       const [dungeon,material]=Object.entries(MATS).find(([,entry])=>entry.R===it.id);
-      return ['생사경 이상 · '+DUNGEONS[dungeon].name+' 요왕 드랍 또는 제련 ('+material.n+' 400개 · 요왕의 핵 12개)'];
+      return [realmGateLabel(sageJewelUnlockRealm)+' · '+DUNGEONS[dungeon].name+' 요왕 드랍 또는 제련 ('+material.n+' 400개 · 요왕의 핵 12개)'];
     }
     if(fourJewels.includes(it?.id))return [it.desc];
     if(it&&basicMerchantWeapons.includes(it.id))return ['대장간·무기 상인'];
@@ -12514,7 +12526,7 @@ taeheoHeadAnchors.idle_unarmed=taeheoHeadAnchors.idle_fist;
 /* ===== Claude: 44_era_growth ===== */
 /* 시대와 함께 자라는 강호 (사용자 2026-12-11).
    주인공이 어릴 때에는 다른 인물들도 낮은 경지에서 시작하고, 장이 넘어갈수록 함께 오른다.
-   주요 인물(1인자들)은 이야기가 정한 경지를 그대로 두고, 문주·고수의 성장은 19_world.js 가 맡는다.
+   주요 인물(칠존들)은 이야기가 정한 경지를 그대로 두고, 문주·고수의 성장은 19_world.js 가 맡는다.
    무혼 순위는 볼 때마다 지금 경지로 다시 매긴다. */
 {
   const stage=()=>{if(!Q)return 0;const s=Q.step||0;return s>=59?7:s>=50?6:s>=40?5:s>=31?4:s>=21?3:s>=11?2:s>=5?1:0;};
@@ -12534,7 +12546,7 @@ taeheoHeadAnchors.idle_unarmed=taeheoHeadAnchors.idle_fist;
       else if(n.realm!==n.eraSet){n.eraBase=n.realm;}   /* 이야기가 경지를 바꾸면 그것을 새 바탕으로 */
       n.realm=n.eraSet=at(n.eraBase,c);
     }
-    /* 검성의 맞수인 사파 최강자는 자연경에서 시작해 끝내 자연경 초월에 이른다. */
+    /* 검성의 맞수인 사파 최강자는 현경에서 시작해 끝내 현경에 이른다. */
     LORD_R.hermit=c>=6?8:7;
     const hermit=npcs.find(n=>n.id==='hermit');
     if(hermit&&hermit.realm>=0&&!hermit.hideRealm)hermit.realm=LORD_R.hermit;
@@ -13304,7 +13316,7 @@ function noteDungeonExit(next){
 }
 
 /* ===== Claude: 59_farming_scale ===== */
-/* 생사경부터 천원심연과 이계 일반 몹을 상대 경지보다 두 단계 낮은 곳까지 보정한다. */
+/* 초절정부터 천원심연과 이계 일반 몹을 상대 경지보다 두 단계 낮은 곳까지 보정한다. */
 /* 구버전 중복 경지 번호는 저장 호환을 위해 남기고, 같은 경지로 계산한다. */
 function canonicalRealm(realm){
   if(realm>=8&&realm<9)return 7;
@@ -14585,7 +14597,7 @@ function estateBatchClaim(now=Date.now()){
 
 /* ===== Claude: 70_boss_realm_rift_rate ===== */
 /* 던전 보스 경지 맞춤과 이계 무혼 (사용자 2026-12-15)
-   - 만독동·천년고분·빙옥동·혈마굴의 보스는 내 경지에 맞춘다. 현경보다 낮으면 현경, 생사경보다 높으면 생사경.
+   - 만독동·천년고분·빙옥동·혈마굴의 보스는 내 경지에 맞춘다. 절정보다 낮으면 절정, 초절정보다 높으면 초절정.
    - 이계에서는 처치 무혼과 무공 수련이 1.5배 빠르다. */
 {
   const QUEST_DUNGEONS=['mandok','gobun','bingok','hyeolma'];
@@ -14594,7 +14606,7 @@ function estateBatchClaim(now=Date.now()){
     const first=!e.tuned,hp=e.maxHp,atk=e.atk,fraction=e.maxHp?e.hp/e.maxHp:1;
     prevTune(e);
     if(!first||!e.boss||e.warBoss||e.dummy||e.npc||!QUEST_DUNGEONS.includes(M?.id))return;
-    const low=REALMS.indexOf('현경'),high=REALMS.indexOf('생사경');
+    const low=3,high=4;
     e.maxHp=hp;e.hp=hp*fraction;e.atk=atk;
     e.realm=Math.max(low,Math.min(high,P.realm||0));
   };
@@ -14623,7 +14635,7 @@ function estateBatchClaim(now=Date.now()){
   const store=()=>(Q.yeongong??={levels:{}});
   const level=key=>Math.max(0,Math.min(120,Math.floor(Number(Q.yeongong?.levels?.[key])||0)));
   const total=()=>ITEMS_Y.reduce((sum,row)=>sum+level(row[0]),0);
-  /* 경지 한도: 무극경 30, 이어서 40·50·70, 무극천존 100. 그 위 새 경지도 100에서 멈춘다. 비용은 단련의 5배 */
+  /* 경지 한도: 생사경 30, 이어서 40·50·70, 자연경 100. 그 위 새 경지도 100에서 멈춘다. 비용은 단련의 5배 */
   const realmLimit=()=>{const cap=P.realmCap||0,top=REALMS.length-1;
     if(cap<10)return 0;const table=[30,40,50,70,100];
     return table[Math.min(table.length-1,cap-10)];};
@@ -15742,7 +15754,7 @@ function estateBatchClaim(now=Date.now()){
 /* ===== Claude: 78_chapter10 ===== */
 /* 78: 제10장 「원무제」. 9장을 마친 뒤 열린다. 상태는 Q.ch10 하나만 쓴다.
    비문 → 원무제 이야기(왕과 열 사람의 존재) → 태초무공서 5권 → 패산군의 이계 잠입 → 아이(진무진)를 제자로 → 연주
-   태초무공: 절세 위. 무극경 극한(realmCap 13)부터 읽고 익힌다. 수련은 절세의 0.4배 속도. */
+   태초무공: 절세 위. 자연경(realmCap 13)부터 읽고 익힌다. 수련은 절세의 0.4배 속도. */
 {
   /* ---------- 태초무공 5권 ---------- */
   const TAECHO={fist:'태초개벽권',sword:'태초무극검',saber:'태초멸월도',spear:'태초관천창',axe:'태초파악부'};
@@ -15750,8 +15762,8 @@ function estateBatchClaim(now=Date.now()){
   const strongest=line=>Math.max(...['16','17','18'].map(n=>MG[line+n].pow*(MG[line+n].hits||1)));
   for(const line of LINE_ORDER){
     const b=MG[line+'18'],id=line+'24';
-    MG[id]=Object.assign({},b,{id,name:TAECHO[line],tier:3,taecho:true,kind:'bal',pow:+(1.5*strongest(line)/(b.hits||1)).toFixed(2),rng:b.rng+20,d:'원무제가 남긴 태초무공. 무극경 극한에 이른 몸만 견딘다.'});
-    ITEMS['bk_'+id]={id:'bk_'+id,slot:'book',name:`「${TAECHO[line]}」 태초무공서`,g:3,learn:id,taecho:1,price:0,desc:`${LINES[line].n} 태초무공. 무극경 극한에 올라야 읽을 수 있다.`};
+    MG[id]=Object.assign({},b,{id,name:TAECHO[line],tier:3,taecho:true,kind:'bal',pow:+(1.5*strongest(line)/(b.hits||1)).toFixed(2),rng:b.rng+20,d:'원무제가 남긴 태초무공. 자연경에서 무혼 2,465에 이른 몸만 견딘다.'});
+    ITEMS['bk_'+id]={id:'bk_'+id,slot:'book',name:`「${TAECHO[line]}」 태초무공서`,g:3,learn:id,taecho:1,price:0,desc:`${LINES[line].n} 태초무공. 자연경에서 무혼 2,465에 이르러야 읽을 수 있다.`};
   }
   /* 공속: 같은 계열에서 가장 빠른 절세(속공)보다 조금 더 빠르게 (공격 간격 0.9배) */
   const baseAspd=aspdMul;
@@ -15765,9 +15777,9 @@ function estateBatchClaim(now=Date.now()){
   const prevUse=useItem;
   useItem=function(i){
     const it=ITEMS[P.bag[i]];
-    if(it&&it.taecho&&(P.realmCap||0)<13){toast('몸이 견디지 못한다 · 무극경 극한에 올라야 읽을 수 있다','#ffb347');return;}
+    if(it&&it.taecho&&(P.realmCap||0)<13){toast('몸이 견디지 못한다 · 자연경에서 무혼 2,465에 이르러야 읽을 수 있다','#ffb347');return;}
     if(!it||!it.taecho)return prevUse.apply(this,arguments);
-    /* 태초무공은 다른 조건 없이 무극경 극한이면 익힌다 */
+    /* 태초무공은 다른 조건 없이 자연경이면 익힌다 */
     if(P.learned.includes(it.learn)){toast('이미 익힌 무공이다');return;}
     P.learned.push(it.learn);P.mast[it.learn]=TEST_MODE?99.99:0;P.mg[MG[it.learn].line]=it.learn;P.bag.splice(i,1);
     calcRealm();showTitle('태초무공 · '+MG[it.learn].name,LINES[MG[it.learn].line].n);burst(P.x,P.y,40,'#ffd08a',500);if(typeof renderInv==='function'&&ui.inv)renderInv();save();
@@ -15932,7 +15944,7 @@ function estateBatchClaim(now=Date.now()){
     if(progress?.found.length===LINE_ORDER.length){
       say([
         [ME,'원무가 남긴 다섯 권을 찾았습니다. 보관석마다 서로 다른 무공이 새겨져 있었습니다.'],
-        ['남궁혁','무극경 극한에 오른 몸이라야 그 글을 몸으로 옮길 수 있다. 나중에 그 경지에 닿은 이에게도 베껴 주어라.']
+        ['남궁혁','자연경에서 무혼 2,465에 이른 몸이라야 그 글을 몸으로 옮길 수 있다. 나중에 그 경지에 닿은 이에게도 베껴 주어라.']
       ],()=>advance(2));
       return;
     }
@@ -17444,6 +17456,21 @@ const artUpgrade=(()=>{
     if(actor.hitT>0)ctx.filter='brightness(1.13)';
     ctx.drawImage(sprite,col*200,row*200,200,200,-67,-127,134,134);ctx.restore();
     return true;
+  };
+}
+
+/* ===== Claude: 96_seven_honored ===== */
+/* 칠존은 이야기 칭호다. 결투·성장에 사용하는 lord 속성은 그대로 둔다. */
+{
+  const previousTalk = talkTo;
+  talkTo = function(npc) {
+    if (isSevenHonored(npc) && !npc.away && !mobs.includes(npc) &&
+        (npc.id !== 'hermit' || hermitKnown()) && !Q.met.includes(npc.id)) {
+      Q.met.push(npc.id);
+      toast(`칠존을 만났다 · ${npc.name}`,'#d6aa4f');
+      save();
+    }
+    return previousTalk(npc);
   };
 }
 
