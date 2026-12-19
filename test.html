@@ -1088,7 +1088,7 @@ async function loadInkArt(){
   });
  }
 }
-function inkGround(t,r,x,y){
+function inkGround(t,r,x,y){if(t===TL.ROAD&&artUpgrade.paving.length)return artUpgrade.paving[(y%5)*5+x%5];
  const key=[TL.PLAZA,TL.BUILD,TL.WALL].includes(t)?'stone':t===TL.ROAD?'road':t===TL.WATER?'water':t===TL.MOUNT?'rock':
   [TL.TREE,TL.GROUND,TL.ENTR].includes(t)?([1,2,5].includes(r)?'grass':[6,8,9].includes(r)?'rock':'road'):null;
  const group=artTiles[key];if(!group)return null;
@@ -2380,7 +2380,7 @@ function drawBuilding(b){
  const landmark=structure==='bloodPalace'||structure==='moonKeep';
  const width=tavernVisualScale(b)*(pa?BART_W[pa]||.8:1)*Math.max(220,(b.w+b.h)*(structure==='moonKeep'?35:structure==='bloodPalace'?46:65));
  const entry=P3(b.doorX,b.doorY,0),cx=landmark?entry[0]-(structure==='bloodPalace'?.20:.015)*width:center[0];
- if(b.style!=='ruin'&&inkProp(structure,cx,landmark?entry[1]+3:foot[1]+6,width)){
+ if(artUpgrade.house(b,cx,foot[1]+6,width)||b.style!=='ruin'&&inkProp(structure,cx,landmark?entry[1]+3:foot[1]+6,width)){
   if(canEnter(b)&&!pa&&structure!=='bloodPalace'&&structure!=='moonKeep'){
    const x=b.doorX,y=b.y+b.h+.04,dx=b.role==='palace'?.81:.59,Hh=b.role==='palace'?146:121;
    const face=(radius,low,height,color)=>quad(P3(x-radius,y,low),P3(x+radius,y,low),P3(x+radius,y,height),P3(x-radius,y,height),color);
@@ -3836,7 +3836,11 @@ function drawMountArt(o){const z=ZMAP&&M===WORLD?ZMAP[o.ty*N+o.tx]:0;if(z!==3&&z
 function drawTreeArt(o){const z=ZMAP?ZMAP[o.ty*N+o.tx]:0;
  if(z===1&&ART.n_bamboo){const v=hash(o.tx,o.ty,8);inkProp('n_bamboo',o.cx-20,o.cy+4,78+v*16);inkProp('n_bamboo',o.cx+22,o.cy+12,72+v*14);return true;}
  if(z===2){const L=['n_willow','n_ginkgo','pine','maple','pine','n_willow'],k=L[Math.floor(hash(o.tx,o.ty,6)*L.length)];if(ART[k])return inkProp(k,o.cx,o.cy+7,treeW(k,o)*1.12);}
- const k=treeKey(o);return !!(ART[k]&&inkProp(k,o.cx,o.cy+7,treeW(k,o)));}
+ const k=treeKey(o),w=treeW(k,o);if(!ART[k])return false;
+ ctx.save();const dx=hash(o.tx,o.ty,87);ctx.translate(o.cx,o.cy+7);
+ if(dx<.5)ctx.scale(-1,1);
+ if(Math.abs(o.tx*T-P.x)<2*T&&Math.abs(o.ty*T-P.y)<2*T)ctx.globalAlpha*=.63;
+ ctx.scale(1,k==='n_bamboo'?1.6:1.04+.23*dx);inkProp(k,0,0,w*1.06,1.16);ctx.restore();return true;}
 /* 동적 회피: 몬스터끼리 · 걷는 사람끼리 겹치지 않게 살짝 밀어낸다 (막힌 칸으로는 밀지 않고, 전투 판정은 건드리지 않는다) */
 function sepEnts(dt){if(INT)return;const L=[];for(const e of mobs){if(e.dead||e.dummy||e.boss)continue;if(Math.abs(e.x-P.x)+Math.abs(e.y-P.y)>1800)continue;L.push(e);}
  for(const n of npcs){if(!n.wm||n.away)continue;if(Math.abs(n.x-P.x)+Math.abs(n.y-P.y)>1800)continue;L.push(n);}
@@ -5739,7 +5743,7 @@ function stationBorderMasters(){
   }
  }
 }
-async function boot(){loadAssets();await loadInkArt();genWorld();buildMapImage();buildSprites();buildTextures();setupNpcs();setupFolk();portSetup();
+async function boot(){loadAssets();await loadInkArt();await artUpgrade.setup();genWorld();buildMapImage();buildSprites();buildTextures();setupNpcs();setupFolk();portSetup();
  for(let i=0;i<12;i++){
   const name='북천 금위군 '+(i+1);addNpc({id:'royal_ground'+i,name,title:'북천왕궁 호위',town:'royalcourt',dx:i%2?8:-8,dy:-7+Math.floor(i/2)*3,realm:1,hideRealm:true,art:'royalguard',look:{robe:'#413638',weapon:'spear',kind:'gap'},talk:SAY(name,['왕궁 정문은 북쪽 대전 앞에 있다.'])});
  }
@@ -10186,7 +10190,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     else{const sh=fly?.7:1;ctx.fillStyle=`rgba(28,24,16,${(.29*sh).toFixed(3)})`;ctx.beginPath();ctx.ellipse(sx+4,sy,18*sh,5.5*sh,.1,0,7);ctx.fill();}
     /* 공중에서는 발끝이 아래를 향하도록 몸을 발 쪽 기준이 아니라 허리 기준으로 기울인다 */
     ctx.translate(sx,y);if(lean){const hy=-FOOT*k*.45;ctx.translate(0,hy);ctx.rotate(lean);ctx.translate(0,-hy);}if(mirror)ctx.scale(-1,1);
-    ctx.drawImage(sheet,col*CELL,row*CELL,CELL,CELL,-CX*k,-FOOT*k,s,s);
+    ctx.drawImage(set.satgat?artUpgrade.wear(sheet):sheet,col*CELL,row*CELL,CELL,CELL,-CX*k,-FOOT*k,s,s);
     drawHeadwear(ctx,set,sheet,col,row,-CX*k,-FOOT*k,k);
     ctx.restore();
     return true;
@@ -10220,7 +10224,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     const covered=headwearOn(set);
     const cache=covered?coveredFronts:fronts;
     if(cache.has(sheet))return cache.get(sheet);
-    const c=document.createElement('canvas');c.width=CELL;c.height=CELL;const g=c.getContext('2d');g.drawImage(sheet,col*CELL,0,CELL,CELL,0,0,CELL,CELL);
+    const c=document.createElement('canvas');c.width=CELL;c.height=CELL;const g=c.getContext('2d');g.drawImage(set.satgat?artUpgrade.wear(sheet):sheet,col*CELL,0,CELL,CELL,0,0,CELL,CELL);
     if(covered)drawHeadwear(g,set,sheet,col,0,0,0,1);
     let d;
     try{d=g.getImageData(0,0,CELL,CELL).data;}
@@ -15727,6 +15731,82 @@ function critPower(){return 1.8+Math.max(0,critRaw()-(.911+1.2));}
     if(list&&Q&&Q.step>=59)rows(list,()=>{$('warmenu').hidden=true;});
   };
 }
+/* ===== Claude: 90_astra_graphics ===== */
+const artUpgrade=(()=>{
+ const wardrobe=new WeakMap(),paving=[],buildings=[],trees=[]
+ const load=src=>new Promise(r=>{let im=new Image;im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src})
+ const ready=Promise.all(['trees','buildings','stone','grass'].map(name=>load(patchArtUrl('astra/'+name+'.webp'))))
+ function crop(im,[x,y,w,h],look='none'){
+  const c=mkCanvas(w,h),g=c.getContext('2d');g.filter=look;g.drawImage(im,x,y,w,h,0,0,w,h);return c
+ }
+ async function setup(){
+  const [wood,roof,stone,moss]=await ready
+  if(wood){
+   ;[[0,0,600,566],[628,0,626,565],[6,622,600,588],[634,621,620,592]].forEach((r,i)=>{
+    trees.push(crop(wood,r,'saturate(.71) brightness(.89)'))
+    ART[['pine','maple','n_bamboo','n_ginkgo'][i]]=trees[i]})
+   ART.n_cherry=crop(wood,[628,0,626,565],'hue-rotate(-28deg) saturate(.58) brightness(1.17)')
+   ART.n_willow=crop(wood,[0,0,600,566],'hue-rotate(27deg) brightness(.85)')
+  }
+  if(roof)for(const r of [[0,0,652,599],[662,0,592,587],[0,675,626,519],[636,636,618,558]])buildings.push(crop(roof,r,'saturate(.83) brightness(.94)'))
+  function terrain(im,tint,n){
+   const sheet=mkCanvas(768,768),g=sheet.getContext('2d')
+   g.imageSmoothingQuality='high';g.filter=tint;g.drawImage(im,0,0,768,768);g.filter='none'
+   return Array.from({length:n*n},(_,i)=>{
+    const c=mkCanvas(264,136),p=c.getContext('2d'),d=768/n
+    p.imageSmoothingQuality='high';p.setTransform(132,68,-132,68,132,0)
+    p.drawImage(sheet,i%n*d,Math.floor(i/n)*d,d,d,0,0,1,1);return c})
+  }
+  if(stone){artTiles.stone=terrain(stone,'saturate(.57) brightness(1.22)',4);paving.push(...terrain(stone,'saturate(.88) brightness(1.08)',5))}
+  if(moss)artTiles.grass=terrain(moss,'hue-rotate(15deg) saturate(.66) brightness(.86)',4)
+ }
+ function house(b,cx,y,w){
+  let k=({'本전':0,'본전':0,'객잔':1,'민가':2,'백성의 집':2,'대장간':3,'병기고':3,'숙소':2,'검수 숙소':2,'약방':1})[b.use]
+  if(k==null)k=({hall:0,inn:1,home:2,house:2,hut:2})[b.role]
+  if(k==null||!buildings[k]||['ma','sj','ruin'].includes(b.style)||b.role==='palace')return false
+  let im=buildings[k],h=w*im.height/im.width*.83
+  ctx.save();ctx.translate(cx,y)
+  const sh=ctx.createRadialGradient(0,0,0,0,0,w*.54)
+  sh.addColorStop(0,'#160e09c9');sh.addColorStop(1,'#160e0900')
+  ctx.save();ctx.scale(1,.32);ctx.fillStyle=sh;ctx.fillRect(-w,-w*.98,w*2,w*1.5);ctx.restore()
+  ctx.drawImage(im,-w*.5,-h,w,h)
+  const light=ctx.createRadialGradient(0,-w*.07,1,0,-w*.07,w*.26)
+  light.addColorStop(0,'#ffaf5234');light.addColorStop(1,'#ffc25c00')
+  ctx.globalCompositeOperation='screen';ctx.fillStyle=light;ctx.fillRect(-w*.32,-w*.35,w*.64,w*.56);ctx.restore();return true
+ }
+ function wear(im){
+  if(wardrobe.has(im))return wardrobe.get(im)
+  if(!im||im.width!==800||im.height!==600)return im
+  const cv=mkCanvas(800,600),g=cv.getContext('2d')
+  g.filter='contrast(1.12) brightness(1.13) saturate(1.18)';g.drawImage(im,0,0);g.filter='none'
+  g.globalCompositeOperation='source-atop'
+  for(let j=0;j<3;j++)for(let i=0;i<4;i++){
+   g.save();g.translate(100+i*200,j*200)
+   const shade=g.createLinearGradient(-36,0,38,0)
+   shade.addColorStop(0,'#07152305');shade.addColorStop(.33,'#24446e6b');shade.addColorStop(.55,'#0a0d1909');shade.addColorStop(.75,'#591d232e');shade.addColorStop(1,'#0f0e1300')
+   g.fillStyle=shade;g.fillRect(-36,61,74,103)
+   const motion=im.spriteKey||im.src||''
+   if(/idle_|stand|walk/.test(motion)){
+    g.translate(j===1?6:0,0)
+    const metallic=g.createLinearGradient(-28,0,27,0)
+    for(let [a,b] of [[0,'#704323'],[.33,'#c48e48'],[.51,'#f8d68a'],[.73,'#ac7541'],[1,'#674629']])metallic.addColorStop(a,b)
+    g.strokeStyle=metallic;g.lineWidth=1.55;g.globalAlpha=.85
+    function line(s){g.stroke(new Path2D(s))}
+    if(j===0){
+     line('M-12 45 L7 74 M13 45 L-7 77 M-28 53 Q-19 51 -14 64 M28 53 Q19 51 14 64')
+     for(let s of [-1,1]){g.save();g.scale(s,1);line('M9 89 Q11 121 24 159 L31 155 M14 117 l6 8 -4 6 -4 -7 Z');g.restore()}
+    }else if(j===1){line('M-14 51 Q-3 44 11 57 L5 65 M-8 98 Q-17 134 -32 162 L-20 160');line('M-9 55 l6 -4 6 6 -6 4 Z')}
+    else{g.beginPath();g.arc(1,66,15,0,2*Math.PI);g.stroke();line('M-26 53 L-16 58 M26 53 L16 58 M-22 135 Q0 164 22 135 M-24 139 Q0 168 24 139')}
+    g.fillStyle='#87201d';g.globalAlpha=.68;g.fillRect(-14,84,28,6)
+    line('M-14 84 L14 84 M-14 90 L14 90');g.fillStyle=metallic;g.fillRect(-3,83,6,8)
+   }
+   g.restore()
+  }
+  wardrobe.set(im,cv);return cv
+ }
+ return {setup,house,paving,wear}
+})()
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
