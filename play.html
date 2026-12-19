@@ -8986,7 +8986,7 @@ function nonArmorSetDrop(level){
         t.nodeValue=chip++?'':(s==='신품'?(acc?'은 ':'천원 '):MAP[s]+' ');}
     }
     const p=box.querySelector('section p');
-    if(p)p.textContent='같은 부위 3개를 합치면 다음 단계가 된다: 천원(장신구는 은) → 태허 → 건곤 → 무량 → 흑천. 9개면 두 단계, 27개면 세 단계까지. 흑천 의복은 자연경부터 같은 부위 무량 의복 3개를 합성한다.';
+    if(p)p.textContent='같은 부위 3개로 태허·건곤·무량 장비를 합성할 수 있다. 풍진과 흑천은 던전에서 얻고 강화 메뉴에서 올린다.';
     return r;
   };
 }
@@ -9106,19 +9106,8 @@ function nonArmorSetDrop(level){
 }
 
 /* ===== Claude: 12_guide ===== */
-/* 도감 「세트」: 풍진은 어느 몹이 어느 부위를 떨구는지 · 어디서 나오는지 길 안내. 던전 세트는 던전으로 길 안내 */
+/* 도감 「세트」: 사냥으로 얻는 장비의 위치와 강화 방법을 안내한다. */
 {
-  const near=(type)=>{
-    const h=HUNTS.find(v=>v.mobs.some(m=>m[0]===type));
-    if(h)return {x:(h.x+.5)*T,y:(h.y+.5)*T,where:h.name};
-    const regs=Object.keys(SPAWN).filter(r=>SPAWN[r].some(s=>s[0]===type)).map(Number);
-    if(!regs.length)return null;
-    const px=P.x/T,py=P.y/T;let best=null,bd=1e9;
-    for(let y=20;y<N-20;y+=6)for(let x=20;x<N-20;x+=6){const i=y*N+x;if(!regs.includes(reg[i]))continue;const t=tiles[i];if(t!==TL.GROUND&&t!==TL.ROAD&&t!==TL.TREE)continue;
-      if(TOWNS.some(w=>Math.hypot(w.x-x,w.y-y)<w.r+8))continue;const d=Math.hypot(x-px,y-py);if(d<bd){bd=d;best=[x,y,reg[i]];}}
-    return best&&{x:(best[0]+.5)*T,y:(best[1]+.5)*T,where:RNAME[best[2]]+' 들판'};
-  };
-  const PN={hat:'삿갓',pants:'바지',shoes:'신',weapon:'무기 (권갑 · 검 · 도 · 창 · 부)',acc:'장신구 (철 · 은 목걸이 · 반지 · 옥패)'};
   const old=renderDrops2;
   renderDrops2=function(){
     old();
@@ -9130,20 +9119,14 @@ function nonArmorSetDrop(level){
     const row=(html,x,y)=>{const d=document.createElement('div');d.className='it';d.innerHTML=`<div class="l">${html}</div><div class="r"></div>`;
       if(x!=null){const b=document.createElement('button');b.className='sm';b.textContent='▶ 가기';b.onclick=()=>go(x,y);d.querySelector('.r').appendChild(b);}L.appendChild(d);};
     const col=lv=>GSETS[lv]&&GSETS[lv].trim||'#d6aa4f';
-    L.insertAdjacentHTML('beforeend','<div class="st" style="margin-bottom:6px">풍진은 필드 몹 무리마다 떨구는 부위가 정해져 있다. 갑의는 필드 보스만. 석린부터는 던전에서 나오고, 갑의는 그 던전 보스만 떨군다. 드랍은 드물다.</div>');
-    L.insertAdjacentHTML('beforeend',`<div style="margin:6px 0 2px;font-weight:800;color:#d6aa4f">풍진 (風塵) · 필드</div>`);
-    for(const k of ['hat','pants','shoes','weapon','acc']){
-      const found=FJ_PART[k].filter(t=>ET[t]).map(t=>[t,near(t)]).filter(v=>v[1]);
-      const p=found.map(v=>v[1]).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0];
-      row(`<b>${PN[k]}</b> <span class="st">← ${found.map(v=>ET[v[0]].name).join(' · ')}</span>${p?`<div class="st">가까운 곳: ${p.where}</div>`:''}`,p&&p.x,p&&p.y);
-    }
-    row(`<b>갑의</b> <span class="st">← 필드 보스 (30%)</span><div class="st">${BOSSES.map(b=>b.name).join(' · ')}</div>`);
-    for(let lv=1;lv<GSETS.length;lv++){
+    row('<b>풍진 · 천원심연</b><div class="st">의복 · 무기 · 옥패 · 목걸이 · 음양 반지</div>',(DUNGEONS.cheonwon.x+.5)*T,(DUNGEONS.cheonwon.y+1.2)*T);
+    row('<b>흑천 · 이계 던전</b><div class="st">현무암계 · 적토계 · 회백계</div>');
+    row('<div class="st">사냥해 부족한 부위부터 얻고, 같은 장비 4개를 더 써서 4강까지 올린다.</div>');
+    for(let lv=1;lv<GSETS.length-1;lv++){
       const ids=Object.keys(GDUN).filter(d=>GDUN[d]===lv&&DUNGEONS[d]);
       L.insertAdjacentHTML('beforeend',`<div style="margin:8px 0 2px;font-weight:800;color:${col(lv)}">${GSETS[lv].n} · 던전</div>`);
       for(const id of ids){const d=DUNGEONS[id];row(`<b>${d.name}</b> <span class="st">${d.floors>1?d.floors+'층 · ':''}${id==='seokrin'?'방한모':id==='hanwol'?'두건':id==='noejeong'?'머리띠':'삿갓'} · 바지 · 신 · 무기 · 장신구</span><div class="st">갑의: ${d.boss.name} 처치 시 드물게</div>`,(d.x+.5)*T,(d.y+1.2)*T);}
     }
-    L.insertAdjacentHTML('beforeend','<div class="st" style="margin-top:8px">같은 부위 3개를 합치면 다음 단계: 천원(장신구는 은) → 태허 → 건곤 → 무량 → 흑천. 검성 옷은 무량과 흑천 사이.</div>');
     if(typeof fixTextIn==='function')fixTextIn($('dropw'));
   };
 }
@@ -10705,6 +10688,7 @@ function finishQueuedMartial(){
 
 /* ===== Claude: 30_wardrobe ===== */
 /* 획득한 세트 외형과 실제 장비는 따로 저장한다. */
+const sageOutfitStats=Object.fromEntries(['armor','hat','pants','shoes'].map(part=>[part,{...ITEMS['R_'+part]}]));
 {
   const field=[
     ['pungjin','풍진'],['seokrin','석린'],['hanwol','한월'],
@@ -16155,20 +16139,146 @@ function estateBatchClaim(now=Date.now()){
 }
 
 /* ===== Claude: 79_enhance ===== */
-/* 79: 흑천 세트 강화 (사용자 2026-12-16). 같은 흑천 장비를 하나 더 가지면 그것을 써서 +1, 최대 +4.
+/* 풍진과 흑천 강화. 같은 장비를 하나 더 가지면 그것을 써서 +1, 최대 +4.
    강화 단계는 Q.tEnh[id]. 그 장비의 공격 · 방어 · 체력: 1강 +10% · 2강 +20% · 3강 +32% · 4강 +75%.
    다섯 부위를 모두 입고 있으면 가장 낮은 단계로 세트 효과와 연출이 켜진다 (80_ 이 아니라 이 파일 아래쪽) */
 {
-  const PARTS=GSET_PARTS.map(p=>'T_'+p).filter(id=>ITEMS[id]);
   const MAX=4,GAIN=[0,.10,.20,.32,.75],STATS=[['atk','공격'],['def','방어'],['hp','체력']];
+  const JEWEL_PARTS=['acc','neck','ring','ring2'];
+  const SET_PARTS=[...GSET_PARTS,...JEWEL_PARTS];
+  const blackParts=SET_PARTS.map(part=>'T_'+part);
+  const windParts=SET_PARTS.map(part=>gsetId(0,part));
+  const PARTS=[...windParts,...blackParts];
+  const enhancementStats=new Set(STATS.map(([key])=>key));
+  const windJewels={acc:'풍진 옥패',neck:'풍진 목걸이',ring:'풍진 반지 · 음',ring2:'풍진 반지 · 양'};
+  DUNGEONS.cheonwon.rec='초절정 · 무혼 470 이상 · 풍진 장비';
+  for(const [id,,,rank] of otherworldSites)DUNGEONS[id].rec=realmGateLabel(rank)+' · 흑천 장비';
+  for(const part of SET_PARTS){
+    const id=gsetId(0,part),sage=ITEMS['R_'+part]||sageOutfitStats[part];
+    if(JEWEL_PARTS.includes(part)){
+      ITEMS[id]={id,name:windJewels[part],slot:sage.slot,g:ITEMS[gsetId(0,'armor')].g,price:0,
+        gem:'#a99164',jade:'#a99164'};
+    }
+    const wind=ITEMS[id];
+    for(const [stat] of STATK){
+      delete wind[stat];
+      if(sage[stat])wind[stat]=enhancementStats.has(stat)?Math.round(sage[stat]/(1+GAIN[MAX])):sage[stat];
+    }
+    wind.desc='천원심연에서 부족한 부위부터 얻는다. 같은 장비로 4강까지 강화한다.';
+    ITEMS['T_'+part].desc='이계 던전에서 부족한 부위부터 얻는다. 같은 장비로 4강까지 강화한다.';
+    if(JEWEL_PARTS.includes(part))ITEMS['T_'+part].uniq=0;
+  }
   const BASE=Object.fromEntries(PARTS.map(id=>[id,ITEMS[id].name]));
   const lv=id=>Math.max(0,Math.min(MAX,(typeof Q!=='undefined'&&Q&&Q.tEnh&&Q.tEnh[id])|0));
   const count=(L,id)=>(L||[]).filter(x=>x===id).length;
-  const worn=id=>Object.values(P.equip||{}).includes(id)||(Q.cl||[]).includes(id);
-  /* 재료로 쓸 수 있는 여벌: 몸에 걸친 것(옷장 포함)이 없으면 하나는 남긴다 */
+  const worn=id=>Object.values(P.equip||{}).includes(id);
+  /* 입은 장비가 없으면 가방과 보관함을 합쳐 본체 하나를 남긴다. */
   const spare=id=>Math.max(0,count(P.bag,id)+count(P.store,id)-(worn(id)?0:1));
   const owned=id=>worn(id)||count(P.bag,id)+count(P.store,id)>0;
   const bonus=(id,k,n)=>Math.round((ITEMS[id][k]||0)*GAIN[n]);
+  const oldAllowedReward=allowedNewReward;
+  allowedNewReward=id=>Object.hasOwn(BASE,id)||oldAllowedReward(id);
+  const ringSlots=new Map(SET_PARTS.filter(part=>part.startsWith('ring')).flatMap(part=>[
+    [gsetId(0,part),part],['T_'+part,part]
+  ]));
+  const oldEqSlot=eqSlot;
+  eqSlot=item=>ringSlots.get(item.id)||oldEqSlot(item);
+  const oldEquip=equip;
+  equip=function(index){
+    const id=P.bag[index],slot=ringSlots.get(id);
+    if(!slot)return oldEquip(index);
+    const previous=P.equip[slot];
+    P.equip[slot]=id;
+    P.bag.splice(index,1);
+    if(previous)P.bag.push(previous);
+    toast('착용: '+ITEMS[id].name);
+    onGear();
+  };
+  const oldSource=sourceOf2;
+  sourceOf2=function(item){
+    if(Object.hasOwn(BASE,item?.id))return [item.desc];
+    return oldSource(item);
+  };
+  const oldRecipe=upgradeRecipe;
+  upgradeRecipe=function(...args){
+    const recipe=oldRecipe(...args);
+    return blackParts.includes(recipe?.result?.id)?null:recipe;
+  };
+  trueDirectRecipe=()=>null;
+  makeTrueWeapon=()=>false;
+  grantTrueArmor=()=>{};
+  const oldForgeSection=estateSection;
+  estateSection=function(parent,title,...args){
+    if(title==='흑천 무기 합성'||title==='흑천 장신구 합성')return document.createElement('section');
+    return oldForgeSection(parent,title,...args);
+  };
+
+  const oldDrop=dropItem;
+  let huntReward=false,killZone=null;
+  const huntKey=()=>M.id==='cheonwon'?'wind':otherworldById.has(M.id)?'black':null;
+  dropItem=function(x,y,id,...args){
+    if(!huntReward&&Object.hasOwn(BASE,id))return;
+    if(!huntReward&&(killZone||M===WORLD)&&setEquipmentId(id)&&!RWPN.includes(id))return;
+    return oldDrop(x,y,id,...args);
+  };
+  // Stock balancing typically fills one wearable set in 64 drops. Intervals
+  // account for time between entry and the first kill, recovery, and pickup.
+  const secondsPerDrop={wind:8*60,black:18*60};
+  let lastKill=null;
+  function chooseHuntDrop(ids){
+    const stock=[...P.bag,...(P.store||[]),...Object.values(P.equip),...loot.filter(drop=>!drop.got).map(drop=>drop.id)];
+    const units=id=>{
+      const copies=count(stock,id);
+      return copies?copies+lv(id):0;
+    };
+    const missing=Math.min(...ids.map(units));
+    return pick(ids.filter(id=>units(id)===missing));
+  }
+  const oldKill=killEnemy;
+  killEnemy=function(enemy,...args){
+    const zone=huntKey();
+    const eligible=zone&&!enemy.dead&&!enemy.dummy&&!enemy.npc&&!enemy.warfoe;
+    if(!eligible&&M!==WORLD)return oldKill(enemy,...args);
+    const previousZone=killZone;
+    const before=loot,start=loot.length;
+    killZone=zone;
+    let result;
+    try{result=oldKill(enemy,...args);}finally{killZone=previousZone;}
+    // Early boss reward handlers retain their original drop callback.
+    if(loot===before){
+      for(let i=loot.length-1;i>=start;i--){
+        const id=loot[i].id;
+        if(Object.hasOwn(BASE,id)||setEquipmentId(id)&&!RWPN.includes(id))loot.splice(i,1);
+      }
+    }
+    if(!eligible||!enemy.dead)return result;
+    lastKill={zone,at:time};
+    const credit=Q.setHuntCredit||={};
+    if((credit[zone]||0)<secondsPerDrop[zone])return result;
+    const id=chooseHuntDrop(zone==='wind'?windParts:blackParts);
+    huntReward=true;
+    try{
+      const dropIndex=loot.length;
+      dropItem(enemy.x,enemy.y,id);
+      const reward=loot[dropIndex];
+      if(reward?.id!==id)return result;
+      if(P.farm===M.id||P.auto)reward.pull=true;
+      credit[zone]-=secondsPerDrop[zone];
+      save();
+    }finally{huntReward=false;}
+    return result;
+  };
+  const oldHuntUpdate=update;
+  update=function(dt){
+    const zone=huntKey();
+    if(zone&&lastKill?.zone===zone&&time-lastKill.at<150&&P.alive&&
+       (P.farm===M.id||P.auto||!!P.anim)){
+      const credit=Q.setHuntCredit||={};
+      credit[zone]=Math.min(secondsPerDrop[zone]*2,(credit[zone]||0)+dt);
+    }
+    return oldHuntUpdate(dt);
+  };
+
   const prevGear=gear;
   gear=function(k){
     let v=prevGear(k);
@@ -16196,7 +16306,7 @@ function estateBatchClaim(now=Date.now()){
   document.head.append(style);
   const panel=document.createElement('dialog');panel.id='eh-panel';panel.setAttribute('aria-labelledby','eh-title');
   const head=document.createElement('header');head.className='tr-heading';
-  const title=document.createElement('h2');title.id='eh-title';title.textContent='강화 · 흑천 세트';
+  const title=document.createElement('h2');title.id='eh-title';title.textContent='강화 · 풍진과 흑천';
   const closeBtn=document.createElement('button');closeBtn.type='button';closeBtn.textContent='닫기 (Esc)';closeBtn.onclick=()=>panel.close();
   head.append(title,closeBtn);
   const body=document.createElement('div');body.className='tr-body';
@@ -16218,7 +16328,7 @@ function estateBatchClaim(now=Date.now()){
   }
   function ehRender(){
     const info=document.createElement('p');info.className='tr-funds';
-    info.textContent='같은 흑천 장비를 하나 더 가지면 그것을 재료로 강화합니다. 그 장비의 공격 · 방어 · 체력: 1강 +10% · 2강 +20% · 3강 +32% · 4강 +75%.';
+    info.textContent='여벌 장비를 써서 같은 풍진·흑천 장비를 강화합니다. 공격 · 방어 · 체력은 1강 +10%, 2강 +20%, 3강 +32%, 4강 +75% 오릅니다.';
     const eff4=document.createElement('p');eff4.className='tr-funds';const now=setLv();
     eff4.innerHTML=`<b>세트 효과</b> · 흑천 다섯 부위를 모두 입고, 가장 낮은 강화 단계까지 켜집니다 (지금 ${now}강)<br>`+SETFX.map((s,i)=>`<span style="opacity:${now>i?1:.5}">${now>i?'●':'○'} ${i+1}강 · ${s}</span>`).join('<br>');
     const grid=document.createElement('div');grid.className='tr-grid';
@@ -16243,13 +16353,12 @@ function estateBatchClaim(now=Date.now()){
     for(let n=0;n<=MAX;n++){
       const b=document.createElement('button');b.type='button';b.className='sm';b.dataset.ehTest=n;b.textContent=n+'강';
       b.onclick=()=>{
-        const weapon=PARTS.find(id=>ITEMS[id].slot==='weapon'&&ITEMS[id].name.startsWith('흑천검'));
-        for(const id of PARTS.filter(id=>ITEMS[id].slot!=='weapon').concat(weapon||[])){
-          const slot=ITEMS[id].slot,old=P.equip[slot];
+        for(const id of blackParts.filter(id=>ITEMS[id].slot!=='weapon').concat('T_sword')){
+          const slot=id==='T_ring2'?'ring2':ITEMS[id].slot,old=P.equip[slot];
           if(old&&old!==id&&!P.bag.includes(old))P.bag.push(old);
           P.equip[slot]=id;
         }
-        Q.tEnh=Object.fromEntries(PARTS.map(id=>[id,n]));
+        Q.tEnh={...Q.tEnh,...Object.fromEntries(blackParts.map(id=>[id,n]))};
         rename();onGear();save();ehRender();showTitle('흑천 한 벌 · '+n+'강','시험판');
       };
       row.append(b,' ');
@@ -16279,7 +16388,7 @@ function estateBatchClaim(now=Date.now()){
   function setLv(){
     if(typeof Q==='undefined'||!Q||!Q.tEnh||!P.equip)return 0;
     let n=MAX,slots=0;const seen={};
-    for(const id of Object.values(P.equip)){if(!id||!BASE[id])continue;const s=ITEMS[id].slot;if(!seen[s]){seen[s]=1;slots++;}n=Math.min(n,lv(id));}
+    for(const id of Object.values(P.equip)){if(!id||!blackParts.includes(id)||JEWEL_PARTS.includes(id.slice(2)))continue;const s=ITEMS[id].slot;if(!seen[s]){seen[s]=1;slots++;}n=Math.min(n,lv(id));}
     return slots>=5?n:0;
   }
   window.blackSetLv=setLv;
