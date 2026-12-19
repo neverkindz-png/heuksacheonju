@@ -15230,6 +15230,12 @@ function estateBatchClaim(now=Date.now()){
       guards:[[9,21],[15,17],[22,12]],guardName:'계약문 파수병',guardArt:'rift_soldier',ground:'#75647b'}
   };
   const dungeonStory=()=>encounters[M?.id];
+  const dungeonProgress=config=>config?.progress?config.progress():config?state()[config.key]:null;
+  const baseStoryBossDeath=onBossDeath;
+  onBossDeath=function(enemy){
+    if(!dungeonStory()?.defeated||!enemy.ch9VaultGuardian)return baseStoryBossDeath(enemy);
+    engagedBoss=null;shake=16;P.potions+=3;
+  };
   let enteringStoryDungeon=false;
   let enteringStoryPalace=false;
 
@@ -15299,7 +15305,7 @@ function estateBatchClaim(now=Date.now()){
   const baseVaultMobLimit=dungeonMobLimit,baseVaultPack=dungeonPackTiles;
   dungeonMobLimit=function(floor){
     const config=dungeonStory();
-    return config?(enteringStoryDungeon?config.guards.length:0):baseVaultMobLimit(floor);
+    return config?(enteringStoryDungeon&&!dungeonProgress(config)?.cleared?config.guards.length:0):baseVaultMobLimit(floor);
   };
   dungeonPackTiles=function(count){
     const config=dungeonStory();
@@ -15412,13 +15418,14 @@ function estateBatchClaim(now=Date.now()){
     if(!config)return;
     if(enteringStoryDungeon){
       enteringStoryDungeon=false;
+      if(config.progress&&dungeonProgress(config)?.cleared)mobs=[];
       for(const enemy of mobs)if(!enemy.boss){
         enemy.name=config.guardName;
         enemy.art=config.guardArt;
         enemy.ch9VaultGuard=true;
       }
     }
-    if(!P.alive||DLG||WAR||CS||P.qa?.k!=='main'||state()[config.key]?.cleared)return;
+    if(!P.alive||DLG||WAR||CS||P.qa?.k!=='main'||dungeonProgress(config)?.cleared)return;
     const next=mobs.filter(e=>!e.dead&&e.ch9VaultGuard).sort((a,b)=>dist(a,P)-dist(b,P))[0]||
       mobs.find(e=>e.ch9VaultGuardian&&!e.dead);
     if(!next)return;
@@ -15428,7 +15435,6 @@ function estateBatchClaim(now=Date.now()){
 
   function openVaultExit(){
     const routeOut=P.qa?.k==='main';
-    state()[dungeonStory().key].cleared=true;
     M.bossT=0;
     M.tiles[M.end]=TL.UP;
     const map=M.img.getContext('2d');
@@ -15436,11 +15442,25 @@ function estateBatchClaim(now=Date.now()){
     P.auto=false;P.target=null;P.huntType=null;
     save();
     noteDungeonExit('main');
-    if(routeOut){
-      const [x,y]=vaultPoint(M.end);
-      if(Math.hypot(P.x-x,P.y-y)>T)routeTo2({x,y},'열린 출구로 이동한다');
-    }
+    if(routeOut)moveToStoryDungeonExit();
   }
+  function moveToStoryDungeonExit(){
+    const [x,y]=vaultPoint(M.end);
+    if(Math.hypot(P.x-x,P.y-y)>T)routeTo2({x,y},'열린 출구로 이동한다');
+  }
+  window.CH_STORY_DUNGEON={
+    register(id,config,dungeon){
+      encounters[id]=config;
+      Object.defineProperty(DUNGEONS,id,{value:dungeon});
+    },
+    enter(id,[x,y]){
+      if(enteringStoryDungeon||!ready())return false;
+      const d=DUNGEONS[id];d.x=x/T-.5;d.y=y/T-2.5;
+      startChapterDungeon(id);return true;
+    },
+    startCombat:updateVault,unlockExit:openVaultExit,moveToExit:moveToStoryDungeonExit,
+    exitPoint:()=>vaultPoint(M.end)
+  };
 
   /* 구소 보고 뒤 성문 방어전. 기존 phase=1 안에서만 진행한다. */
   const gateTotal=3;
@@ -15502,10 +15522,14 @@ function estateBatchClaim(now=Date.now()){
   const beforeGateKill=killEnemy;
   killEnemy=function(enemy,...args){
     const config=dungeonStory();
-    if(config&&enemy.ch9VaultGuardian&&state().phase===config.phase&&state()[config.key]){
-      if(enemy.dead||state()[config.key].cleared)return;
+    const progress=dungeonProgress(config);
+    if(config&&enemy.ch9VaultGuardian&&progress&&(config.progress||state().phase===config.phase)){
+      if(enemy.dead||progress.cleared)return;
       const result=beforeGateKill(enemy,...args);
-      if(enemy.dead)openVaultExit();
+      if(enemy.dead){
+        if(config.defeated)config.defeated();
+        else{progress.cleared=true;openVaultExit();}
+      }
       return result;
     }
     const fight=defense();
@@ -15568,7 +15592,7 @@ function estateBatchClaim(now=Date.now()){
   };
   const baseTarget=questTarget;
   questTarget=function(){
-    if(dungeonStory()?.phase===state().phase)return vaultPoint(M.end);
+    if(dungeonStory()&&!dungeonStory().progress&&dungeonStory().phase===state().phase)return vaultPoint(M.end);
     if(ready()&&truth()&&!truth().cleared)return truthEntrance();
     if(defense()&&M===WORLD&&!INT)return gatePoint();
     if(active()&&M===WORLD&&!INT)return current().indoor?door():npcPos(current().npc);
@@ -15823,11 +15847,8 @@ function estateBatchClaim(now=Date.now()){
         ['설화','패산군 어른께 가져가세요. 검성 어른의 벗이셨으니 아실 거예요.']]},
     {title:'원무제의 이야기',npc:'hermit',goal:'패산군 남궁혁에게 비문을 보여 준다.',scene:sceneWonmu,spot:hill,
       lines:[['남궁혁','이 돌을 어디서 났느냐. …앉아라. 긴 이야기다.']]},
-    {title:'태초무공서',npc:'hermit',goal:'패산군에게 원무의 무공서를 받는다.',reward:true,
-      lines:[['남궁혁','원무는 문을 닫으며 다섯 권을 남겼다. 주먹, 검, 도, 창, 도끼. 검성이 맡았다가 내게 맡겼지.'],
-        ['남궁혁','지금 읽으려 들면 몸이 터진다. 무극경 극한에 오른 몸이라야 견딘다. 그 밖의 조건은 없다.'],
-        [ME,'다른 사람도 익힐 수 있습니까.'],
-        ['남궁혁','몸이 견디면 누구든. 네 것만이 아니다. 그 경지에 닿은 무림인에게는 베껴 주어라.']]},
+    {title:'태초무공서',npc:'hermit',goal:'패산군에게 원무의 무덤을 묻는다.',
+      lines:[]},
     {title:'홀로 문 너머로',npc:'hermit',goal:'패산군 남궁혁을 찾아간다.',scene:sceneInfil,spot:hill,
       lines:[['남궁혁','원정대가 보았다는 것, 비문에 적힌 것. 이야기만 들어서는 모르겠구나. 내 눈으로 봐야겠다.'],
         [ME,'문 너머로 가시겠다는 말입니까. 함께 가겠습니다.'],
@@ -15853,22 +15874,176 @@ function estateBatchClaim(now=Date.now()){
   const done=()=>running&&ch9Done()&&state().phase>=STAGES.length;
   const current=()=>STAGES[state().phase];
   const ready=()=>M===WORLD&&!INT&&!DLG&&!WAR&&!CS&&P.alive;
-  function giveBooks(){
-    /* 한 번만 준다: 9장 · 10장을 다시 보거나 책을 버렸어도 두 번 받지 않는다 (사용자 2026-12-16) */
-    if(Q.taechoGiven)return;Q.taechoGiven=true;
-    for(const line of LINE_ORDER){const id='bk_'+line+'24';
-      if(!P.learned.includes(line+'24')&&!P.bag.includes(id)&&!(P.store||[]).includes(id))P.bag.push(id);}
-    showTitle('태초무공서 다섯 권','소지품에 담겼다 · 무극경 극한에서 읽는다');
+  /* 원무의 무덤: 수문상을 지나고 다섯 보관석의 기록을 회수한다. */
+  const tombId='wonmu_tomb';
+  const tombName='원무의 무덤';
+  const tombBooks=[[21,7],[26,7],[30,11],[26,17],[21,17]];
+  const tomb=()=>Q.ch10?.phase===2?Q.ch10.wonmuTomb:null;
+  const inTomb=()=>M?.id===tombId;
+  let tombEntrance=null;
+
+  CH_STORY_DUNGEON.register(tombId,{
+    phase:2,key:'wonmuTomb',progress:tomb,theme:8,n:35,start:[3,16],end:[31,19],
+    rooms:[[2,13,9,20],[8,14,18,18],[17,5,32,21]],
+    guards:[[8,16],[13,15],[19,15]],guardName:'원무의 석위',guardArt:'rift_brute',ground:'#7d715b',
+    defeated(){
+      const progress=tomb();
+      progress.cleared=true;
+      mobs=mobs.filter(enemy=>enemy.dead);
+      P.auto=false;P.target=null;P.huntType=null;M.bossT=0;
+      save();
+      showTitle('원무의 무공서','보관석 다섯 곳을 조사한다');
+    }
+  },{
+    name:tombName,x:0,y:0,theme:8,floors:1,mobs:[['basalt',1]],
+    boss:{name:'원무의 수문상',realm:8,hp:27600,atk:276,def:61,range:110,wind:.8,
+      aggro:460,col:'#a99570',spin:true,art:'rift_brute',s:1.95,ch9VaultGuardian:true,
+      look:{robe:'#382f27',trim:'#c2ae88',kind:'musa',weapon:'axe'}}
+  });
+
+  function entrancePoint(){
+    if(tombEntrance)return tombEntrance;
+    const hut=townById('hermit');
+    for(const [dx,dy] of [[-9,-6],[-8,6],[4,-9]]){
+      const point=c7Open(hut.x+dx,hut.y+dy,0,8,(x,y)=>!townAt(x,y,1)&&canStand(x,y,24,true));
+      if(point)return tombEntrance=point;
+    }
+    return tombEntrance=worldSpot(hut.x-8,hut.y-6);
   }
+
+  function nearTomb(){
+    const progress=tomb();
+    if(!progress||progress.found.length===LINE_ORDER.length||!ready())return false;
+    const [x,y]=entrancePoint();
+    return Math.hypot(P.x-x,P.y-y)<118;
+  }
+
+  function enterTomb(){
+    if(!nearTomb())return false;
+    return CH_STORY_DUNGEON.enter(tombId,entrancePoint());
+  }
+
+  function speakTomb(){
+    const progress=tomb();
+    if(progress?.found.length===LINE_ORDER.length){
+      say([
+        [ME,'원무가 남긴 다섯 권을 찾았습니다. 보관석마다 서로 다른 무공이 새겨져 있었습니다.'],
+        ['남궁혁','무극경 극한에 오른 몸이라야 그 글을 몸으로 옮길 수 있다. 나중에 그 경지에 닿은 이에게도 베껴 주어라.']
+      ],()=>advance(2));
+      return;
+    }
+    if(progress){toast('오두막 북서쪽 산길을 따라 원무의 무덤으로 가라.');return;}
+    if(Q.taechoGiven){
+      say([['남궁혁','태초무공서는 이미 네 손을 거쳤다. 이제 문 너머에 갈 때가 되었구나.']],()=>advance(2));
+      return;
+    }
+    say([
+      ['남궁혁','원무는 문을 닫고 권·검·도·창·부, 다섯 무공을 남겼다. 필사본은 훗날 서로 흩어졌지만 원본은 무덤에 있다.'],
+      ['남궁혁','오두막 북서쪽 산길로 가면 그가 잠든 곳이 나온다. 수문상을 지나 보관석 다섯 곳을 살펴보거라.']
+    ],()=>{
+      state().wonmuTomb={cleared:false,found:[]};
+      save();
+      showTitle(tombName,'다섯 태초무공서가 잠든 곳');
+      if(P.qa?.k==='main')qaLater(()=>goMain(),.6);
+    });
+  }
+
+  const bookPoint=index=>tombBooks[index].map(tile=>(tile+.5)*T);
+  function bookDistance(index){
+    const [x,y]=bookPoint(index);
+    return Math.hypot(P.x-x,P.y-y);
+  }
+  function nearestBook(progress){
+    let nearest=-1,distance=Infinity;
+    for(let i=0;i<tombBooks.length;i++){
+      if(progress.found.includes(LINE_ORDER[i]))continue;
+      const d=bookDistance(i);
+      if(d<distance){nearest=i;distance=d;}
+    }
+    return nearest;
+  }
+
+  function moveToBook(){
+    const next=nearestBook(tomb());
+    if(next<0){CH_STORY_DUNGEON.moveToExit();return;}
+    const [x,y]=bookPoint(next);
+    routeTo2({x,y},'다음 태초무공서로 이동한다');
+  }
+
+  function updateTomb(){
+    const progress=tomb();
+    if(!progress||!P.alive||DLG||WAR||CS||paused())return;
+    if(!inTomb()){
+      if(P.qa?.k==='main'&&nearTomb())enterTomb();
+      return;
+    }
+    if(!progress.cleared)return;
+    const nearest=nearestBook(progress);
+    if(nearest<0)return;
+    if(bookDistance(nearest)>62){
+      if(P.qa?.k==='main'&&!P.route&&!P.moveTo)moveToBook();
+      return;
+    }
+    const line=LINE_ORDER[nearest],id='bk_'+line+'24';
+    if(!P.learned.includes(line+'24')&&!P.bag.includes(id)&&!(P.store||[]).includes(id))P.bag.push(id);
+    progress.found.push(line);
+    toast(ITEMS[id].name+' · '+progress.found.length+'/'+LINE_ORDER.length,'#f4d88b');
+    if(progress.found.length===LINE_ORDER.length){
+      Q.taechoGiven=true;
+      CH_STORY_DUNGEON.unlockExit();
+    }else{
+      save();
+      if(P.qa?.k==='main')moveToBook();
+    }
+  }
+
+  function tombGoal(){
+    const progress=tomb();
+    if(!progress)return STAGES[2].goal;
+    if(!inTomb())return progress.found.length===LINE_ORDER.length
+      ?'패산군에게 돌아가 원무의 무공서를 보고한다.'
+      :'오두막 북서쪽 산길에 있는 원무의 무덤으로 간다.';
+    if(!progress.cleared)return '무덤을 지키는 원무의 수문상을 쓰러뜨린다.';
+    if(progress.found.length===LINE_ORDER.length)return '열린 출구에서 던전 나가기를 누른다.';
+    return '보관석의 태초무공서 확인 '+progress.found.length+'/'+LINE_ORDER.length;
+  }
+
+  const drawTombTags=drawTags;
+  drawTags=function(...args){
+    const result=drawTombTags.apply(this,args),progress=tomb();
+    if(inTomb()&&progress?.cleared){
+      for(const [i,line] of LINE_ORDER.entries()){
+        if(progress.found.includes(line))continue;
+        const [x,y]=bookPoint(i),[sx,sy]=toS(x,y);
+        if(!onScreen(sx,sy))continue;
+        drawLoot({id:'bk_'+line+'24',x,y});
+        tagText(sx,sy-27,'보관석 · '+LINES[line].n,'#ffe29a');
+      }
+    }
+    return result;
+  };
+  const updateBeforeTomb=update;
+  update=function(...args){
+    const result=updateBeforeTomb.apply(this,args);
+    if(running&&ch9Done())updateTomb();
+    return result;
+  };
+  document.addEventListener('click',event=>{
+    if(event.target.closest?.('[data-q="ch10-tomb"]')&&nearTomb())enterTomb();
+  });
+  addEventListener('keydown',event=>{
+    if(event.code==='KeyE'&&!event.repeat&&!paused()&&nearTomb()&&enterTomb())event.preventDefault();
+  });
+
   function advance(phase){
     if(state().phase!==phase)return;
     const auto=P.qa?.k==='main';
-    if(STAGES[phase].reward)giveBooks();
+    if(phase===2)delete state().wonmuTomb;
     state().phase++;
     if(state().phase>=4)setupNpcs();
     P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;
     save();
-    if(state().phase<STAGES.length){if(!STAGES[phase].reward)showTitle(STAGES[state().phase].title,STAGES[state().phase].goal);}
+    if(state().phase<STAGES.length)showTitle(STAGES[state().phase].title,STAGES[state().phase].goal);
     else showTitle('제10장 완료 · 원무제','문은 또 열린다');
     if(auto&&state().phase<STAGES.length){P.qa={k:'main'};qaLater(()=>goMain(),2);}
   }
@@ -15901,26 +16076,50 @@ function estateBatchClaim(now=Date.now()){
   };
   const prevTalk=talkTo;
   talkTo=function(npc,...args){
-    if(active()&&npc?.id===current().npc&&!DLG){play(state().phase);return;}
+    if(active()&&npc?.id===current().npc&&!DLG){
+      if(state().phase===2)speakTomb();else play(state().phase);
+      return;
+    }
     return prevTalk.apply(this,[npc,...args]);
   };
   const prevTarget=questTarget;
   questTarget=function(){
-    if(active()&&M===WORLD&&!INT)return npcPos(current().npc);
+    const progress=tomb();
+    if(active()&&inTomb()&&progress){
+      const nearest=progress.cleared?nearestBook(progress):-1;
+      return nearest<0?CH_STORY_DUNGEON.exitPoint():bookPoint(nearest);
+    }
+    if(active()&&M===WORLD&&!INT){
+      if(progress&&progress.found.length<LINE_ORDER.length)return entrancePoint();
+      return npcPos(current().npc);
+    }
     return prevTarget();
   };
   const prevText=questText;
   questText=function(...args){
-    if(active()){const s=current();return '<b>제10장 · 원무제</b><div class="sub">'+s.title+'</div><div class="sub">'+s.goal+'</div><button class="ghost sm qbtn" data-q="main">'+(P.qa?.k==='main'?'■ 자동 진행 멈춤':'▶ 퀘스트 자동 진행')+(MOB?'':' (T)')+'</button>';}
+    if(active()){const s=current(),goal=state().phase===2?tombGoal():s.goal;return '<b>제10장 · 원무제</b><div class="sub">'+s.title+'</div><div class="sub">'+goal+'</div>'+(nearTomb()?'<button class="ghost sm qbtn" data-q="ch10-tomb">원무의 무덤 입장</button>':'')+'<button class="ghost sm qbtn" data-q="main">'+(P.qa?.k==='main'?'■ 자동 진행 멈춤':'▶ 퀘스트 자동 진행')+(MOB?'':' (T)')+'</button>';}
     if(done())return '<b>제10장 완료 · 원무제</b><div class="sub">자유 탐색</div><div class="sub">다음 이야기: 제11장 (준비 중)</div>';
     return prevText.apply(this,args);
   };
   const prevGo=goMain;
   goMain=function(...args){
     if(!active())return prevGo.apply(this,args);
+    const progress=tomb();
+    if(inTomb()&&progress&&!DLG&&!WAR&&!CS&&P.alive){
+      P.qa={k:'main'};
+      if(progress.cleared)moveToBook();else CH_STORY_DUNGEON.startCombat();
+      return;
+    }
     if(INT){P.qa={k:'main'};exitBuilding();qaLater(()=>{if(!INT)goMain();},1.6);return;}
     if(!ready()){toast('바깥에서 제10장을 진행하세요.');return;}
     P.qa={k:'main'};
+    if(progress&&progress.found.length<LINE_ORDER.length){
+      if(!enterTomb()){
+        const [x,y]=entrancePoint();
+        routeTo2({x,y},'원무의 무덤으로 간다');
+      }
+      return;
+    }
     const s=current(),npc=npcs.find(n=>n.id===s.npc);
     if(!npc){toast('지금은 만날 수 없다');return;}
     const [x,y]=npcPos(s.npc);
