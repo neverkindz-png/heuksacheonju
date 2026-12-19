@@ -9979,7 +9979,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
       const revision=name==='seokrin'?'?rev=seokrin-motion2':name==='hanwol'?'?rev=hanwol-motion2':name==='noejeong'?'?rev=noejeong-motion2':name==='jeokha'||name==='jeokhaoff'?'?rev=jeokha-motion2':name==='golden-corps'?'?rev=golden3':resizedWeapon?'?rev=r71':name==='muryang'?'?rev=muryang-motion2':
         name==='geongon'&&key==='walk'?'?rev=geongon-walk3':name==='geongon'?'?rev=geongon-motion2':
         name==='cheonwon'||name==='cheonwonoff'?'?rev=cheonwon-motion2':name==='taeheo'?'?rev=taeheo-motion2':'';
-      im.src=patchArtUrl(name+'/'+key+'.png'+revision);
+      const replacedMotion=(name==='heukcheon'||name==='golden-corps')&&blackMotionHead[key];
+      im.src=patchArtUrl(name+'/'+key+'.png'+(replacedMotion?'?rev=pungjin-late-motion1':revision));
       im.spriteKey=key;
       sheets[key]=im;
     }
@@ -10056,6 +10057,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     idle_spear:[[97,32],[97,33],[97,32],[98,32],[97,32],[97,32],[97,32],[99,32],[98,32],[98,33],[97,33],[98,33]],
     idle_axe:[[97,28],[98,28],[98,28],[99,28],[99,28],[100,28],[101,27],[100,28],[94,28],[94,28],[95,28],[95,27]]
   };
+  const blackMotionHead={"axe":[[105,50],[107,55],[119,69],[100,50],[102,54],[108,55],[111,70],[103,54],[98,48],[103,54],[108,69],[98,51]],"fist":[[99,42],[102,42],[104,48],[102,42],[97,36],[98,36],[100,40],[100,37],[93,38],[94,38],[97,47],[96,38]],"kick":[[100,42],[114,41],[102,41],[103,42],[100,38],[104,41],[99,40],[106,40],[99,38],[101,39],[101,40],[98,39]],"saber":[[104,52],[99,56],[109,66],[101,49],[110,46],[105,53],[114,65],[101,50],[100,48],[100,50],[99,65],[101,50]],"spear":[[101,52],[114,53],[97,82],[100,51],[106,45],[105,47],[95,81],[101,45],[99,44],[105,47],[96,76],[98,44]],"sword":[[105,44],[110,45],[124,62],[104,46],[104,44],[110,45],[119,59],[104,44],[97,43],[99,44],[107,60],[96,43]],"walk":[[97,37],[103,36],[98,39],[101,38],[98,36],[109,37],[100,40],[106,37],[99,36],[104,37],[97,40],[102,35]]};
+  const goldenMotionHead={"axe":[[98,54],[101,57],[111,70],[97,49],[101,53],[112,58],[100,73],[104,52],[99,50],[100,54],[107,72],[99,50]],"fist":[[102,47],[105,47],[106,52],[105,47],[102,40],[102,40],[107,43],[103,40],[99,41],[99,41],[100,50],[101,41]],"kick":[[99,37],[108,40],[100,39],[98,41],[102,38],[102,38],[96,39],[100,38],[100,38],[101,39],[99,39],[99,39]],"saber":[[97,51],[99,47],[111,69],[100,47],[103,45],[109,54],[119,68],[103,51],[99,48],[99,51],[108,65],[102,49]],"spear":[[101,41],[111,48],[107,72],[102,43],[103,43],[116,46],[95,76],[108,42],[99,44],[111,47],[98,68],[101,43]],"sword":[[104,40],[111,47],[105,63],[101,43],[105,39],[114,44],[98,64],[108,41],[99,43],[108,47],[96,57],[101,44]],"walk":[[98,39],[101,36],[100,42],[101,38],[95,40],[103,39],[99,44],[99,40],[97,34],[99,37],[96,39],[98,34]]};
   const heukcheonHead=[
     [100,15,103,15,89,15,90,15,109,15,99,15,106,15,111,15,100,15,106,15,102,15,101,15],
     [102,15,106,15,106,15,100,15,102,15,108,15,110,15,111,15,100,15,100,15,99,15,101,15],
@@ -10212,12 +10215,19 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
       const idle=sheet.spriteKey?.startsWith('idle_');
       const key=idle?sheet.spriteKey.slice(5):sheet.spriteKey;
       const muryang=!!set.hood&&!set.golden;
-      const anchors=set.helmet?geongonHead[sheet.spriteKey]:muryang?muryangHead[sheet.spriteKey]:null;
+      const lateSetAnchor=(set.satgat?blackMotionHead:set.golden?goldenMotionHead:null)?.[sheet.spriteKey];
+      const anchors=set.helmet?geongonHead[sheet.spriteKey]:muryang?muryangHead[sheet.spriteKey]:lateSetAnchor;
       const legacy=heukcheonHead[key==='kick'?6:geongonAnchorIndex.get(key)??0];
       const pose=row*4+(idle&&!muryang&&!set.helmet?0:col);
       const [headX,headY]=anchors?.[pose]??[legacy[2*pose],legacy[2*pose+1]];
-      if(set.satgat)g.drawImage(set.satgat,row*48,0,48,38,x+(headX-26)*scale,y+(headY-11)*scale,52*scale,34*scale);
-      else if(set.hood)g.drawImage(set.hood,row*32,0,32,38,x+(headX-18)*scale,y+(headY-5)*scale,36*scale,50*scale);
+      if(set.satgat){
+        const width=lateSetAnchor?49:52,height=lateSetAnchor?30:34;
+        g.drawImage(set.satgat,row*48,0,48,38,x+(headX-width/2)*scale,y+(headY-11)*scale,width*scale,height*scale);
+      }
+      else if(set.hood){
+        const width=lateSetAnchor?34:36,height=lateSetAnchor?44:50;
+        g.drawImage(set.hood,row*32,0,32,38,x+(headX-width/2)*scale,y+(headY-5)*scale,width*scale,height*scale);
+      }
       else{
         const turned=!idle&&row===0&&col===2&&['sword','spear','kick'].includes(key);
         const helmetRow=turned?1:row,width=helmetRow===2?30:29;
