@@ -14717,7 +14717,7 @@ function estateBatchClaim(now=Date.now()){
     if(!Q||!Q.yeongong)return base;
     if(key==='mp')return base+level('dan')*50;
     if(key==='spd')return base+level('step')*.3;
-    if(key==='aspd')return base+Math.min(level('qi')*.4,20,Math.max(0,40-base));
+    if(key==='aspd')return base+Math.min(level('qi')*.4,20);
     return base;
   };
   const prevRecovery=innerEnergyRecovery;
@@ -18226,11 +18226,10 @@ function grantProgressEquipmentReward(id){
 
   /* ---------- 공속 수정 + 내공 보너스 ---------- */
   /* 02_martial 의 aRatio 는 그 뒤에 붙는 모든 공속(장비 · 연공 · 강화)을 상쇄한다. 그 몫을 한 대의 위력에 돌려 초당 피해가 오르게 한다. */
-  /* 장비·연공 공속이 초당 피해로 이어지는 몫은 +30%까지. 권갑처럼 +30%를 넘는 공속은 더 빨리 휘두르되 한 대의 위력이 그만큼 줄어
-     (무기마다 공속 값이 달라도 계열 사이 초당 피해가 같게 한다. 휘두르는 모습은 그대로 더 빠르다.) */
-  const GEAR_ASPD_DPS_CAP=1.30;
-  const statAspd=()=>Math.min(1+gear('aspd')/100,GEAR_ASPD_DPS_CAP)*(window.enhanceAspdMul?window.enhanceAspdMul():1);
-  const prevAspd=aspdMul;
+  /* 무기 자체에 붙은 공속(권갑의 +16·+18 등)은 휘두르는 속도에만 쓰고 초당 피해에는 넣지 않는다. 계열마다 무기 공속이 달라도 초당 피해가 같다.
+     그 밖의 장비·연공 운기·강화 3강·내공 공속은 상한 없이 초당 피해를 올린다(연공 운기의 +40 상한도 71번에서 뺐다). */
+  const weaponAspd=()=>{const w=ITEMS[P.equip&&P.equip.weapon];return Math.max(0,(w&&w.aspd)||0);};
+  const statAspd=()=>(1+Math.max(0,gear('aspd')-weaponAspd())/100)*(window.enhanceAspdMul?window.enhanceAspdMul():1);  const prevAspd=aspdMul;
   aspdMul=function(g){return prevAspd(g)*(1+aspdBonus());};
   const prevRatio=window.aspdRatio;
   window.aspdRatio=g=>(prevRatio?prevRatio(g):1)*statAspd()*(1+aspdBonus());
