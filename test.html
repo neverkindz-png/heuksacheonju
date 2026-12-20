@@ -12388,7 +12388,7 @@ function storyEquipmentReward(id){
   const previousKill=killEnemy;
   killEnemy=function(enemy,...args){
     const result=previousKill(enemy,...args);
-    if(enemy.dummy||enemy.npc)return result;
+    if(M?.illusionRun||enemy.dummy||enemy.npc)return result;
     const otherworld=otherworldById.has(M?.id);
     const jewel=otherworld?'J_ash':enemy.boss&&enemy.realm>=5?'J_adept':enemy.realm<=2&&!enemy.boss?'J_valley':null;
     const chance=otherworld?(enemy.boss?.001:.0002):enemy.boss?.04:.005;
@@ -18631,9 +18631,10 @@ function grantProgressEquipmentReward(id){
   renderMG=function(...a){
     const r=prevRender(...a);
     const det=document.querySelector('#mglist .idet');
-    if(det&&det.innerHTML.includes('<br>undefined')){
+    const explanation=det?.querySelector('div.st2 br')?.nextSibling;
+    if(explanation?.nodeType===Node.TEXT_NODE&&explanation.textContent==='undefined'){
       const how=mgSel===GEUM?(learned(GEUM)?'철맥이 극일 때 맞을수록 수련된다':'환술 던전에서 비급을 얻어 읽는다'):(learned(TAE)?'내공이 차오를수록 수련된다':'환술 던전에서 비급을 얻어 읽는다');
-      det.innerHTML=det.innerHTML.replace('<br>undefined','<br>'+how);
+      explanation.textContent=how;
     }
     return r;
   };
