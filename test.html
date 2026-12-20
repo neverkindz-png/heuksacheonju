@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-20 22:16:30 클로드패치 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-20 22:24:38 클로드패치 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3382,7 +3382,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-20 22:16:30 클로드패치 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-20 22:24:38 클로드패치 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -18428,6 +18428,128 @@ function grantProgressEquipmentReward(id){
   dropItem=function(x,y,id,...rest){
     if(typeof id==='string'&&/^ER_/.test(id)&&!earlyZone())return;
     return prevDrop(x,y,id,...rest);
+  };
+}
+
+
+/* ===== Claude: 99zz_gangsin_simbeop ===== */
+/* 금강불괴 · 태식심법 (사용자 2026-12-20): 특수 무공 둘. 환술 던전에서 비급이 떨어진다.
+   - 금강불괴: 철맥 다음 단계. 철맥이 극이어야 수련이 오르고, 맞을수록 수련된다. 극이 되고 켜 두면
+     받는 피해 15% 감소 + 「내공 방어」(맞을 때 꺾이지 않게 막는 장치)가 내공을 쓰지 않는다.
+   - 태식심법: 내공이 차오를 때 수련된다(최대 내공의 150번 분량). 극이 되고 켜 두면 모든 내공 소모(공격·경공·비전·궁극기·내공 방어) 30% 감소.
+   - 비급 드랍: 환술 던전 분신 한 마리당 0.3%, 보스 한 마리당 10% (한 번 처치마다 확률 한 번, 시간·보장 없음).
+   - 올극 시험판은 PASS를 모두 극으로 주므로 바로 켜서 쓸 수 있다. */
+{
+  const GEUM='geumgang',TAE='taesik';
+  PASS.push({id:GEUM,name:'금강불괴',d:'철맥 다음 단계. 켜 두면 받는 피해 15% 감소, 내공 방어가 내공을 쓰지 않는다. 철맥이 극일 때 맞으며 수련한다.'});
+  PASS.push({id:TAE,name:'태식심법',d:'내공이 차오를 때 수련한다. 켜 두면 모든 내공 소모가 30% 줄어든다.'});
+  PASSICON[GEUM]='金';PASSICON[TAE]='息';
+  const have=id=>{const it=ITEMS[id];return !!(Q&&Q.pass2&&Q.pass2[it.learnPass2])||P.bag.includes(id);};
+  ITEMS.bk_geumgang={slot:'book',name:'「금강불괴」 비급',g:4,learnPass2:GEUM,price:0,
+    desc:'철맥 다음 단계. 읽으면 익히기 시작한다(철맥이 극이어야 수련이 오른다). 환술 던전 분신 0.3%·보스 10% 드랍.'};
+  ITEMS.bk_taesik={slot:'book',name:'「태식심법」 비급',g:4,learnPass2:TAE,price:0,
+    desc:'내공이 차오를 때 수련한다. 극이 되면 내공 소모가 30% 줄어든다. 환술 던전 분신 0.3%·보스 10% 드랍.'};
+  const prevHave=bookHave;
+  bookHave=function(id,noBag){
+    const it=ITEMS[id];
+    if(it&&it.learnPass2)return !!(Q&&Q.pass2&&Q.pass2[it.learnPass2])||(!noBag&&P.bag.includes(id));
+    return prevHave(id,noBag);
+  };
+  const prevUse=useItem;
+  useItem=function(i){
+    const it=ITEMS[P.bag[i]];
+    if(it&&it.learnPass2){
+      Q.pass2??={};
+      if(Q.pass2[it.learnPass2]){toast('이미 익히는 중이다');return;}
+      Q.pass2[it.learnPass2]=true;
+      const p=PASS.find(x=>x.id===it.learnPass2);
+      showTitle(`${p.name} 입문`,it.learnPass2===GEUM?'철맥이 극이면 맞을수록 수련된다 · K 특수 무공':'내공이 차오를 때 수련된다 · K 특수 무공');
+      P.bag.splice(i,1);onGear();save();return;
+    }
+    return prevUse(i);
+  };
+  const prevSource=sourceOf2;
+  sourceOf2=function(item){
+    if(item&&item.learnPass2)return ['환술 던전 · 분신 0.3% · 보스 10% 드랍'];
+    return prevSource(item);
+  };
+  /* 켜는 값 기본: 새 무공은 극이 되면 바로 켜진다 */
+  const learned=id=>!!(Q&&Q.pass2&&Q.pass2[id]);
+  const prevUpdate=update;
+  let prevMp=null;
+  update=function(dt){
+    const result=prevUpdate(dt);
+    if(!running||!P||!P.alive)return result;
+    for(const id of [GEUM,TAE])if(P.ps[id]===undefined)P.ps[id]=true;
+    /* 태식심법 수련: 내공이 차오른 만큼(최대 내공의 150번 분량이 극). 환단처럼 한꺼번에 차는 몫은 센다 */
+    const max=Math.max(1,pMaxMp());
+    if(prevMp!==null&&P.mp>prevMp&&learned(TAE)&&(P.mast[TAE]||0)<99.99){
+      const frac=Math.min(.08,(P.mp-prevMp)/max);
+      P.mast[TAE]=Math.min(99.99,(P.mast[TAE]||0)+frac*99.99/150);
+      if(P.mast[TAE]>=99.99){showTitle('태식심법 극','숨이 길어져 내공이 덜 닳는다 · K 특수 무공에서 켜라');onGear();save();}
+    }
+    prevMp=P.mp;
+    return result;
+  };
+  /* 금강불괴: 맞으면 수련, 극이면 피해 15% 감소 */
+  const prevHurt=hurtPlayer;
+  hurtPlayer=function(src,mult){
+    const hp0=P.hp,alive0=P.alive;
+    const r=prevHurt(src,mult);
+    if(alive0&&P.alive&&P.hp<hp0){
+      if(psOn(GEUM))P.hp=Math.min(hp0,P.hp+(hp0-P.hp)*.15);
+      else if(learned(GEUM)&&(P.mast.gangsin||0)>=99.99&&(P.mast[GEUM]||0)<99.99){
+        P.mast[GEUM]=Math.min(99.99,(P.mast[GEUM]||0)+.01);
+        if(P.mast[GEUM]>=99.99){showTitle('금강불괴 극','맞고 버텨 몸이 쇠처럼 단단해졌다 · K 특수 무공에서 켜라');onGear();save();}
+      }
+    }
+    return r;
+  };
+  /* 내공 방어: 금강불괴가 켜져 있으면 내공을 쓰지 않는다 */
+  const prevGuard=spendMartialGuard;
+  spendMartialGuard=function(entity){
+    if(entity===P&&psOn(GEUM)){
+      if((P.martialGuardReady||0)>time)return false;
+      P.martialGuardReady=time+5;P.innerEnergyUsedUntil=time+.85;
+      floater(P.x,P.y,'금강불괴','#ffe3a0',15);
+      return true;
+    }
+    const before=P.mp,ok=prevGuard(entity);
+    if(ok&&entity===P&&psOn(TAE)){const spent=before-P.mp;if(spent>0)P.mp+=Math.round(spent*.3);}
+    return ok;
+  };
+  /* 태식심법: 내공 소모 30% 감소 */
+  const prevCost=innerEnergyCost;
+  innerEnergyCost=function(base){
+    const v=prevCost(base);
+    return (running&&P&&psOn(TAE))?Math.max(1,Math.round(v*.7)):v;
+  };
+  const prevRate=innerEnergyRate;
+  innerEnergyRate=function(){return prevRate()*((running&&P&&psOn(TAE))?.7:1);};
+  /* 무공 창 설명(원래 표에 없는 id는 undefined로 나온다) */
+  const prevRender=renderMG;
+  renderMG=function(...a){
+    const r=prevRender(...a);
+    const det=document.querySelector('#mglist .idet');
+    if(det&&det.innerHTML.includes('<br>undefined')){
+      const how=mgSel===GEUM?(learned(GEUM)?'철맥이 극일 때 맞을수록 수련된다':'환술 던전에서 비급을 얻어 읽는다'):(learned(TAE)?'내공이 차오를수록 수련된다':'환술 던전에서 비급을 얻어 읽는다');
+      det.innerHTML=det.innerHTML.replace('<br>undefined','<br>'+how);
+    }
+    return r;
+  };
+  /* 환술 던전 드랍: 처치마다 확률 한 번 */
+  const MOB_RATE=.003,BOSS_RATE=.10;
+  const prevKill=killEnemy;
+  killEnemy=function(enemy,...args){
+    const run=M&&M.illusionRun,was=!!(enemy&&enemy.dead);
+    const result=prevKill(enemy,...args);
+    if(run&&enemy&&!was&&enemy.dead&&(enemy.illusionShadow||enemy.illusionSkill)){
+      if(Math.random()<(enemy.illusionShadow?BOSS_RATE:MOB_RATE)){
+        const list=['bk_geumgang','bk_taesik'].filter(id=>!bookHave(id)&&!loot.some(l=>l.id===id));
+        if(list.length)loot.push({x:enemy.x+(Math.random()-.5)*50,y:enemy.y+(Math.random()-.5)*50,id:pick(list),t:0});
+      }
+    }
+    return result;
   };
 }
 
