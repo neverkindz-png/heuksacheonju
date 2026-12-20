@@ -3280,9 +3280,9 @@ function renderMG(){calcRealm();const next=nextVisibleRealm();$('mgsum').textCon
   else det.innerHTML='<div class="st2">켜 두는 무공이다. 극이어야 켤 수 있다.<br><b style="color:#d6aa4f">기술 (2·3·4)</b>는 든 무기에 따라 바뀐다: '+LINE_ORDER.map(l=>`${MGTABN[l]} ${LSK[l].map(s=>s[0]).join('·')}`).join(' / ')+'</div>';return;}
  const L=LINES[mgTab],cur=P.mg[mgTab];
  for(const g of martialList(mgTab)){const lock=g.tier>1&&!P.learned.includes(g.id),m=lock?0:(P.mast[g.id]||0);const c=document.createElement('div');c.className='mgi'+(cur===g.id?' cur':'')+(lock?' lock':'')+(mgSel===g.id?' sel':'');
-  c.innerHTML=`<img src="${drawPose(g)}"><div class="mb"><i style="width:${m/99.99*100}%"></i></div><small style="color:${g.tier===3?'#ffd08a':g.tier===2?'#c8b4ff':'#e8dcc4'}">${g.name}</small><span class="mg-mastery-value">${martialPrimaryLabel(g)}${lock?'미습득':shortMastery(m)}</span>`;const stats=martialNumbers(g);c.title=`${g.name} · 공격력 ${stats.power} · 공속 ${stats.seconds.toFixed(2)}초/회 · 사거리 ${g.rng}`;c.onclick=()=>{mgSel=g.id;if(!lock&&(P.mg[mgTab]!==g.id||weaponLine()!==mgTab))useMG(g.id);renderMG();};grid.appendChild(c);}
+  c.innerHTML=`<img src="${drawPose(g)}"><div class="mb"><i style="width:${m/99.99*100}%"></i></div><small style="color:${g.tier===3?'#ffd08a':g.tier===2?'#c8b4ff':'#e8dcc4'}">${g.name}</small><span class="mg-mastery-value">${martialPrimaryLabel(g)}${lock?'미습득':shortMastery(m)}</span>`;const stats=martialNumbers(g);c.title=`${g.name} · ${martialPowerLabel(g,stats)} · 공속 ${stats.seconds.toFixed(2)}초/회 · 사거리 ${g.rng}`;c.onclick=()=>{mgSel=g.id;if(!lock&&(P.mg[mgTab]!==g.id||weaponLine()!==mgTab))useMG(g.id);renderMG();};grid.appendChild(c);}
  const g=MG[mgSel]&&MG[mgSel].line===mgTab?MG[mgSel]:MG[cur]||MG[mgTab+'0'];const lock=g.tier>1&&!P.learned.includes(g.id),m=lock?0:(P.mast[g.id]||0);const stats=martialNumbers(g);
- det.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><img src="${drawPose(g,64)}" style="width:64px;height:64px"><div style="flex:1"><b style="color:#d6aa4f;font-size:15px">${g.name}</b> <span class="st2">${g.taecho?'태초':g.tier===3?'절세':g.tier===2?'상승':'일반'}</span><div class="st2">${L.n} · ${ANIMN[g.anim]}${g.hits>1?` · ${g.hits}연타`:''} · 공격력 ${stats.power} · 공속 ${stats.seconds.toFixed(2)}초/회 · 사거리 ${g.rng}</div><div class="st2${m>=99.99?' k2':''}">${lock?'비급을 읽어야 익힌다':m>=99.99?'극':'수련도 '+m.toFixed(2)}${g.d?' · '+g.d:''}</div></div></div>`;
+ det.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><img src="${drawPose(g,64)}" style="width:64px;height:64px"><div style="flex:1"><b style="color:#d6aa4f;font-size:15px">${g.name}</b> <span class="st2">${g.taecho?'태초':g.tier===3?'절세':g.tier===2?'상승':'일반'}</span><div class="st2">${L.n} · ${ANIMN[g.anim]}${g.hits>1?` · ${g.hits}연타`:''} · ${martialPowerLabel(g,stats)} · 공속 ${stats.seconds.toFixed(2)}초/회 · 사거리 ${g.rng}</div><div class="st2${m>=99.99?' k2':''}">${lock?'비급을 읽어야 익힌다':m>=99.99?'극':'수련도 '+m.toFixed(2)}${g.d?' · '+g.d:''}</div></div></div>`;
  const b=document.createElement('button');b.className='sm';const using=cur===g.id&&weaponLine()===mgTab;b.textContent=lock?'비급 필요':using?'사용 중':'이 무공 사용';b.disabled=lock||using;b.onclick=()=>{useMG(g.id);renderMG();};det.appendChild(b);}
 
 // ================= 세계 다듬기: 문파 크기 · 건물 용도 · 인구 · 경지 · 황금단 · 몹 =================
@@ -12955,18 +12955,20 @@ for(const id in ITEMS){
 {
   const previousAspd=aspdMul;
   const tierSpeed=[1,1,1.08,1.16];
-  aspdMul=function(g){
+  // Compare tiers before later equipment and inner-power modifiers.
+  function tierAspd(g){
     let speed=previousAspd(g)*(tierSpeed[g.tier]??1);
     const index=martialIndex(g);
     if(g.tier>1&&activeMartial(g)){
       const lower=MG[g.line+(index-8)];
       if(lower){
-        const minimum=g.spd*aspdMul(lower)/lower.spd*(tierSpeed[g.tier]/tierSpeed[lower.tier]);
+        const minimum=g.spd*tierAspd(lower)/lower.spd*(tierSpeed[g.tier]/tierSpeed[lower.tier]);
         speed=Math.max(speed,minimum);
       }
     }
     return speed;
-  };
+  }
+  aspdMul=tierAspd;
 }
 
 /* ===== Claude: 53_zeol_progress ===== */
@@ -14773,7 +14775,9 @@ function estateBatchClaim(now=Date.now()){
       later(.11,()=>{
         if(!P.alive)return;
         const held=hitByBasic;hitByBasic=null;inAgain=true;
-        try{prevStrike(g,a,mult,kb);}finally{inAgain=false;hitByBasic=held;}
+        // Repeat strikes skip mastery, but use the same speed-to-damage conversion.
+        const damage=mult*(window.aspdRatio?.(g)??1);
+        try{prevStrike(g,a,damage,kb);}finally{inAgain=false;hitByBasic=held;}
       });
     }
     return result;
@@ -15888,6 +15892,28 @@ function estateBatchClaim(now=Date.now()){
     const fast=MG[g.line+'17'];
     return g.spd/fast.spd*baseAspd(fast)/.9/(g.tm||1);
   };
+  /* 올극 권의 기존 실전 기준. 타수·간격을 유지하고 기본 공격의 초당 위력을 맞춘다. */
+  const TAECHO_BASIC_POWER_PER_BASE_SECOND=20.95;
+  for(const g of Object.values(MG)){
+    if(!g.taecho)continue;
+    g.basicPow=TAECHO_BASIC_POWER_PER_BASE_SECOND*g.spd/g.hits;
+    g.minSwingSeconds=.16;
+    g.arc=1.4;
+  }
+  const previousBasicStrike=basicStrike;
+  basicStrike=function(g,angle,mult,kb){
+    const tuned=g.basicPow==null?mult:mult*(g.basicPow/g.pow);
+    return previousBasicStrike(g,angle,tuned,kb);
+  };
+  const previousNumbers=martialNumbers;
+  martialNumbers=function(g){
+    const original=previousNumbers(g);
+    if(g.basicPow==null)return original;
+    const mastery=.68+.32*(P.mast[g.id]||0)/99.99;
+    const inner=1+(window.innerPowerBonus?.().atk||0);
+    const perHit=pAtk()*g.basicPow*mastery*window.aspdRatio(g)*inner;
+    return {power:Math.round(perHit*g.hits),seconds:original.seconds};
+  };
   /* 무공 목록(activeMartial · martialList)은 건드리지 않는다. 모든 무공을 쓰는 02_martial 규칙에 태초무공이 저절로 들어간다.
      (2026-12-16: 옛 9개 목록으로 덮어써서 무혼과 경지가 떨어졌던 버그를 없앰) */
   const prevUse=useItem;
@@ -16258,6 +16284,12 @@ function estateBatchClaim(now=Date.now()){
     if(Math.hypot(P.x-x,P.y-y)<85){talkTo(npc);return;}
     routeTo2({x,y,npc},s.goal);
   };
+}
+
+function martialPowerLabel(g,stats){
+  if(!g.taecho)return '공격력 '+stats.power;
+  return '1회 위력 '+stats.power.toLocaleString('ko-KR')+
+    ' · 초당 위력 '+Math.round(stats.power/stats.seconds).toLocaleString('ko-KR');
 }
 
 /* ===== Claude: 79_enhance ===== */
@@ -18278,7 +18310,10 @@ function grantProgressEquipmentReward(id){
   const SWING_ASPD_CAP=40;
   aspdMul=function(g){
     const a=Math.max(0,gear('aspd'));
-    return prevAspd(g)*(1+aspdBonus())*(1+Math.min(a,SWING_ASPD_CAP)/100)/(1+a/100);
+    const speed=prevAspd(g)*(1+aspdBonus())*(1+Math.min(a,SWING_ASPD_CAP)/100)/(1+a/100);
+    // Mirror the minimum animation duration so lost speed is included in aspdRatio.
+    if(g.minSwingSeconds)return Math.min(speed,g.spd*(P.gangsin>0?.9:1)/g.minSwingSeconds);
+    return speed;
   };
   const prevRatio=window.aspdRatio;
   window.aspdRatio=g=>(prevRatio?prevRatio(g):1)*statAspd()*(1+aspdBonus());
