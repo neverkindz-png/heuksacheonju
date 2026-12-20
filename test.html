@@ -10253,6 +10253,31 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(x1<x0)return null;const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
     cache.set(sheet,o);return o;
   }
+  window.drawIllustratedSetActor=function(actor,level,weapon,x,y,scale=1){
+    const set=levelSheets(level);
+    if(!set)return false;
+    const [,dir]=faceDir(actor.face||0),row=ROW[dir];
+    const attacking=actor.state==='wind'||actor.state==='recover'||actor.state==='act';
+    const moving=actor.state==='chase'||actor.wm||actor.moving;
+    const action=attacking?weapon:moving?'walk':'idle_'+weapon;
+    const sheet=[set[action],set['idle_'+weapon],set.stand,set.walk].find(ok);
+    if(!sheet)return false;
+    const col=sheet===set[action]&&attacking?actor.state==='wind'?1:2+Number(actor.st<.15):
+      moving?Math.floor(Math.max(0,actor.walk||0)*1.6)%4:Math.floor(time*2)%4;
+    const k=scale*HERO_H/SPR_H;
+    ctx.save();
+    ctx.fillStyle='rgba(28,24,16,.29)';
+    ctx.beginPath();ctx.ellipse(x,y,17*scale,5*scale,0,0,7);ctx.fill();
+    ctx.translate(x,y);
+    if(dir===3)ctx.scale(-1,1);
+    if(actor.hitT>0)ctx.filter='brightness(1.15)';
+    ctx.drawImage(artUpgrade.wear(sheet,level===0?'pungjin':'set'),col*CELL,row*CELL,CELL,CELL,
+      -CX*k,-FOOT*k,CELL*k,CELL*k);
+    drawHeadwear(ctx,set,sheet,col,row,-CX*k,-FOOT*k,k);
+    ctx.restore();
+    return true;
+  };
+
   window.pjFront=front;
   window.setSpritePreview=function(lv,weapon){
     const set=levelSheets(lv);
@@ -15785,12 +15810,28 @@ function estateBatchClaim(now=Date.now()){
     MG[id]=Object.assign({},b,{id,name:TAECHO[line],tier:3,taecho:true,kind:'bal',pow:+(1.5*strongest(line)/(b.hits||1)).toFixed(2),rng:b.rng+20,d:'원무제가 남긴 태초무공. 자연경에서 무혼 2,465에 이른 몸만 견딘다.'});
     ITEMS['bk_'+id]={id:'bk_'+id,slot:'book',name:`「${TAECHO[line]}」 태초무공서`,g:3,learn:id,taecho:1,price:0,desc:`${LINES[line].n} 태초무공. 자연경에서 무혼 2,465에 이르러야 읽을 수 있다.`};
   }
-  /* 공속: 같은 계열에서 가장 빠른 절세(속공)보다 조금 더 빠르게 (공격 간격 0.9배) */
+  /* ---------- 새 태초무공 15권 (사용자 2026-12-20: 계열마다 3개, 공속과 위력만 다르다) ----------
+     기존 태초무공(line+'24')과 초당 피해가 같도록 한 번 공격의 위력×타수를 같게 하고, 휘두름 간격 배수(tm)와 타수만 바꾼다.
+     신속 tm .7 · 3타 / 중속 tm 1.5 · 2타 / 강공 tm 2.2 · 1타. 올극 풀 상태에서 계열별 측정한 초당 피해 비가 기존의 0.98~1.03배 */
+  const TAECHO2=[
+    {k:'25',tm:.7, hits:3,tag:'신속',names:{fist:'태초연환권',sword:'태초유성검',saber:'태초섬월도',spear:'태초질풍창',axe:'태초광폭부'}},
+    {k:'26',tm:1.5,hits:2,tag:'중속',names:{fist:'태초파천권',sword:'태초청명검',saber:'태초혈월도',spear:'태초뇌광창',axe:'태초열지부'}},
+    {k:'27',tm:2.2,hits:1,tag:'강공',names:{fist:'태초진세권',sword:'태초멸세검',saber:'태초단악도',spear:'태초관산창',axe:'태초붕산부'}}
+  ];
+  for(const line of LINE_ORDER){
+    const base=MG[line+'24'],total=base.pow*(base.hits||1);
+    for(const t of TAECHO2){
+      const id=line+t.k,name=t.names[line];
+      MG[id]=Object.assign({},base,{id,name,tm:t.tm,hits:t.hits,pow:+(total/t.hits).toFixed(2),d:`원무제가 남긴 태초무공(${t.tag}). 자연경에서 무혼 2,465에 이른 몸만 견딘다.`});
+      ITEMS['bk_'+id]={id:'bk_'+id,slot:'book',name:`「${name}」 태초무공서`,g:3,learn:id,taecho:1,price:0,desc:`${LINES[line].n} 태초무공(${t.tag}). 자연경에서 무혼 2,465에 이르러야 읽을 수 있다.`};
+    }
+  }
+  /* 공속: 같은 계열에서 가장 빠른 절세(속공)보다 조금 더 빠르게 (공격 간격 0.9배). tm이 있으면 간격에 곱한다 */
   const baseAspd=aspdMul;
   aspdMul=function(g){
     if(!g||!g.taecho)return baseAspd(g);
     const fast=MG[g.line+'17'];
-    return g.spd/fast.spd*baseAspd(fast)/.9;
+    return g.spd/fast.spd*baseAspd(fast)/.9/(g.tm||1);
   };
   /* 무공 목록(activeMartial · martialList)은 건드리지 않는다. 모든 무공을 쓰는 02_martial 규칙에 태초무공이 저절로 들어간다.
      (2026-12-16: 옛 9개 목록으로 덮어써서 무혼과 경지가 떨어졌던 버그를 없앰) */
@@ -15826,7 +15867,7 @@ function estateBatchClaim(now=Date.now()){
   const prevCalc=calcRealm;
   calcRealm=function(){
     let up=prevCalc();
-    let extra=0;for(const line of LINE_ORDER){const id=line+'24';if((P.learned||[]).includes(id))extra+=Math.min(99.99,P.mast[id]||0)/99.99*20;}
+    let extra=0;for(const g of Object.values(MG)){if(g.taecho&&(P.learned||[]).includes(g.id))extra+=Math.min(99.99,P.mast[g.id]||0)/99.99*20;}
     if(extra){P.wongi+=Math.round(extra);const r=realmForWongi(P.wongi);if(r>canonicalRealm(P.realmCap??r)){P.realmCap=r;P.realmSel=r;P.realm=r;up=true;}}
     return up;
   };
@@ -16745,7 +16786,7 @@ const artUpgrade=(()=>{
   const nativeDungeon=drawOtherworldEnemy;
   drawOtherworldEnemy=function(actor,x,y){
     const kind=sceneKinds[actor.art]||dungeonKinds[actor.otherworldType];
-    if(kind&&(!actor.boss||actor.ch9VaultGuardian||actor.ch11Envoy||actor.ch12Captain)){
+    if(kind&&(!actor.boss||actor.ch9VaultGuardian||actor.ch11Envoy||actor.ch12Captain||actor.illusionShadow)){
       const base=actor.s||actor.look?.s||1.3;
       const size=kind==='brute'?base*1.16:kind==='patrol'?1.5:base;
       if(drawRiftUnit(actor,kind,x,y,size))return true;
@@ -17688,6 +17729,328 @@ function grantProgressEquipmentReward(id){
     if(!dungeon.rec)continue;
     dungeon.rec=dungeon.rec.replace(/(?:석린|한월|뇌정|적하|천원) 세트 · /,'');
   }
+}
+
+/* ===== Claude: 98_illusion_dungeon ===== */
+/* The six illusion trials reuse otherworld layouts and spawn positions. */
+{
+  // Calibrated in the local preview with a fully trained player, Heukcheon +4
+  // and a defense of 911 on both targets.
+  const trialStats={defense:911,reflectionHp:510000,envoyHp:1370000,reflectionAttack:3,envoyAttack:16};
+  function illusionEntryAvailable(){return TEST_MODE||P.realmCap>=13;}
+  function prepareIllusionCombatActor(actor){
+    if(!M.illusionRun||!actor||!(actor.illusionSkill||actor.illusionShadow))return;
+    if(!actor.illusionCalibrated){
+      actor.illusionCalibrated=true;
+      actor.atk*=actor.illusionShadow?trialStats.envoyAttack:trialStats.reflectionAttack;
+      actor.def=trialStats.defense;
+      actor.hp=actor.maxHp=actor.illusionShadow?trialStats.envoyHp:trialStats.reflectionHp;
+    }
+    actor.realm=actor.illusionShadow?P.realmCap:P.realm;
+  }
+  window.prepareIllusionCombatActor=prepareIllusionCombatActor;
+  const aliases=new Map(otherworldSites.map(([id])=>['illusion_'+id,id]));
+  const forms=[
+    {name:'풍진의 권객',level:0,weapon:'fist'},{name:'석린의 창객',level:1,weapon:'spear'},
+    {name:'한월의 도객',level:2,weapon:'saber'},{name:'뇌정의 검객',level:3,weapon:'sword'},
+    {name:'적하의 부객',level:4,weapon:'axe'},{name:'천원의 검객',level:5,weapon:'sword'},
+    {name:'태허의 창객',level:6,weapon:'spear'},{name:'건곤의 권객',level:7,weapon:'fist'},
+    {name:'무량의 도객',level:8,weapon:'saber'},
+    {name:'설화',cast:'e4',weapon:'saber'},{name:'백설린',cast:'bingju',weapon:'sword'}
+  ];
+  const looks=new Map();
+  for(const [id,originalId] of aliases){
+    const original=DUNGEONS[originalId];
+    const base=ET[original.mobs[0][0]];
+    const mobs=forms.map((form,index)=>{
+      const type=id+'_'+index;
+      looks.set(type,form);
+      ET[type]={...base,name:form.name+'의 환영',beast:null,look:null,silver:null,
+        illusionSkill:form.weapon+'24'};
+      return [type,1];
+    });
+    Object.defineProperty(DUNGEONS,id,{configurable:true,value:{...original,
+      get x(){return original.x;},get y(){return original.y;},name:'환술 · '+original.name,mobs,
+      boss:{...original.boss,name:'은발 이계 사자의 영',art:'rift_envoy',
+        otherworldType:null,beast:null,look:null,illusionShadow:true,desc:'이계 사자의 환영'}}});
+  }
+  const oldMap=genDungeon;
+  genDungeon=function(id,floor,...args){
+    if(!aliases.has(id))return oldMap(id,floor,...args);
+    const map=oldMap(aliases.get(id),floor,...args);
+    return {...map,id,illusionRun:{startedAt:time,defeated:0,victory:false}};
+  };
+  const oldEnter=enterDungeon;
+  enterDungeon=function(id,floor,...args){
+    if(aliases.has(id)&&!illusionEntryAvailable()){
+      toast('자연경 · 무혼 2,465에 이르면 환술 던전이 열립니다.','#eab868');
+      return;
+    }
+    return oldEnter(id,floor,...args);
+  };
+  const oldLayout=sharedFarmingLayout;
+  sharedFarmingLayout=function(id){
+    return aliases.has(id)||oldLayout(id);
+  };
+  const oldCast=drawPaintedCast;
+  drawPaintedCast=function(actor,x,y,scale=1){
+    const form=looks.get(actor.type);
+    if(!form)return oldCast(actor,x,y,scale);
+    if(form.cast){
+      const likeness=Object.create(actor,{id:{value:form.cast}});
+      return oldCast(likeness,x,y,scale);
+    }
+    return window.drawIllustratedSetActor(actor,form.level,form.weapon,x,y,scale)||oldCast(actor,x,y,scale);
+  };
+  const oldMob=updMob;
+  updMob=function(actor,dt){
+    const skill=MG[actor.illusionSkill];
+    if(!skill||!M.illusionRun)return oldMob(actor,dt);
+    const before=actor.state;
+    prepareIllusionCombatActor(actor);
+    actor.range=skill.rng;
+    const result=oldMob(actor,dt);
+    if(before!=='wind'&&actor.state==='wind'){
+      actor.martialAction={id:skill.id,startedAt:time,shownFor:actor.wind};
+      floater(actor.x,actor.y,skill.name,LINES[skill.line].col,15);
+    }
+    return result;
+  };
+  const oldBossTick=updBoss;
+  updBoss=function(actor,...args){
+    prepareIllusionCombatActor(actor);
+    return oldBossTick(actor,...args);
+  };
+  const oldHurt=hurtPlayer;
+  hurtPlayer=function(actor,mult,...args){
+    const skill=MG[actor?.illusionSkill],action=actor?.martialAction;
+    const run=M.illusionRun,map=M;
+    if(!run||!skill||!action||action.id!==skill.id)return oldHurt(actor,mult,...args);
+    if(action.hit)return;
+    action.hit=true;
+    const damage=skill.pow*mult;
+    const result=oldHurt(actor,damage,...args);
+    const hits=Math.max(1,skill.hits||1);
+    for(let hit=1;hit<hits;hit++){
+      later(skill.spd*hit/hits,()=>{
+        if(M!==map||!P.alive||actor.dead||actor.martialAction!==action||isStaggered(actor))return;
+        if(dist(actor,P)<=skill.rng+P.r&&lineOk(actor.x,actor.y,P.x,P.y,3))oldHurt(actor,damage,...args);
+      });
+    }
+    return result;
+  };
+  const oldCalc=calc;
+  calc=function(attacker,defender,...args){
+    if(M.illusionRun){
+      prepareIllusionCombatActor(attacker);
+      prepareIllusionCombatActor(defender);
+    }
+    return oldCalc(attacker,defender,...args);
+  };
+  const oldKill=killEnemy;
+  killEnemy=function(enemy,...args){
+    const run=M.illusionRun;
+    if(run&&!enemy.dead&&enemy.illusionSkill)run.defeated++;
+    return oldKill(enemy,...args);
+  };
+  const oldBossDeath=onBossDeath;
+  onBossDeath=function(boss,...args){
+    const run=M.illusionRun;
+    if(!run||!boss.illusionShadow)return oldBossDeath(boss,...args);
+    if(run.victory)return;
+    run.victory=true;
+    run.elapsed=Math.round(time-run.startedAt);
+    const complete=Q.illusionRuns||={};
+    complete[M.id]={seconds:run.elapsed,defeated:run.defeated};
+    M.tiles[M.end]=TL.UP;
+    const mapPaint=M.img.getContext('2d');
+    mapPaint.fillStyle='#f0d278';
+    mapPaint.fillRect(M.end%M.n,Math.floor(M.end/M.n),1,1);
+    M.bossT=0;
+    engagedBoss=null;
+    showTitle('환술 해제',`은발 이계 사자의 영 격파 · 분신 ${run.defeated}명 · ${run.elapsed}초`);
+    save();
+  };
+  const oldDrop=dropItem;
+  dropItem=function(...args){
+    if(!aliases.has(M?.id))return oldDrop(...args);
+  };
+  const oldGuide=renderDrops2;
+  renderDrops2=function(...args){
+    const result=oldGuide(...args);
+    if(M!==WORLD||!P.alive||INT)return result;
+    const list=$('dropwlist');
+    if(!list)return result;
+    const section=document.createElement('section');
+    section.className='it';
+    const title=document.createElement('b');
+    title.textContent='환술 던전';
+    const detail=document.createElement('p');
+    const unlocked=illusionEntryAvailable();
+    detail.textContent=unlocked?'보스를 쓰러뜨리고 이 방의 태초무공서 한 권을 고르세요.':
+      '입장 조건 · 자연경에서 무혼 2,465 달성';
+    section.append(title,detail);
+    for(const id of aliases.keys()){
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='sm';
+      button.textContent=DUNGEONS[id].name;
+      button.dataset.illusionEntry=id;
+      button.disabled=!unlocked;
+      button.onclick=()=>{
+        if(M!==WORLD||!P.alive||INT||DLG||CS)return;
+        $('dropw').hidden=true;
+        P.farm=null;
+        P.auto=false;
+        P.qa=null;
+        P.route=null;
+        enterDungeon(id,1);
+      };
+      section.append(button);
+    }
+    list.prepend(section);
+    return result;
+  };
+}
+
+/* ===== Claude: 99_illusion_books ===== */
+/* Illusion trial book sources and persistent one-per-clear reward choices. */
+{
+  const regions=[
+    {sites:['basalt_north','basalt_south'],suffix:'25',style:'신속',color:'#68d9c7'},
+    {sites:['clay_east','clay_west'],suffix:'26',style:'중속',color:'#e3b36b'},
+    {sites:['ash_north','ash_south'],suffix:'27',style:'강공',color:'#ca99e7'}
+  ];
+  const glyphs={fist:'拳',sword:'劍',saber:'刀',spear:'槍',axe:'斧'};
+  const optionsByMap=new Map();
+  for(const region of regions){
+    const lanes=[LINE_ORDER.slice(0,3),LINE_ORDER.slice(3)];
+    for(const [side,source] of region.sites.entries()){
+      const map='illusion_'+source;
+      const options=lanes[side].map(line=>{
+        const skill=line+region.suffix,id='bk_'+skill;
+        const item=ITEMS[id];
+        const book={id,skill,line,name:item.name,style:region.style,color:region.color,map};
+        item.illusionBook=book;
+        item.desc+=' '+DUNGEONS[map].name+' 보스 보상.';
+        return book;
+      });
+      optionsByMap.set(map,options);
+    }
+  }
+  const eligible=map=>(optionsByMap.get(map)||[]).filter(book=>
+    !P.learned.includes(book.skill)&&!P.bag.includes(book.id)&&!(P.store||[]).includes(book.id)
+  );
+  const claims=()=>(Q.illusionBookClaims??={});
+  const pending=map=>Q.illusionBookClaims?.[map]?.pending===true;
+  const onVictory=onBossDeath;
+  onBossDeath=function(boss,...args){
+    if(boss.illusionShadow&&boss.dead&&M.illusionRun&&!M.illusionRun.victory&&
+       optionsByMap.has(M.id)&&!pending(M.id)&&eligible(M.id).length){
+      claims()[M.id]={pending:true};
+    }
+    return onVictory(boss,...args);
+  };
+
+  const oldSource=sourceOf2;
+  sourceOf2=function(item){
+    if(!item?.illusionBook)return oldSource(item);
+    return [DUNGEONS[item.illusionBook.map].name+' · 보스 격파 보상'];
+  };
+  const icons=new Map();
+  const oldIcon=drawIcon;
+  drawIcon=function(item,size=52){
+    const book=item?.illusionBook;
+    if(!book)return oldIcon(item,size);
+    const key=item.id+':'+size;
+    if(icons.has(key))return icons.get(key);
+    const canvas=mkCanvas(size,size),g=canvas.getContext('2d');
+    g.scale(size/52,size/52);
+    g.fillStyle='#10171c';g.fillRect(8,4,35,44);
+    g.fillStyle='#202a32';g.fillRect(12,7,26,37);
+    g.strokeStyle=book.color;g.lineWidth=1.5;g.strokeRect(12,7,26,37);
+    g.fillStyle='#d8cbb0';g.fillRect(39,9,2,33);
+    g.textAlign='center';
+    g.fillStyle=book.color;g.font='bold 17px serif';g.fillText(glyphs[book.line],25,26);
+    g.font='bold 8px sans-serif';g.fillText(book.style,25,37);
+    const image=canvas.toDataURL();
+    icons.set(key,image);
+    return image;
+  };
+
+  const panel=document.createElement('dialog');
+  panel.id='illusion-book-panel';
+  panel.className='panel';
+  panel.style.cssText='width:min(480px,90vw);max-height:80vh;overflow:auto;background:#171e24;color:#e2dbcd;border:1px solid #647b80;padding:18px;';
+  const heading=document.createElement('h2');
+  heading.textContent='환술의 무공서';
+  const source=document.createElement('p');
+  const list=document.createElement('div');
+  const close=document.createElement('button');
+  close.type='button';close.className='ghost sm';close.textContent='닫기';close.onclick=()=>panel.close();
+  panel.append(heading,source,list,close);
+  panel.addEventListener('keydown',event=>event.stopPropagation());
+  document.body.append(panel);
+  const oldPause=hardPause;
+  hardPause=function(...args){return panel.open||oldPause(...args);};
+  const mayClaim=map=>{
+    if(!running||!P.alive||INT||DLG||CS)return false;
+    if(M===WORLD)return true;
+    if(M.id!==map||!M.illusionRun?.victory)return false;
+    return Math.hypot(P.x-(M.end%M.n+.5)*T,P.y-(Math.floor(M.end/M.n)+.5)*T)<=T*1.5;
+  };
+  function select(map,id){
+    if(!mayClaim(map)||!pending(map)||!eligible(map).some(book=>book.id===id))return;
+    P.bag.push(id);
+    claims()[map]={pending:false,last:id};
+    save();
+    panel.close();
+    toast(ITEMS[id].name+' 획득','#b4e9db');
+  }
+  function open(map){
+    if(!mayClaim(map)||!pending(map)||panel.open)return;
+    $('dropw').hidden=true;
+    source.textContent=DUNGEONS[map].name+' · 수령할 비급 한 권을 고르세요.';
+    list.replaceChildren();
+    for(const book of eligible(map)){
+      const button=document.createElement('button');
+      button.type='button';button.className='ghost';button.dataset.illusionBook=book.id;
+      button.style.cssText='display:flex;align-items:center;gap:10px;width:100%;margin:5px 0;text-align:left;';
+      const icon=document.createElement('img');
+      icon.src=drawIcon(ITEMS[book.id],40);icon.alt='';
+      button.append(icon,book.name);
+      button.onclick=()=>select(map,book.id);
+      list.append(button);
+    }
+    if(!list.children.length)list.textContent='이곳에서 받을 수 있는 비급을 모두 갖고 있습니다.';
+    panel.showModal();
+  }
+  const claimButton=document.createElement('button');
+  claimButton.type='button';claimButton.className='ghost sm';claimButton.id='illusion-book-claim';
+  claimButton.textContent='무공서 받기';claimButton.hidden=true;
+  claimButton.style.cssText='position:fixed;left:50%;bottom:24%;transform:translateX(-50%);z-index:12;';
+  claimButton.onclick=()=>open(M.id);
+  document.body.append(claimButton);
+  const oldHud=drawHud;
+  drawHud=function(...args){
+    const result=oldHud(...args);
+    claimButton.hidden=M===WORLD||!pending(M.id)||!mayClaim(M.id)||panel.open;
+    return result;
+  };
+  const oldGuide=renderDrops2;
+  renderDrops2=function(...args){
+    const result=oldGuide(...args),guide=$('dropwlist');
+    if(!guide||M!==WORLD)return result;
+    for(const map of optionsByMap.keys()){
+      if(!pending(map))continue;
+      const button=document.createElement('button');
+      button.type='button';button.className='ghost sm';button.dataset.illusionUnclaimed=map;
+      button.textContent=DUNGEONS[map].name+' · 미수령 무공서';
+      button.onclick=()=>open(map);
+      guide.prepend(button);
+    }
+    return result;
+  };
 }
 
 requestAnimationFrame(frame);
