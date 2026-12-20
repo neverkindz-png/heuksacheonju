@@ -4541,7 +4541,7 @@ let forgeTab='combine';function forgeMenu(){let d=$('forgew');if(!d){d=document.
  const tabs=[['combine','장비 합성'],...Object.keys(MATS).map(k=>[k,DUNGEONS[k].name])];for(const [k,n] of tabs){const b=document.createElement('button');b.className='tab'+(forgeTab===k?' on':'');b.textContent=n;b.onclick=()=>{forgeTab=k;forgeMenu();};$('fgt').appendChild(b);}
  const L=$('fgl');if(forgeTab==='combine'){synthHTML(L);d.hidden=false;return;}const all=forgeRows(),sel=all.filter(r=>MATS[forgeTab]?r.c[forgeTab]&&Object.keys(r.c).filter(k=>MATS[k]).length===1:forgeTab==='L'?/^전설/.test(r.t):forgeTab==='U'?/^상승전설/.test(r.t):/^절세전설/.test(r.t));
  if(MATS[forgeTab]){const r=document.createElement('div');r.className='it';const l=document.createElement('div');l.className='l';l.textContent=`${DUNGEONS[forgeTab].name}에서 재료를 모은다 (잡몹 38% · 요왕 20개와 핵)`;const b=document.createElement('button');b.className='sm';b.textContent=P.farm===forgeTab?'반복 사냥 멈춤':'자동 반복 사냥';b.onclick=()=>{d.hidden=true;farmToggle(forgeTab);};r.append(l,b);L.appendChild(r);}
- for(const r of sel){const e=document.createElement('div');e.className='it';const l=document.createElement('div');l.className='l';const nd=r.need&&r.need(),locked=r.minimumRealm!=null&&(P.realmCap||0)<r.minimumRealm,ok=!locked&&Object.entries(r.c).every(([k,v])=>(k==='silver'?P.silver:m[k])>=v)&&(!nd||P.bag.includes(nd))&&!(r.once&&ownsItem(r.once));const output=ITEMS[r.f()];if(output)l.append(forgeGearLabel(output));else l.textContent=r.t;const s=document.createElement('div');s.className='st';s.textContent=costTxt(r.c)+(locked?' · '+realmGateLabel(r.minimumRealm):'')+(nd?` · 가방의 ${ITEMS[nd].name}`:'')+(r.once&&ownsItem(r.once)?' · 이미 지녔다':'');if(nd)s.style.color=GCOL[ITEMS[nd].cg??ITEMS[nd].g];l.appendChild(s);const b=document.createElement('button');b.className='sm';b.textContent='제련';b.disabled=!ok;b.onclick=()=>{if(r.minimumRealm!=null&&(P.realmCap||0)<r.minimumRealm||r.once&&ownsItem(r.once)||!forgePay(r.c))return;if(nd)P.bag.splice(P.bag.indexOf(nd),1);const id=r.f();P.bag.push(id);showTitle('제련',ITEMS[id].name);save();forgeMenu();};e.append(l,b);L.appendChild(e);}d.hidden=false;}
+ for(const r of sel){const e=document.createElement('div');e.className='it';const l=document.createElement('div');l.className='l';const nd=r.need&&r.need(),locked=forgeLockText(r),ok=!locked&&Object.entries(r.c).every(([k,v])=>(k==='silver'?P.silver:m[k])>=v)&&(!nd||P.bag.includes(nd))&&!(r.once&&ownsItem(r.once));const output=ITEMS[r.f()];if(output)l.append(forgeGearLabel(output));else l.textContent=r.t;const s=document.createElement('div');s.className='st';s.textContent=costTxt(r.c)+(locked?' · '+locked:'')+(nd?` · 가방의 ${ITEMS[nd].name}`:'')+(r.once&&ownsItem(r.once)?' · 이미 지녔다':'');if(nd)s.style.color=GCOL[ITEMS[nd].cg??ITEMS[nd].g];l.appendChild(s);const b=document.createElement('button');b.className='sm';b.textContent='제련';b.disabled=!ok;b.onclick=()=>{if(forgeLockText(r)||r.once&&ownsItem(r.once)||!forgePay(r.c))return;if(nd)P.bag.splice(P.bag.indexOf(nd),1);const id=r.f();P.bag.push(id);showTitle('제련',ITEMS[id].name);save();forgeMenu();};e.append(l,b);L.appendChild(e);}d.hidden=false;}
 /* 던전 자동 반복 사냥 */
 let farmT=0,farmGo=0;function farmToggle(id){if(P.farm){P.farm=null;P.auto=false;P.target=null;P.moveTo=null;toast('던전 반복 사냥을 멈췄다');return;}if(INT||WAR||CS||!P.alive){toast('지금은 시작할 수 없다');return;}P.farm=id;P.qa=null;P.auto=false;farmGo=0;toast(`${DUNGEONS[id].name} 반복 사냥을 시작한다 (이동키를 누르면 멈춤)`,'#ffe0a0');if(M===WORLD){const d=DUNGEONS[id];routeTo2({x:(d.x+.5)*T,y:(d.y+1.6)*T},DUNGEONS[id].name+'(으)로 간다');}}
 function farmTick(dt){if(!P.farm||DLG||!P.alive||INT)return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>keys[k])){farmToggle();return;}farmGo-=dt;
@@ -4551,7 +4551,7 @@ function farmTick(dt){if(!P.farm||DLG||!P.alive||INT)return;if(['KeyW','KeyA','K
  if(b&&(bd<260||left.length>tot*.12)){P.target=b;P.moveTo=null;return;}const boss=mobs.find(e=>e.boss&&!e.dead);if(boss){boss.talked=true;if(dist(boss,P)<420){if(!boss.awake)wakeBoss(boss);P.target=boss;}else P.moveTo=[boss.x,boss.y];return;}
  if(M.tiles[M.end]===TL.DOWN){P.moveTo=[(M.end%M.n+.5)*T,((M.end/M.n|0)+.5)*T];return;}if(farmGo<=0){farmGo=5;const ls=loot.find(l=>!l.got&&Math.hypot(l.x-P.x,l.y-P.y)<420);if(ls){P.moveTo=[ls.x,ls.y];farmGo=1.2;return;}save();enterDungeon(P.farm,1);}}
 /* 7) 검성의 유품: 여러 곳에 흩어져 있다 */
-const RELSRC={R_armor:'패산군 남궁혁에게 전투로 이긴다',R_hat:'제2장을 끝낸다',R_shoes:'외전을 끝낸다',R_acc:'천년고분의 묘주 · 제련',R_pants:'천년고분의 묘주 · 제련',R_neck:'만독동의 만독지모 · 제련',R_ring:'빙옥동의 빙백요왕 · 제련',R_ring2:'혈마굴의 혈귀왕 · 제련',R_sword:'제6장을 끝낸다'};
+const RELSRC={R_armor:'패산군 남궁혁에게 전투로 이긴다',R_hat:'제2장을 끝낸다',R_shoes:'외전을 끝낸다',R_acc:'천년고분의 묘주 · 제련',R_pants:'천년고분의 묘주 · 제련',R_neck:'만독동의 만독지모 · 제련',R_ring:'빙옥동의 빙백요왕 · 제련',R_ring2:'혈마굴의 혈귀왕 · 제련',R_sword:'제8장 이계전 완료 후 이름 없는 노인과 결투'};
 for(const w of ['fist','saber','spear','axe'])RELSRC['R_'+w]='패산군 남궁혁에게 다시 이긴다';
 nextRelic=function(){const own=[...Object.values(P.equip),...P.bag,...(P.store||[])];return ['R_armor','R_'+weaponLine(),'R_fist','R_saber','R_spear','R_axe'].filter(id=>id!=='R_sword'||weaponLine()==='sword').find(id=>!own.includes(id));};
 {const _so=sourceOf2;sourceOf2=function(it){if(it&&it.relic)return[RELSRC[it.id]||'강호 곳곳'];if(it&&it.drag){const d=Object.keys(MATS).filter(k=>MATS[k].d===it.drag);return[d.map(k=>DUNGEONS[k].name).join(' · ')+' 요왕 · 제련 · 요수왕'];}return _so(it);};}
@@ -4660,8 +4660,8 @@ delete QTALK.magyoju[39];delete QTALK.magyoju[46];
 c4Add('e4',{25:()=>say([['','객잔의 문에 못이 박혀 있었다. 안에서 밖으로 나오지 못하게. 그리고 다 타 버렸다.'],['설화','손님이 열아홉 분 계셨어요.'],['설화','흑월궁 놈들이 지나가다가요. 심심해서 그랬대요.'],['','설화는 여전히 웃는 얼굴이었다. 소매 속에서 검이 울었다.'],[ME,'설화.'],['설화','괜찮아요. 아직은요. 천주는 단혼협으로 가세요. 결계가 운대요.']],go2(26,'불탄 문','단혼협 결계로'))});
 c4Add('yeoncheong',{29:()=>say([['서청운','한 번이었어요?'],[ME,'한 번이면 되는데 왜 두 번을 해.'],['서청운','막았는데요. 뇌정은 분명히 막았는데.'],[ME,'응. 막은 건 창이고, 벤 건 사람이니까.'],['서청운','…그게 검성의 검식이에요?'],[ME,'스승은 좀 더 착하게 했지. 연주님께 가자. 자리 좀 빌려서 자게.']],()=>{Q.step=30;save();showTitle('검성의 검식','구연맹으로');c4Place();}),
 44:()=>say([['서청운','스승님이라고요? 그럴 리가…'],[ME,'울지 마. 스승은 이미 잘 돌아가셨다.'],[ME,'저건 남이 입은 옷이야. 옷 벗기러 가자.'],['서청운','…사형, 지금 화나셨죠.'],[ME,'응.'],['서청운','처음 봐요.'],[ME,'나도 오랜만이야. 혁 어르신한테 먼저 들르자.']],go2(45,'남이 입은 옷','남쪽 깊은 산으로')),
-49:()=>say([['서청운','마지막에 뭐라고 하셨어요?'],[ME,'손이 컸다고.'],['서청운','그게 다예요?'],[ME,'너 잘 있느냐고도. 자, 검. 네가 가져.'],['서청운','사형은요?'],[ME,'나는 이미 배웠잖아. …흑월궁 쪽이 또 시끄럽네.']],()=>{Q.step=50;if(!ownsItem('R_sword')){P.bag.push('R_sword');showTitle('劍聖遺品',ITEMS.R_sword.name);}save();setTimeout(()=>showEnd(6),400);}),
-55:()=>say([['서청운','사형, 스승님 칼끝이에요. 가져가세요.'],[ME,'짐인데.'],['서청운','가져가세요.'],[ME,'…응.'],['서청운','이번엔 진심이죠?'],[ME,'그럴 것 같아. 하늘색 바뀌면 안에 들어가 있어.']],go2(56,'칼끝','남쪽 깊은 산으로'))});
+49:()=>say([['서청운','마지막에 뭐라고 하셨어요?'],[ME,'손이 컸다고.'],['서청운','그게 다예요?'],[ME,'너 잘 있느냐고도. 스승님 검은 아직 찾지 못했어.'],['서청운','사형은요?'],[ME,'나는 이미 배웠잖아. …흑월궁 쪽이 또 시끄럽네.']],()=>{Q.step=50;save();setTimeout(()=>showEnd(6),400);}),
+55:()=>say([['서청운','사형, 스승님이 가르쳐 주신 검식이에요. 받아 주세요.'],[ME,'짐인데.'],['서청운','가져가세요.'],[ME,'…응.'],['서청운','이번엔 진심이죠?'],[ME,'그럴 것 같아. 하늘색 바뀌면 안에 들어가 있어.']],go2(56,'칼끝','남쪽 깊은 산으로'))});
 /* 제5장 */
 c4Add('heukyeong',{31:()=>say([[HY,'장로들과 황금단이 모두 모였습니다. 다들 천주님이 나오실지 안 나오실지 내기를 하고 있습니다.'],[ME,'어디에 걸었어.'],[HY,'…안 나오신다에.'],[ME,'잘했네. 백설린님이 움직인다니까 구경이나 가자.']],go2(32,'제5장','강호대전')),
 39:()=>say([[HY,'총단에서 화살 한 대가 왔습니다. 서신이 묶여 있습니다.'],['','"군을 물린다. 다쳐서가 아니라, 네가 화난 걸 봐서. — 악호"'],[ME,'안 가도 되니 좋네.'],[HY,'하늘이 사흘 만에 제 빛으로 돌아왔습니다. 구연 사람들이 아직 무릎을 못 폅니다.'],[ME,'…이래서 싫다니까.']],()=>{Q.step=40;save();setTimeout(()=>showEnd(5),400);}),
@@ -4754,7 +4754,7 @@ WAREV.push({id:'gold',step:34,name:'황금단의 밤',title:'황금단 작전',g
 QSX[34-15]=['황금단의 밤을 지켜본다','제5장 · 황금단의 밤'];QSX[33-15][1]='제5장 · 단혼협 어귀';QSX[56-15]=['남쪽 깊은 산의 남궁혁을 만난다','제7장 · 치우러'];QSX[52-15][1]='제7장 · 두 잔';QSX[48-15][1]='제6장 · 남이 입은 옷';
 {const e=EVBY('seol');e.spot=()=>warSpot('seol',800,640,40,(x,y)=>regOf(x,y)===6);}
 /* 유품검은 6장을 마친 사람에게 (이어하기 포함) */
-{const _st4=start;start=function(c,t){_st4(c,t);if(!t&&Q.step>=50&&!ownsItem('R_sword')){P.bag.push('R_sword');save();}};}
+
 /* 주변 반짝임은 없애고 무혼만큼 은은하게만 빛난다 (사용자 2026-12-03) */
 drawRealmAura=function(sx,sy,r,fl,front){if(front||r<3)return;const k=Math.min(1,(r-2)/12),a=(.05+.09*k)*(.9+.1*Math.sin(time*1.6)),cy=sy-40-fl;ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(sx,cy,8,sx,cy,58+14*k);g.addColorStop(0,`rgba(210,205,235,${a})`);g.addColorStop(1,'rgba(210,205,235,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(sx,cy,46+10*k,62+12*k,0,0,7);ctx.fill();ctx.restore();};
 /* 자동 수련: 가진 비급을 읽고, 극이 된 무공 대신 덜 익힌 무공을 쥔다. 다 익혔어도 실전이 무혼로 쌓인다 */
@@ -5653,29 +5653,29 @@ let rareArm=0;
 const RWPN=['R_sword','R_fist','R_saber','R_spear','R_axe'];
 {const _so=sourceOf2;sourceOf2=function(it){if(it&&RWPN.includes(it.id))return['패산군 남궁혁 곁의 이름 없는 노인(검성)과 전투 · 생사경(무혼 1,610)부터 · 이기면 다섯 무기를 한꺼번에'];
   if(it&&it.relic&&CLS.includes(it.slot))return['검성의 옷은 형상변환으로 적용한다'];return _so(it);};}
-const DROPFIX=[['숨은 고수와의 전투에서만 (9점)','무기 다섯: 패산군 곁의 이름 없는 노인(검성)과 전투 · 생사경(무혼 1,610)부터 한 번에 · 장신구: 이야기와 던전 · 옷: 무혼을 따라'],['이길 때마다 검성의 유품 하나','이길 때마다 은자와, 검성의 옥패가 없으면 옥패(있으면 신품) · 생사경이 되면 곁의 이름 없는 노인(검성)이 검성의 무기 다섯을 걸고 겨룬다'],['석백로 합성','합성(제련 창 · 석백로)'],['흑사천 병기고(석백로) 합성','합성(제련 · 던전 창의 합성 칸 · 석백로)']];
+const DROPFIX=[['숨은 고수와의 전투에서만 (9점)','제8장 이계전 완료 후 · 무기 다섯: 이름 없는 노인과 결투 · 장신구: 요왕 드랍 또는 제련 · 옷: 형상변환'],['이길 때마다 검성의 유품 하나','이길 때마다 은자와 장비 · 제8장 이계전 뒤에 이름 없는 노인이 검성의 무기 다섯을 걸고 겨룬다'],['석백로 합성','합성(제련 창 · 석백로)'],['흑사천 병기고(석백로) 합성','합성(제련 · 던전 창의 합성 칸 · 석백로)']];
 function fixTextIn(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){let v=n.nodeValue,o=v;for(const [a,b] of DROPFIX)if(v.includes(a))v=v.split(a).join(b);if(v!==o)n.nodeValue=v;}}
 {const _rd=renderDrops2;renderDrops2=function(){_rd();fixTextIn($('dropw'));};}
 
 /* 10) 이름 없는 노인 = 검성. 생사경이 되어 패산군을 찾아가면 이야기가 열린다. 이기면 검성의 무기 다섯을 한꺼번에 */
 const GS_R=10;
-function gsOldAdd(){if(npcs.find(n=>n.id==='gs_old'))return;const g=npcs.find(n=>n.id==='gs_m'),look=Object.assign({},g?g.look:{robe:'#b8b2aa',trim:'#2a2826',hair:'#e6e6e6',weapon:'sword',longhair:true,beard:true});
+function gsOldAdd(){if(!sageRewardsUnlocked()||npcs.find(n=>n.id==='gs_old'))return;const g=npcs.find(n=>n.id==='gs_m'),look=Object.assign({},g?g.look:{robe:'#b8b2aa',trim:'#2a2826',hair:'#e6e6e6',weapon:'sword',longhair:true,beard:true});
   addNpc({id:'gs_old',name:'이름 없는 노인',title:'패산군의 오두막 · 장작 패는 노인',town:'hermit',dx:2,dy:1,realm:-1,hideRealm:true,art:'u_geomseong',look,quiet:false,talk:()=>talkGsOld()});}
 function talkGsOld(){const S='이름 없는 노인';
   if(Q.gsWon)say([[S,'칼은 쓰라고 있는 것이다. 아끼지 말거라.']]);
-  else if((P.realmCap||0)<GS_R)say([[S,'…아직 칼이 무겁구나. 생사경이 되면 다시 오너라.']]);
+  else if(!canChallengeSage())say([[S,'…아직 칼이 무겁구나. 생사경이 되면 다시 오너라.']]);
   else say([[S,'칼 다섯 자루가 있다. 하나씩 나눠 줄 생각은 없다.'],[S,'이기면 다섯 모두 가져가거라. 지면… 다시 오면 되고.'],['','(R로 결투를 신청한다 · 생사경 · 무혼 1,610 이상)']]);}
-{const _th=talkHermit;talkHermit=function(){if((P.realmCap||0)>=GS_R&&!Q.gsq){const H=hermitKnown()?'남궁혁':'나무꾼 노인';Q.gsq=1;gsOldAdd();
+{const _th=talkHermit;talkHermit=function(){if(canChallengeSage()&&!Q.gsWon&&(!Q.gsq||!npcs.some(n=>n.id==='gs_old'))){const H=hermitKnown()?'남궁혁':'나무꾼 노인';Q.gsq=1;gsOldAdd();
    say([[H,'…그 경지까지 왔구나. 그럼 나 말고 저 늙은이를 보거라.'],['','(오두막 처마 밑에서 이름 없는 노인 하나가 장작을 패고 있다.)'],[H,'검성의 물건 가운데 칼붙이는 내가 맡은 게 아니다. 저 사람이 쥐고 있지.'],[H,'생사경이 아니면 상대도 안 해 준다더군.'],[ME,'…저 노인은 누굽니까.'],[H,'이름 없는 노인. 그렇게만 알아 두거라.']],()=>{toast('이름 없는 노인에게 결투(R)를 신청한다 · 이기면 검성의 무기 다섯','#fff4b0');save();});return;}
   _th();};}
-{const _du=duelable;duelable=function(x){if(x&&x.id==='gs_old')return npcs.includes(x)&&!x.away&&!x.dead&&Q.gsq>=1&&!Q.gsWon&&(P.realmCap||0)>=GS_R;return _du(x);};}
-{const _sd=startNpcDuel;startNpcDuel=function(n){_sd(n);if(n.id!=='gs_old')return;const b=mobs.find(m=>m.npc===n);if(!b)return;
+{const _du=duelable;duelable=function(x){if(x&&x.id==='gs_old')return npcs.includes(x)&&!x.away&&!x.dead&&Q.gsq>=1&&!Q.gsWon&&canChallengeSage();return _du(x);};}
+{const _sd=startNpcDuel;startNpcDuel=function(n){if(n.id==='gs_old'&&(!canChallengeSage()||Q.gsWon))return;_sd(n);if(n.id!=='gs_old')return;const b=mobs.find(m=>m.npc===n);if(!b)return;
   b.hp=b.maxHp=420000;b.atk=560;b.def=40;b.realm=12;b.spd=285;b.name='이름 없는 노인';b.desc='검성의 무기 다섯을 쥔 노인 · 경지 불명';b.col='#f4f0e6';showTitle('이름 없는 노인','검성의 무기 다섯 · 경지 불명');};}
-{const _dw=npcDuelWon;npcDuelWon=function(b){const n=b.npc;if(!n||n.id!=='gs_old')return _dw(b);n.away=false;engagedBoss=null;P.target=null;P.sel=null;shake=14;Q.gsWon=1;
+{const _dw=npcDuelWon;npcDuelWon=function(b){const n=b.npc;if(!n||n.id!=='gs_old')return _dw(b);n.away=false;engagedBoss=null;P.target=null;P.sel=null;if(!canChallengeSage()||Q.gsWon)return;shake=14;Q.gsWon=1;
   const got=RWPN.filter(id=>!ownsItem(id));for(const id of got)P.bag.push(id);
   say([['이름 없는 노인','…허허. 다섯 자루 모두 가져가거라.'],[ME,'…이 칼솜씨.'],['이름 없는 노인','이름 없는 노인이라니까. 가거라.'],['',`(검성의 무기 ${got.length}자루를 얻었다 · 검 · 권갑 · 도 · 창 · 부)`]],()=>{showTitle('劍聖遺品','검성의 무기 다섯');onGear();save();});};}
 /* 패산군과 싸워 이기면 이제 유품 대신 신품 하나 (은자는 그대로) */
-{const _hw=hermitWon;hermitWon=function(b){const miss=sageJewelsUnlocked()?['R_acc'].find(id=>!ownsItem(id)):null;const nr=nextRelic;nextRelic=()=>miss||null;try{_hw(b);}finally{nextRelic=nr;}};}
+{const _hw=hermitWon;hermitWon=function(b){const nr=nextRelic;nextRelic=()=>null;try{_hw(b);}finally{nextRelic=nr;}};}
 
 /* 8) 귀환 · 범위 · 자동 · 이야기 · 본진 · 제련 · 무술대회: 지도 왼쪽에 세로로 가지런히 */
 {const st=document.createElement('style');st.textContent=`#sidecol{position:fixed;display:flex;flex-direction:column;gap:5px;width:92px}#sidecol button{width:100%;margin:0!important;white-space:nowrap;font:600 12px "Noto Sans KR",sans-serif;padding:6px 4px;background:rgba(24,17,12,.9);border:1px solid #7a5a32;border-radius:6px;color:#ecd8ae;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)}#sidecol button:hover{border-color:#d6aa4f;color:#fff0c8}
@@ -7312,21 +7312,21 @@ function releaseRepurchase(receipt,count=1){
 const releaseOldQuest=questText;
 questText=function(){
   const html=releaseOldQuest();
-  if(P.realmCap<GS_R||Q.gsWon||war8())return html;
+  if(!canChallengeSage()||Q.gsWon||war8())return html;
   return html+'<div class="sub"><b>'+releaseText('새 의뢰 · 이름 없는 노인의 검')+'</b><br>'+
-    releaseText(Q.gsq?'오두막 옆 노인에게 결투를 신청하세요.':'산골 오두막의 노인을 찾아가세요.')+
+    releaseText(Q.gsq&&npcs.some(n=>n.id==='gs_old')?'오두막 옆 노인에게 결투를 신청하세요.':'산골 오두막의 노인을 찾아가세요.')+
     ' <button id="release-hermit-route" type="button" class="sm">'+releaseText('길 찾기')+'</button></div>';
 };
 document.addEventListener('click',e=>{
-  if(e.target?.id!=='release-hermit-route'||P.realmCap<GS_R||Q.gsWon||M!==WORLD||INT)return;
-  const npc=npcs.find(n=>n.id===(Q.gsq?'gs_old':'hermit'));
+  if(e.target?.id!=='release-hermit-route'||!canChallengeSage()||Q.gsWon||M!==WORLD||INT)return;
+  const npc=(Q.gsq&&npcs.find(n=>n.id==='gs_old'))||npcs.find(n=>n.id==='hermit');
   if(npc)routeTo2({x:npc.x,y:npc.y},releaseText('오두막으로 이동합니다.'));
 });
 {
   const prior=calcRealm;
   calcRealm=function(){
     const up=prior();
-    if(running&&P.realmCap>=GS_R&&!Q.gsWon&&!Q.publicHermitQuest){
+    if(running&&canChallengeSage()&&!Q.gsWon&&!Q.publicHermitQuest){
       Q.publicHermitQuest=true;
       Q.seen=Q.seen||[];if(!Q.seen.includes('hermit'))Q.seen.push('hermit');
       toast(releaseText('새 의뢰 · 이름 없는 노인의 검'));
@@ -12301,8 +12301,31 @@ const basicMerchantWeapons=['w_cgg','w_cg','w_yy','w_bcc','w_gsb'];
 const sageJewels=Object.values(MATS).map(material=>material.R);
 const sageJewelUnlockRealm=4;
 const fourJewels=['J_valley','J_adept','J_ash'];
-function sageJewelsUnlocked(){
-  return (P.realmCap||0)>=sageJewelUnlockRealm;
+function hasClearedRiftWar(state=Q){
+  return !!(state?.riftWarCleared||state?.riftStory?.phase>=6||state?.ch9?.phase>0||
+    state?.ch10?.phase>0||state?.ch11?.phase>0||state?.ch12?.phase>0||state?.ch13?.phase>0);
+}
+function rememberRiftWarClear(state){
+  if(hasClearedRiftWar(state))state.riftWarCleared=true;
+}
+function sageTestAccess(){return RELEASE_TEST_BUILD&&(TEST_MODE||Q.publicTestProfile);}
+function sageRewardsUnlocked(){return sageTestAccess()||hasClearedRiftWar();}
+function sageJewelsUnlocked(){return sageRewardsUnlocked()&&(sageTestAccess()||(P.realmCap||0)>=sageJewelUnlockRealm);}
+function canChallengeSage(){return sageRewardsUnlocked()&&(sageTestAccess()||(P.realmCap||0)>=GS_R);}
+function forgeLockText(row){
+  if(sageJewels.includes(row.once)){
+    if(!sageRewardsUnlocked())return '제8장 이계전 완료 후 해금';
+    if(sageTestAccess())return '';
+  }
+  return row.minimumRealm!=null&&(P.realmCap||0)<row.minimumRealm?realmGateLabel(row.minimumRealm):'';
+}
+{
+  const previousLoad=loadSave;
+  loadSave=function(...args){
+    const saved=previousLoad(...args);
+    if(saved?.Q)rememberRiftWarClear(saved.Q);
+    return saved;
+  };
 }
 Object.assign(ITEMS,{
   J_valley:{id:'J_valley',name:'청류반지',slot:'ring',g:1,price:180,hp:70,eva:2,gem:'#80aaa4',desc:'낮은 경지의 야생 몹에게서 드물게 나온다.'},
@@ -12373,7 +12396,7 @@ function storyEquipmentReward(id){
   }
   const drop=dropItem;
   dropItem=function(x,y,id,...args){
-    if(sageJewels.includes(id)&&!sageJewelsUnlocked())return;
+    if(sageJewels.includes(id)&&!sageJewelsUnlocked()||RWPN.includes(id)&&!sageRewardsUnlocked())return;
     const level=M===WORLD?0:GDUN[M?.id]??Math.min(5,ITEMS[id]?.g||0);
     let item=replacementSetReward(id,level);
     if(item)item=balancedSetDrop(fieldLevelItem(item));
@@ -12410,8 +12433,9 @@ function storyEquipmentReward(id){
   sourceOf2=function(it){
     if(sageJewels.includes(it?.id)){
       const [dungeon,material]=Object.entries(MATS).find(([,entry])=>entry.R===it.id);
-      return [realmGateLabel(sageJewelUnlockRealm)+' · '+DUNGEONS[dungeon].name+' 요왕 드랍 또는 제련 ('+material.n+' 400개 · 요왕의 핵 12개)'];
+      return ['제8장 이계전 완료 후 · '+DUNGEONS[dungeon].name+' 요왕 드랍 또는 제련 ('+material.n+' 400개 · 요왕의 핵 12개)'];
     }
+    if(RWPN.includes(it?.id))return ['제8장 이계전 완료 후 · 패산군 곁의 이름 없는 노인과 결투 · 승리하면 검성의 무기 다섯 획득'];
     if(fourJewels.includes(it?.id))return [it.desc];
     if(it&&basicMerchantWeapons.includes(it.id))return ['대장간·무기 상인'];
     return oldSource(it);
@@ -13593,6 +13617,7 @@ function renderEstateRecovery(win){
     if(state().phase!==phase)return;
     estateDefenseAftermath(phase);
     state().phase++;
+    if(state().phase>=stages.length)rememberRiftWarClear(Q);
     state().kills=[];
     state().aid=0;
     P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;
@@ -15014,6 +15039,7 @@ function estateBatchClaim(now=Date.now()){
     button.onclick=()=>{
       if(!confirm('제8장 이계전을 처음부터 다시 합니다. 무공·경지·재물은 그대로입니다. 진행할까요?'))return;
       for(const enemy of mobs)if(enemy.riftPhase!=null)enemy.dead=true;
+      rememberRiftWarClear(Q);
       Q.riftStory={phase:0,kills:[],aid:0};
       P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;
       save();
