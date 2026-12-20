@@ -14666,7 +14666,7 @@ function estateBatchClaim(now=Date.now()){
     ['rep','연환','기본 공격이 확률로 한 번 더 나갑니다',.75,60,'%'],
     ['qi','운기','공속',.4,50,'%'],
     ['step','보법','이동 속도',.3,50,'%'],
-    ['dan','단전','최대 내공',160,100,''],
+    ['dan','단전','최대 내공',50,100,''],
     ['mai','기맥','내공 회복 속도',1.2,100,'%'],
     ['sim','심법','필살기·비전 재사용 시간 단축',.5,70,'%']
   ];
@@ -14692,7 +14692,7 @@ function estateBatchClaim(now=Date.now()){
   gear=function(key){
     const base=prevGear(key);
     if(!Q||!Q.yeongong)return base;
-    if(key==='mp')return base+level('dan')*160;   /* 내공 20배 규모(99_inner_power): 단계마다 8 → 160 */
+    if(key==='mp')return base+level('dan')*50;
     if(key==='spd')return base+level('step')*.3;
     if(key==='aspd')return base+Math.min(level('qi')*.4,20,Math.max(0,40-base));
     return base;
@@ -18127,19 +18127,11 @@ function grantProgressEquipmentReward(id){
 /* 99: 공속 수정 + 내공 개편 (사용자 2026-12-20, 계획안: 클로드패치\내공_개편_계획안.md)
    1) 장비·연공·강화·내공 보너스의 공속은 초당 피해를 올린다. (02_martial 의 aRatio 가 이 몫까지 상쇄하던 것을 되돌려 준다.)
       무공 종류별 속도·단계별 속도·경지 성장분은 예전처럼 보정을 유지한다.
-   2) 내공 숫자를 20배로 키우고(기본 500 → 10,000), 공격·경공·내공 방어·비전·궁극기가 내공을 닳게 한다.
+   2) 내공 숫자 크기는 원래대로(20배 안 함). 공격·경공·내공 방어·비전·궁극기가 내공을 닳게 한다. 소모는 min(최대 내공, 경지 한도)의 비율.
    3) 지금 내공이 경지 한도까지 인정되어 공격력 +3% · 공속 +2.5% (1만당).
    4) 환단의 내공 회복은 최대 내공의 10%. 5) 적 체력은 경지에 따라 최대 1.3배(공속 수정만큼 난이도를 그대로 두기 위해). */
 {
-  const SCALE=20;
-  /* ---------- 데이터 ---------- */
-  for(const it of Object.values(ITEMS)){
-    if(!it||it.mpScaled)continue;
-    if(it.mp)it.mp*=SCALE;
-    if(it.mpUp)it.mpUp*=SCALE;
-    if(it.mp||it.mpUp)it.mpScaled=1;
-  }
-  if(ITEMS.c_dh)ITEMS.c_dh.desc='복용하면 내공 최대치가 영구히 '+ITEMS.c_dh.mpUp+' 늘어난다.';
+  /* 한때(ded6fca) 내공을 20배로 키워 배포했다가 되돌렸다: 20배로 옮긴 저장은 여기서 20으로 나눠 원래 크기로 돌려놓는다. */
 
   /* ---------- 경지 한도 ---------- */
   const CAP_BY_REALM=[2000,3000,5000,7000,8000,10000,10000,20000,20000,20000,30000,30000,40000,40000,40000];
@@ -18156,42 +18148,39 @@ function grantProgressEquipmentReward(id){
   const aspdBonus=()=>.025*effective()/10000;
   window.innerPowerBonus=()=>({atk:atkBonus(),aspd:aspdBonus(),cap:innerCap()});
 
-  /* ---------- 최대 내공 (기본 500 → 10,000, 나머지는 데이터를 20배로) ---------- */
-  const prevGear=gear;
-  gear=function(key){
-    const base=prevGear(key);
-    return key==='mp'?base+500*(SCALE-1):base;
-  };
-  /* 저장 옮기기: 이 규모로 처음 열 때 내공 값을 20배로 */
+  /* ---------- 저장 되돌리기: 20배로 옮겨진 저장(Q.mpScale===20)을 원래 크기로 ---------- */
   const prevUpdate=update;
   update=function(...args){
-    if(running&&P&&Q&&!Q.mpScale){
-      Q.mpScale=SCALE;
-      P.mpUp=(P.mpUp||0)*SCALE;
-      P.mp=Math.min(pMaxMp(),(P.mp||0)*SCALE);
+    if(running&&P&&Q&&Q.mpScale!==1){
+      if(Q.mpScale===20){
+        P.mpUp=Math.round((P.mpUp||0)/20);
+        P.mp=Math.min(pMaxMp(),(P.mp||0)/20);
+      }
+      Q.mpScale=1;
     }
     return prevUpdate(...args);
   };
-
-  /* ---------- 소모와 회복 (한도 C의 비율) ---------- */
+  /* ---------- 소모와 회복 (K = min(최대 내공, 경지 한도)의 비율: 작은 내공에서도 공격이 가능하다) ---------- */
   const swingInterval=()=>{const g=curMG();return g?g.spd/aspdMul(g):.5;};
+  const basis=()=>Math.max(1,Math.min(pMaxMp(),innerCap()));
+  const prevCost=innerEnergyCost;
   innerEnergyCost=function(base){
-    const C=innerCap();
+    const C=basis();
     switch(base){
       case 3:return Math.max(1,Math.round(.012*C*swingInterval()));   /* 공격 한 번 = 초당 1.2% × 휘두름 간격 */
       case 175:return Math.round(.08*C);                               /* 비전 */
       case 260:return Math.round(.12*C);                               /* 천지진멸 */
       case 240:return Math.round(.12*C);                               /* 궁극기 */
-      default:return Math.max(1,Math.round(base*SCALE*.55));
+      default:return prevCost(base);
     }
   };
-  innerEnergyRate=function(){return .006*innerCap()/7;};               /* 경공: 7*rate*dt → 초당 0.6% */
+  innerEnergyRate=function(){return .006*basis()/7;};               /* 경공: 7*rate*dt → 초당 0.6% */
   const prevRecovery=innerEnergyRecovery;
   innerEnergyRecovery=function(){
     const used=(P.innerEnergyUsedUntil||0)>time,duel=(P.martialDuelUntil||0)>time;
     const oldBase=used?3:duel?12:26*(1+tb().mpr);
     const mult=prevRecovery()/oldBase;                                 /* 연공 기맥 등 */
-    const C=innerCap(),base=used?.006*C:duel?.0185*C:.04*C*(1+tb().mpr);
+    const C=basis(),base=used?.006*C:duel?.0185*C:.04*C*(1+tb().mpr);
     return base*mult;
   };
   /* 맞을 때 꺾이지 않게 막는 내공 방어: 한 번에 한도의 2.5% */
@@ -18199,19 +18188,12 @@ function grantProgressEquipmentReward(id){
   spendMartialGuard=function(entity){
     if(entity!==P)return oldGuard(entity);
     if((P.martialGuardReady||0)>time)return false;
-    const cost=Math.round(.025*innerCap());
+    const cost=Math.round(.025*basis());
     if(P.mp<cost)return false;
     P.mp-=cost;P.innerEnergyUsedUntil=time+.85;
     P.martialGuardReady=time+5;
     floater(P.x,P.y,'내공 방어','#b9d9ff',15);
     return true;
-  };
-  /* 무림인전 자세: 최대 내공이 클수록 덜 꺾인다(20배 규모를 원래 값으로 되돌려 계산) */
-  const oldPoise=innerEnergyPoise;
-  innerEnergyPoise=function(actor){
-    if(actor!==P)return oldPoise(actor);
-    const capacity=pMaxMp()/SCALE;
-    return Math.min(.08,Math.max(0,(capacity-500)/6250))*Math.max(0,Math.min(1,P.mp/pMaxMp()));
   };
   /* 환단: 내공 회복은 최대 내공의 10% */
   const oldPotion=potion;
@@ -18269,7 +18251,6 @@ function grantProgressEquipmentReward(id){
     return result;
   };
 }
-
 
 /* ===== Claude: 99_illusion_drop ===== */
 /* 환술 던전 태초무공서: 고르기(99_illusion_books)를 없애고 바닥 드랍으로 바꾼다 (사용자 2026-12-20)
