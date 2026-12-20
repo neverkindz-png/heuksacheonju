@@ -18256,9 +18256,10 @@ function grantProgressEquipmentReward(id){
    - 보스(은발 이계 사자의 영) 격파: 그 던전의 책 중 안 가진 것 하나를 반드시 떨어뜨린다
    - 분신(일반 몹): 한 마리당 0.3%로 그 던전의 안 가진 책 하나
    - 이미 익혔거나 가방에 있거나 바닥에 있는 책은 후보에서 뺀다 (다른 무공서와 같은 규칙, bookHave)
+   - 보스 격파 시 대환단 5개를 반드시 바닥에 떨어뜨린다 (환술 던전은 다른 던전보다 보스가 어려움)
    - 예전 「무공서 받기」 보류분이 저장돼 있으면 한 번만 가방에 바로 넣어 준다 */
 {
-  const MOB_RATE=.003;
+  const MOB_RATE=.003,BOSS_DAEHWAN=5;
   const pool=map=>Object.keys(ITEMS).filter(id=>ITEMS[id].illusionBook&&ITEMS[id].illusionBook.map===map);
   const candidates=map=>pool(map).filter(id=>!bookHave(id)&&!loot.some(l=>l.id===id));
   for(const id of Object.keys(ITEMS)){
@@ -18278,6 +18279,9 @@ function grantProgressEquipmentReward(id){
     if(run&&enemy&&!was&&enemy.dead&&(enemy.illusionShadow||enemy.illusionSkill)){
       const claims=Q.illusionBookClaims;
       if(claims&&claims[map]&&claims[map].pending)claims[map].pending=false;   /* 고르기 보류는 만들지 않는다 */
+      if(enemy.illusionShadow){   /* 보스는 다른 던전보다 어려우니 대환단 5개를 반드시 떨어뜨린다 (사용자 2026-12-20) */
+        for(let k=0;k<BOSS_DAEHWAN;k++)loot.push({x:enemy.x+(Math.random()-.5)*70,y:enemy.y+(Math.random()-.5)*70,id:'c_dh',t:0});
+      }
       const rate=enemy.illusionShadow?1:MOB_RATE;
       if(Math.random()<rate){
         const list=candidates(map);
@@ -18303,7 +18307,6 @@ function grantProgressEquipmentReward(id){
     if(gave)save();
   };
 }
-
 
 requestAnimationFrame(frame);
 setTimeout(boot,60);
