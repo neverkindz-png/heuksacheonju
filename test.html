@@ -18351,7 +18351,7 @@ function grantProgressEquipmentReward(id){
   const prevMast=mastGain;
   mastGain=function(g,e,...rest){
     if(e&&!e.dummy&&/^illusion_/.test((M&&M.id)||'')&&(e.illusionSkill||e.illusionShadow))
-      return prevMast(g,Object.assign({},e,{otherworldType:e.otherworldType||'rift'}),...rest);
+      return prevMast(g,Object.assign({},e,{otherworldType:e.otherworldType||'rift'}),...rest)*(e.boss?1:1.04);   /* 천원심연·이계 일반 몹에 붙는 +4%(13번대 블록의 eligible)를 환술 던전 분신에도 똑같이 */
     const r=prevMast(g,e,...rest);
     return e&&!e.dummy&&PRE_CHEONWON.includes(M&&M.id)?r*PRE_FACTOR:r;
   };
