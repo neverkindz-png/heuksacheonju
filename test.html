@@ -17903,10 +17903,7 @@ function grantProgressEquipmentReward(id){
     showTitle('환술 해제',`은발 이계 사자의 영 격파 · 분신 ${run.defeated}명 · ${run.elapsed}초`);
     save();
   };
-  const oldDrop=dropItem;
-  dropItem=function(...args){
-    if(!aliases.has(M?.id))return oldDrop(...args);
-  };
+  /* 분신·보스의 일반 아이템 드랍을 막던 dropItem 덮어쓰기는 뺐다 (사용자 2026-12-20: 환술 던전에서도 아이템이 나와야 한다) */
   const oldGuide=renderDrops2;
   renderDrops2=function(...args){
     const result=oldGuide(...args);
@@ -18282,9 +18279,11 @@ function grantProgressEquipmentReward(id){
    - 분신(일반 몹): 한 마리당 0.3%로 그 던전의 안 가진 책 하나
    - 이미 익혔거나 가방에 있거나 바닥에 있는 책은 후보에서 뺀다 (다른 무공서와 같은 규칙, bookHave)
    - 보스 격파 시 대환단 5개를 반드시 바닥에 떨어뜨린다 (환술 던전은 다른 던전보다 보스가 어려움)
+   - 보스는 45초 뒤 다시 나타난다(다른 던전과 같음). 다시 나타나면 승리 표시를 풀어 다시 잡을 수 있다
+   - 분신이 일반 아이템을 떨어뜨리지 않던 막힘(98번의 dropItem 차단)은 98번에서 뺐다
    - 예전 「무공서 받기」 보류분이 저장돼 있으면 한 번만 가방에 바로 넣어 준다 */
 {
-  const MOB_RATE=.003,BOSS_DAEHWAN=5;
+  const MOB_RATE=.003,BOSS_DAEHWAN=5,BOSS_RESPAWN=45;
   const pool=map=>Object.keys(ITEMS).filter(id=>ITEMS[id].illusionBook&&ITEMS[id].illusionBook.map===map);
   const hasBook=id=>bookHave(id)||ownsItem(id);
   const candidates=map=>pool(map).filter(id=>!hasBook(id)&&!loot.some(l=>l.id===id));
@@ -18305,7 +18304,9 @@ function grantProgressEquipmentReward(id){
     if(run&&enemy&&!was&&enemy.dead&&(enemy.illusionShadow||enemy.illusionSkill)){
       const claims=Q.illusionBookClaims;
       if(claims&&claims[map]&&claims[map].pending)claims[map].pending=false;   /* 고르기 보류는 만들지 않는다 */
-      if(enemy.illusionShadow){   /* 보스는 다른 던전보다 어려우니 대환단 5개를 반드시 떨어뜨린다 (사용자 2026-12-20) */
+      if(enemy.illusionShadow){
+        if(!(M.bossT>0)){M.bossT=BOSS_RESPAWN;toast('은발 이계 사자의 영 처치 · '+BOSS_RESPAWN+'초 뒤 다시 나타난다','#e8c37a');}
+        /* 보스는 다른 던전보다 어려우니 대환단 5개를 반드시 떨어뜨린다 (사용자 2026-12-20) */
         for(let k=0;k<BOSS_DAEHWAN;k++)loot.push({x:enemy.x+(Math.random()-.5)*70,y:enemy.y+(Math.random()-.5)*70,id:'c_dh',t:0});
       }
       const rate=enemy.illusionShadow?1:MOB_RATE;
@@ -18320,6 +18321,7 @@ function grantProgressEquipmentReward(id){
   const prevUpdate=update;
   update=function(dt){
     prevUpdate(dt);
+    if(running&&M&&M.illusionRun&&M.illusionRun.victory&&mobs.some(e=>e.boss&&!e.dead&&e.illusionShadow))M.illusionRun.victory=false;   /* 다시 나타난 보스를 잡을 수 있게 */
     if(!running||!Q||!Q.illusionBookClaims)return;
     tk-=dt;if(tk>0)return;tk=1;
     let resolved=false;
@@ -18333,61 +18335,6 @@ function grantProgressEquipmentReward(id){
     }
     if(resolved)save();
   };
-}
-
-/* ===== Claude: 99z_early_gear ===== */
-/* Early-game ordinary equipment. Independent of set ownership and transmog. */
-{
-  const prefix='ER_';
-  const appearance={g:4,desc:'일반 몹과 정예가 떨어뜨리는 초반 장비입니다.'};
-  const price={fist:1000,sword:1200,saber:1200,spear:1300,axe:1400};
-  const names={fist:'권갑',sword:'검',saber:'도',spear:'창',axe:'부'};
-  const entries=LINE_ORDER.map(line=>[line,{
-    name:'철혈 '+names[line],slot:'weapon',weapon:line,atk:22,crit:5,
-    blade:'#b9b3a5',price:price[line]
-  }]);
-  entries.push(
-    ['armor',{name:'철혈 갑의',slot:'armor',kind:'musa',robe:'#454443',trim:'#75564a',def:14,hp:280,price:1400}],
-    ['hat',{name:'철혈 삿갓',slot:'hat',kind:'jukrip',col:'#594b38',atk:3,def:6,hp:180,price:1100}],
-    ['pants',{name:'철혈 바지',slot:'pants',pant:'#463c37',def:9,hp:200,spd:10,price:1100}],
-    ['shoes',{name:'철혈 신',slot:'shoes',boot:'#3a2a24',def:4,spd:24,price:1000}]
-  );
-  const pool=entries.map(([part,item])=>{
-    const id=prefix+part;
-    ITEMS[id]={id,...appearance,...item};
-    return id;
-  });
-  const ids=new Set(pool);
-  const previousAllowed=allowedNewReward;
-  allowedNewReward=id=>ids.has(id)||previousAllowed(id);
-  const previousSource=sourceOf2;
-  sourceOf2=function(item,...args){
-    if(ids.has(item?.id))return ['일반 몹 0.9% · 정예 4% · 던전에서는 1.5배'];
-    return previousSource(item,...args);
-  };
-  const previousDrop=dropFrom;
-  dropFrom=function(enemy,...args){
-    const result=previousDrop(enemy,...args);
-    if(!enemy||enemy.human||enemy.npc||enemy.living||enemy.boss||enemy.dummy||
-       enemy.follower||enemy.ally||enemy.friendly||enemy.warfoe||enemy.tm==='a'||enemy.tm==='p'||M.illusionRun)return result;
-    const chance=(enemy.elite?.04:.009)*(M===WORLD?1:1.5);
-    if(Math.random()<chance)dropItem(enemy.x,enemy.y,pick(pool));
-    return result;
-  };
-  if(RELEASE_TEST_BUILD){
-    const previousStart=start;
-    start=function(cont,...args){
-      const wasRunning=running;
-      const result=previousStart(cont,...args);
-      if(running&&!wasRunning&&!cont&&TEST_MODE){
-        for(const id of pool){
-          if(!P.bag.includes(id)&&!ownsItem(id))P.bag.push(id);
-        }
-        save();
-      }
-      return result;
-    };
-  }
 }
 
 requestAnimationFrame(frame);
