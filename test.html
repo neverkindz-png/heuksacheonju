@@ -2496,8 +2496,13 @@ function drawLoot(l){const [sx,sy]=toS(l.x,l.y);if(!onScreen(sx,sy))return;const
  ctx.fillStyle=col;ctx.fillRect(sx-4,sy-17+b,8,2.4);}
 function tagText(x,y,txt,col,sub){ctx.font='600 12px "Noto Sans KR",sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText(txt,x,y);ctx.fillStyle=col;ctx.fillText(txt,x,y);if(sub){ctx.font='11px "Noto Sans KR",sans-serif';ctx.strokeText(sub,x,y-14);ctx.fillStyle='#d6aa4f';ctx.fillText(sub,x,y-14);}}
 function showPrompt(sx,sy,txt){const p=$('prompt');p.hidden=false;p.textContent=txt;p.style.left=sx*Z+'px';p.style.top=sy*Z+'px';}
-const realmColors=['#c7c4bc','#b5dc99','#86dceb','#85aeff','#e2a6ff','#ffd369','#ff9b62','#ff779b','#b1ffcf','#95fcff','#fff1b0','#c6c5ff','#ffcbdf','#eee8ff','#ffde7e'];
-function realmColor(level){return realmColors[Math.floor(canonicalRealm(level))]||'#c7bfcf';}
+const realmPalette=Object.freeze({
+  '삼류':'#c7c4bc','이류':'#b5dc99','일류':'#86dceb','절정':'#85aeff','초절정':'#e2a6ff',
+  '화경':'#ffd369','현경':'#ff779b','생사경':'#fff1b0','자연경':'#7ff0ff','공허경':'#ff4a5a'
+});
+function realmColor(level,wongi=0){
+  return realmPalette[visibleRealmName(Math.floor(canonicalRealm(level)),wongi)]||'#c7bfcf';
+}
 function drawTags(){let prompted=false;
  const list=INT?INT.npcs:M===WORLD?npcs:[];
  for(const n of list){if(n.away||!INT&&courtInside(n))continue;if(n.quiet&&n!==hoverNpc&&n!==P.sel&&Math.hypot(n.x-P.x,n.y-P.y)>170)continue;const [sx,sy]=toS(n.x,n.y);if(!onScreen(sx,sy))continue;const s=(n.look.s||1);
@@ -2717,7 +2722,7 @@ let hudT=0,chipKey='';
 function drawHud(){if(!running)return;hudT++;
  const mh=pMaxHp(),mm2=pMaxMp();$('hpb').firstChild.style.transform=`scaleX(${P.hp/mh})`;$('hpb').lastChild.textContent=`${Math.ceil(P.hp)} / ${mh}`;
  $('mpb').firstChild.style.transform=`scaleX(${P.mp/mm2})`;$('mpb').lastChild.textContent=`내공 ${Math.floor(P.mp)} / ${mm2}`;
- if(hudT%10===0){const g=curMG();$('hmg').textContent=`${LINES[g.line].n} · ${g.name} ${mastTxt(P.mast[g.id])}`;$('info').textContent=`은자 ${P.silver.toLocaleString()} · 환단 ${P.potions} · 처치 ${P.kills}`;$('hrl').textContent=currentRealmName()+' · 무혼 '+P.wongi;$('hrl').style.color=realmColor(P.realm);const t=curTitle();$('httl').textContent=t?`「${t}」`:'';
+ if(hudT%10===0){const g=curMG();$('hmg').textContent=`${LINES[g.line].n} · ${g.name} ${mastTxt(P.mast[g.id])}`;$('info').textContent=`은자 ${P.silver.toLocaleString()} · 환단 ${P.potions} · 처치 ${P.kills}`;$('hrl').textContent=currentRealmName()+' · 무혼 '+P.wongi;$('hrl').style.color=realmColor(P.realm,P.wongi);const t=curTitle();$('httl').textContent=t?`「${t}」`:'';
   if(skEls.mg){skEls.mg.querySelector('.n').innerHTML=`${LINES[g.line].w} · ${g.name}<br><span style="color:var(--muted);font-size:10px">${mastTxt(P.mast[g.id])}</span>`;}}
  const safe=inBase(P.x,P.y),train=!!(P.target&&P.target.dummy)||!!P.auto,pss=PASS.filter(p=>psOn(p.id)).map(p=>p.name).join(' · '),ck=`${safe}|${!!INT}|${P.gongToggle}|${P.salgi>0}|${pss}|${train}|${P.auto}|${!!REC}|${P.recall>0?Math.ceil(P.recall*2):0}`;
  if(ck!==chipKey){chipKey=ck;$('chips').innerHTML=(INT?'<span class="chip safe">실내 · 전투 불가</span>':safe?'<span class="chip safe">본진 · 전투 불가</span>':'')+(pss?`<span class="chip gs">${pss}</span>`:'')+(train?`<span class="chip rec">${P.auto?(MOB?'자동 사냥 중':'자동 사냥 중 (Z)'):'허수아비 치는 중'}</span>`:'')+(P.gongToggle?'<span class="chip gong">경공 상시</span>':'')+(P.salgi>0?'<span class="chip salgi">살기 충만 · 공격 +15%</span>':'')+(P.recall>0?`<span class="chip rec">귀환 중… ${P.recall.toFixed(1)}초</span>`:'')+(REC?'<span class="chip salgi">● 녹화 중 · V로 멈춤</span>':'');}
@@ -3017,7 +3022,7 @@ function wmClick(e,right){if(!running||!WMK||M!==WORLD||INT)return;const r=locRe
  if(right||!TEST_MODE){toggleMap();mapGo(wx,wy);return;}
  toggleMap();fade(()=>{let px=wx,py=wy;for(let k=0;k<40&&!canStand(px,py,16,true);k++){px=wx+(Math.random()-.5)*k*T;py=wy+(Math.random()-.5)*k*T;}P.x=px;P.y=py;P.vx=P.vy=0;cwx=P.x;cwy=P.y;P.route=null;P.target=null;showTitle('순간이동','시험 모드');});}
 /* 검성의 유품 · 패산군 남궁혁 */
-function hermitBoss(b){const w=P.hermitWins||0;b.hp=b.maxHp=Math.round(150000*(1+.8*w+.12*w*w));b.atk=Math.round(420*(1+.45*w));const worn=Math.max(0,9-relicN());b.hp=b.maxHp=Math.round(b.hp*(1+.3*worn));b.atk=Math.round(b.atk*(1+.3*worn));b.def=30;b.realm=8;b.spd=260+Math.min(80,w*12);b.name=`「패산군」 남궁혁${w?' · '+(w+1)+'번째':''}`;b.desc=`사파 최강자 · 현경 · 검성의 유물 ${worn}점 착용`;b.col='#ff5a3a';
+function hermitBoss(b){const w=P.hermitWins||0;b.hp=b.maxHp=Math.round(150000*(1+.8*w+.12*w*w));b.atk=Math.round(420*(1+.45*w));const worn=Math.max(0,9-relicN());b.hp=b.maxHp=Math.round(b.hp*(1+.3*worn));b.atk=Math.round(b.atk*(1+.3*worn));b.def=30;b.realm=npcTrueRealm(b.npc);b.spd=260+Math.min(80,w*12);b.name=`「패산군」 남궁혁${w?' · '+(w+1)+'번째':''}`;b.desc=`사파 최강자 · ${npcRealmLabel(b.realm)} · 검성의 유물 ${worn}점 착용`;b.col='#ff5a3a';
  showTitle('邪覇天 · 남궁혁',w?`${w+1}번째 전투 · 더 강해졌다`:'사파 최강자');shake=14;burst(b.x,b.y,50,'#ff5a3a',600);
  later(.2,()=>say([['남궁혁',w?['또 왔느냐. 이번엔 나도 손속에 사정을 두지 않으마.','검성의 물건을 하나 더 가져가겠다고? 그럼 하나 더 많은 목숨을 걸어라.','이제야 몸이 풀리는구나. 와라.'][Math.min(2,w-1)]:Q.step>=38?'그 녀석의 물건을 받을 손인지, 이번엔 네 검을 직접 보자꾸나.':'…나무꾼 노인? 허허. 사파에서 나를 그렇게 부르는 놈은 없다. 패산군 남궁혁이다.']]));}
 function revealHermit(){const n=npcs.find(x=>x.id==='hermit');if(n&&hermitKnown()){n.name='남궁혁';n.title='사파 · 칠존 「패산군」 · 검성의 유물을 두른 자';n.realm=8;n.hideRealm=false;LOOKBY['남궁혁']=n.look;}}
@@ -3247,7 +3252,7 @@ function drawEquipmentStage(c){
   const hh=h*(playerSetPortrait()?.60:.69),ww=hh*image.width/image.height;
   g.imageSmoothingEnabled=true;g.drawImage(image,(w-ww)/2,h*.854-hh,ww,hh);drawStageHat(g,image,(w-ww)/2,h*.854-hh,ww,hh);
  }else drawFig(g,w/2,h*.86,Object.assign({},realmLook(PL),{s:h/135,aura:null}),{face:.35});
- g.font='bold '+Math.floor(w*.058)+'px serif';g.textAlign='center';g.fillStyle='#e7c698';
+ g.font='bold '+Math.floor(w*.058)+'px serif';g.textAlign='center';g.fillStyle=realmColor(P.realm,P.wongi);
  g.fillText(currentRealmName(),w/2,h*.949);
 }
 function drawDoll(){const c=$('dollc');if(c)drawEquipmentStage(c);}
@@ -3376,7 +3381,6 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .pg{font-size:12px;color:#d9c39a}.pg .pb{height:8px;background:#0c0806;border:1px solid #4a3420;border-radius:4px;overflow:hidden;margin-top:3px}.pg .pb i{display:block;height:100%}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
-const RCOLS=['#c8b89a','#bcd6ff','#9fd8ff','#8fe0b0','#ffd36a','#ff8a5a','#ff6a8a','#d08aff','#b48cff','#e0c0ff','#ffe8a0','#fff0c0','#ffd27a','#ff5a3a','#f4f0e6'];
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
  w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-20 15:16:36 클로드패치 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
@@ -3384,7 +3388,7 @@ function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('f
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
  $('charx').onclick=toggleChar;$('crup').onclick=()=>{setRealm(1);renderChar();};$('crdn').onclick=()=>{setRealm(-1);renderChar();};
  for(const id of['inv','mgw'])$(id).querySelector('.win').classList.add('fancy');}
-function renderChar(){calcRealm();const r=P.realm,rc=RCOLS[Math.min(r,RCOLS.length-1)];$('cnm2').textContent=ME;
+function renderChar(){calcRealm();const r=P.realm,rc=realmColor(r,P.wongi);$('cnm2').textContent=ME;
  $('csub2').textContent=`흑사천 · ${playerRole()}`;
  const rb=$('crb');rb.style.whiteSpace='nowrap';rb.innerHTML=currentRealmName()+' <span style="font-size:.55em;color:#f0dca8;font-weight:600;letter-spacing:0">무혼 '+(+P.wongi||0)+'</span>';rb.style.color=rc;
  const next=nextVisibleRealm(),previous=realmLadderRows().filter(row=>row.threshold<=P.wongi).at(-1);
@@ -3399,7 +3403,7 @@ function renderChar(){calcRealm();const r=P.realm,rc=RCOLS[Math.min(r,RCOLS.leng
  const bl=P.base?Object.values(P.base).reduce((a,b)=>a+b,0):0;
  $('cfacts').innerHTML=[['은자',P.silver.toLocaleString()],['병력',(P.troops||0)+'명'],['본진 건물',bl+'/25'],['처치',P.kills.toLocaleString()]].map(([k,v])=>`<div class="fact"><b>${v}</b><small>${k}</small></div>`).join('');
  drawCharPort();}
-function drawCharPort(){const c=$('cport2');if(!c)return;const g=c.getContext('2d'),W2=c.width,H2=c.height;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W2,H2);const rc=isGS()?'#d9e6ee':zFull()?'#b63549':RCOLS[Math.min(P.realm,RCOLS.length-1)];
+function drawCharPort(){const c=$('cport2');if(!c)return;const g=c.getContext('2d'),W2=c.width,H2=c.height;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W2,H2);const rc=isGS()?'#d9e6ee':zFull()?'#b63549':realmColor(P.realm,P.wongi);
  const gl=g.createRadialGradient(W2/2,H2*.55,10,W2/2,H2*.55,W2*.6);gl.addColorStop(0,rc+'55');gl.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gl;g.fillRect(0,0,W2,H2);
  g.strokeStyle=rc+'88';g.lineWidth=2;g.beginPath();g.ellipse(W2/2,H2*.9,W2*.33,H2*.045,0,0,7);g.stroke();
  const im=heroStageArt();if(im){const hh=H2*.78,ww=hh*im.width/im.height;g.imageSmoothingEnabled=true;g.drawImage(im,(W2-ww)/2,H2*.9-hh,ww,hh);drawStageHat(g,im,(W2-ww)/2,H2*.9-hh,ww,hh);}
@@ -3469,7 +3473,6 @@ function bigTpl(R,hallUse,ring1Use,ring2Use,towerUse){const out=[],use=[];const 
 /* 넓어진 남쪽 땅: 마교 · 흑월궁 분타 */
 for(const [id,name,x,y,style,parent] of[['ma_s1','혈풍분타',120,1120,'ma','mawol'],['ma_s2','흑월분타',262,1085,'ma','yugok'],['ma_s3','천마분원',60,1060,'ma','heuksae'],['sj_s1','은린곡',860,1115,'sj','saryu'],['sj_s2','현월곡',1050,1070,'sj','amcheon'],['sj_s3','묵영곡',1110,930,'sj','mukhyeon']]){TOWNS.push({id,name,x,y,style,r:12,tpl:'SECTM',base:true,added:true});NEW_SECTS.push([id,name,x,y,style,parent]);}
 /* 자연경 · 자연경 고유 색 */
-realmColors[13]='#7ff0ff';realmColors[14]='#ff4a5a';
 /* 황도 성벽 */
 function buildWalls(t){for(let a=0;a<Math.PI*2;a+=.004)for(const rr of[t.r-2.6,t.r-2]){const x=Math.round(t.x+Math.cos(a)*rr),y=Math.round(t.y+Math.sin(a)*rr),dx=x-t.x,dy=y-t.y;if(Math.abs(dx)<3||Math.abs(dy)<3)continue;const o=tv(x,y);if(o===TL.BUILD||o===TL.WATER)continue;tset(x,y,TL.WALL);}NAV=null;if(M)navReset();}
 /* 천령조정 군대 · 마교와 흑월궁의 하나뿐인 화경 */
@@ -3525,7 +3528,6 @@ function losClear(ax,ay,bx,by){const d=Math.hypot(bx-ax,by-ay),n=Math.ceil(d/40)
 function chaseAngle(t){if(INT||M!==WORLD)return Math.atan2(t.y-P.y,t.x-P.x);if(losClear(P.x,P.y,t.x,t.y)){P.cpath=null;return Math.atan2(t.y-P.y,t.x-P.x);}
  if(!P.cpath||P.cpathT<time||P.cpathTgt!==t){P.cpath=findPath(P.x,P.y,t.x,t.y);P.cpathT=time+1;P.cpathTgt=t;P.cpi=0;}
  const p=P.cpath;if(!p)return Math.atan2(t.y-P.y,t.x-P.x);while(P.cpi<p.length-1&&Math.hypot(p[P.cpi][0]-P.x,p[P.cpi][1]-P.y)<50)P.cpi++;const w=p[P.cpi];return Math.atan2(w[1]-P.y,w[0]-P.x);}
-RCOLS.splice(0,RCOLS.length,...realmColors);
 
 /* 그림 건물 뒤에 가려지는 사람을 건물 앞 빈자리로 옮긴다 */
 function bldRect(b){const faction=b.style==='ma'?'bloodPalace':b.style==='sj'?'moonKeep':null;const pa=bldArt(b),st=pa||(faction?(b.role==='hall'||b.role==='tower'?faction:'stonehall'):b.role==='palace'?'imperial':b.role==='hall'||b.role==='home'?'greathall':b.floors>1?'stonehall':b.role==='gate'?'gate':'house');
@@ -3562,7 +3564,7 @@ function treeW(k,o){const v=hash(o.tx,o.ty,8),w=TREE_W[k]||[110,40];return w[0]+
 function propKey(o){if(hash(o.tx,o.ty,8)<.24)return 'boulder';if(!ART.n_flower_red)return null;const L=['n_flower_red','n_flower_white','n_rock_cluster','n_stump','n_log','n_rock_spire','n_flower_white','n_flower_red',null,null];return L[Math.floor(hash(o.tx,o.ty,9)*L.length)];}
 function drawPropArt(o){const k=propKey(o);if(!k||!ART[k])return false;const pw=PROP_W[k]||[60,14],w=pw[0]+hash(o.tx,o.ty,10)*pw[1];return inkProp(k,o.cx+(hash(o.tx,o.ty,71)-.5)*44,o.cy+8,w);}
 /* 머리 위: 문파 · 칭호 · 이름 · 경지 */
-function playerTag(px,py){const ttl=['흑사천주'];if(isGS())ttl.push('검성');const ct=curTitle();if(ct&&!ttl.includes(ct))ttl.push(ct);tagText(px,py,ME+' · '+currentRealmName(),realmColor(P.realm),ttl.join(' · '));ctx.font='600 11px "Noto Sans KR",sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText('흑사천',px,py-28);ctx.fillStyle='#c9b0ff';ctx.fillText('흑사천',px,py-28);}
+function playerTag(px,py){const ttl=['흑사천주'];if(isGS())ttl.push('검성');const ct=curTitle();if(ct&&!ttl.includes(ct))ttl.push(ct);tagText(px,py,ME+' · '+currentRealmName(),realmColor(P.realm,P.wongi),ttl.join(' · '));ctx.font='600 11px "Noto Sans KR",sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText('흑사천',px,py-28);ctx.fillStyle='#c9b0ff';ctx.fillText('흑사천',px,py-28);}
 /* 주인공: 무기별 6프레임 · 경공 달리기 · 피격 · 쓰러짐 · 특수 외형(검성 · 절세전설 · 자연경) */
 const PACK_WPN={sword:'heroSword',fist:'heroFist',saber:'heroSaber',spear:'heroSpear',axe:'heroAxe'};
 function faceDir(face){const a=Math.atan2((Math.cos(face)+Math.sin(face))/2,Math.cos(face)-Math.sin(face));return [a,[1,0,3,2][((Math.round(a/(Math.PI/2))%4)+4)%4]];}
@@ -3719,7 +3721,7 @@ function renderRank(){const tabs=['전체','정파','사파','마교','흑월궁
  const all=rankList(),list=rankTab==='전체'?all:all.filter(x=>x.fac===rankTab),mine=all.find(x=>x.me);
  $('ranksub').textContent=`내 순위 ${mine.rk}위 · 무혼 ${P.wongi} · 등재 ${all.length}명 (이류 이상)`;
  const td='padding:4px 8px;border-bottom:1px solid rgba(214,170,79,.15);white-space:nowrap';
- const row=x=>{const hid=rankRealmHidden(x,mine);const rc=hid?'#c7bfcf':realmColor(x.r);const realm=hid?'??':x.me?currentRealmName():npcRealmLabel(x.r);const w=hid?'??':x.w;
+ const row=x=>{const hid=rankRealmHidden(x,mine);const rc=hid?'#c7bfcf':realmColor(x.r,x.w);const realm=hid?'??':x.me?currentRealmName():npcRealmLabel(x.r);const w=hid?'??':x.w;
   return `<tr style="${x.me?'background:rgba(214,170,79,.18);':''}"><td style="${td};color:#ffe08a;text-align:right">${x.rk}</td><td style="${td}">${escR(x.fac)}</td><td style="${td}">${escR(x.sect)}${x.post?`<small style="color:#9a8a6a"> · ${escR(x.post)}</small>`:''}</td><td style="${td};color:#fff0c8">${escR(x.name)}${(x.me&&!pqPlain()||isSevenHonored(x.n)&&(x.n.id!=='hermit'||hermitKnown()))?' <small style="color:#d6aa4f">칠존</small>':''}</td><td style="${td};color:${rc}">${realm}</td><td style="${td};text-align:right">${w}</td></tr>`;};
  const top=list.slice(0,300);const extra=!top.includes(mine)&&(rankTab==='전체'||rankTab==='구연')?row(mine):'';
  $('ranklist').innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="color:#d6aa4f;text-align:left"><th style="${td};text-align:right">순위</th><th style="${td}">소속</th><th style="${td}">문파</th><th style="${td}">이름</th><th style="${td}">경지</th><th style="${td};text-align:right">무혼</th></tr></thead><tbody>${top.map(row).join('')}${extra}</tbody></table>${list.length>300?`<div class="st2" style="margin-top:6px">상위 300명까지 표시 · 전체 ${list.length}명</div>`:''}`;}
@@ -5494,7 +5496,7 @@ function pqStep(){pqHomeSet();pqPlace();
 const PQ_FILTER='saturate(1.12) brightness(1.09)';
 {const wrapK=fn=>function(sx,sy,...r){if(!pqPlain())return fn(sx,sy,...r);const k=pqAge();ctx.save();ctx.translate(sx,sy);ctx.scale(k,k);ctx.translate(-sx,-sy);ctx.filter=PQ_FILTER;let o;try{o=fn(sx,sy,...r);}finally{ctx.restore();}return o;};packHero=wrapK(packHero);inkHero=wrapK(inkHero);}
 
-{const _pt=playerTag;playerTag=function(px,py){if(!pqPlain())return _pt(px,py);tagText(px,py,ME+' · '+currentRealmName(),realmColor(P.realm),arcDone('p5')?'검성의 첫째 제자 · 강호를 떠돈다':'검성의 첫째 제자');};}
+{const _pt=playerTag;playerTag=function(px,py){if(!pqPlain())return _pt(px,py);tagText(px,py,ME+' · '+currentRealmName(),realmColor(P.realm,P.wongi),arcDone('p5')?'검성의 첫째 제자 · 강호를 떠돈다':'검성의 첫째 제자');};}
 /* 퀘스트 창 */
 mainGateOk=(_mg=>function(){return !pqOn()&&_mg();})(mainGateOk);
 {const _gt=gateText;gateText=function(){return pqOn()?'서막을 마친 뒤':_gt();};}
@@ -5692,7 +5694,7 @@ let ctopV=-1,qtopV=-1;function chipsFix(){const h=$('hud'),c=$('chips');if(!h||!
 const HSC_NM={hsc:['흑사천','서쪽 언덕의 빈 장원'],y_hsc:['흑사천 수련장','빈 장원 뒷마당']};
 function hscName(){const pl=!!(typeof pqPlain==='function'&&pqPlain());for(const id in HSC_NM){const t=townById(id);if(t)t.name=HSC_NM[id][pl?1:0];}
   const s=npcs.find(n=>n.id==='e4');if(s){if(s._t0==null)s._t0=s.title;s.title=pqOn()&&!arcDone('p10')?'술동이를 인 여인':s._t0;}}
-{const _pt=playerTag;playerTag=function(px,py){if(!(typeof pqPlain==='function'&&pqPlain()))return _pt(px,py);const ct=curTitle();tagText(px,py,ME+' · '+currentRealmName(),realmColor(P.realm),ct||'');ctx.font='600 11px "Noto Sans KR",sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText('검성 문하',px,py-28);ctx.fillStyle='#d8c8a0';ctx.fillText('검성 문하',px,py-28);};}
+{const _pt=playerTag;playerTag=function(px,py){if(!(typeof pqPlain==='function'&&pqPlain()))return _pt(px,py);const ct=curTitle();tagText(px,py,ME+' · '+currentRealmName(),realmColor(P.realm,P.wongi),ct||'');ctx.font='600 11px "Noto Sans KR",sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText('검성 문하',px,py-28);ctx.fillStyle='#d8c8a0';ctx.fillText('검성 문하',px,py-28);};}
 
 /* 13) 던전 자동 반복 사냥: 바로 3층(가장 깊은 곳)으로 가서 보스부터, 보스가 없으면 가까운 몹부터 */
 {const _ed=enterDungeon;enterDungeon=function(id,fl){const D=DUNGEONS[id];if(P.farm===id&&D&&fl<D.floors)fl=D.floors;return _ed(id,fl);};}
@@ -7826,7 +7828,7 @@ function drawCharacterLadder(){
   const highestKey=visibleRealmName(P.realmCap);
   for(const row of realmLadderRows()){
     const li=document.createElement('li');
-    const name=document.createElement('span');name.textContent=row.name;
+    const name=document.createElement('span');name.textContent=row.name;name.style.color=realmPalette[row.name]||'';
     const threshold=document.createElement('b');threshold.textContent=row.threshold.toLocaleString();
     li.classList.toggle('reached',P.wongi>=row.threshold);
     if(row.key===currentKey){
@@ -7882,7 +7884,7 @@ function playerRole(){
 }
 playerTag=function(px,py){
   ctx.save();
-  tagText(px,py,ME+' · '+currentRealmName(),realmColor(P.realm),playerRole()+(pqPlain()?'':' · 칠존'));
+  tagText(px,py,ME+' · '+currentRealmName(),realmColor(P.realm,P.wongi),playerRole()+(pqPlain()?'':' · 칠존'));
   ctx.font='600 11px "Noto Sans KR",sans-serif';
   ctx.fillStyle='#c9b0ff';
   const faction=pqPlain()?'검성 문하':'흑사천';
@@ -14230,7 +14232,29 @@ function namedCultivationStage(id,rift){
     unlockedByStory:!!milestone?.[0]
   };
 }
+const regionalMasterOffsets=Object.freeze({"cgmaster":140,"bwm_m":100,"heukryong_master":145,"saryeong_master":95,"heukyeong":135,"e1":90,"ma_hb0":150,"ma_hb2":100,"mukhyeon_master":120,"amcheon_master":85,"snowpost_master":125,"seolmun_master":80});
+function promoteRiftSuccessors(){
+  if(Q.riftSuccessorsAscended)return;
+  Q.riftSuccessorsAscended=true;
+  save();
+}
+function npcStoryCultivation(id,wongi){
+  if(id==='hermit'||id==='yeonju')return Math.max(REALM_AT[10],Math.min(REALM_AT[12]-1,wongi));
+  if(id==='yeoncheong')return Q.riftSuccessorsAscended
+    ?Math.max(REALM_AT[10],Math.min(REALM_AT[12]-1,wongi))
+    :Math.max(REALM_AT[7],Math.min(REALM_AT[10]-1,wongi));
+  return wongi;
+}
 function namedCultivationFor(id){
+  const offset=regionalMasterOffsets[id];
+  if(Number.isFinite(offset))return {wongi:REALM_AT[7]+offset,realm:7};
+  if(id==='jinmujin'&&Q.riftSuccessorsAscended)return {wongi:REALM_AT[10],realm:10};
+  const original=namedProgressWongi(id);
+  if(original===null)return null;
+  const wongi=npcStoryCultivation(id,original);
+  return {wongi,realm:realmForWongi(wongi)};
+}
+function namedProgressWongi(id){
   const plan=namedCultivationPlan[id];
   if(!plan)return null;
   const entry=Q.namedCultivation?.people[id];
@@ -14240,7 +14264,7 @@ function namedCultivationFor(id){
     const partner=id==='e4'?'heukyeom':'e4';
     wongi=Math.min(cap,Math.max(wongi,namedCultivationPlan.heukyeom.start,Math.round(Q.namedCultivation?.people[partner]?.wongi||0)));
   }
-  return {wongi,realm:realmForWongi(wongi)};
+  return wongi;
 }
 {
   const phase=()=>Q.riftStory?.phase||0;
@@ -14270,7 +14294,7 @@ function namedCultivationFor(id){
       const entry=state.people[id],wins=Q.livingWorld?.people[id]?.wins||0;
       const stage=namedCultivationStage(id,state.rift);
       if(plan.retireAfterRift&&phase()>=6){
-        entry.retiredWongi??=namedCultivationFor(id).wongi;
+        entry.retiredWongi??=namedProgressWongi(id);
         entry.wongi=entry.retiredWongi;entry.wins=wins;
         continue;
       }
@@ -14285,7 +14309,7 @@ function namedCultivationFor(id){
       const {e4,heukyeom}=state.people;
       e4.wongi=heukyeom.wongi=Math.max(e4.wongi,heukyeom.wongi);
     }
-    ordinaryWongiLimit=Math.min(...namedCultivationIds.map(id=>namedCultivationFor(id).wongi))-1;
+    ordinaryWongiLimit=Math.min(...namedCultivationIds.map(namedProgressWongi))-1;
   }
   const oldRealm=npcTrueRealm;
   npcTrueRealm=function(npc,...args){
