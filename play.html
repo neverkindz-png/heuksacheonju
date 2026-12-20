@@ -18340,6 +18340,17 @@ function grantProgressEquipmentReward(id){
   };
 }
 
+/* 환술 던전 무공 경험치: 이계보다 많이. 이계 몹은 최소값(0.045)과 ×1.5 가 붙어 한 대에 환술 던전의 4배를 줬다. (사용자 2026-12-20)
+   - 경험치는 때릴 때만 오른다(처치로 더 주는 곳은 없다. 시험 결과 처치만으로는 0).
+   - 환술 던전의 분신·보스는 「같은 자리의 이계 몹」 값의 2배를 한 대마다 준다. */
+{
+  const ILLUSION_MAST_MUL=2;
+  const prevMast=mastGain;
+  mastGain=function(g,e,...rest){
+    if(!e||e.dummy||!/^illusion_/.test((M&&M.id)||'')||!(e.illusionSkill||e.illusionShadow))return prevMast(g,e,...rest);
+    return prevMast(g,Object.assign({},e,{otherworldType:e.otherworldType||'rift'}),...rest)*ILLUSION_MAST_MUL;
+  };
+}
 /* ===== Claude: 99z_early_gear ===== */
 /* Early-game ordinary equipment. Independent of set ownership and transmog. */
 {
