@@ -16297,11 +16297,13 @@ function martialPowerLabel(g,stats){
    다섯 부위를 모두 입고 있으면 가장 낮은 단계로 세트 효과와 연출이 켜진다 (80_ 이 아니라 이 파일 아래쪽) */
 {
   const MAX=4,GAIN=[0,.10,.20,.32,.75],STATS=[['atk','공격'],['def','방어'],['hp','체력']];
+  const EFFECT_SLOTS=['weapon','hat','armor','pants','shoes'];
   const JEWEL_PARTS=['acc','neck','ring','ring2'];
   const SET_PARTS=[...GSET_PARTS,...JEWEL_PARTS];
   const blackParts=SET_PARTS.map(part=>'T_'+part);
   const windParts=SET_PARTS.map(part=>gsetId(0,part));
   const riftParts=SET_PARTS.map(part=>'IR_'+part);
+  const effectSets=[['흑천',blackParts],['이계',riftParts]];
   const PARTS=[...windParts,...blackParts,...riftParts];
   const enhancementStats=new Set(STATS.map(([key])=>key));
   const windJewels={acc:'풍진 옥패',neck:'풍진 목걸이',ring:'풍진 반지 · 음',ring2:'풍진 반지 · 양'};
@@ -16495,8 +16497,15 @@ function martialPowerLabel(g,stats){
   function ehRender(){
     const info=document.createElement('p');info.className='tr-funds';
     info.textContent='여벌 장비를 써서 같은 풍진·흑천·이계 장비를 강화합니다. 공격 · 방어 · 체력은 1강 +10%, 2강 +20%, 3강 +32%, 4강 +75% 오릅니다.';
-    const eff4=document.createElement('p');eff4.className='tr-funds';const now=setLv();
-    eff4.innerHTML=`<b>세트 효과</b> · 흑천 다섯 부위를 모두 입고, 가장 낮은 강화 단계까지 켜집니다 (지금 ${now}강)<br>`+SETFX.map((s,i)=>`<span style="opacity:${now>i?1:.5}">${now>i?'●':'○'} ${i+1}강 · ${s}</span>`).join('<br>');
+    const requirements=document.createElement('p');requirements.className='tr-funds';
+    requirements.textContent='세트 효과 · 같은 세트의 무기 1개와 방어구 4부위를 착용하면 가장 낮은 강화 단계까지 효과가 켜집니다. 장신구는 자유롭게 장착할 수 있습니다.';
+    const effects=effectSets.map(([label,parts])=>{
+      const card=document.createElement('p');card.className='tr-funds';
+      const now=setLv(parts);
+      card.innerHTML=`<b>${label} 세트 효과</b> · ${now?'현재 '+now+'강':'비활성'}<br>`+
+        SETFX.map((effect,i)=>`<span style="opacity:${now>i?1:.5}">${now>i?'●':'○'} ${i+1}강 · ${effect}</span>`).join('<br>');
+      return card;
+    });
     const grid=document.createElement('div');grid.className='tr-grid';
     for(const id of PARTS){
       const n=lv(id),have=owned(id),extra=spare(id);
@@ -16510,10 +16519,10 @@ function martialPowerLabel(g,stats){
       btn.disabled=n>=MAX||!extra;btn.onclick=()=>ehDo(id);
       card.append(nm,st,eff,btn);grid.append(card);
     }
-    body.replaceChildren(info,eff4,grid);
-    if(TEST_MODE)for(const [label,ids] of [['흑천',blackParts],['이계',riftParts]])body.insertBefore(testRow(label,ids),info);
+    body.replaceChildren(info,requirements,...effects,grid);
+    if(TEST_MODE)for(const [label,ids] of effectSets)body.insertBefore(testRow(label,ids),info);
   }
-  /* 올극 시험판: 흑천 한 벌을 바로 입고 원하는 강화 단계로 바꿔 본다 (본편에는 없다) */
+  /* 올극 시험판: 흑천이나 이계 한 벌을 바로 입고 원하는 강화 단계로 바꿔 본다 (본편에는 없다) */
   function testRow(label,ids){
     const row=document.createElement('p');row.className='tr-funds';row.append('시험판 · '+label+' 한 벌 입기: ');
     for(let n=0;n<=MAX;n++){
@@ -16551,23 +16560,28 @@ function martialPowerLabel(g,stats){
 
   /* ---------- 세트 효과와 연출 (사용자 2026-12-16). 반짝임 없이 검은 기운과 궤적만 ---------- */
   const SETFX=['휘두른 자리에 검보라 궤적 · 치명타 피해 +10%','발밑의 검은 안개 · 이동 속도 +8%','몸 윤곽을 감도는 검은 기운 · 공격 속도 +6%'];
-  function setLv(){
-    if(typeof Q==='undefined'||!Q||!Q.tEnh||!P.equip)return 0;
-    let n=MAX,slots=0;const seen={};
-    for(const id of Object.values(P.equip)){if(!id||!blackParts.includes(id)||JEWEL_PARTS.includes(id.slice(2)))continue;const s=ITEMS[id].slot;if(!seen[s]){seen[s]=1;slots++;}n=Math.min(n,lv(id));}
-    return slots>=5?n:0;
+  function setLv(parts){
+    if(typeof Q==='undefined'||!Q?.tEnh||!P.equip)return 0;
+    let level=MAX;
+    for(const slot of EFFECT_SLOTS){
+      const id=P.equip[slot];
+      if(!parts.includes(id)||ITEMS[id].slot!==slot)return 0;
+      level=Math.min(level,lv(id));
+    }
+    return level;
   }
-  window.blackSetLv=setLv;
-  const prevCrit=critPower;critPower=function(){return prevCrit()+(setLv()>=1?.1:0);};
-  const prevMv=mvMul;mvMul=function(){return prevMv()*(setLv()>=2?1.08:1);};
-  const prevAs=aspdMul;aspdMul=function(g){return prevAs(g)*(setLv()>=3?1.06:1);};
-  window.enhanceAspdMul=()=>setLv()>=3?1.06:1;   /* 99_inner_power: 이 몫은 초당 피해를 올리게 둔다 */
+  const activeSetLv=()=>setLv(P.equip?.armor==='IR_armor'?riftParts:blackParts);
+  window.blackSetLv=()=>setLv(blackParts);
+  const prevCrit=critPower;critPower=function(){return prevCrit()+(activeSetLv()>=1?.1:0);};
+  const prevMv=mvMul;mvMul=function(){return prevMv()*(activeSetLv()>=2?1.08:1);};
+  const prevAs=aspdMul;aspdMul=function(g){return prevAs(g)*(activeSetLv()>=3?1.06:1);};
+  window.enhanceAspdMul=()=>activeSetLv()>=3?1.06:1;   /* 99_inner_power: 이 몫은 초당 피해를 올리게 둔다 */
 
   /* 세트 효과는 3강까지. 4강은 장비의 기초 수치만 오른다 (사용자 2026-12-17) */
   let trail=null;
   const prevHit=hitEnemy;
   hitEnemy=function(e,mult,kb){
-    if(setLv()&&!e.dead){
+    if(activeSetLv()&&!e.dead){
       const [ax,ay]=toS(P.x,P.y),[bx,by]=toS(e.x,e.y);
       if(!trail||time-trail.t>.12)trail={t:time,a:Math.atan2(by-ay,bx-ax),f:trail?-trail.f:1};
     }
@@ -16576,7 +16590,7 @@ function martialPowerLabel(g,stats){
 
   const prevDraw=drawEnt;
   drawEnt=function(e){
-    const n=e===P?setLv():0;
+    const n=e===P?activeSetLv():0;
     if(!n)return prevDraw.apply(this,arguments);
     const [x,y]=toS(P.x,P.y);
     ctx.save();
