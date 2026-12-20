@@ -10029,7 +10029,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(lv==null&&!heroLookKey())return IM;
     return null;
   }
-  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha'],[5,'cheonwon'],[6,'taeheo'],[7,'geongon'],[8,'muryang'],[9,'heukcheon'],[10,'golden-corps']]);
+  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha'],[5,'cheonwon'],[6,'taeheo'],[7,'geongon'],[8,'muryang'],[9,'heukcheon'],[10,'golden-corps'],[11,'rift-equipment']]);
   const variants=new Map([[4,'jeokhaHatOff'],[5,'cheonwonHatOff'],[6,'taeheoHatOff'],[7,'geongonHatOff'],[8,'muryangHoodOff'],[9,'heukcheonSatgatOff'],[10,'goldenCorpsHoodOff']]);
   const geongonHead={"walk":[[97,50],[101,51],[97,50],[101,50],[91,50],[101,51],[98,49],[101,49],[102,46],[101,46],[105,46],[107,46]],"fist":[[101,40],[101,40],[101,41],[101,40],[94,40],[99,40],[98,41],[98,40],[101,40],[101,40],[101,40],[101,40]],"sword":[[102,45],[101,45],[98,60],[92,45],[100,47],[96,47],[98,60],[89,47],[100,46],[97,47],[80,61],[89,47]],"saber":[[105,62],[102,66],[104,80],[99,66],[102,62],[100,67],[109,81],[102,67],[99,57],[99,65],[100,80],[100,65]],"spear":[[96,50],[94,50],[85,70],[83,50],[89,48],[91,53],[80,71],[75,50],[96,52],[95,52],[76,69],[78,52]],"axe":[[105,72],[105,70],[100,87],[99,70],[104,72],[103,75],[105,89],[99,72],[106,68],[100,78],[100,90],[98,73]],"kick":[[101,44],[102,46],[87,46],[100,44],[90,45],[92,46],[79,45],[96,45],[94,42],[98,45],[82,47],[101,44]],"hurt":[[98,41],[98,42],[95,46],[98,41],[94,39],[93,41],[85,43],[95,40],[100,42],[96,42],[86,45],[100,42]],"idle_fist":[[100,43],[100,43],[100,43],[100,43],[93,43],[93,43],[93,43],[93,43],[101,43],[101,43],[101,43],[101,43]],"idle_sword":[[98,43],[98,43],[98,43],[98,43],[95,40],[95,40],[95,40],[95,40],[99,43],[99,43],[99,43],[99,43]],"idle_saber":[[90,40],[90,40],[90,40],[90,40],[91,39],[91,39],[91,39],[91,39],[104,41],[104,41],[104,41],[104,41]],"idle_spear":[[101,51],[101,51],[101,51],[101,51],[91,49],[91,49],[91,49],[91,49],[99,52],[99,52],[99,52],[99,52]],"idle_axe":[[100,44],[100,44],[100,44],[100,44],[97,45],[97,45],[97,45],[97,45],[101,43],[101,43],[101,43],[101,43]],"idle_unarmed":[[100,43],[100,43],[100,43],[100,43],[93,43],[93,43],[93,43],[93,43],[101,43],[101,43],[101,43],[101,43]]};
   const geongonAnchorIndex=new Map([['fist',1],['sword',2],['saber',3],['spear',4],['axe',5]]);
@@ -10064,8 +10064,27 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   window.setHatIsOff=lv=>!!Q[variants.get(lv)];
   window.toggleSetHat=lv=>{if(variants.has(lv))Q[variants.get(lv)]=!window.setHatIsOff(lv);};
   const displayed=new Map(),repaintOnLoad=new Map();
+  let riftSheets;
+  function loadRiftSheets(){
+    if(riftSheets)return riftSheets;
+    riftSheets={};
+    for(const key of ['stand','walk','hurt','kick','fist','sword','saber','spear','axe']){
+      const image=new Image();
+      image.spriteKey=key;
+      image.src=patchArtUrl('rift-equipment/'+key+'.png');
+      riftSheets[key]=image;
+    }
+    riftSheets.stand.addEventListener('load',()=>{
+      if(visualSetLv()!==11)return;
+      drawPortrait();
+      if(ui.inv)renderInv();
+      if(ui.char)renderChar();
+    },{once:true});
+    return riftSheets;
+  }
   function levelSheets(lv){
     if(lv===0)return IM;
+    if(lv===11)return loadRiftSheets();
     const folder=setFolders.get(lv);
     if(!folder)return null;
     if(lv===6){
@@ -10114,7 +10133,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   }
   const prevPack=packHero;
   packHero=function(sx,sy,ghost,gface){
-    if(!childAppearance()&&visualSetLv()!==10&&window.formUnlocked&&!window.formUnlocked()){
+    if(!childAppearance()&&![10,11].includes(visualSetLv())&&window.formUnlocked&&!window.formUnlocked()){
       const pose=playerSt();
       if(ghost)Object.assign(pose,{face:gface??pose.face,alpha:Math.min(.6,ghost),anim:null});
       drawFig(ctx,sx,sy,realmLook(PL),pose);
@@ -10180,7 +10199,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(!ok(sheet))return false;
     if(!ghost)previousFrames.set(row,{sheet,col});
     const age=pqPlain()?pqAge():1;
-    const k=(INT?94/80:1)*HERO_H/SPR_H*age,s=CELL*k,fl=floatH();
+    const k=(INT?94/80:1)*HERO_H/SPR_H*age,fl=floatH();
+    const width=set===riftSheets?280:CELL,center=width/2;
     const steady=!!(set.guan||set.golden||set.satgat)&&sheet.spriteKey?.startsWith('idle_');
     if(steady)col=0;
     const breathing=steady&&!ghost&&!fly?Math.sin(time*3)*.7:0;
@@ -10190,7 +10210,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     else{const sh=fly?.7:1;ctx.fillStyle=`rgba(28,24,16,${(.29*sh).toFixed(3)})`;ctx.beginPath();ctx.ellipse(sx+4,sy,18*sh,5.5*sh,.1,0,7);ctx.fill();}
     /* 공중에서는 발끝이 아래를 향하도록 몸을 발 쪽 기준이 아니라 허리 기준으로 기울인다 */
     ctx.translate(sx,y);if(lean){const hy=-FOOT*k*.45;ctx.translate(0,hy);ctx.rotate(lean);ctx.translate(0,-hy);}if(mirror)ctx.scale(-1,1);
-    ctx.drawImage(artUpgrade.wear(sheet,set.satgat?'black':set===IM?'pungjin':'set'),col*CELL,row*CELL,CELL,CELL,-CX*k,-FOOT*k,s,s);
+    const frameArt=set===riftSheets?sheet:artUpgrade.wear(sheet,set.satgat?'black':set===IM?'pungjin':'set');
+    ctx.drawImage(frameArt,col*width,row*CELL,width,CELL,-center*k,-FOOT*k,width*k,CELL*k);
     drawHeadwear(ctx,set,sheet,col,row,-CX*k,-FOOT*k,k);
     ctx.restore();
     return true;
@@ -10239,18 +10260,21 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     const covered=headwearOn(set);
     const cache=covered?coveredFronts:fronts;
     if(cache.has(sheet))return cache.get(sheet);
-    const c=document.createElement('canvas');c.width=CELL;c.height=CELL;const g=c.getContext('2d');g.drawImage(artUpgrade.wear(sheet,set.satgat?'black':set===IM?'pungjin':'set'),col*CELL,0,CELL,CELL,0,0,CELL,CELL);
+    const width=set===riftSheets?280:CELL;
+    const frameArt=set===riftSheets?sheet:artUpgrade.wear(sheet,set.satgat?'black':set===IM?'pungjin':'set');
+    const c=document.createElement('canvas');c.width=width;c.height=CELL;const g=c.getContext('2d');
+    g.drawImage(frameArt,col*width,0,width,CELL,0,0,width,CELL);
     if(covered)drawHeadwear(g,set,sheet,col,0,0,0,1);
     let d;
-    try{d=g.getImageData(0,0,CELL,CELL).data;}
+    try{d=g.getImageData(0,0,width,CELL).data;}
     catch(error){
       if(error.name!=='SecurityError')throw error;
       // Local files may draw external sprites, but browsers prohibit reading their pixels.
       cache.set(sheet,c);
       return c;
     }
-    let x0=CELL,x1=0,y0=CELL,y1=0;
-    for(let y=0;y<CELL;y++)for(let x=0;x<CELL;x++)if(d[(y*CELL+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+    let x0=width,x1=0,y0=CELL,y1=0;
+    for(let y=0;y<CELL;y++)for(let x=0;x<width;x++)if(d[(y*width+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
     if(x1<x0)return null;const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
     cache.set(sheet,o);return o;
   }
@@ -10718,11 +10742,13 @@ const sageOutfitStats=Object.fromEntries(['armor','hat','pants','shoes'].map(par
   ];
   const craft=[
     ['taeheo','태허','L_','legendV2'],['geongon','건곤','U_','ascendV2'],
-    ['muryang','무량','Z_','crimsonV2'],['heukcheon','흑천','T_','trueBlackV2']
+    ['muryang','무량','Z_','crimsonV2'],['heukcheon','흑천','T_','trueBlackV2'],['rift-equipment','이계 복식','IR_',null]
   ];
   const names=new Map([['sage','검성'],...[...field,...craft].map(([key,name])=>[key,name])]);
   const spriteLevels=new Map([...field,...craft].map(([key],level)=>[key,level]));
   const ready=new Set(['sage',...[...spriteLevels].filter(([,level])=>window.hasSetSprites(level)).map(([key])=>key)]);
+  spriteLevels.set('rift-equipment',11);
+  ready.add('rift-equipment');
   names.set('golden-corps','황금단 도포');
   spriteLevels.set('golden-corps',10);
   ready.add('golden-corps');
@@ -10810,8 +10836,9 @@ const sageOutfitStats=Object.fromEntries(['armor','hat','pants','shoes'].map(par
     if(names.has(Q.transmog)&&canUse(Q.transmog))return Q.transmog;
     const equipped=itemLook(P.equip.armor);
     if(!equipped)return 'pungjin';
+    if(ready.has(equipped))return equipped;
     const level=spriteLevels.get(equipped);
-    return [...spriteLevels].filter(([key,index])=>index<=level&&ready.has(key)).at(-1)?.[0]??'pungjin';
+    return [...spriteLevels].filter(([key,index])=>index<=level&&ready.has(key)).sort((a,b)=>a[1]-b[1]).at(-1)?.[0]??'pungjin';
   }
   window.visualSetLv=function(){
     const key=chosen();
@@ -12974,13 +13001,14 @@ const WARDROBE_SETS=[
   }))
 ].map((set,level)=>({...set,hp:300+100*level,atk:16+Math.floor(1.5*level)}))
  .filter(set=>set.key==='pj'||set.key==='T_');
+WARDROBE_SETS.push({key:'IR_',name:'이계',items:GSET_PARTS.map(part=>'IR_'+part),hp:1200,atk:29});
 
 function removeRetiredWardrobeEntries(state){
   const entries=state?.wardrobeSets;
   if(!entries||typeof entries!=='object')return false;
   let changed=false;
   for(const key of Object.keys(entries)){
-    if(key==='pj'||key==='T_')continue;
+    if(WARDROBE_SETS.some(set=>set.key===key))continue;
     delete entries[key];
     changed=true;
   }
@@ -13012,7 +13040,7 @@ function wardrobeItems(set){
     $('itabs').appendChild(tab);
     if(invTab!=='wardrobe'){pending=null;return;}
     const panel=$('bag');
-    panel.innerHTML='<p>풍진 또는 흑천의 옷 4부위와 무기 5종을 가방이나 보관함에서 영구 반납하면 세트마다 한 번씩 능력치가 오릅니다.</p>';
+    panel.innerHTML='<p>풍진·흑천·이계의 옷 4부위와 무기 5종을 가방이나 보관함에서 영구 반납하면 세트마다 한 번씩 능력치가 오릅니다.</p>';
     const summary=document.createElement('p');
     summary.textContent=`누적 효과 · 체력 +${wardrobeBonus('hp').toLocaleString()} · 공격력 +${wardrobeBonus('atk')}`;
     panel.appendChild(summary);
@@ -16232,7 +16260,7 @@ function estateBatchClaim(now=Date.now()){
 }
 
 /* ===== Claude: 79_enhance ===== */
-/* 풍진과 흑천 강화. 같은 장비를 하나 더 가지면 그것을 써서 +1, 최대 +4.
+/* 풍진·흑천·이계 장비 강화. 같은 장비를 하나 더 가지면 그것을 써서 +1, 최대 +4.
    강화 단계는 Q.tEnh[id]. 그 장비의 공격 · 방어 · 체력: 1강 +10% · 2강 +20% · 3강 +32% · 4강 +75%.
    다섯 부위를 모두 입고 있으면 가장 낮은 단계로 세트 효과와 연출이 켜진다 (80_ 이 아니라 이 파일 아래쪽) */
 {
@@ -16241,7 +16269,8 @@ function estateBatchClaim(now=Date.now()){
   const SET_PARTS=[...GSET_PARTS,...JEWEL_PARTS];
   const blackParts=SET_PARTS.map(part=>'T_'+part);
   const windParts=SET_PARTS.map(part=>gsetId(0,part));
-  const PARTS=[...windParts,...blackParts];
+  const riftParts=SET_PARTS.map(part=>'IR_'+part);
+  const PARTS=[...windParts,...blackParts,...riftParts];
   const enhancementStats=new Set(STATS.map(([key])=>key));
   const windJewels={acc:'풍진 옥패',neck:'풍진 목걸이',ring:'풍진 반지 · 음',ring2:'풍진 반지 · 양'};
   DUNGEONS.cheonwon.rec='초절정 · 무혼 470 이상 · 풍진 장비';
@@ -16261,6 +16290,26 @@ function estateBatchClaim(now=Date.now()){
     ITEMS['T_'+part].desc='이계 던전에서 부족한 부위부터 얻는다. 같은 장비로 4강까지 강화한다.';
     if(JEWEL_PARTS.includes(part))ITEMS['T_'+part].uniq=0;
   }
+  const riftJewels={acc:['옥패','plaque'],neck:['목걸이','necklace'],
+    ring:['반지 · 음','ring-yin'],ring2:['반지 · 양','ring-yang']};
+  const riftStats=[...STATK.map(([stat])=>stat),'eva','acc','aspd'];
+  for(const part of SET_PARTS){
+    const id='IR_'+part,base=ITEMS['T_'+part];
+    const [label,icon]=riftJewels[part]||[GSET_PN[part]||GSET_WN[part],part+'-icon'];
+    const item={id,name:'이계 '+label,slot:base.slot,g:4,price:0,
+      icon:patchArtUrl('rift-equipment/'+icon+'.png'),
+      desc:'환술 던전 분신·보스 처치 시 1.5%. 같은 장비로 4강까지 강화한다.'};
+    if(base.weapon)item.weapon=base.weapon;
+    for(const stat of riftStats){
+      if(base[stat])item[stat]=Math.round(base[stat]*1.3);
+    }
+    ITEMS[id]=item;
+  }
+  const previousIcon=drawIcon;
+  drawIcon=function(item,size){
+    if(item?.id?.startsWith('IR_'))return item.icon;
+    return previousIcon(item,size);
+  };
   const BASE=Object.fromEntries(PARTS.map(id=>[id,ITEMS[id].name]));
   const lv=id=>Math.max(0,Math.min(MAX,(typeof Q!=='undefined'&&Q&&Q.tEnh&&Q.tEnh[id])|0));
   const count=(L,id)=>(L||[]).filter(x=>x===id).length;
@@ -16272,7 +16321,7 @@ function estateBatchClaim(now=Date.now()){
   const oldAllowedReward=allowedNewReward;
   allowedNewReward=id=>Object.hasOwn(BASE,id)||oldAllowedReward(id);
   const ringSlots=new Map(SET_PARTS.filter(part=>part.startsWith('ring')).flatMap(part=>[
-    [gsetId(0,part),part],['T_'+part,part]
+    [gsetId(0,part),part],['T_'+part,part],['IR_'+part,part]
   ]));
   const oldEqSlot=eqSlot;
   eqSlot=item=>ringSlots.get(item.id)||oldEqSlot(item);
@@ -16308,7 +16357,8 @@ function estateBatchClaim(now=Date.now()){
 
   const oldDrop=dropItem;
   let huntReward=false,killZone=null;
-  const huntKey=()=>M.id==='cheonwon'?'wind':otherworldById.has(M.id)?'black':null;
+  const huntKey=()=>M.illusionRun?'rift':M.id==='cheonwon'?'wind':otherworldById.has(M.id)?'black':null;
+  const huntParts={wind:windParts,black:blackParts,rift:riftParts};
   dropItem=function(x,y,id,...args){
     if(!huntReward&&Object.hasOwn(BASE,id))return;
     if(!huntReward&&(killZone||M===WORLD)&&setEquipmentId(id)&&!RWPN.includes(id))return;
@@ -16331,7 +16381,8 @@ function estateBatchClaim(now=Date.now()){
   const oldKill=killEnemy;
   killEnemy=function(enemy,...args){
     const zone=huntKey();
-    const eligible=zone&&!enemy.dead&&!enemy.dummy&&!enemy.npc&&!enemy.warfoe;
+    const eligible=zone&&!enemy.dead&&!enemy.dummy&&!enemy.npc&&!enemy.warfoe&&
+      (zone!=='rift'||enemy.illusionSkill||enemy.illusionShadow);
     if(!eligible&&M!==WORLD)return oldKill(enemy,...args);
     const previousZone=killZone;
     const before=loot,start=loot.length;
@@ -16347,8 +16398,8 @@ function estateBatchClaim(now=Date.now()){
     }
     if(!eligible||!enemy.dead)return result;
     lastKill={zone,at:time};
-    if(Math.random()>=DROP_CHANCE[zone])return result;
-    const id=chooseHuntDrop(zone==='wind'?windParts:blackParts);
+    if(Math.random()>=DROP_CHANCE[zone==='rift'?'black':zone])return result;
+    const id=chooseHuntDrop(huntParts[zone]);
     huntReward=true;
     activeSetHuntDropId=id;
     try{
@@ -16389,7 +16440,7 @@ function estateBatchClaim(now=Date.now()){
   document.head.append(style);
   const panel=document.createElement('dialog');panel.id='eh-panel';panel.setAttribute('aria-labelledby','eh-title');
   const head=document.createElement('header');head.className='tr-heading';
-  const title=document.createElement('h2');title.id='eh-title';title.textContent='강화 · 풍진과 흑천';
+  const title=document.createElement('h2');title.id='eh-title';title.textContent='강화 · 풍진·흑천·이계';
   const closeBtn=document.createElement('button');closeBtn.type='button';closeBtn.textContent='닫기 (Esc)';closeBtn.onclick=()=>panel.close();
   head.append(title,closeBtn);
   const body=document.createElement('div');body.className='tr-body';
@@ -16411,7 +16462,7 @@ function estateBatchClaim(now=Date.now()){
   }
   function ehRender(){
     const info=document.createElement('p');info.className='tr-funds';
-    info.textContent='여벌 장비를 써서 같은 풍진·흑천 장비를 강화합니다. 공격 · 방어 · 체력은 1강 +10%, 2강 +20%, 3강 +32%, 4강 +75% 오릅니다.';
+    info.textContent='여벌 장비를 써서 같은 풍진·흑천·이계 장비를 강화합니다. 공격 · 방어 · 체력은 1강 +10%, 2강 +20%, 3강 +32%, 4강 +75% 오릅니다.';
     const eff4=document.createElement('p');eff4.className='tr-funds';const now=setLv();
     eff4.innerHTML=`<b>세트 효과</b> · 흑천 다섯 부위를 모두 입고, 가장 낮은 강화 단계까지 켜집니다 (지금 ${now}강)<br>`+SETFX.map((s,i)=>`<span style="opacity:${now>i?1:.5}">${now>i?'●':'○'} ${i+1}강 · ${s}</span>`).join('<br>');
     const grid=document.createElement('div');grid.className='tr-grid';
@@ -16428,21 +16479,21 @@ function estateBatchClaim(now=Date.now()){
       card.append(nm,st,eff,btn);grid.append(card);
     }
     body.replaceChildren(info,eff4,grid);
-    if(TEST_MODE)body.insertBefore(testRow(),info);
+    if(TEST_MODE)for(const [label,ids] of [['흑천',blackParts],['이계',riftParts]])body.insertBefore(testRow(label,ids),info);
   }
   /* 올극 시험판: 흑천 한 벌을 바로 입고 원하는 강화 단계로 바꿔 본다 (본편에는 없다) */
-  function testRow(){
-    const row=document.createElement('p');row.className='tr-funds';row.append('시험판 · 흑천 한 벌 입고 바로: ');
+  function testRow(label,ids){
+    const row=document.createElement('p');row.className='tr-funds';row.append('시험판 · '+label+' 한 벌 입기: ');
     for(let n=0;n<=MAX;n++){
-      const b=document.createElement('button');b.type='button';b.className='sm';b.dataset.ehTest=n;b.textContent=n+'강';
+      const b=document.createElement('button');b.type='button';b.className='sm';b.dataset.ehTest=n;b.dataset.ehSet=label;b.textContent=n+'강';
       b.onclick=()=>{
-        for(const id of blackParts.filter(id=>ITEMS[id].slot!=='weapon').concat('T_sword')){
-          const slot=id==='T_ring2'?'ring2':ITEMS[id].slot,old=P.equip[slot];
+        for(const id of ids.filter(id=>ITEMS[id].slot!=='weapon'||ITEMS[id].weapon==='sword')){
+          const slot=eqSlot(ITEMS[id]),old=P.equip[slot];
           if(old&&old!==id&&!P.bag.includes(old))P.bag.push(old);
           P.equip[slot]=id;
         }
-        Q.tEnh={...Q.tEnh,...Object.fromEntries(blackParts.map(id=>[id,n]))};
-        rename();onGear();save();ehRender();showTitle('흑천 한 벌 · '+n+'강','시험판');
+        Q.tEnh={...Q.tEnh,...Object.fromEntries(ids.map(id=>[id,n]))};
+        rename();onGear();save();ehRender();showTitle(label+' 한 벌 · '+n+'강','시험판');
       };
       row.append(b,' ');
     }
@@ -17685,7 +17736,7 @@ function retiredSetItem(id){
   return ITEMS[id].gset>0||!!ITEMS[id].drag||/^[LUZ]_/.test(id);
 }
 function setHuntEquipment(id){
-  return typeof id==='string'&&/^(Spj|T)_/.test(id);
+  return typeof id==='string'&&/^(Spj|T|IR)_/.test(id);
 }
 function equipmentMayDrop(id){
   return !!ITEMS[id]&&!retiredSetItem(id)&&(!setHuntEquipment(id)||id===activeSetHuntDropId);
@@ -17719,7 +17770,7 @@ function grantProgressEquipmentReward(id){
   synthHTML=function(box){
     const info=document.createElement('p');
     info.className='st';
-    info.textContent='풍진은 천원심연, 흑천은 이계 던전에서 얻습니다. 같은 장비로 강화 메뉴에서 4강까지 올릴 수 있습니다.';
+    info.textContent='풍진은 천원심연, 흑천은 이계 던전, 이계 장비는 환술 던전에서 얻습니다. 같은 장비로 강화 메뉴에서 4강까지 올릴 수 있습니다.';
     box.append(info);
   };
   const oldForgeMenu=forgeMenu;
@@ -17789,7 +17840,7 @@ function grantProgressEquipmentReward(id){
       return [type,1];
     });
     Object.defineProperty(DUNGEONS,id,{configurable:true,value:{...original,
-      get x(){return original.x;},get y(){return original.y;},name:'환술 · '+original.name,mobs,
+      get x(){return original.x;},get y(){return original.y;},name:'환술 · '+original.name,rec:'자연경 · 무혼 2,465 이상 · 이계 장비와 비급',mobs,
       boss:{...original.boss,name:'은발 이계 사자의 영',art:'rift_envoy',
         otherworldType:null,beast:null,look:null,illusionShadow:true,desc:'이계 사자의 환영'}}});
   }
@@ -17907,7 +17958,7 @@ function grantProgressEquipmentReward(id){
     title.textContent='환술 던전';
     const detail=document.createElement('p');
     const unlocked=illusionEntryAvailable();
-    detail.textContent=unlocked?'환영 처치 시 은자를 얻습니다. 보스를 쓰러뜨리면 은자와 태초무공서 한 권을 받습니다.':
+    detail.textContent=unlocked?'분신·보스 처치 시 이계 장비 1.5%. 금강불괴·태식심법 비급은 분신 0.3%, 보스 10%. 보스는 45초 뒤 다시 나타나며, 격파 시 미보유 태초무공서와 대환단 5개를 떨어뜨립니다.':
       '입장 조건 · 자연경에서 무혼 2,465 달성';
     section.append(title,detail);
     for(const id of aliases.keys()){
