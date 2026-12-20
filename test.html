@@ -18286,7 +18286,8 @@ function grantProgressEquipmentReward(id){
 {
   const MOB_RATE=.003,BOSS_DAEHWAN=5;
   const pool=map=>Object.keys(ITEMS).filter(id=>ITEMS[id].illusionBook&&ITEMS[id].illusionBook.map===map);
-  const candidates=map=>pool(map).filter(id=>!bookHave(id)&&!loot.some(l=>l.id===id));
+  const hasBook=id=>bookHave(id)||ownsItem(id);
+  const candidates=map=>pool(map).filter(id=>!hasBook(id)&&!loot.some(l=>l.id===id));
   for(const id of Object.keys(ITEMS)){
     const it=ITEMS[id];
     if(!it.illusionBook)continue;
@@ -18321,15 +18322,16 @@ function grantProgressEquipmentReward(id){
     prevUpdate(dt);
     if(!running||!Q||!Q.illusionBookClaims)return;
     tk-=dt;if(tk>0)return;tk=1;
-    let gave=false;
+    let resolved=false;
     for(const map of Object.keys(Q.illusionBookClaims)){
       const claim=Q.illusionBookClaims[map];
       if(!claim||!claim.pending)continue;
       claim.pending=false;
-      const list=pool(map).filter(id=>!bookHave(id));
-      if(list.length){const id=pick(list);P.bag.push(id);gave=true;toast(ITEMS[id].name+' 획득 (환술 던전 보상)','#b4e9db');}
+      resolved=true;
+      const list=pool(map).filter(id=>!hasBook(id));
+      if(list.length){const id=pick(list);P.bag.push(id);toast(ITEMS[id].name+' 획득 (환술 던전 보상)','#b4e9db');}
     }
-    if(gave)save();
+    if(resolved)save();
   };
 }
 
