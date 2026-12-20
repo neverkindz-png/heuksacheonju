@@ -14665,7 +14665,7 @@ function estateBatchClaim(now=Date.now()){
     ['rep','연환','기본 공격이 확률로 한 번 더 나갑니다',.75,60,'%'],
     ['qi','운기','공속',.4,50,'%'],
     ['step','보법','이동 속도',.3,50,'%'],
-    ['dan','단전','최대 내공',8,100,''],
+    ['dan','단전','최대 내공',160,100,''],
     ['mai','기맥','내공 회복 속도',1.2,100,'%'],
     ['sim','심법','필살기·비전 재사용 시간 단축',.5,70,'%']
   ];
@@ -14691,7 +14691,7 @@ function estateBatchClaim(now=Date.now()){
   gear=function(key){
     const base=prevGear(key);
     if(!Q||!Q.yeongong)return base;
-    if(key==='mp')return base+level('dan')*8;
+    if(key==='mp')return base+level('dan')*160;   /* 내공 20배 규모(99_inner_power): 단계마다 8 → 160 */
     if(key==='spd')return base+level('step')*.3;
     if(key==='aspd')return base+Math.min(level('qi')*.4,20,Math.max(0,40-base));
     return base;
@@ -16462,6 +16462,7 @@ function estateBatchClaim(now=Date.now()){
   const prevCrit=critPower;critPower=function(){return prevCrit()+(setLv()>=1?.1:0);};
   const prevMv=mvMul;mvMul=function(){return prevMv()*(setLv()>=2?1.08:1);};
   const prevAs=aspdMul;aspdMul=function(g){return prevAs(g)*(setLv()>=3?1.06:1);};
+  window.enhanceAspdMul=()=>setLv()>=3?1.06:1;   /* 99_inner_power: 이 몫은 초당 피해를 올리게 둔다 */
 
   /* 세트 효과는 3강까지. 4강은 장비의 기초 수치만 오른다 (사용자 2026-12-17) */
   let trail=null;
@@ -17735,7 +17736,7 @@ function grantProgressEquipmentReward(id){
 {
   // Calibrated in the local preview with a fully trained player, Heukcheon +4
   // and a defense of 911 on both targets.
-  const trialStats={defense:911,reflectionHp:510000,envoyHp:1370000,reflectionAttack:3,envoyAttack:16};
+  const trialStats={defense:911,reflectionHp:663000,envoyHp:1781000,reflectionAttack:3,envoyAttack:16};
   function illusionEntryAvailable(){return TEST_MODE||P.realmCap>=13;}
   function prepareIllusionCombatActor(actor){
     if(!M.illusionRun||!actor||!(actor.illusionSkill||actor.illusionShadow))return;
@@ -18116,6 +18117,154 @@ function grantProgressEquipmentReward(id){
     box.style.display=running&&P.alive?'flex':'none';
     if(placeTick++%10===0)place();
     autoArts();
+    return result;
+  };
+}
+
+
+/* ===== Claude: 99_inner_power ===== */
+/* 99: 공속 수정 + 내공 개편 (사용자 2026-12-20, 계획안: 클로드패치\내공_개편_계획안.md)
+   1) 장비·연공·강화·내공 보너스의 공속은 초당 피해를 올린다. (02_martial 의 aRatio 가 이 몫까지 상쇄하던 것을 되돌려 준다.)
+      무공 종류별 속도·단계별 속도·경지 성장분은 예전처럼 보정을 유지한다.
+   2) 내공 숫자를 20배로 키우고(기본 500 → 10,000), 공격·경공·내공 방어·비전·궁극기가 내공을 닳게 한다.
+   3) 지금 내공이 경지 한도까지 인정되어 공격력 +3% · 공속 +2.5% (1만당).
+   4) 환단의 내공 회복은 최대 내공의 10%. 5) 적 체력은 경지에 따라 최대 1.3배(공속 수정만큼 난이도를 그대로 두기 위해). */
+{
+  const SCALE=20;
+  /* ---------- 데이터 ---------- */
+  for(const it of Object.values(ITEMS)){
+    if(!it||it.mpScaled)continue;
+    if(it.mp)it.mp*=SCALE;
+    if(it.mpUp)it.mpUp*=SCALE;
+    if(it.mp||it.mpUp)it.mpScaled=1;
+  }
+  if(ITEMS.c_dh)ITEMS.c_dh.desc='복용하면 내공 최대치가 영구히 '+ITEMS.c_dh.mpUp+' 늘어난다.';
+
+  /* ---------- 경지 한도 ---------- */
+  const CAP_BY_REALM=[2000,3000,5000,7000,8000,10000,10000,20000,20000,20000,30000,30000,40000,40000,40000];
+  const innerCap=()=>{
+    const r=Math.max(0,Math.min(14,P.realm||0));
+    let cap=CAP_BY_REALM[r];
+    if(r>=14&&(P.wongi||0)>=3280)cap=50000;
+    if((P.wongi||0)>=4181)cap=60000;
+    return cap;
+  };
+  window.innerPowerCap=innerCap;
+  const effective=()=>Math.min(P.mp||0,innerCap());
+  const atkBonus=()=>.03*effective()/10000;
+  const aspdBonus=()=>.025*effective()/10000;
+  window.innerPowerBonus=()=>({atk:atkBonus(),aspd:aspdBonus(),cap:innerCap()});
+
+  /* ---------- 최대 내공 (기본 500 → 10,000, 나머지는 데이터를 20배로) ---------- */
+  const prevGear=gear;
+  gear=function(key){
+    const base=prevGear(key);
+    return key==='mp'?base+500*(SCALE-1):base;
+  };
+  /* 저장 옮기기: 이 규모로 처음 열 때 내공 값을 20배로 */
+  const prevUpdate=update;
+  update=function(...args){
+    if(running&&P&&Q&&!Q.mpScale){
+      Q.mpScale=SCALE;
+      P.mpUp=(P.mpUp||0)*SCALE;
+      P.mp=Math.min(pMaxMp(),(P.mp||0)*SCALE);
+    }
+    return prevUpdate(...args);
+  };
+
+  /* ---------- 소모와 회복 (한도 C의 비율) ---------- */
+  const swingInterval=()=>{const g=curMG();return g?g.spd/aspdMul(g):.5;};
+  innerEnergyCost=function(base){
+    const C=innerCap();
+    switch(base){
+      case 3:return Math.max(1,Math.round(.012*C*swingInterval()));   /* 공격 한 번 = 초당 1.2% × 휘두름 간격 */
+      case 175:return Math.round(.08*C);                               /* 비전 */
+      case 260:return Math.round(.12*C);                               /* 천지진멸 */
+      case 240:return Math.round(.12*C);                               /* 궁극기 */
+      default:return Math.max(1,Math.round(base*SCALE*.55));
+    }
+  };
+  innerEnergyRate=function(){return .006*innerCap()/7;};               /* 경공: 7*rate*dt → 초당 0.6% */
+  const prevRecovery=innerEnergyRecovery;
+  innerEnergyRecovery=function(){
+    const used=(P.innerEnergyUsedUntil||0)>time,duel=(P.martialDuelUntil||0)>time;
+    const oldBase=used?3:duel?12:26*(1+tb().mpr);
+    const mult=prevRecovery()/oldBase;                                 /* 연공 기맥 등 */
+    const C=innerCap(),base=used?.006*C:duel?.0185*C:.04*C*(1+tb().mpr);
+    return base*mult;
+  };
+  /* 맞을 때 꺾이지 않게 막는 내공 방어: 한 번에 한도의 2.5% */
+  const oldGuard=spendMartialGuard;
+  spendMartialGuard=function(entity){
+    if(entity!==P)return oldGuard(entity);
+    if((P.martialGuardReady||0)>time)return false;
+    const cost=Math.round(.025*innerCap());
+    if(P.mp<cost)return false;
+    P.mp-=cost;P.innerEnergyUsedUntil=time+.85;
+    P.martialGuardReady=time+5;
+    floater(P.x,P.y,'내공 방어','#b9d9ff',15);
+    return true;
+  };
+  /* 무림인전 자세: 최대 내공이 클수록 덜 꺾인다(20배 규모를 원래 값으로 되돌려 계산) */
+  const oldPoise=innerEnergyPoise;
+  innerEnergyPoise=function(actor){
+    if(actor!==P)return oldPoise(actor);
+    const capacity=pMaxMp()/SCALE;
+    return Math.min(.08,Math.max(0,(capacity-500)/6250))*Math.max(0,Math.min(1,P.mp/pMaxMp()));
+  };
+  /* 환단: 내공 회복은 최대 내공의 10% */
+  const oldPotion=potion;
+  potion=function(){
+    const pots=P.potions,mp0=P.mp;
+    const result=oldPotion.apply(this,arguments);
+    if(P.potions<pots)P.mp=Math.min(pMaxMp(),mp0+Math.round(pMaxMp()*.10));
+    return result;
+  };
+
+  /* ---------- 공속 수정 + 내공 보너스 ---------- */
+  /* 02_martial 의 aRatio 는 그 뒤에 붙는 모든 공속(장비 · 연공 · 강화)을 상쇄한다. 그 몫을 한 대의 위력에 돌려 초당 피해가 오르게 한다. */
+  /* 장비·연공 공속이 초당 피해로 이어지는 몫은 +30%까지. 권갑처럼 +30%를 넘는 공속은 더 빨리 휘두르되 한 대의 위력이 그만큼 줄어
+     (무기마다 공속 값이 달라도 계열 사이 초당 피해가 같게 한다. 휘두르는 모습은 그대로 더 빠르다.) */
+  const GEAR_ASPD_DPS_CAP=1.30;
+  const statAspd=()=>Math.min(1+gear('aspd')/100,GEAR_ASPD_DPS_CAP)*(window.enhanceAspdMul?window.enhanceAspdMul():1);
+  const prevAspd=aspdMul;
+  aspdMul=function(g){return prevAspd(g)*(1+aspdBonus());};
+  const prevRatio=window.aspdRatio;
+  window.aspdRatio=g=>(prevRatio?prevRatio(g):1)*statAspd()*(1+aspdBonus());
+  const prevCalc=calc;
+  calc=function(a,d,mult,...rest){
+    if(a===P){
+      mult*=1+atkBonus();
+      if(hitByBasic&&MG[hitByBasic])mult*=statAspd()*(1+aspdBonus());
+    }
+    return prevCalc(a,d,mult,...rest);
+  };
+
+  /* ---------- 적 체력: 공속 수정만큼 난이도를 그대로 (경지 2 이하 ×1.0 → 경지 7 이상 ×1.3) ---------- */
+  const hpScale=realm=>1+.3*Math.max(0,Math.min(1,((realm??P.realm??0)-2)/5));
+  const boost=e=>{
+    if(!e||e.dummy||e.ally||e.friendly||e.follower||e.hpScaled)return e;
+    const k=hpScale(e.realm);
+    if(k>1.0001){e.maxHp=Math.round(e.maxHp*k);e.hp=Math.round(e.hp*k);}
+    e.hpScaled=1;return e;
+  };
+  const prevMob=makeMob;
+  makeMob=function(...args){return boost(prevMob(...args));};
+  const prevBoss=makeBoss;
+  makeBoss=function(...args){return boost(prevBoss(...args));};
+
+  /* ---------- 정보창: 내공 보너스 ---------- */
+  const prevChar=renderChar;
+  renderChar=function(...args){
+    const result=prevChar(...args),panel=$('ccards');
+    if(!panel)return result;
+    const b=innerPowerBonus(),text='공격 +'+(b.atk*100).toFixed(1)+'% · 공속 +'+(b.aspd*100).toFixed(1)+'%';
+    let card=panel.querySelector('[data-inner-power]');
+    if(!card){
+      card=document.createElement('div');card.className='card';card.dataset.innerPower='1';
+      card.innerHTML='<div><b></b><small>내공 보너스</small></div>';panel.append(card);
+    }
+    card.querySelector('b').textContent=text+' (한도 '+b.cap.toLocaleString('ko-KR')+')';
     return result;
   };
 }
