@@ -18392,6 +18392,34 @@ function grantProgressEquipmentReward(id){
 }
 
 
+/* ===== Claude: 99zz_gear_tiers ===== */
+/* 장비 단계 정리 (사용자 2026-12-20 밤)
+   - 철혈(초반 일반 장비)은 천원심연 이전 던전과 일반 필드 몹에서만 나온다. 천원심연·이계 던전·환술 던전에서는 안 나온다.
+     (풍진 = 천원심연, 흑천 = 이계 던전, 이계 장비 = 환술 던전)
+   - 색: 철혈은 일반(범품, 흰색), 풍진은 보라(신품), 흑천은 지금처럼 흑색, 이계 장비부터 전설(주황, 등급 4).
+   - 이 파일은 Codex의 99z_early_gear.js 뒤에 읽히며, 그 파일을 고치지 않고 덮는다. */
+{
+  const PRE_CHEONWON=['mandok','gobun','bingok','hyeolma','seokrin','hanwol','noejeong','jeokha'];
+  const earlyZone=()=>M===WORLD||PRE_CHEONWON.includes(M&&M.id);
+  for(const id of Object.keys(ITEMS)){
+    const it=ITEMS[id];
+    if(/^ER_/.test(id)){it.g=0;delete it.cg;}      /* 일반 */
+    else if(/^Spj_/.test(id)){it.cg=3;}            /* 풍진 = 보라(신품) 색 */
+  }
+  /* 철혈이 g 0 이라 pickGear(0) 풀에 섞이지 않게 한다 */
+  const prevPick=pickGear;
+  pickGear=function(g){
+    for(let i=0;i<10;i++){const id=prevPick(g);if(!/^ER_/.test(id))return id;}
+    return prevPick(g);
+  };
+  const prevDrop=dropItem;
+  dropItem=function(x,y,id,...rest){
+    if(typeof id==='string'&&/^ER_/.test(id)&&!earlyZone())return;
+    return prevDrop(x,y,id,...rest);
+  };
+}
+
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
