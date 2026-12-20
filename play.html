@@ -18332,6 +18332,61 @@ function grantProgressEquipmentReward(id){
   };
 }
 
+/* ===== Claude: 99z_early_gear ===== */
+/* Early-game ordinary equipment. Independent of set ownership and transmog. */
+{
+  const prefix='ER_';
+  const appearance={g:4,desc:'일반 몹과 정예가 떨어뜨리는 초반 장비입니다.'};
+  const price={fist:1000,sword:1200,saber:1200,spear:1300,axe:1400};
+  const names={fist:'권갑',sword:'검',saber:'도',spear:'창',axe:'부'};
+  const entries=LINE_ORDER.map(line=>[line,{
+    name:'철혈 '+names[line],slot:'weapon',weapon:line,atk:22,crit:5,
+    blade:'#b9b3a5',price:price[line]
+  }]);
+  entries.push(
+    ['armor',{name:'철혈 갑의',slot:'armor',kind:'musa',robe:'#454443',trim:'#75564a',def:14,hp:280,price:1400}],
+    ['hat',{name:'철혈 삿갓',slot:'hat',kind:'jukrip',col:'#594b38',atk:3,def:6,hp:180,price:1100}],
+    ['pants',{name:'철혈 바지',slot:'pants',pant:'#463c37',def:9,hp:200,spd:10,price:1100}],
+    ['shoes',{name:'철혈 신',slot:'shoes',boot:'#3a2a24',def:4,spd:24,price:1000}]
+  );
+  const pool=entries.map(([part,item])=>{
+    const id=prefix+part;
+    ITEMS[id]={id,...appearance,...item};
+    return id;
+  });
+  const ids=new Set(pool);
+  const previousAllowed=allowedNewReward;
+  allowedNewReward=id=>ids.has(id)||previousAllowed(id);
+  const previousSource=sourceOf2;
+  sourceOf2=function(item,...args){
+    if(ids.has(item?.id))return ['일반 몹 0.9% · 정예 4% · 던전에서는 1.5배'];
+    return previousSource(item,...args);
+  };
+  const previousDrop=dropFrom;
+  dropFrom=function(enemy,...args){
+    const result=previousDrop(enemy,...args);
+    if(!enemy||enemy.human||enemy.npc||enemy.living||enemy.boss||enemy.dummy||
+       enemy.follower||enemy.ally||enemy.friendly||enemy.warfoe||enemy.tm==='a'||enemy.tm==='p'||M.illusionRun)return result;
+    const chance=(enemy.elite?.04:.009)*(M===WORLD?1:1.5);
+    if(Math.random()<chance)dropItem(enemy.x,enemy.y,pick(pool));
+    return result;
+  };
+  if(RELEASE_TEST_BUILD){
+    const previousStart=start;
+    start=function(cont,...args){
+      const wasRunning=running;
+      const result=previousStart(cont,...args);
+      if(running&&!wasRunning&&!cont&&TEST_MODE){
+        for(const id of pool){
+          if(!P.bag.includes(id)&&!ownsItem(id))P.bag.push(id);
+        }
+        save();
+      }
+      return result;
+    };
+  }
+}
+
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 </script>
