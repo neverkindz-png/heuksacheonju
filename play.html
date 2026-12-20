@@ -18230,7 +18230,12 @@ function grantProgressEquipmentReward(id){
      그 밖의 장비·연공 운기·강화 3강·내공 공속은 상한 없이 초당 피해를 올린다(연공 운기의 +40 상한도 71번에서 뺐다). */
   const weaponAspd=()=>{const w=ITEMS[P.equip&&P.equip.weapon];return Math.max(0,(w&&w.aspd)||0);};
   const statAspd=()=>(1+Math.max(0,gear('aspd')-weaponAspd())/100)*(window.enhanceAspdMul?window.enhanceAspdMul():1);  const prevAspd=aspdMul;
-  aspdMul=function(g){return prevAspd(g)*(1+aspdBonus());};
+  /* 휘두르는 속도에는 장비·연공 공속이 +40까지만 인정된다. 넘는 몫은 휘두르는 속도 대신 한 대의 위력으로 바뀐다(사용자 2026-12-20). */
+  const SWING_ASPD_CAP=40;
+  aspdMul=function(g){
+    const a=Math.max(0,gear('aspd'));
+    return prevAspd(g)*(1+aspdBonus())*(1+Math.min(a,SWING_ASPD_CAP)/100)/(1+a/100);
+  };
   const prevRatio=window.aspdRatio;
   window.aspdRatio=g=>(prevRatio?prevRatio(g):1)*statAspd()*(1+aspdBonus());
   const prevCalc=calc;
