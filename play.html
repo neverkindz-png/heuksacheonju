@@ -12014,7 +12014,7 @@ let resetTestSecret=null;
     const result=previousUpdate(...args);
     if(enabled('gale')&&time>=active.pulse){
       active.pulse++;
-      hitCircle(P.x,P.y,140,strongestMartialStrike()*.3,90,e=>!e.dummy&&engagedOnly(e));
+      hitCircle(P.x,P.y,175,strongestMartialStrike()*.3,90,e=>!e.dummy&&engagedOnly(e));
     }
     const visible=MOB&&running&&P.alive&&learned().length>0,nextOptions=learned().join(',');
     hud.style.display=visible?'flex':'none';
@@ -18058,6 +18058,59 @@ function grantProgressEquipmentReward(id){
     return result;
   };
 }
+
+/* ===== Claude: 99_auto_arts ===== */
+/* 99: 자동 사냥 중 비전 무공과 궁극기를 알아서 쓰는 켜기/끄기 (사용자 2026-12-20).
+   - 자동 사냥(P.auto)이 켜져 있고, 가까이 보이는 적이 있을 때만 쓴다.
+   - 비전은 고른 비전을 먼저, 쉬는 중이면 다른 익힌 비전 중 쓸 수 있는 것을 쓴다. 내공이 모자라면 기다린다.
+   - 설정은 이 기기에 저장한다(캐릭터와 상관없이 유지). 기본은 꺼짐. */
+{
+  const KEY='hscj_auto_arts_v1';
+  const state=(()=>{try{return Object.assign({arts:false,ult:false},JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){return{arts:false,ult:false};}})();
+  const saveState=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}};
+  const near=()=>mobs.some(e=>!e.dead&&visibleEnemy(e)&&dist(e,P)<460);
+  let nextTry=0;
+  function autoArts(){
+    if(!running||!P.alive||!P.auto||time<nextTry||!near())return;
+    nextTry=time+1;
+    if(state.arts&&secretUIControl.learned&&secretUIControl.learned().length&&secretUIControl.remaining()<=0){
+      const ids=secretUIControl.learned(),sel=secretUIControl.selected();
+      const ready=id=>secretUIControl.cooldown(id)<=0&&P.mp>=secretUIControl.secretCost(id);
+      const id=ready(sel)?sel:ids.find(ready);
+      if(id){secretUIControl.activate(id);return;}
+    }
+    if(state.ult&&!(P.ultCd>0)&&(TEST_MODE||ultOK2())&&P.mp>=innerEnergyCost(240))useUlt();
+  }
+  const style=document.createElement('style');
+  style.textContent=`
+    #autoarts{position:fixed;left:8px;bottom:120px;z-index:19;display:none;flex-direction:column;gap:4px}
+    #autoarts button{height:26px;padding:0 9px;border-radius:13px;border:1.5px solid rgba(214,170,79,.6);
+      background:rgba(28,18,14,.85);color:#c9bda2;font:700 12px "Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap}
+    #autoarts button.on{border-color:#5a8fd6;color:#cfe3ff;box-shadow:inset 0 0 8px #5a8fd6}
+    body.mob #autoarts{bottom:auto;top:138px;left:6px}
+    body.mob #autoarts button{height:22px;font-size:11px;padding:0 7px}
+  `;
+  document.head.append(style);
+  const box=document.createElement('div');box.id='autoarts';
+  const mk=(key,label)=>{
+    const b=document.createElement('button');b.type='button';
+    const paint=()=>{b.classList.toggle('on',!!state[key]);b.textContent=label+(state[key]?' 켬':' 끔');};
+    b.onclick=ev=>{ev.stopPropagation();state[key]=!state[key];saveState();paint();toast(label+(state[key]?' 켬 · 자동 사냥 중 알아서 쓴다':' 끔'),'#ffe0a0');};
+    b.addEventListener('mousedown',ev=>ev.stopPropagation());
+    b.addEventListener('touchstart',ev=>ev.stopPropagation(),{passive:true});
+    paint();return b;
+  };
+  box.append(mk('arts','자동 비전'),mk('ult','자동 궁극기'));
+  document.body.append(box);
+  const previousUpdate=update;
+  update=function(...args){
+    const result=previousUpdate(...args);
+    box.style.display=running&&P.alive?'flex':'none';
+    autoArts();
+    return result;
+  };
+}
+
 
 requestAnimationFrame(frame);
 setTimeout(boot,60);
