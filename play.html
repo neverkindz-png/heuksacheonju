@@ -17748,7 +17748,10 @@ function grantProgressEquipmentReward(id){
     actor.realm=actor.illusionShadow?P.realmCap:P.realm;
   }
   window.prepareIllusionCombatActor=prepareIllusionCombatActor;
-  const aliases=new Map(otherworldSites.map(([id])=>['illusion_'+id,id]));
+  const aliases=new Map(otherworldSites.map(([id,,region])=>['illusion_'+id,{id,region}]));
+  // The existing silver payout multiplies these bands by three.
+  const reflectionSilver={basalt:[5000,5800],clay:[5500,6500],ash:[7000,8600]};
+  const envoySilver=[20000,25000];
   const forms=[
     {name:'풍진의 권객',level:0,weapon:'fist'},{name:'석린의 창객',level:1,weapon:'spear'},
     {name:'한월의 도객',level:2,weapon:'saber'},{name:'뇌정의 검객',level:3,weapon:'sword'},
@@ -17758,13 +17761,13 @@ function grantProgressEquipmentReward(id){
     {name:'설화',cast:'e4',weapon:'saber'},{name:'백설린',cast:'bingju',weapon:'sword'}
   ];
   const looks=new Map();
-  for(const [id,originalId] of aliases){
-    const original=DUNGEONS[originalId];
+  for(const [id,site] of aliases){
+    const original=DUNGEONS[site.id];
     const base=ET[original.mobs[0][0]];
     const mobs=forms.map((form,index)=>{
       const type=id+'_'+index;
       looks.set(type,form);
-      ET[type]={...base,name:form.name+'의 환영',beast:null,look:null,silver:null,
+      ET[type]={...base,name:form.name+'의 환영',beast:null,look:null,silver:reflectionSilver[site.region],
         illusionSkill:form.weapon+'24'};
       return [type,1];
     });
@@ -17776,7 +17779,7 @@ function grantProgressEquipmentReward(id){
   const oldMap=genDungeon;
   genDungeon=function(id,floor,...args){
     if(!aliases.has(id))return oldMap(id,floor,...args);
-    const map=oldMap(aliases.get(id),floor,...args);
+    const map=oldMap(aliases.get(id).id,floor,...args);
     return {...map,id,illusionRun:{startedAt:time,defeated:0,victory:false}};
   };
   const oldEnter=enterDungeon;
@@ -17849,7 +17852,11 @@ function grantProgressEquipmentReward(id){
   const oldKill=killEnemy;
   killEnemy=function(enemy,...args){
     const run=M.illusionRun;
-    if(run&&!enemy.dead&&enemy.illusionSkill)run.defeated++;
+    if(run&&(enemy.illusionSkill||enemy.illusionShadow)){
+      if(enemy.dead||enemy.illusionShadow&&run.victory)return;
+      if(enemy.illusionShadow)enemy.silver=envoySilver;
+      else run.defeated++;
+    }
     return oldKill(enemy,...args);
   };
   const oldBossDeath=onBossDeath;
@@ -17886,7 +17893,7 @@ function grantProgressEquipmentReward(id){
     title.textContent='환술 던전';
     const detail=document.createElement('p');
     const unlocked=illusionEntryAvailable();
-    detail.textContent=unlocked?'보스를 쓰러뜨리고 이 방의 태초무공서 한 권을 고르세요.':
+    detail.textContent=unlocked?'환영 처치 시 은자를 얻습니다. 보스를 쓰러뜨리면 은자와 태초무공서 한 권을 받습니다.':
       '입장 조건 · 자연경에서 무혼 2,465 달성';
     section.append(title,detail);
     for(const id of aliases.keys()){
