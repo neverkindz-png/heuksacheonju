@@ -13076,6 +13076,10 @@ function wardrobeItems(set){
       const gain=done?(Q.wardrobeGain?.[set.key]>0?WARDROBE_4_GAIN:0):WARDROBE_4_GAIN;
       label.textContent=`${set.name} · 체력 +${Math.round(set.hp*(1+gain)).toLocaleString()} · 공격력 +${Math.round(set.atk*(1+gain))} · ${upgrade?`반납 완료 · 4강 추가 반납 ${items.length-unavailable.length}/${items.length}`:done?'반납 완료':`${items.length-unavailable.length}/${items.length}`}`;
       row.appendChild(label);
+      const icons=document.createElement('div');
+      icons.className='wardrobe-item-icons';
+      for(const id of set.items)icons.appendChild(equipmentItemIcon(ITEMS[id]));
+      row.appendChild(icons);
       if(!done||upgrade){
         const detail=document.createElement('p');
         detail.textContent=unavailable.length
@@ -16349,6 +16353,8 @@ function martialPowerLabel(g,stats){
   for(const part of SET_PARTS){
     const id='IR_'+part,base=ITEMS['T_'+part];
     const [label,icon]=riftJewels[part]||[GSET_PN[part]||GSET_WN[part],part+'-icon'];
+    ITEMS[gsetId(0,part)].icon=patchArtUrl('pungjin-equipment/'+icon+'.png');
+    base.icon=patchArtUrl('heukcheon-equipment/'+icon+'.png');
     const item={id,name:'이계 '+label,slot:base.slot,g:4,price:0,
       icon:patchArtUrl('rift-equipment/'+icon+'.png'),
       desc:'환술 던전 분신·보스 처치 시 1.5%. 같은 장비로 4강까지 강화한다.'};
@@ -16360,8 +16366,17 @@ function martialPowerLabel(g,stats){
   }
   const previousIcon=drawIcon;
   drawIcon=function(item,size){
-    if(item?.id?.startsWith('IR_'))return item.icon;
+    if(item?.icon&&PARTS.includes(item.id))return item.icon;
     return previousIcon(item,size);
+  };
+  const previousTip=tipHTML;
+  tipHTML=function(item,...args){
+    const result=previousTip(item,...args);
+    if(!item?.icon||!PARTS.includes(item.id))return result;
+    const icon=equipmentItemIcon(item,40);
+    icon.classList.add('gear-tooltip-icon');
+    delete icon.dataset.item;
+    return icon.outerHTML+result;
   };
   const BASE=Object.fromEntries(PARTS.map(id=>[id,ITEMS[id].name]));
   const lv=id=>Math.max(0,Math.min(MAX,(typeof Q!=='undefined'&&Q&&Q.tEnh&&Q.tEnh[id])|0));
@@ -16487,6 +16502,10 @@ function martialPowerLabel(g,stats){
     #eh-panel .tr-card{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:left;padding:10px;min-width:0}
     #eh-panel .tr-funds{padding:0 14px}
     #eh-panel .tr-name{color:#f0e6ff}
+    #eh-panel .gear-card-heading{display:flex;align-items:center;gap:8px}
+    .gear-inline-icon{display:block;object-fit:contain;flex:none}
+    .gear-tooltip-icon{float:right;margin:0 0 4px 8px}
+    .wardrobe-item-icons{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}
     #eh-panel .tr-card small{color:#bfb2d2}
     #eh-panel .tr-card>button,#eh-panel .tr-heading button{color:#efe6fb;border-color:#9a7cc4;background:#2a1e3c}
   `;
@@ -16536,7 +16555,10 @@ function martialPowerLabel(g,stats){
       const btn=document.createElement('button');btn.type='button';btn.className='sm';btn.dataset.eh=id;
       btn.textContent=n>=MAX?'4강 완료':!have?'장비 필요':extra?`${n+1}강 하기`:'여벌 필요';
       btn.disabled=n>=MAX||!extra;btn.onclick=()=>ehDo(id);
-      card.append(nm,st,eff,btn);grid.append(card);
+      const heading=document.createElement('div');
+      heading.className='gear-card-heading';
+      heading.append(equipmentItemIcon(ITEMS[id]),nm);
+      card.append(heading,st,eff,btn);grid.append(card);
     }
     body.replaceChildren(info,requirements,...effects,grid);
     if(TEST_MODE)for(const [label,ids] of effectSets)body.insertBefore(testRow(label,ids),info);
@@ -16631,6 +16653,17 @@ function martialPowerLabel(g,stats){
     ctx.restore();
     return r;
   };
+}
+
+function equipmentItemIcon(item,size=32){
+  const icon=document.createElement('img');
+  icon.className='gear-inline-icon';
+  icon.src=drawIcon(item,size);
+  icon.alt='';
+  icon.title=item.name;
+  icon.width=icon.height=size;
+  icon.dataset.item=item.id;
+  return icon;
 }
 
 /* ===== Claude: 80_talk_guard ===== */
