@@ -9816,7 +9816,7 @@ function strongestMartialStrike(){
     P.staggerUntil=0;
     P.dashT=0;
     stopAttackMovement();
-    P.ultCd=ULT.cd;P.inv=1.8;P.anim={type:'spin',t:1.2,max:1.2};
+    P.ultCd=yeongongCooldownSeconds(ULT.cd);P.inv=1.8;P.anim={type:'spin',t:1.2,max:1.2};
     const map=M,actor=P,mult=strongestMartialStrike(),px=P.x,py=P.y;
     const targets=mobs.filter(visibleEnemy);
     showTitle(ULT.name,'필살기');ULTFX={t:0,x:px,y:py,gfxOnly:true};shake=6;
@@ -10629,7 +10629,15 @@ function finishQueuedMartial(){
   };
   function activePvpMartial(){
     const line=weaponLine();
-    return pvpPreference[line]?.find(known)??autoPick(5,martialList(line).filter(g=>known(g.id)));
+    const learned=martialList(line).filter(g=>known(g.id));
+    const taecho=learned.filter(g=>g.taecho).map(g=>({g,...martialNumbers(g)}));
+    if(taecho.length){
+      const bestRate=Math.max(...taecho.map(g=>g.power/g.seconds));
+      // At comparable damage per second, prefer the shorter attack commitment in a duel.
+      return taecho.filter(g=>g.power/g.seconds>=bestRate*.95)
+        .sort((a,b)=>a.seconds-b.seconds||b.power-a.power)[0].g.id;
+    }
+    return pvpPreference[line]?.find(known)??autoPick(5,learned);
   }
   function usePvpMartial(){
     if(!running||paused()||picker.open||!P.alive)return;
@@ -10658,12 +10666,13 @@ function finishQueuedMartial(){
     if(!running||Q.martialSlots?.length!==10)return;
     const current=queuedMartial??curMG()?.id;
     const held=heldDuelMartial();
-    const versus=held||MG[activePvpMartial()];
+    const recommendation=MG[activePvpMartial()];
+    const versus=held||recommendation;
     const text=versus?.name||'미습득';
     if(pvpName.textContent!==text)pvpName.textContent=text;
     pvpUse.disabled=!versus;
     pvpTitle.textContent=held?'비무 유지':'비무 추천';
-    pvpUse.title=pvpTitle.textContent+' · '+text+' · 6';
+    pvpUse.title=pvpTitle.textContent+' · '+text+(held&&recommendation&&held!==recommendation?' · 다시 누르면 '+recommendation.name:'')+' · 6';
     pvpUse.setAttribute('aria-pressed',String(!!versus&&versus.id===current));
     const skills=LINE_ORDER.map(line=>martialList(line).filter(g=>known(g.id)));
     for(const [index,{cell,use,name,kind}] of buttons.entries()){
@@ -11892,6 +11901,7 @@ const secretArts={
   extinction:{name:'천지진멸',seconds:0,description:'화면에 보이는 모든 적에게 최강 무공의 500% 피해를 준다.'}
 };
 const secretUIControl={};
+const secretBaseCooldown=300;
 let resetTestSecret=null;
 {
   const ids=Object.keys(secretArts),book=id=>'secret_'+id;
@@ -11931,7 +11941,7 @@ let resetTestSecret=null;
     if(!art||!learned().includes(id)||!running||!P.alive||!canFight()||remaining()>0||cooldown(id)>0)return;
     if(!spendInnerEnergy(secretCost(id))){toast('내공이 부족하다');return;}
     active={id,actor:P,until:time+art.seconds,pulse:time+1};
-    Q.secretCooldowns={...(Q.secretCooldowns||{}),[id]:Date.now()+art.seconds*1000+300000};
+    Q.secretCooldowns={...(Q.secretCooldowns||{}),[id]:Date.now()+(art.seconds+cooldownDuration())*1000};
     showTitle(art.name,'비전 무공');
     if(id==='extinction')castExtinction();
     save();
@@ -11939,13 +11949,14 @@ let resetTestSecret=null;
   const selected=()=>learned().includes(Q.secretSelected)?Q.secretSelected:learned()[0];
   const remaining=()=>active?.actor===P?Math.max(0,active.until-time):0;
   const current=()=>remaining()>0?active.id:null;
+  const cooldownDuration=()=>yeongongCooldownSeconds(secretBaseCooldown);
   const cooldown=(id=selected())=>current()===id?0:
-    Math.min(300,Math.max(0,((Q.secretCooldowns?.[id]||0)-Date.now())/1000));
+    Math.min(secretBaseCooldown,Math.max(0,((Q.secretCooldowns?.[id]||0)-Date.now())/1000));
   function select(id){
     if(!learned().includes(id)||remaining()>0)return;
     Q.secretSelected=id;save();
   }
-  Object.assign(secretUIControl,{learned,selected,remaining,current,cooldown,select,activate,secretCost});
+  Object.assign(secretUIControl,{learned,selected,remaining,current,cooldown,cooldownDuration,select,activate,secretCost});
   function castExtinction(){
     const actor=P,map=M,power=strongestMartialStrike()*5;
     P.anim={type:'palm',t:.64,max:.64};
@@ -12258,7 +12269,7 @@ let resetTestSecret=null;
       card.innerHTML=picture(id);
       const title=document.createElement('strong'),effect=document.createElement('p'),status=document.createElement('small');
       title.textContent=art.name;effect.textContent=art.description;
-      status.textContent=(owned?'습득 완료':'미습득')+' · '+(art.seconds?art.seconds+'초 발동':'즉시 발동')+' · 내공 '+secretUIControl.secretCost(id)+' · 재사용 300초';
+      status.textContent=(owned?'습득 완료':'미습득')+' · '+(art.seconds?art.seconds+'초 발동':'즉시 발동')+' · 내공 '+secretUIControl.secretCost(id)+' · 기본 300초 · 심법 적용 '+Math.ceil(secretUIControl.cooldownDuration())+'초';
       const choose=document.createElement('button');
       choose.type='button';choose.dataset.secretChoice=id;
       choose.textContent=chosen?'장착 중':!owned?'비급 필요':'장착';
@@ -12576,7 +12587,7 @@ taeheoHeadAnchors.idle_unarmed=taeheoHeadAnchors.idle_fist;
     const owned=secretUIControl.learned(),box=document.createElement('section');
     box.id='mg-secrets';
     box.innerHTML=Object.entries(secretArts).map(([id,art])=>
-      `<p><b>${art.name}</b> · ${art.description}<small>${art.seconds?'지속 '+art.seconds+'초':'즉시 발동'} · 쓴 뒤 재사용 5분 · ${owned.includes(id)?'익힘':'아직 못 익힘 (이계에서 비급을 얻는다)'}</small></p>`).join('');
+      `<p><b>${art.name}</b> · ${art.description}<small>${art.seconds?'지속 '+art.seconds+'초':'즉시 발동'} · 발동 후 재사용 ${Math.ceil(secretUIControl.cooldownDuration())}초 · ${owned.includes(id)?'익힘':'아직 못 익힘 (이계에서 비급을 얻는다)'}</small></p>`).join('');
     list.replaceChildren(box);
     return result;
   };
@@ -14761,6 +14772,10 @@ function estateBatchClaim(now=Date.now()){
 /* 연공(煉功): 현경에서 열리는 내공 수련. 은자로 올린다. 단련(몸)과 겹치지 않는 항목만 둔다.
    연환 = 기본 공격이 확률로 한 번 더 · 운기 = 공속 · 보법 = 이동 속도 · 단전 = 최대 내공 · 기맥 = 내공 회복 · 심법 = 필살기·비전 재사용 단축
    총 단계가 30·60·90이면 휘두르는 길에 내공의 기운이 서린다(무기 그림을 바꾸지 않고, 은은한 궤적만 그린다). */
+function yeongongCooldownSeconds(base){
+  const steps=Math.max(0,Math.min(100,Math.floor(Number(Q?.yeongong?.levels?.sim)||0)));
+  return base*(200-steps)/200;
+}
 {
   const ITEMS_Y=[
     ['rep','연환','기본 공격이 확률로 한 번 더 나갑니다',.75,90,'%'],
@@ -14768,7 +14783,7 @@ function estateBatchClaim(now=Date.now()){
     ['step','보법','이동 속도',.3,80,'%'],
     ['dan','단전','최대 내공',50,200,''],
     ['mai','기맥','내공 회복 속도',1.2,130,'%'],
-    ['sim','심법','필살기·비전 재사용 시간 단축',.5,100,'%']
+    ['sim','심법','필살기·비전 재사용 시간 단축 (새로 사용 시)',.5,100,'%']
   ];
   const AURA_STEPS=[30,60,90];
   const firstRank=7;
@@ -14851,18 +14866,6 @@ function estateBatchClaim(now=Date.now()){
   drawFxTop=function(...args){
     const result=prevTop(...args);
     for(const f of fx)if(f.k==='ngtrail')drawAura(f);
-    return result;
-  };
-  /* 심법: 필살기·비전이 식는 시간을 줄인다 */
-  const prevUpdate=update;
-  update=function(dt){
-    const result=prevUpdate(dt);
-    const rate=level('sim')*.005;
-    if(rate>0&&running){
-      if((P.ultCd||0)>0)P.ultCd-=dt*rate;
-      const cool=Q.secretCooldowns;
-      if(cool)for(const id in cool)if(cool[id]>Date.now())cool[id]-=dt*1000*rate;
-    }
     return result;
   };
 
