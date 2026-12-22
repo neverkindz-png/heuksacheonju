@@ -10154,7 +10154,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     let sheet,col,lean=0,lift=0;
     const atk=!ghost&&P.anim&&set[PL.weapon];
     /* 경공 극(유풍보 99.99): 다리를 움직이지 않고 공중에 뜬 채 그대로 날아간다 */
-    const fly=!ghost&&!atk&&P.moving&&P.gong;
+    const rift=set===riftSheets;
+    const fly=!ghost&&!atk&&(P.moving&&P.gong||rift&&P.dashT>0);
     const hurt=!ghost&&isStaggered(P)&&ok(set.hurt);
     if(hurt){
       sheet=set.hurt;
@@ -10168,16 +10169,18 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     }else if(fly){
       /* 서 있는 모습 그대로 떠 간다 (사용자 2026-12-10): 무기 든 서기(숨쉬기) → 없으면 거두기 칸 → 맨손 서기 */
       /* 권·창의 서기는 다리를 벌린 싸움 자세라, 날 때는 다리 모은 그림을 쓴다 (사용자 2026-12-10) */
-      const iw=PL.weapon==='fist'?set.stand:PL.weapon==='spear'?set.idle_spear:set['idle_'+PL.weapon];
+      const iw=rift||PL.weapon==='fist'?set.stand:PL.weapon==='spear'?set.idle_spear:set['idle_'+PL.weapon];
       if(ok(iw)){sheet=iw;col=Math.floor(time*2)%4;}
       else if(ok(set[PL.weapon])){sheet=set[PL.weapon];col=3;}
       else{sheet=set.stand;col=0;}
-      lift=16+Math.sin(time*3)*2;
-      lean=dir===1?.1:dir===3?-.1:0;
+      lift=(rift?22:16)+Math.sin(time*3)*2;
+      lean=dir===1?(rift?.18:.1):dir===3?(rift?-.18:-.1):0;
     }else if(P.moving&&!ghost){
       /* 걷기는 맨손 걷기 그대로: 상체·하체 합성은 이어진 자리가 보여서 뺐다 (사용자 2026-12-10). walkSheet()는 쓰지 않음 */
       sheet=set.walk;col=Math.floor(P.walk*1.6)%4;
       if(P.gong)lean=.07*(mirror?-1:dir===1?1:0);
+    }else if(rift){
+      sheet=set.stand;col=Math.floor(time*2)%4;
     }else if(!ghost&&ok(set['idle_'+PL.weapon])){
       /* 무기 든 서기(CX-019): 숨쉬기 4프레임 */
       sheet=set['idle_'+PL.weapon];col=Math.floor(time*2)%4;
@@ -17930,13 +17933,20 @@ function grantProgressEquipmentReward(id){
 {
   // Calibrated in the local preview with a fully trained player, Heukcheon +4
   // and a defense of 911 on both targets.
-  const trialStats={defense:911,reflectionHp:663000,envoyHp:1781000,reflectionAttack:3,envoyAttack:16};
+  const trialStats={defense:911,reflectionHp:663000,envoyHp:1781000,envoyAttack:16};
   function illusionEntryAvailable(){return TEST_MODE||P.realmCap>=13;}
   function prepareIllusionCombatActor(actor){
     if(!M.illusionRun||!actor||!(actor.illusionSkill||actor.illusionShadow))return;
     if(!actor.illusionCalibrated){
       actor.illusionCalibrated=true;
-      actor.atk*=actor.illusionShadow?trialStats.envoyAttack:trialStats.reflectionAttack;
+      if(actor.illusionShadow)actor.atk*=trialStats.envoyAttack;
+      else{
+        actor.atk=pAtk();actor.crit=pCrit();actor.acc=gear('acc');actor.eva=gear('eva');
+        actor.reflectionMaxMp=actor.reflectionMp=pMaxMp();
+        const moveMul=Math.min(1.3,pSpdMul())*mvMul();
+        actor.reflectionWalk=P.spd*moveMul;
+        actor.reflectionGong=P.gongSpd*moveMul*((P.mast.bobeop||0)>=99.99?1.25:1);
+      }
       actor.def=trialStats.defense;
       actor.hp=actor.maxHp=actor.illusionShadow?trialStats.envoyHp:trialStats.reflectionHp;
     }
@@ -17963,7 +17973,7 @@ function grantProgressEquipmentReward(id){
       const type=id+'_'+index;
       looks.set(type,form);
       ET[type]={...base,name:form.name+'의 환영',beast:null,look:null,silver:reflectionSilver[site.region],
-        illusionSkill:form.weapon+'24'};
+        illusionSkill:form.weapon+(24+index%4)};
       return [type,1];
     });
     Object.defineProperty(DUNGEONS,id,{configurable:true,value:{...original,
@@ -17999,42 +18009,81 @@ function grantProgressEquipmentReward(id){
     }
     return window.drawIllustratedSetActor(actor,form.level,form.weapon,x,y,scale)||oldCast(actor,x,y,scale);
   };
+  function reflectionPursuit(actor,dt,clear){
+    if(clear)actor.reflectionPath=null;
+    else if(time>=(actor.reflectionRepath||0)){
+      actor.reflectionRepath=time+.65;
+      actor.reflectionPath=findPath2(actor.x,actor.y,P.x,P.y,12500);
+    }
+    const path=actor.reflectionPath;
+    while(path?.length&&Math.hypot(path[0][0]-actor.x,path[0][1]-actor.y)<12)path.shift();
+    const target=clear?[P.x,P.y]:path?.[0];
+    if(!target)return;
+    const dx=target[0]-actor.x,dy=target[1]-actor.y,d=Math.hypot(dx,dy);
+    if(d<1)return;
+    const sprint=dist(actor,P)>180&&actor.reflectionMp>=5;
+    const speed=(sprint?actor.reflectionGong:actor.reflectionWalk)*dt;
+    const step=Math.min(d,speed);
+    actor.face=Math.atan2(dy,dx);
+    const x=actor.x,y=actor.y;
+    moveEnt(actor,dx/d*step,dy/d*step,false);
+    const moved=Math.hypot(actor.x-x,actor.y-y);
+    actor.wm=moved>.15;actor.gong=actor.wm&&sprint;
+    if(actor.wm)actor.walk+=dt*(sprint?11:7);
+    if(actor.gong)actor.reflectionMp=Math.max(0,actor.reflectionMp-actor.reflectionMaxMp*.006*dt);
+  }
+  function reflectionSwing(actor,skill){
+    const map=M,stats=martialNumbers(skill);
+    const interval=stats.seconds;
+    const hits=Math.max(1,skill.hits||1);
+    const action=actor.martialAction={id:skill.id,startedAt:time,shownFor:interval,angle:actor.face};
+    actor.reflectionReady=time+interval;
+    actor.state='wind';actor.st=interval*.26;
+    const power=stats.power/(Math.max(1,pAtk())*hits);
+    // The player should be able to tank one fully connected reflection for at least a minute.
+    const hitLimit=pMaxHp()*interval/(60*hits);
+    protectMartialAction(actor,action,skill,interval);
+    for(let hit=0;hit<hits;hit++)later(interval*(.26+.30*hit),()=>{
+      if(M!==map||!P.alive||actor.dead||actor.martialAction!==action||isStaggered(actor))return;
+      const distance=dist(actor,P);
+      if(distance>skill.rng+P.r||!lineOk(actor.x,actor.y,P.x,P.y,3))return;
+      if(distance>P.r&&adiff(Math.atan2(P.y-actor.y,P.x-actor.x),action.angle)>skill.arc/2+Math.asin(P.r/distance))return;
+      fx.push({k:'arc',x:actor.x,y:actor.y,a:action.angle,spread:skill.arc,r:skill.rng,t:.15,max:.15,col:LINES[skill.line].col});
+      actor.reflectionHitLimit=hitLimit;
+      try{hurtPlayer(actor,power);}finally{actor.reflectionHitLimit=0;}
+    });
+  }
   const oldMob=updMob;
   updMob=function(actor,dt){
     const skill=MG[actor.illusionSkill];
     if(!skill||!M.illusionRun)return oldMob(actor,dt);
-    const before=actor.state;
     prepareIllusionCombatActor(actor);
-    actor.range=skill.rng;
-    const result=oldMob(actor,dt);
-    if(before!=='wind'&&actor.state==='wind'){
-      actor.martialAction={id:skill.id,startedAt:time,shownFor:actor.wind};
-      floater(actor.x,actor.y,skill.name,LINES[skill.line].col,15);
+    if(!actor.aggro2&&(!P.alive||dist(actor,P)>actor.aggro))return oldMob(actor,dt);
+    actor.hitT=Math.max(0,actor.hitT-dt);
+    actor.wm=actor.gong=false;
+    actor.kx=actor.ky=0;
+    if(!P.alive||isStaggered(actor))return;
+    actor.aggro2=true;
+    actor.reflectionMp=Math.min(actor.reflectionMaxMp,actor.reflectionMp+innerEnergyRecovery()*dt);
+    if(time<(actor.reflectionReady||0)){
+      const action=actor.martialAction;
+      if(action){
+        const progress=(time-action.startedAt)/action.shownFor;
+        actor.state=progress<.26?'wind':'recover';
+        actor.st=progress<.7?.2:.1;
+      }
+      return;
     }
-    return result;
+    actor.state='idle';
+    const clear=lineOk(actor.x,actor.y,P.x,P.y,3);
+    if(!clear||dist(actor,P)>skill.rng*.9+P.r)return reflectionPursuit(actor,dt,clear);
+    actor.face=Math.atan2(P.y-actor.y,P.x-actor.x);
+    reflectionSwing(actor,skill);
   };
   const oldBossTick=updBoss;
   updBoss=function(actor,...args){
     prepareIllusionCombatActor(actor);
     return oldBossTick(actor,...args);
-  };
-  const oldHurt=hurtPlayer;
-  hurtPlayer=function(actor,mult,...args){
-    const skill=MG[actor?.illusionSkill],action=actor?.martialAction;
-    const run=M.illusionRun,map=M;
-    if(!run||!skill||!action||action.id!==skill.id)return oldHurt(actor,mult,...args);
-    if(action.hit)return;
-    action.hit=true;
-    const damage=skill.pow*mult;
-    const result=oldHurt(actor,damage,...args);
-    const hits=Math.max(1,skill.hits||1);
-    for(let hit=1;hit<hits;hit++){
-      later(skill.spd*hit/hits,()=>{
-        if(M!==map||!P.alive||actor.dead||actor.martialAction!==action||isStaggered(actor))return;
-        if(dist(actor,P)<=skill.rng+P.r&&lineOk(actor.x,actor.y,P.x,P.y,3))oldHurt(actor,damage,...args);
-      });
-    }
-    return result;
   };
   const oldCalc=calc;
   calc=function(attacker,defender,...args){
@@ -18042,7 +18091,10 @@ function grantProgressEquipmentReward(id){
       prepareIllusionCombatActor(attacker);
       prepareIllusionCombatActor(defender);
     }
-    return oldCalc(attacker,defender,...args);
+    const result=oldCalc(attacker,defender,...args);
+    if(M.illusionRun&&defender===P&&attacker?.reflectionHitLimit)
+      result.v=Math.min(result.v,Math.max(1,Math.floor(attacker.reflectionHitLimit)));
+    return result;
   };
   const oldKill=killEnemy;
   killEnemy=function(enemy,...args){
