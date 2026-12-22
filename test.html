@@ -10072,7 +10072,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     for(const key of ['stand','walk','hurt','kick','fist','sword','saber','spear','axe']){
       const image=new Image();
       image.spriteKey=key;
-      image.src=patchArtUrl('rift-equipment/'+key+'.png');
+      image.src=patchArtUrl('rift-equipment/'+(key==='sword'?'sword-slash':key)+'.png');
       riftSheets[key]=image;
     }
     riftSheets.stand.addEventListener('load',()=>{
