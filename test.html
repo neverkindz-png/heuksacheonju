@@ -18873,7 +18873,7 @@ setTimeout(boot,60);
 
 /* ===== Claude: zz_sect_arena ===== */
 /* Live, isolated 3v3 sect matches. Only completed results are written to the save. */
-{
+if(RELEASE_TEST_BUILD&&new URLSearchParams(location.search).has('sect-arena-preview')){
   const FIVE=new Set(['sm2','cg','bwm','thg','ggj']);
   const founders={magyoju:'wpb',geomma:'nug'};
   const affiliations=new Map([
