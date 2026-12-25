@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-25 21:57:46 a65e621 · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-25 22:15:10 258feb0 · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3381,7 +3381,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-25 21:57:46 a65e621 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-25 22:15:10 258feb0 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -19050,13 +19050,19 @@ setTimeout(boot,60);
     teams.forEach((team,i)=>team.seed=i+1);
     return teams;
   }
-  function makeBracket(teams){
-    let order=[1,2];
-    while(order.length<teams.length){
-      const sum=order.length*2+1;
-      order=order.flatMap(seed=>[seed,sum-seed]);
-    }
-    return order.map(seed=>teams[seed-1]||null);
+  /* 대진 추첨 (사용자 2026-12-25 "다음 문파대전 신청할 때 랜덤으로 대진표"): 대회를 열 때마다 무작위로 짠다.
+     자리 수는 문파 수 이상의 2의 거듭제곱(56곳이면 64). 먼저 모든 첫 판 짝에 한 문파씩 앉히고 남은 문파를 무작위 짝의 맞은편에 앉혀,
+     빈 자리(부전승)끼리 만나는 일이 없다. 시드(team.seed)는 전력 순위 표시로만 남는다. */
+  function drawBracket(teams){
+    let size=2;while(size<teams.length)size*=2;
+    const pool=[...teams];
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+    const line=Array(size).fill(null),pairs=size/2;
+    for(let p=0;p<pairs&&pool.length;p++)line[p*2+(Math.random()<.5?0:1)]=pool.pop();
+    const open=[];for(let p=0;p<pairs;p++)open.push(p);
+    for(let i=open.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[open[i],open[j]]=[open[j],open[i]];}
+    for(const p of open){if(!pool.length)break;line[line[p*2]?p*2+1:p*2]=pool.pop();}
+    return line;
   }
   function roundName(count){
     if(count<=2)return '결승';
@@ -19254,9 +19260,13 @@ setTimeout(boot,60);
   function startTournament({attend,size}){
     arena.attend=attend;arena.size=size;
     arena.teams=buildTeams(size,attend);
-    arena.line=makeBracket(arena.teams);
+    arena.line=drawBracket(arena.teams);
     arena.index=0;arena.winners=[];arena.round=1;arena.log=[];arena.champion=null;arena.match=null;arena.bestHsc=null;
     arena.roundPlayed=0;arena.played=0;arena.totalMatches=arena.teams.filter(Boolean).length-1;
+    /* 대진표: bracket[0]은 첫 판 자리(시드 순, 빈 자리는 부전승), bracket[r]은 r판을 이긴 문파 자리. undefined는 아직 안 정해진 자리 */
+    arena.bracket=[arena.line.slice()];
+    for(let len=arena.line.length/2;len>=1;len/=2)arena.bracket.push(Array(len).fill(undefined));
+    arena.results={};
     clearUnits();
     placePlayer(standPoint(),Math.PI*.25);
     showTitle('문파대전',`${arena.teams.length}개 문파 · 각 ${size}명 · ${attend?'흑사천주 출전':'흑사천주 관전'}`);
@@ -19331,12 +19341,21 @@ setTimeout(boot,60);
     }
     const pair=arena.line.slice(arena.index,arena.index+2);
     arena.index+=2;
+    const slot=arena.index/2-1,round=arena.round-1;
     if(!pair[0]||!pair[1]){
-      const entrant=pair[0]||pair[1];
-      if(entrant)arena.winners.push(entrant);
+      /* 부전승. 빈 자리끼리 만나도 자리를 지켜야 대진표 모양이 어긋나지 않는다 */
+      const entrant=pair[0]||pair[1]||null;
+      arena.winners.push(entrant);
+      setBracket(round+1,slot,entrant,entrant?{bye:true}:null);
       return nextMatch();
     }
     beginMatch(pair);
+    arena.match.slot=slot;arena.match.bracketRound=round;
+  }
+  function setBracket(round,slot,team,result){
+    if(!arena.bracket?.[round])return;
+    arena.bracket[round][slot]=team;
+    if(result)arena.results[round+':'+slot]=result;
   }
   function beginMatch(pair){
     clearUnits();
@@ -19386,6 +19405,8 @@ setTimeout(boot,60);
     m.state='done';m.winner=winner;m.reason=reason;m.wait=6;
     const won=m.pair[winner],lost=m.pair[1-winner];
     arena.winners.push(won);
+    if(m.slot!=null)setBracket(m.bracketRound+1,m.slot,won,{winner:won.name,loser:lost.name,reason,seconds:Math.ceil(m.t),
+      left:m.pair[0]===won?[aliveCount(0),aliveCount(1)]:[aliveCount(1),aliveCount(0)]});
     arena.log.push({round:arena.round,label:m.roundLabel,a:m.pair[0].name,b:m.pair[1].name,winner:won.name,loser:lost.name,
       reason,seconds:Math.ceil(m.t),left:[aliveCount(0),aliveCount(1)]});
     if(m.pair.some(team=>team.id==='hsc'))arena.bestHsc=won.id==='hsc'?roundName(arena.line.length/2)+' 진출':m.roundLabel+' 탈락';
@@ -20181,6 +20202,7 @@ body.sa-in #quest{display:none}
     let teams=[];
     try{teams=buildTeams(lobbySize,lobbyAttend);}catch(error){console.error('[sect_arena]',error);}
     lobby.append(node('p',`출전 문파 ${teams.length}곳 · 예상 경기 ${Math.max(0,teams.length-1)}경기`));
+    lobby.append(node('p','대진은 대회를 시작할 때마다 무작위로 추첨합니다. 경기장 안에서 「대진표」를 누르면 64강부터 결승까지 볼 수 있습니다.','dim'));
     const list=node('ol');
     for(const team of teams){
       const named=team.members.filter(spec=>spec.kind==='named').slice(0,3).map(spec=>spec.name);
@@ -20198,24 +20220,166 @@ body.sa-in #quest{display:none}
     }
     if(!lobby.open)lobby.showModal();
   }
-  function showBracket(){
-    lobby.replaceChildren();
-    lobby.append(node('h2','문파대전 대진'));
-    const m=arena.match;
-    lobby.append(node('p',arena.champion?`우승: ${arena.champion.faction} ${arena.champion.name}`:
-      m?`${m.roundLabel} 진행 중 · ${m.pair[0].name} 대 ${m.pair[1].name}`:'대회 준비 중'));
-    const rest=node('p',`남은 문파: ${[...arena.winners,...arena.line.slice(arena.index).filter(Boolean)].map(t=>t.name).join(', ')||'-'}`,'dim');
-    lobby.append(rest);
-    const ol=node('ol');
-    for(const r of [...arena.log].reverse())ol.append(node('li',`${r.label} · ${r.winner} 승 / ${r.loser} 패 · ${r.reason} · ${r.seconds}초 · 남은 ${r.left.join(':')}`));
-    lobby.append(ol);
-    const row=node('div',null,'row');
-    if(arena.champion)lobbyButton(row,'다시 대회 열기',()=>{lobby.close();startTournament({attend:arena.attend,size:arena.size});});
-    lobbyButton(row,'경기장 나가기',()=>{lobby.close();leaveArena();});
-    lobbyButton(row,'닫기',()=>lobby.close());
-    lobby.append(row);
-    if(!lobby.open)lobby.showModal();
+  /* ---------- 대진표 (사용자 2026-12-25 "월드컵처럼 64강부터 결승까지") ----------
+     왼쪽 절반과 오른쪽 절반이 가운데 결승·우승으로 모인다. 이긴 문파는 굵게, 진 문파는 흐리게, 지금 경기는 금색 테두리.
+     경기장 안에서는 1초마다 바뀐 것이 있을 때만 다시 그린다(스크롤 위치 유지). 대기실에서는 시드대로 미리 본다. */
+  const bracketDialog=node('dialog');bracketDialog.id='sa-bracket';document.body.append(bracketDialog);
+  bracketDialog.addEventListener('keydown',event=>{if(event.code!=='Escape')event.stopPropagation();});
+  bracketDialog.addEventListener('close',()=>keysClear());
+  const bracketStyle=node('style',`
+#sa-bracket{box-sizing:border-box;width:min(1560px,98vw);height:min(900px,94dvh);max-width:98vw;max-height:94dvh;padding:10px 12px;color:#f3e3c8;background:#1b120c;border:1px solid #a17a4a;border-radius:8px;overflow:hidden}
+#sa-bracket[open]{display:flex;flex-direction:column;gap:6px}
+#sa-bracket::backdrop{background:#0c0806d9}
+#sa-bracket .bk-bhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#sa-bracket h2{margin:0;font-size:20px}
+#sa-bracket .bk-status{color:#e8cf9f;font-size:13px;flex:1;min-width:220px}
+#sa-bracket button{min-height:32px;padding:3px 11px;color:#f5e3ca;background:#3c291c;border:1px solid #866644;border-radius:5px;font:inherit;font-size:13px;cursor:pointer}
+#sa-bracket button[aria-pressed=true]{background:#6b4a26;outline:2px solid #e0b873}
+#sa-bracket .bk-scroll{flex:1;overflow:auto;border:1px solid #3e2c1d;border-radius:6px;background:#140d08}
+#sa-bracket .bk-tree{position:relative;margin:8px}
+#sa-bracket svg{position:absolute;left:0;top:0;pointer-events:none}
+#sa-bracket .bk-col{position:absolute;top:0;font-size:12px;font-weight:700;color:#d9b77c;text-align:center}
+#sa-bracket .bk-slot{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:4px;padding:0 5px;height:20px;font-size:11.5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid #5a4330;border-radius:4px;background:#2a1d13;color:#ead6b6}
+#sa-bracket .bk-slot .bk-sd{color:#9b8566;font-size:10px;min-width:14px;text-align:right}
+#sa-bracket .bk-slot .bk-nm{overflow:hidden;text-overflow:ellipsis}
+#sa-bracket .bk-slot.bk-win{background:#3d2a17;border-color:#b58a50;color:#fff0d4;font-weight:700}
+#sa-bracket .bk-slot.bk-lose{opacity:.45;text-decoration:line-through}
+#sa-bracket .bk-slot.bk-tbd{border-style:dashed;color:#7d6a52;background:#1d140d}
+#sa-bracket .bk-slot.bk-bye{border-style:dotted;color:#6e5d48;background:transparent}
+#sa-bracket .bk-slot.bk-now{border:2px solid #f0c46a;background:#4a3010;color:#fff4dc}
+#sa-bracket .bk-slot.bk-hsc .bk-nm{color:#ff9d8a}
+#sa-bracket .bk-slot.bk-champ{height:30px;font-size:14px;border:2px solid #f0c46a;background:#4a3010;justify-content:center}
+#sa-bracket .bk-score{position:absolute;font-size:9.5px;color:#c9a76f;white-space:nowrap}
+#sa-bracket .bk-log{max-height:20vh;overflow:auto;margin:0;padding-left:22px;font-size:12px;color:#e2cbab}
+#sa-bracket .bk-log[hidden]{display:none}
+`);
+  document.head.append(bracketStyle);
+  let bracketKey='',bracketPreview=null,bracketLogOpen=false;
+  function bracketState(){
+    if(bracketPreview)return bracketPreview;
+    return {bracket:arena.bracket,results:arena.results||{},match:arena.match,champion:arena.champion,preview:false};
   }
+  function showBracket(preview){
+    bracketPreview=preview||null;
+    lobby.open&&lobby.close();
+    bracketKey='';
+    renderBracket(true);
+    if(!bracketDialog.open)bracketDialog.showModal();
+  }
+  function renderBracket(force){
+    const state=bracketState();
+    if(!state.bracket){bracketDialog.replaceChildren(node('p','아직 대회가 열리지 않았습니다.'));return;}
+    const m=state.match;
+    const key=[state.preview,arena.log?.length,m&&m.slot,m&&m.bracketRound,m&&m.state,state.champion?.id,bracketLogOpen].join('|');
+    if(!force&&key===bracketKey)return;
+    bracketKey=key;
+    const oldScroll=bracketDialog.querySelector('.bk-scroll');
+    const keep=oldScroll?[oldScroll.scrollLeft,oldScroll.scrollTop]:null;
+    bracketDialog.replaceChildren();
+
+    /* 머리: 지금 상황 + 버튼 */
+    const head=node('div',null,'bk-bhead');
+    head.append(node('h2','문파대전 대진표'));
+    const status=state.preview?`미리 보기 · 지금 명단의 시드대로 짠 첫 판입니다 (${state.bracket[0].filter(Boolean).length}개 문파)`:
+      state.champion?`우승 · ${state.champion.faction} ${state.champion.name}`:
+      m?`${m.roundLabel} ${m.number}경기 진행 중 · ${m.pair[0].name} 대 ${m.pair[1].name} · 전체 ${m.overall}/${arena.totalMatches}경기`:'다음 경기 준비 중';
+    head.append(node('span',status,'bk-status'));
+    const button=(text,fn,pressed)=>{const b=node('button',text);b.type='button';if(pressed!=null)b.setAttribute('aria-pressed',String(!!pressed));b.onclick=()=>{fn();b.blur();};head.append(b);return b;};
+    if(!state.preview){
+      button('경기 기록',()=>{bracketLogOpen=!bracketLogOpen;renderBracket(true);},bracketLogOpen);
+      if(state.champion)button('다시 대회 열기',()=>{bracketDialog.close();startTournament({attend:arena.attend,size:arena.size});});
+      button('경기장 나가기',()=>{bracketDialog.close();leaveArena();});
+    }else button('대기실로',()=>{bracketDialog.close();openLobby();});
+    button('닫기',()=>bracketDialog.close());
+    bracketDialog.append(head);
+
+    /* 판 그리기 */
+    const B=state.bracket,S=B[0].length,R=B.length-1;          /* R: 판 수 (64자리면 6판) */
+    const BOX_W=124,GAP=30,ROW=23,TOP=24;
+    const half=Math.max(1,S/2),H=half*ROW;
+    const colX=(r,side)=>side===0?r*(BOX_W+GAP):(2*R-r)*(BOX_W+GAP);
+    const slotY=(r,j)=>TOP+(j+.5)*H/Math.max(1,(B[r].length/2));
+    const width=(2*R+1)*(BOX_W+GAP)-GAP,height=TOP+H+8;
+    const scroll=node('div',null,'bk-scroll'),tree=node('div',null,'bk-tree');
+    tree.style.width=width+'px';tree.style.height=height+'px';
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('width',width);svg.setAttribute('height',height);
+    const line=(d,color,w)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',color);p.setAttribute('stroke-width',w);svg.append(p);};
+    tree.append(svg);
+    /* 열 제목 */
+    for(let r=0;r<R;r++)for(const side of [0,1]){
+      const label=node('div',roundName(B[r].length),'bk-col');
+      label.style.left=colX(r,side)+'px';label.style.width=BOX_W+'px';tree.append(label);
+    }
+    const champLabel=node('div','우승','bk-col');champLabel.style.left=colX(R,0)+'px';champLabel.style.width=BOX_W+'px';tree.append(champLabel);
+    const nowRound=m&&m.state!=='done'?m.bracketRound:null,nowSlot=m&&m.state!=='done'?m.slot:null;
+    for(let r=0;r<R;r++){
+      const len=B[r].length,perSide=len/2;
+      for(let i=0;i<len;i++){
+        const side=i<perSide?0:1,j=side?i-perSide:i;
+        const team=B[r][i],x=colX(r,side),y=slotY(r,j);
+        const parent=B[r+1][Math.floor(i/2)];
+        const decided=parent!==undefined;
+        const box=node('div',null,'bk-slot');
+        box.style.left=x+'px';box.style.top=(y-10)+'px';box.style.width=BOX_W+'px';
+        if(team===undefined){box.classList.add('bk-tbd');box.append(node('span','미정','bk-nm'));}
+        else if(team===null){box.classList.add('bk-bye');box.append(node('span','부전승','bk-nm'));}
+        else{
+          box.append(node('span',team.seed,'bk-sd'),node('span',team.name,'bk-nm'));
+          box.title=`${team.faction} ${team.name} · 시드 ${team.seed} · 출전 ${team.members.length+(team.player?1:0)}명 · 최고 ${npcRealmLabel(team.topRealm)}`;
+          if(team.id==='hsc')box.classList.add('bk-hsc');
+          if(decided)box.classList.add(parent===team?'bk-win':'bk-lose');
+        }
+        if(r===nowRound&&Math.floor(i/2)===nowSlot)box.classList.add('bk-now');
+        tree.append(box);
+        /* 다음 판 자리로 잇는 선 */
+        const toChamp=r===R-1;
+        const px=toChamp?colX(R,0)+(side?BOX_W:0):colX(r+1,side)+(side?BOX_W:0);
+        const py=toChamp?TOP+H/2:slotY(r+1,Math.floor(j/2));
+        const sx=side?x:x+BOX_W,mid=side?sx-GAP/2:sx+GAP/2;
+        const won=decided&&team&&parent===team;
+        line(`M${sx},${y}H${mid}V${py}H${px}`,won?'#d9a85a':'#4c3826',won?2.2:1.2);
+      }
+      /* 판마다 끝난 경기의 남은 인원을 이음 자리 옆에 */
+      for(let k=0;k<B[r+1].length;k++){
+        const result=state.results[(r+1)+':'+k];
+        if(!result||result.bye||!result.left)continue;
+        const side=k<B[r+1].length/2?0:1;
+        const toChamp=r===R-1;
+        const firstJ=(side?2*k-len/2:2*k);
+        const yA=slotY(r,firstJ),yB=slotY(r,firstJ+1),x=colX(r,side)+(side?-GAP/2-2:BOX_W+GAP/2+3);
+        const score=node('div',result.left.join(':'),'bk-score');
+        score.title=`${result.winner} 승 · ${result.reason} · ${result.seconds}초`;
+        score.style.top=((yA+yB)/2-14)+'px';
+        if(side)score.style.right=(width-x)+'px';else score.style.left=x+'px';
+        tree.append(score);
+      }
+    }
+    /* 우승 자리 */
+    const champ=B[R][0];
+    const cbox=node('div',null,'bk-slot bk-champ');
+    cbox.style.left=colX(R,0)+'px';cbox.style.top=(TOP+H/2-15)+'px';cbox.style.width=BOX_W+'px';
+    cbox.append(node('span',champ?champ.name:champ===null?'-':'미정','bk-nm'));
+    if(champ?.id==='hsc')cbox.classList.add('bk-hsc');
+    tree.append(cbox);
+    scroll.append(tree);bracketDialog.append(scroll);
+
+    /* 경기 기록 */
+    const log=node('ol',null,'bk-log');log.hidden=!bracketLogOpen;
+    for(const r of [...(arena.log||[])].reverse())log.append(node('li',`${r.label} · ${r.winner} 승 / ${r.loser} 패 · ${r.reason} · ${r.seconds}초 · 남은 ${r.left.join(':')}`));
+    if(!state.preview)bracketDialog.append(log);
+
+    if(keep){scroll.scrollLeft=keep[0];scroll.scrollTop=keep[1];}
+    else if(m&&nowRound!=null){
+      /* 처음 열 때 지금 경기 자리가 보이게 */
+      const perSide=B[nowRound].length/4;
+      const side=nowSlot<perSide?0:1;
+      requestAnimationFrame(()=>{scroll.scrollLeft=Math.max(0,colX(nowRound,side)-scroll.clientWidth/2+BOX_W/2);
+        scroll.scrollTop=Math.max(0,slotY(nowRound+1,side?nowSlot-perSide:nowSlot)-scroll.clientHeight/2);});
+    }
+  }
+  setInterval(()=>{if(bracketDialog.open&&!bracketPreview)try{renderBracket(false);}catch(error){console.error('[sect_arena bracket]',error);}},1000);
   lobby.addEventListener('keydown',event=>{if(event.code!=='Escape')event.stopPropagation();});
   lobby.addEventListener('close',()=>keysClear());
 
@@ -20257,7 +20421,7 @@ body.sa-in #quest{display:none}
       lobbyButton(ctl,'자동 진행',()=>{arena.auto=!arena.auto;renderHud(true);},arena.auto);
       if(m?.state==='done'&&!arena.auto)lobbyButton(ctl,'다음 경기',()=>nextMatch());
       if(arena.champion)lobbyButton(ctl,'다시 대회 열기',()=>startTournament({attend:arena.attend,size:arena.size}));
-      lobbyButton(ctl,'대진',showBracket);
+      lobbyButton(ctl,'대진표',()=>showBracket());
       lobbyButton(ctl,'나가기',leaveArena);
       hud.append(ctl);
     }
@@ -20314,7 +20478,7 @@ body.sa-in #quest{display:none}
       return result;
     };
   }
-  window.sectArenaTest={buildTeams,openLobby,enterArena,leaveArena,nextMatch,state:()=>arena,
+  window.sectArenaTest={buildTeams,openLobby,enterArena,leaveArena,nextMatch,showBracket,state:()=>arena,
     gate:()=>gate,startTournament,setSpeed:s=>{arena.speed=s;},endNow:side=>endMatch(side,'시험 종료')};
 }
 
