@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-25 22:26:26 ebce189 · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-25 23:09:21 a860679 · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3381,7 +3381,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-25 22:26:26 ebce189 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-25 23:09:21 a860679 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -18885,6 +18885,39 @@ function grantProgressEquipmentReward(id){
 requestAnimationFrame(frame);
 setTimeout(boot,60);
 
+/* ===== Claude: zx_geomma_alive ===== */
+/* 검마는 죽지 않았다 (사용자 2026-12-25 "검마가 죽은 뒤로 안 나오는 것 같은데 안 죽은 걸로 하고 나오게 하자")
+   원본 7장(c7After)은 Q.step>=58이면 검마를 away·gone7로 숨겼다(순위표·문파대전·살아 있는 강호에서 빠졌다).
+   이제 검마는 흑사천주에게 지고 살아남아 흑월궁(뇌운곡)에 그대로 있다. 7장 끝 글귀도 그에 맞게 바꾼다. */
+{
+  c7After=function(){
+    const n=npcs.find(n=>n.id==='geomma');
+    if(!n)return;
+    if(n.gone7||n.away){n.gone7=false;n.away=false;}
+  };
+  const prevEnd=showEnd;
+  showEnd=function(ch,...args){
+    const result=prevEnd.call(this,ch,...args);
+    if(ch===7){
+      const el=$('endtxt');
+      if(el)el.innerHTML=el.innerHTML.replace('흑월궁의 검마는 다시 일어나지 않았다.','흑월궁의 검마는 패한 채 살아남아, 말없이 결계 안쪽으로 물러났다.');
+    }
+    return result;
+  };
+  /* 7장을 끝낸 뒤 검마에게 말을 걸면 */
+  const LINES=[
+    ['검마','…졌다. 하루를 넘겨 싸웠는데도 졌다. 그 녀석 제자답구나.'],
+    ['검마','죽이지 않은 건 네 뜻이냐, 네 스승의 뜻이냐. …아무래도 좋다.'],
+    ['검마','흑월궁은 당분간 결계 밖으로 나가지 않는다. 그건 내가 붙들어 두겠다.'],
+    ['검마','검을 다시 쥐게 되면 그때는 내가 먼저 찾아가마.']];
+  const prevTalk=talkTo;
+  talkTo=function(n,...args){
+    /* 그 단계 이야기가 검마를 부르면 이야기가 먼저다 */
+    if(n?.id==='geomma'&&Q?.step>=59&&!DLG&&(typeof QNPC==='undefined'||QNPC[Q.step]!=='geomma'))return say(LINES);
+    return prevTalk.call(this,n,...args);
+  };
+}
+
 /* ===== Claude: zy_sapa_power ===== */
 /* 사파 보강 (사용자 2026-12-25)
    "사파가 이상하리만큼 약하다. 사파 2인자도 너무 약하고 그 외에 강한 인물이 전혀 없다" →
@@ -19369,9 +19402,37 @@ if(!TOWNS.some(t=>t.id===SAPA_TOWN.id)){
     mobs=mobs.filter(e=>!e.sectArena&&!e.arenaPlaceholder);
     projs=projs.filter(p=>p.own==='p');
   }
-  function startTournament({attend,size}){
-    arena.attend=attend;arena.size=size;
-    arena.teams=buildTeams(size,attend);
+  /* ---------- 천하비무대회 (1:1) (사용자 2026-12-25 "1:1은 문파대전이 아니다. 최상위 랭커 300명 안에서 싸운다") ----------
+     무혼 순위표(rankList) 위에서부터 300명이 한 사람씩 나선다. 흑사천주가 나서면 그 한 자리를 차지한다(299명 + 흑사천주).
+     한 사람이 한 '팀'이라 대진·경기·대진표는 문파대전 것을 그대로 쓴다. 3:3은 문파대전의 출전 인원 3명이다. */
+  const DUEL_LIMIT=300;
+  const eventName=()=>arena.mode==='duel'?'천하비무대회':'문파대전';
+  function buildDuelEntrants(attend){
+    const rows=rankList().filter(row=>row&&!row.me&&row.n&&!row.n.res&&!row.n.soldier&&!row.n.gone7);
+    const power=stats=>Math.sqrt(stats.maxHp*stats.atk);
+    const teams=[];
+    for(const row of rows.slice(0,DUEL_LIMIT-(attend?1:0))){
+      const home=teamId(row);
+      const team={id:'duel_'+row.n.id,faction:affiliations.get(home)||'무소속',named:[row],roster:1,rank:row.rk};
+      const spec=namedSpec(row.n,team);
+      team.name=spec.name;team.members=[spec];team.player=false;
+      team.topRealm=spec.stats.realm;team.seeding=Math.round(power(spec.stats));
+      team.color=`hsl(${Math.floor(strHash(team.id+'#c')*360)},48%,58%)`;
+      teams.push(team);
+    }
+    if(attend){
+      const me=rankList().find(row=>row?.me);
+      teams.push({id:'hsc',name:'흑사천주',faction:'구연',members:[],player:true,roster:1,rank:me?.rk,topRealm:P.realm||0,
+        seeding:Math.round(3*power(window.livingProfile({id:'sa_player',seed:1,line:'sword',faction:'union',cultivation:cultivation(P.realm||1,.9)},P.realm||1))),
+        color:'hsl(10,60%,60%)'});
+    }
+    teams.sort((a,b)=>b.seeding-a.seeding||a.id.localeCompare(b.id));
+    teams.forEach((team,i)=>team.seed=i+1);
+    return teams;
+  }
+  function startTournament({attend,size,mode}){
+    arena.attend=attend;arena.size=size;arena.mode=mode==='duel'?'duel':'sect';
+    arena.teams=arena.mode==='duel'?buildDuelEntrants(attend):buildTeams(size,attend);
     arena.line=drawBracket(arena.teams);
     arena.index=0;arena.winners=[];arena.round=1;arena.log=[];arena.champion=null;arena.match=null;arena.bestHsc=null;
     arena.roundPlayed=0;arena.played=0;arena.totalMatches=arena.teams.filter(Boolean).length-1;
@@ -19381,7 +19442,8 @@ if(!TOWNS.some(t=>t.id===SAPA_TOWN.id)){
     arena.results={};
     clearUnits();
     placePlayer(standPoint(),Math.PI*.25);
-    showTitle('문파대전',`${arena.teams.length}개 문파 · 각 ${size}명 · ${attend?'흑사천주 출전':'흑사천주 관전'}`);
+    showTitle(eventName(),arena.mode==='duel'?`무혼 순위 상위 ${arena.teams.length}명 · 1:1 · ${attend?'흑사천주 출전':'흑사천주 관전'}`:
+      `${arena.teams.length}개 문파 · 각 ${size}명 · ${attend?'흑사천주 출전':'흑사천주 관전'}`);
     nextMatch();
   }
   /* ---------- 진형 ----------
@@ -19399,6 +19461,15 @@ if(!TOWNS.some(t=>t.id===SAPA_TOWN.id)){
   }
   /* members(강한 순)와 흑사천주 출전 여부로 각자의 역할과 시작 자리를 정한다. */
   function deploy(team,side,withPlayer){
+    /* 1:1·3:3처럼 적은 인원은 진형 없이 중앙 가까이(서로 10칸)에서 바로 맞붙는다 */
+    const total=team.members.length+(withPlayer?1:0);
+    if(total<=3){
+      const plan=[];let i=0;
+      const at=()=>rowPoint(side,i++,3,5,1.5,2.4,total);
+      if(withPlayer)plan.push({player:true,role:'van',at:at()});
+      for(const spec of team.members)plan.push({spec,role:'van',at:at()});
+      return plan;
+    }
     const elite=[],rest=[];
     for(const spec of team.members)(spec.kind==='named'&&elite.length<6?elite:rest).push(spec);
     while(elite.length<2&&rest.length)elite.push(rest.shift());
@@ -19514,7 +19585,7 @@ if(!TOWNS.some(t=>t.id===SAPA_TOWN.id)){
   function endMatch(winner,reason){
     const m=arena.match;
     if(!m||m.state==='done')return;
-    m.state='done';m.winner=winner;m.reason=reason;m.wait=6;
+    m.state='done';m.winner=winner;m.reason=reason;m.wait=arena.mode==='duel'?3:6;
     const won=m.pair[winner],lost=m.pair[1-winner];
     arena.winners.push(won);
     if(m.slot!=null)setBracket(m.bracketRound+1,m.slot,won,{winner:won.name,loser:lost.name,reason,seconds:Math.ceil(m.t),
@@ -19535,12 +19606,12 @@ if(!TOWNS.some(t=>t.id===SAPA_TOWN.id)){
     placePlayer(standPoint(),Math.PI*.25);
     if(arena.champion){
       const records=Q.sectArenaResults??=[];
-      records.unshift({champion:arena.champion.name,attended:arena.attend,size:arena.size,when:Date.now(),
+      records.unshift({champion:arena.champion.name,mode:arena.mode,attended:arena.attend,size:arena.size,when:Date.now(),
         heuksacheon:arena.champion.id==='hsc'?'우승':arena.bestHsc||'',
         teams:arena.teams.map(({id,name,faction,seed})=>({id,name,faction,seed})),matches:arena.log});
       records.splice(12);
       save();
-      showTitle('문파대전 우승',`${arena.champion.faction} ${arena.champion.name}`);
+      showTitle(eventName()+' 우승',`${arena.champion.faction} ${arena.champion.name}`);
     }
     renderHud(true);
   }
@@ -19710,18 +19781,18 @@ if(!TOWNS.some(t=>t.id===SAPA_TOWN.id)){
     };
     const previousUlt=useUlt;
     useUlt=function(...args){
-      if(inArena()){blockedToast('문파대전에서는 필살기를 쓸 수 없습니다.');return;}
+      if(inArena()){blockedToast(eventName()+'에서는 필살기를 쓸 수 없습니다.');return;}
       return previousUlt(...args);
     };
     if(typeof secretUIControl!=='undefined'&&secretUIControl.activate){
       const previousSecret=secretUIControl.activate;
       secretUIControl.activate=function(...args){
-        if(inArena()){blockedToast('문파대전에서는 비전무공을 쓸 수 없습니다.');return;}
+        if(inArena()){blockedToast(eventName()+'에서는 비전무공을 쓸 수 없습니다.');return;}
         return previousSecret(...args);
       };
     }
     window.addEventListener('keydown',event=>{
-      if(event.code==='KeyY'&&inArena()){event.stopImmediatePropagation();blockedToast('문파대전에서는 비전무공을 쓸 수 없습니다.');}
+      if(event.code==='KeyY'&&inArena()){event.stopImmediatePropagation();blockedToast(eventName()+'에서는 비전무공을 쓸 수 없습니다.');}
     },true);
   }
   /* 61_living_world의 updMob이 하는 시간 경과(피격 표시·쿨타임·경직)만 돌린다. 경직 중이면 false */
@@ -20278,7 +20349,7 @@ body.sa-in #quest{display:none}
 `);
   document.head.append(style);
   const lobby=node('dialog');lobby.id='sa-lobby';document.body.append(lobby);
-  let lobbyAttend=true,lobbySize=50;
+  let lobbyAttend=true,lobbySize=50,lobbyMode='sect';
   function lobbyButton(parent,text,fn,pressed){
     const b=node('button',text);b.type='button';
     if(pressed!=null)b.setAttribute('aria-pressed',String(!!pressed));
@@ -20288,47 +20359,67 @@ body.sa-in #quest{display:none}
     if(inArena()){showBracket();return;}
     if(!running)return;
     if(!founded()){toast('문파대전은 흑사천을 세운 뒤에 열립니다.');return;}
+    const duel=lobbyMode==='duel';
+    const options={attend:lobbyAttend,size:lobbySize,mode:lobbyMode};
     lobby.replaceChildren();
-    lobby.append(node('h2','문파대전'));
-    lobby.append(node('p','출전 인원은 지금 각 문파가 내보낼 수 있는 무인 수만큼입니다. 흑사천을 세운 무렵에는 문파마다 적고, 장이 넘어가고 강호의 시간이 흐를수록 늘어 최대 50명까지 나옵니다. 경지도 모두 지금 시점의 경지입니다.','dim'));
-    lobby.append(node('p','강호의 모든 문파가 문도 가운데 가장 강한 이들을 내보내 두 문파씩 맞붙는 토너먼트입니다. 경기장 안의 싸움은 필드와 똑같은 무공·공속·피해·경지로 진행됩니다.'));
+    lobby.append(node('h2',duel?'천하비무대회':'문파대전'));
+    const kind=node('div',null,'row');kind.append(node('span','대회'));
+    lobbyButton(kind,'문파대전',()=>{lobbyMode='sect';openLobby();},!duel);
+    lobbyButton(kind,'천하비무대회 (1:1)',()=>{lobbyMode='duel';openLobby();},duel);
+    lobby.append(kind);
+    if(duel){
+      lobby.append(node('p',`무혼 순위표 위에서부터 ${DUEL_LIMIT}명이 한 사람씩 나서 1:1로 맞붙는 토너먼트입니다. 문파와 상관없이 오직 개인의 무위로 겨룹니다. 흑사천주가 나서면 그 한 자리를 차지합니다.`));
+      lobby.append(node('p','싸움은 필드와 똑같은 무공·공속·피해·경지로 진행됩니다. 태초무공·비전무공·필살기는 쓸 수 없습니다(문파대전과 같은 규칙).','dim'));
+    }else{
+      lobby.append(node('p','출전 인원은 지금 각 문파가 내보낼 수 있는 무인 수만큼입니다. 흑사천을 세운 무렵에는 문파마다 적고, 장이 넘어가고 강호의 시간이 흐를수록 늘어 최대 50명까지 나옵니다. 경지도 모두 지금 시점의 경지입니다.','dim'));
+      lobby.append(node('p','강호의 모든 문파가 문도 가운데 가장 강한 이들을 내보내 두 문파씩 맞붙는 토너먼트입니다. 3명전은 문파마다 가장 강한 셋이 나서는 3:3입니다. 경기장 안의 싸움은 필드와 똑같은 무공·공속·피해·경지로 진행됩니다.'));
+    }
     const who=node('div',null,'row');who.append(node('span','흑사천주'));
     lobbyButton(who,'출전',()=>{lobbyAttend=true;openLobby();},lobbyAttend);
     lobbyButton(who,'불참 · 관전',()=>{lobbyAttend=false;openLobby();},!lobbyAttend);
     lobby.append(who);
-    const size=node('div',null,'row');size.append(node('span','문파당 출전'));
-    for(const n of [50,30])lobbyButton(size,n+'명',()=>{lobbySize=n;openLobby();},lobbySize===n);
-    lobby.append(size);
+    if(!duel){
+      const size=node('div',null,'row');size.append(node('span','문파당 출전'));
+      for(const n of [50,30,3])lobbyButton(size,n===3?'3명 (3:3)':n+'명',()=>{lobbySize=n;openLobby();},lobbySize===n);
+      lobby.append(size);
+    }
     const go=node('div',null,'row');
     const near=nearGate();
-    if(near)lobbyButton(go,'경기장 입장 · 대회 시작',()=>enterArena({attend:lobbyAttend,size:lobbySize})).className='go';
+    if(near)lobbyButton(go,'경기장 입장 · 대회 시작',()=>enterArena(options)).className='go';
     else{
       lobbyButton(go,'경기장으로 이동',()=>{
         const p=gatePoint();lobby.close();
-        if(p&&M===WORLD&&!INT)routeTo2({x:p[0],y:p[1]},'문파대전 경기장으로 간다');
+        if(p&&M===WORLD&&!INT)routeTo2({x:p[0],y:p[1]},'경기장으로 간다');
       }).className='go';
-      if(RELEASE_TEST_BUILD)lobbyButton(go,'바로 입장 (시험판)',()=>enterArena({attend:lobbyAttend,size:lobbySize}));
+      if(RELEASE_TEST_BUILD)lobbyButton(go,'바로 입장 (시험판)',()=>enterArena(options));
     }
     lobbyButton(go,'닫기',()=>lobby.close());
     lobby.append(go);
     if(!near)lobby.append(node('p',gate?'경기장은 천하객잔 근처의 넓은 광장에 있습니다. 입구에서 E를 누르면 들어갑니다.':'경기장 입구를 찾지 못했습니다.','dim'));
     let teams=[];
-    try{teams=buildTeams(lobbySize,lobbyAttend);}catch(error){console.error('[sect_arena]',error);}
-    lobby.append(node('p',`출전 문파 ${teams.length}곳 · 예상 경기 ${Math.max(0,teams.length-1)}경기`));
-    lobby.append(node('p','대진은 대회를 시작할 때마다 무작위로 추첨합니다. 경기장 안에서 「대진표」를 누르면 64강부터 결승까지 볼 수 있습니다.','dim'));
+    try{teams=duel?buildDuelEntrants(lobbyAttend):buildTeams(lobbySize,lobbyAttend);}catch(error){console.error('[sect_arena]',error);}
+    lobby.append(node('p',duel?`출전 ${teams.length}명 · 예상 경기 ${Math.max(0,teams.length-1)}경기`:`출전 문파 ${teams.length}곳 · 예상 경기 ${Math.max(0,teams.length-1)}경기`));
+    lobby.append(node('p','대진은 대회를 시작할 때마다 무작위로 추첨합니다. 경기장 안에서 「대진표」를 누르면 첫 판부터 결승까지 볼 수 있습니다.','dim'));
     const list=node('ol');
-    for(const team of teams){
+    if(duel){
+      /* 순위 순으로 보여 준다 */
+      for(const team of [...teams].sort((a,b)=>(a.rank||1e9)-(b.rank||1e9))){
+        const li=node('li',`순위 ${team.rank??'-'} · ${team.name} · ${team.faction} · ${npcRealmLabel(team.topRealm)}${team.player?' · 흑사천주 출전':''}`);
+        li.style.color=FACTION_TEXT[team.faction]||'';
+        list.append(li);
+      }
+    }else for(const team of teams){
       const named=team.members.filter(spec=>spec.kind==='named').slice(0,3).map(spec=>spec.name);
       const li=node('li',`${team.faction} ${team.name}${FIVE.has(team.id)?' · 정파 5대문파':''} · 출전 ${team.members.length+(team.player?1:0)}명(문도 ${team.roster}명) · 최고 ${npcRealmLabel(team.topRealm)}${team.player?' · 흑사천주 출전':''}${named.length?' · '+named.join(', '):''}`);
       li.style.color=FACTION_TEXT[team.faction]||'';
       list.append(li);
     }
     lobby.append(list);
-    const past=Q.sectArenaResults||[];
+    const past=(Q.sectArenaResults||[]).filter(r=>(r.mode||'sect')===lobbyMode);
     if(past.length){
       lobby.append(node('p','지난 대회'));
       const ul=node('ul');
-      for(const r of past.slice(0,6))ul.append(node('li',`${r.champion} 우승${r.size?' · '+r.size+'명전':''}${r.heuksacheon?' · 흑사천 '+r.heuksacheon:''}`));
+      for(const r of past.slice(0,6))ul.append(node('li',`${r.champion} 우승${!duel&&r.size?' · '+(r.size===3?'3:3':r.size+'명전'):''}${r.heuksacheon?' · 흑사천 '+r.heuksacheon:''}`));
       lobby.append(ul);
     }
     if(!lobby.open)lobby.showModal();
@@ -20396,7 +20487,7 @@ body.sa-in #quest{display:none}
     /* 머리: 지금 상황 + 버튼 */
     const B0=state.bracket[0];
     const head=node('div',null,'bk-bhead');
-    head.append(node('h2','문파대전 대진표'));
+    head.append(node('h2',eventName()+' 대진표'));
     const status=state.preview?`미리 보기 · 지금 명단의 시드대로 짠 첫 판입니다 (${state.bracket[0].filter(Boolean).length}개 문파)`:
       state.champion?`우승 · ${state.champion.faction} ${state.champion.name}`:
       m?`${m.roundLabel} ${m.number}경기 진행 중 · ${m.pair[0].name} 대 ${m.pair[1].name} · 전체 ${m.overall}/${arena.totalMatches}경기`:'다음 경기 준비 중';
@@ -20405,7 +20496,7 @@ body.sa-in #quest{display:none}
     const button=(text,fn,pressed)=>{const b=node('button',text);b.type='button';if(pressed!=null)b.setAttribute('aria-pressed',String(!!pressed));b.onclick=()=>{fn();b.blur();};head.append(b);return b;};
     if(!state.preview){
       button('경기 기록',()=>{bracketLogOpen=!bracketLogOpen;renderBracket(true);},bracketLogOpen);
-      if(state.champion)button('다시 대회 열기',()=>{bracketDialog.close();startTournament({attend:arena.attend,size:arena.size});});
+      if(state.champion)button('다시 대회 열기',()=>{bracketDialog.close();startTournament({attend:arena.attend,size:arena.size,mode:arena.mode});});
       button('경기장 나가기',()=>{bracketDialog.close();leaveArena();});
     }else button('대기실로',()=>{bracketDialog.close();openLobby();});
     button('닫기',()=>bracketDialog.close());
@@ -20528,7 +20619,7 @@ body.sa-in #quest{display:none}
           else{const mid=node('div',null,'mid');mid.dataset.mid='1';score.append(mid,box);}
         }
       }else{
-        const mid=node('div',arena.champion?`문파대전 우승 · ${arena.champion.faction} ${arena.champion.name}`:'문파대전 준비 중','mid');
+        const mid=node('div',arena.champion?`${eventName()} 우승 · ${arena.champion.faction} ${arena.champion.name}`:eventName()+' 준비 중','mid');
         score.style.display='block';score.append(mid);
       }
       hud.append(score);
@@ -20537,7 +20628,7 @@ body.sa-in #quest{display:none}
       lobbyButton(ctl,arena.freeCam?'카메라 직접':'카메라 전장',()=>{arena.freeCam=!arena.freeCam;arena.manualZoom=false;renderHud(true);},arena.freeCam);
       lobbyButton(ctl,'자동 진행',()=>{arena.auto=!arena.auto;renderHud(true);},arena.auto);
       if(m?.state==='done'&&!arena.auto)lobbyButton(ctl,'다음 경기',()=>nextMatch());
-      if(arena.champion)lobbyButton(ctl,'다시 대회 열기',()=>startTournament({attend:arena.attend,size:arena.size}));
+      if(arena.champion)lobbyButton(ctl,'다시 대회 열기',()=>startTournament({attend:arena.attend,size:arena.size,mode:arena.mode}));
       lobbyButton(ctl,'대진표',()=>showBracket());
       lobbyButton(ctl,'나가기',leaveArena);
       hud.append(ctl);
