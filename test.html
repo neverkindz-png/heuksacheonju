@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-25 21:43:20 2ab4869 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-25 21:51:28 1c11262 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3382,7 +3382,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-25 21:43:20 2ab4869 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-25 21:51:28 1c11262 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -18937,6 +18937,7 @@ setTimeout(boot,60);
 
   /* ---------- 출전자 능력치: 필드 무림인과 같은 profile ---------- */
   const FAMILY=['강','고','곽','문','백','서','석','송','신','윤','임','전','채','허','홍','황','남','도','마','방'];
+  const GIVEN_F=['수아','연화','설아','하린','유화','소연','은비','채원','서린','예진','지수','가은','월향','청아','소희','혜원'];
   const GIVEN=['도현','유진','하원','건우','여진','소명','무길','진하','연우','수아','해원','지성','윤록','유경','현목','남운','정민','휘성','설유','도하','태검','무영','청하','일호','상우'];
   /* 경지 realm과 그 안의 무혼. 필드 주요 인물과 같은 방식(namedCultivationFor)으로 profile에 넘긴다. */
   function cultivation(realm,roll){
@@ -18967,14 +18968,16 @@ setTimeout(boot,60);
   function discipleSpec(team,i,count,top){
     const base=Math.floor(strHash(team.id)*311);
     const j=(base+i*7)%(FAMILY.length*GIVEN.length);
-    const name=FAMILY[j%FAMILY.length]+GIVEN[Math.floor(j/FAMILY.length)];
-    const line=livingLines[(base+i+Math.floor(i/7))%5];
+    /* 문도 셋 중 하나 꼴로 여성. 여성 그림은 도(설화)·검(백설린) 두 벌뿐이라 무기도 도·검으로 정한다 */
+    const female=strHash(team.id+'#f'+i)<.32;
+    const name=FAMILY[j%FAMILY.length]+(female?GIVEN_F[Math.floor(j/FAMILY.length)%GIVEN_F.length]:GIVEN[Math.floor(j/FAMILY.length)]);
+    const line=female?(strHash(team.id+'#w'+i)<.5?'saber':'sword'):livingLines[(base+i+Math.floor(i/7))%5];
     const roll=strHash(team.id+'#'+i);
     const want=Math.max(1,top-3.5*Math.pow(i/Math.max(1,count-1),.75)+(roll-.5)*.7);
     const person={id:`sa_${team.id}_${i}`,seed:base*3+i*11,name,line,faction:FACTION_KEYS[team.faction]||'union',
       cultivation:cultivation(Math.min(Math.floor(top),want),roll)};
     const stats=window.livingProfile(person,person.cultivation.realm);
-    return {kind:'disciple',name,title:team.name+' 문도',person,stats,score:specScore(stats)};
+    return {kind:'disciple',name,title:team.name+' 문도',person,stats,score:specScore(stats),female};
   }
   /* 문파 세력 0~1: 고유 기세 + 정파 5대문파·마교 본단 + 이름 있는 고수 수 */
   function sectStrength(team){
@@ -18997,6 +19000,8 @@ setTimeout(boot,60);
   /* 지금 대회에 나설 수 있는 무인 수. 흑사천이 막 섰을 때는 문파마다 열 몇에서 서른 명 남짓이고,
      장이 넘어가고 강호의 시간이 흐를수록 문파가 커져 최대 50명까지 나온다. 경지는 언제나 그 시점의 경지다. */
   function fieldable(team,realCount){
+    /* 시험판(올극)은 시험을 할 수 있게 장과 상관없이 4장 이후로 셈해 모든 문파가 최대 인원(50)으로 나온다 */
+    if(RELEASE_TEST_BUILD)return 50;
     const hours=Math.min(12,hoursSinceFounding()*.6);
     const grown=Math.max(0,chapter()-1);
     if(team.id==='hsc'){
@@ -19309,10 +19314,11 @@ setTimeout(boot,60);
     }
     if(spec.person.art)unit.art=spec.person.art;
     if(spec.npc){unit.duelNpc=spec.npc;if(spec.npc.dset)unit.dset=spec.npc.dset;}
-    /* 여성 고수는 자기 모습 그대로, 나머지는 모두 세트 복식 */
-    const female=!!(spec.npc?.look?.female||spec.female);
-    if(!female||spec.femaleSet)unit.setFolder=spec.femaleSet||outfitFor(spec,team,arena.spawnCount=(arena.spawnCount||0)+1);
+    /* 여성 고수는 자기 모습 그대로, 여성 문도는 설화(도)·백설린(검) 그림, 나머지는 모두 세트 복식 */
+    if(spec.female)unit.femaleSheet=spec.person.line==='saber'?'seolhwa':'baekseollin';
+    else if(!spec.npc?.look?.female)unit.setFolder=outfitFor(spec,team,arena.spawnCount=(arena.spawnCount||0)+1);
     unit.idlePhase=Math.random()*4;
+    assignArts(unit,spec);
     unit.hp=unit.maxHp;
     mobs.push(unit);
     return unit;
@@ -19450,8 +19456,139 @@ setTimeout(boot,60);
       }
       chooseRival(e);
       e.mode='fight';
-      return previous(e,dt);
+      const before=e.martialAction,sigBefore=e.signatureReady;
+      const result=previous(e,dt);
+      /* 새로 공격을 냈으면 천지휩쓸기·전방쇄진 판정, 칠존 심법(비기 재사용 단축) */
+      if(e.martialAction&&e.martialAction!==before&&e.rival){
+        const signature=e.signature&&e.signatureReady!==sigBefore;
+        if(signature&&e.simbeop)e.signatureReady=time+6*SIMBEOP_K;
+        if(e.sweep)arenaSweep(e,e.rival,signature?e.signature:e.skill,signature?e.signatureInterval:e.interval);
+      }
+      return result;
     };
+  }
+
+  /* ---------- 문파대전 무공 규칙 (사용자 2026-12-25) ----------
+     - 태초무공은 흑사천주를 포함해 누구도 못 쓴다. 최대 절세무공.
+     - 무공 등급은 실제 주인공이 익히는 조건을 무혼으로 셈한 값이다:
+       상승 비급은 그 계열 일반 3종을 극으로 올려야 읽고(≈무혼 100, 이류), 절세 비급은 다섯 계열 상승을 모두 극으로 올려야 읽는다.
+       일반 전부(400) + 상승 전부(1000)의 무혼이 1,400이라, 무혼 1,400(현경 후반) 이상만 절세를 쓰고 그 아래는 상승까지다.
+     - 천지휩쓸기: 현경 이상. 전방쇄진: 화경. 주인공의 기본 공격과 같은 범위·대상 수로 함께 친다.
+     - 칠존(마교주·검마·청개·연주·장군·은자)은 금강불괴(받는 피해 15% 감소, 극 기준)와 태식심법(비기 재사용 30% 단축)을 쓴다.
+       경기 유닛은 내공을 쓰지 않아 태식심법의 "내공 소모 30% 감소"를 비기 재사용 시간 30% 단축으로 옮겼다.
+     - 흑사천주의 비전무공과 필살기는 경기장 안에서 막는다. 흑사천주의 금강불괴·태식심법·천지휩쓸기·전방쇄진은 본래대로 쓴다. */
+  const ZEOL_WONGI=1400,SANGSEUNG_WONGI=100,SIMBEOP_K=.7,GEUMGANG_K=.85;
+  const PLAYER_ONLY_ARTS=new Set(['fist15','sword15']);   /* 흑사귀조·흑사검결: 흑사천주가 만든 무공 */
+  const artsOf=(line,tier)=>Object.values(MG).filter(g=>g.line===line&&g.tier===tier&&!g.taecho&&!PLAYER_ONLY_ARTS.has(g.id));
+  function unitWongi(spec){
+    if(spec.person.cultivation)return spec.person.cultivation.wongi;
+    const named=spec.npc&&namedCultivationFor(spec.npc.id);
+    if(named)return named.wongi;
+    return spec.npc?npcWongi(spec.npc):REALM_AT[spec.stats.realm]||0;
+  }
+  function assignArts(unit,spec){
+    const line=spec.person.line,seed=spec.person.seed||0,wongi=unitWongi(spec);
+    const speed=unit.skill.spd/Math.max(.01,unit.interval);
+    const normal=artsOf(line,1),high=artsOf(line,2),peerless=artsOf(line,3);
+    let skill,signature=null;
+    const story=signatureIds[spec.npc?.id]&&MG[signatureIds[spec.npc.id]];
+    if(wongi>=ZEOL_WONGI){
+      skill=high[seed%high.length];
+      signature=story&&story.tier===3&&!story.taecho?story:peerless[seed%peerless.length];
+    }else if(wongi>=SANGSEUNG_WONGI){
+      skill=high[seed%high.length];
+      if(unit.realm>=4||spec.person.major)signature=high[(seed+3)%high.length]===skill?high[(seed+4)%high.length]:high[(seed+3)%high.length];
+    }else{
+      skill=normal[seed%normal.length];
+    }
+    unit.skill=skill||unit.skill;unit.signature=signature;
+    unit.interval=unit.skill.spd/speed;unit.signatureInterval=signature?signature.spd/speed:0;
+    unit.artTier=signature?.tier||unit.skill.tier;unit.wongi=wongi;
+    const realm=Math.floor(unit.realm||0);
+    unit.sweep=realm>=7?'paljin':realm>=5?'osun':null;
+    const seven=SEVEN_NPC_IDS.includes(spec.npc?.id);
+    unit.geumgang=seven;unit.simbeop=seven;
+  }
+  /* 천지휩쓸기: 둘레의 적 모두(닿는 거리 1.8배). 전방쇄진: 앞쪽 반원의 적 다섯 이상(1.4배). 주인공 31_melee와 같은 규칙 */
+  function arenaSweep(unit,main,skill,interval){
+    const paljin=unit.sweep==='paljin';
+    const reach=skill.rng*(paljin?1.8:1.4),spread=paljin?Math.PI*2:Math.max(Math.PI,skill.arc);
+    const limit=paljin?Infinity:Math.max(5,skill.tier+3)-1;
+    const angle=Math.atan2(main.y-unit.y,main.x-unit.x);
+    const foes=[];
+    for(const e of arena.match.units[1-unit.side]){
+      if(e===main||e.dead)continue;
+      const dx=e.x-unit.x,dy=e.y-unit.y,d=Math.hypot(dx,dy);
+      if(d>reach+e.r)continue;
+      if(!paljin&&d>e.r&&Math.abs(Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle)))>spread/2)continue;
+      foes.push([d,e]);
+    }
+    if(playerIn()&&P.alive&&unit.side===1&&main!==P&&Math.hypot(P.x-unit.x,P.y-unit.y)<reach+16)foes.push([Math.hypot(P.x-unit.x,P.y-unit.y),P]);
+    foes.sort((a,b)=>a[0]-b[0]);
+    const targets=foes.slice(0,limit).map(f=>f[1]);
+    if(!targets.length)return;
+    /* 100명이 한꺼번에 휩쓸면 둘레 그림이 화면을 덮으므로 따로 그리지 않는다(본 공격의 호는 그대로) */
+    const map=M;
+    for(let hit=0;hit<(skill.hits||1);hit++){
+      const strike=()=>{
+        if(M!==map||unit.dead||!arena.match)return;
+        for(const target of targets){
+          if(target===P){if(P.alive)hurtPlayer(unit,skill.pow*(.68+.32*unit.master)*martialBasicDamageMultiplier(skill,unit,P));continue;}
+          if(target.dead)continue;
+          const mult=skill.pow*(.68+.32*unit.master)*martialBasicDamageMultiplier(skill,unit,target);
+          if(Math.random()>=combatHitChance(unit,target)){floater(target.x,target.y,'회피','#b6dbf2',14);continue;}
+          const result=calc(unit,target,mult);
+          target.hp-=result.v;target.hitT=.16;
+          if(target.hp>0)duelStagger(unit,target,result.v>target.maxHp*.12);
+          floater(target.x,target.y,result.v,result.crit?'#ffd36a':'#ded9cd',15);
+          if(target.hp<=0)window.sectArenaFall?.(target,unit);
+        }
+      };
+      if(hit===0)strike();else later(interval*.3*hit,strike);
+    }
+  }
+  /* 칠존 금강불괴: 받는 피해 15% 감소 */
+  {
+    const previous=calc;
+    calc=function(attacker,defender,...args){
+      const result=previous(attacker,defender,...args);
+      if(defender?.sectArena&&defender.geumgang&&result&&typeof result.v==='number')result.v=Math.max(1,Math.round(result.v*GEUMGANG_K));
+      return result;
+    };
+  }
+  /* 흑사천주: 태초무공은 같은 계열의 가장 센 절세(없으면 상승·일반)로 바꿔 쓴다 */
+  let blockedToastAt=-9;
+  const blockedToast=text=>{if(time-blockedToastAt>3){blockedToastAt=time;toast(text);}};
+  function arenaSubstitute(g){
+    if(!g?.taecho)return g;
+    const learned=P.learned||[];
+    for(const tier of [3,2]){
+      const own=artsOf(g.line,tier).filter(a=>learned.includes(a.id)).sort((a,b)=>b.pow*(b.hits||1)-a.pow*(a.hits||1));
+      if(own.length)return own[0];
+    }
+    return artsOf(g.line,1).sort((a,b)=>b.pow-a.pow)[0]||g;
+  }
+  {
+    const previous=curMG;
+    curMG=function(...args){
+      const g=previous(...args);
+      return inArena()?arenaSubstitute(g):g;
+    };
+    const previousUlt=useUlt;
+    useUlt=function(...args){
+      if(inArena()){blockedToast('문파대전에서는 필살기를 쓸 수 없습니다.');return;}
+      return previousUlt(...args);
+    };
+    if(typeof secretUIControl!=='undefined'&&secretUIControl.activate){
+      const previousSecret=secretUIControl.activate;
+      secretUIControl.activate=function(...args){
+        if(inArena()){blockedToast('문파대전에서는 비전무공을 쓸 수 없습니다.');return;}
+        return previousSecret(...args);
+      };
+    }
+    window.addEventListener('keydown',event=>{
+      if(event.code==='KeyY'&&inArena()){event.stopImmediatePropagation();blockedToast('문파대전에서는 비전무공을 쓸 수 없습니다.');}
+    },true);
   }
   /* 61_living_world의 updMob이 하는 시간 경과(피격 표시·쿨타임·경직)만 돌린다. 경직 중이면 false */
   function tick(e,dt){
@@ -19702,9 +19839,42 @@ setTimeout(boot,60);
     ctx.restore();
     return true;
   }
+  /* 여성 문도: 설화(도)·백설린(검) 방향별 시트 (68_seolhwa_sprite와 같은 파일·같은 칸 규칙) */
+  const femaleSheets=new Map();
+  function femaleSheet(folder,motion){
+    const key=folder+'/'+motion;
+    if(!femaleSheets.has(key)){
+      const image=new Image();
+      image.src=patchArtUrl(key+'.png?rev='+(folder==='seolhwa'?'innkeeper2':'women1'));
+      femaleSheets.set(key,image);
+    }
+    return femaleSheets.get(key);
+  }
+  function drawFemaleUnit(e,x,y,s){
+    const folder=e.femaleSheet,weapon=folder==='seolhwa'?'saber':'sword';
+    const action=e.martialAction;
+    const progress=action?.shownFor>0?(time-action.startedAt)/action.shownFor:Infinity;
+    const attacking=progress>=0&&progress<1;
+    const moving=e.wm||e.moving||e.charging||e.state==='chase';
+    const image=femaleSheet(folder,attacking?weapon:moving?'walk':'stand');
+    if(!image.complete||image.naturalWidth!==800||image.naturalHeight!==600)return false;
+    const [,direction]=faceDir(e.face||0),row=direction===3?1:direction;
+    const frame=attacking?Math.min(3,Math.floor(progress*4)):moving?Math.floor(Math.max(0,e.walk||0)*1.6)%4:Math.floor(time*2+(e.idlePhase||0))%4;
+    const size=200*.47*s;
+    ctx.save();
+    ctx.fillStyle='rgba(28,24,16,.29)';ctx.beginPath();ctx.ellipse(x,y,15*s,5*s,0,0,Math.PI*2);ctx.fill();
+    ctx.translate(x,y);
+    if(isStaggered(e))ctx.rotate(direction===3?.2:-.2);
+    if(direction===3)ctx.scale(-1,1);
+    if(e.hitT>0)ctx.filter='brightness(1.45)';
+    ctx.drawImage(image,frame*200,row*200,200,200,-size*.5,-size*.95,size,size);
+    ctx.restore();
+    return true;
+  }
   {
     const previous=drawPaintedCast;
     drawPaintedCast=function(e,x,y,s=1){
+      if(e?.sectArena&&e.femaleSheet){try{if(drawFemaleUnit(e,x,y,s))return true;}catch(error){console.warn('arena female',error);}}
       if(e?.sectArena&&e.setFolder){try{if(drawSetUnit(e,x,y,s))return true;}catch(error){console.warn('arena outfit',error);}}
       return previous(e,x,y,s);
     };
@@ -19947,6 +20117,7 @@ setTimeout(boot,60);
   /* ---------- 대기실 창 ---------- */
   const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el;};
   const style=node('style',`
+body.sa-in #secret-martial{display:none!important}
 #sa-lobby{box-sizing:border-box;width:min(760px,96vw);max-height:92dvh;overflow:auto;color:#f3e3c8;background:#21160f;border:1px solid #a17a4a;border-radius:8px;padding:14px 16px}
 #sa-lobby::backdrop{background:#0c0806cc}
 #sa-lobby h2{margin:0 0 6px;font-size:21px}#sa-lobby p{margin:6px 0;color:#d9c3a2;font-size:13px;line-height:1.5}
