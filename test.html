@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 23:01:27 f96acd1 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 23:05:39 bcd9489 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3382,7 +3382,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 23:01:27 f96acd1 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 23:05:39 bcd9489 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -13884,7 +13884,7 @@ function livingFactionPower(faction){
     const veteran=person.seed%29===0;
     const rawRealm=named?.realm??Math.min(realmForWongi(ordinaryWongiLimit),baseRealm==null?(veteran?9:5+person.seed%3):Math.max(baseRealm,11),
       (baseRealm??(1+Number(person.seed%12===0)+(veteran?Math.min(3,Math.floor(secondPhase/3)):0)))+Math.floor(Math.log2(1+trained)));
-    const realm=named?rawRealm:window.outerStepRealm?.(rawRealm)??rawRealm;   /* 15장 뒤 한 단계 성장 (zw_outer_realm.js) */
+    const realm=named?rawRealm:window.outerStepRealm?.(rawRealm,person.id)??rawRealm;   /* 15장 뒤 한 단계 성장 (zw_outer_realm.js) */
     const masteryProgress=named?named.wongi/170:Math.min(trained,ordinaryWongiLimit/170);
     const master=Math.min(.9999,.18+masteryProgress*.035);
     const tier=Math.min(6,Math.floor(masteryProgress/1.6)+(realm>=4?2:0));
@@ -22781,8 +22781,10 @@ const OUTER_FLOORS=[
       4,300 = 천외경 초입, 4,710 = 천외경 절정. 절정은 이계무공 5권과 새 비전 2개까지 모두 극이어야 닿는다(4,240 + 82×5 + 60 = 4,710).
       저장된 정수 경지(14)는 그대로 두고 공허경처럼 이름과 한도만 연다.
       내공 한도 60,000 → 100,000 (99_inner_power) · 단련 한도 +25 (33_training) · 연공 한도 확장 (71_yeongong)
-   2) 15장을 마치면 다른 무림인도 한 경지씩 자란다. 무혼을 다음 경지의 같은 자리로 옮기므로 서로의 순서(교주 > 2인자)는 바뀌지 않는다.
-      전대 마교주는 무혼이 멈춘 사람이라 그대로다. 사공무(사파 1인자)는 생사경에 머물고 백무진은 그 아래다. */
+   2) 15장을 마치면 이야기를 이끄는 젊은 강자만 한 경지 자란다(RISERS). 무혼을 다음 경지의 같은 자리로 옮긴다.
+      (사용자 2026-12-26 「패산군이랑 구연주 등 늙은이들의 경지는 더 오르지 않게. 후계자들을 키울 거다. 젊은 친구들 중에서도 연출상 주요한 강자들만 오르게」)
+      원로(패산군·연주·적월천마·사공무·흑련호법·백무진·윤지헌)와 여느 무림인·문주는 그대로다.
+      대장군은 자연경까지만 오른다(GENERAL_TOP). 연주의 후계자는 주인공이라 따로 두지 않는다. */
 const OUTER_REALM=Object.freeze({name:'천외경 초입',threshold:4300,color:'#2bffa8'});
 const OUTER_PEAK=Object.freeze({name:'천외경 절정',threshold:4710,color:'#ff9d1f'});
 /* 이계의 열 사람(왕을 모시는 열)의 경지. 주인공은 아직 닿을 길이 없다: 지금의 끝은 4,710이다.
@@ -22832,13 +22834,15 @@ window.outerEra=()=>!!Q&&(!!Q.outerEra||!!Q.storyGot?.[15]||storyPhase(15)>=1);
   };
   const stepRealm=realm=>realm<0?realm:realmForWongi(stepUp(REALM_AT[Math.floor(canonicalRealm(realm))]??0));
   window.outerStepWongi=wongi=>window.outerEra()?stepUp(wongi):wongi;
-  window.outerStepRealm=realm=>window.outerEra()?stepRealm(realm):realm;
-  const FROZEN=new Set(['old_cult_lord','sapa_lord','hyeolsu']);
+  window.outerStepRealm=(realm,id)=>window.outerEra()&&RISERS.has(id)?stepRealm(realm):realm;
+  /* 악호 · 청연 · 백설린 · 설화 · 서청운 · 진무진 · 강무영 · 단운혁 · 하은서, 그리고 자연경에서 멈추는 대장군 */
+  const RISERS=new Set(['magyoju','chunggae','bingju','e4','yeoncheong','jinmujin','heukyeong','gd_0','eunwol','general']);
+  const GENERAL_TOP=3279;   /* 자연경의 끝 */
   const named0=namedCultivationFor;
   namedCultivationFor=function(id){
     const record=named0(id);
-    if(!record||!window.outerEra()||FROZEN.has(id))return record;
-    const wongi=stepUp(record.wongi);
+    if(!record||!window.outerEra()||!RISERS.has(id))return record;
+    const wongi=id==='general'?Math.min(GENERAL_TOP,stepUp(record.wongi)):stepUp(record.wongi);
     return {...record,wongi,realm:realmForWongi(wongi)};
   };
   /* 바탕 무혼은 경지에서 나온다. 무혼을 셈하는 동안에는 올리기 전의 경지를 돌려주어야 한다.
@@ -22846,7 +22850,7 @@ window.outerEra=()=>!!Q&&(!!Q.outerEra||!!Q.storyGot?.[15]||storyPhase(15)>=1);
   const wongi0=npcWongi;
   let beforeStep=false;
   npcWongi=function(npc,...args){
-    if(!window.outerEra()||namedCultivationFor(npc?.id))return wongi0(npc,...args);
+    if(!window.outerEra()||!RISERS.has(npc?.id)||namedCultivationFor(npc?.id))return wongi0(npc,...args);
     const outer=beforeStep;
     beforeStep=true;
     try{return stepUp(wongi0(npc,...args));}finally{beforeStep=outer;}
@@ -22854,7 +22858,7 @@ window.outerEra=()=>!!Q&&(!!Q.outerEra||!!Q.storyGot?.[15]||storyPhase(15)>=1);
   const realm0=npcTrueRealm;
   npcTrueRealm=function(npc,...args){
     const r=realm0(npc,...args);
-    return beforeStep||!window.outerEra()||namedCultivationFor(npc?.id)?r:stepRealm(r);
+    return beforeStep||!window.outerEra()||!RISERS.has(npc?.id)||namedCultivationFor(npc?.id)?r:stepRealm(r);
   };
 
   /* 무혼 순위표의 내 줄: 무혼은 가진 만큼 적으므로 경지도 낮춰 쓰는 경지가 아니라 오른 경지를 적는다 */
@@ -22875,7 +22879,7 @@ window.outerEra=()=>!!Q&&(!!Q.outerEra||!!Q.storyGot?.[15]||storyPhase(15)>=1);
         Q.outerEra=1;RANK=null;save();
         say([
           ['','큰 문이 닫힌 뒤로 강호의 새벽이 달라졌다. 문 너머에서 새어 나온 기운이 산과 강에 스몄다.'],
-          ['','정파도 사파도 마교도 그 기운을 마시고 한 경지씩 올라섰다. 무혼 순위의 숫자가 하룻밤에 모두 바뀌었다.'],
+          ['','늙은 고수들은 오른 자리에서 멈춰 섰고, 젊은 강자들은 그 기운을 마시고 한 경지를 올라섰다. 앞으로의 강호는 그들의 것이었다.'],
           ['설화','천주님, 닫힌 문 아래에서 틈이 하나 나왔어요. 세 층이에요. 아래로 갈수록… 숨소리가 들린대요.'],
           [ME,'아직 끝이 아니라는 말이군.']
         ],()=>showTitle('이계의층','드랍(이계 사냥터) 창에서 1층 · 2층 · 3층을 골라 들어간다'));
