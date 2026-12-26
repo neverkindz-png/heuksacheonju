@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 00:32:01 037147d · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 00:45:38 ad077f4 · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3381,7 +3381,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 00:32:01 037147d · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 00:45:38 ad077f4 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -12025,9 +12025,14 @@ let resetTestSecret=null;
     ITEMS[key]={id:key,name:'「'+art.name+'」 비급',slot:'book',g:4,price:0,secret:id,desc:art.description};
   }
   const learned=()=>RELEASE_TEST_BUILD?ids:Q.secretArts||[];
-  let active=null,extinctionCrack=null;
-  if(RELEASE_TEST_BUILD)resetTestSecret=()=>{active=null;extinctionCrack=null;Q.secretCooldowns={};};
-  const enabled=id=>active?.actor===P&&active.id===id&&time<active.until;
+  let active=[],extinctionCrack=null;   /* 지금 켜진 비전들 */
+  if(RELEASE_TEST_BUILD)resetTestSecret=()=>{active=[];extinctionCrack=null;Q.secretCooldowns={};};
+  const live=()=>active.filter(a=>a.actor===P&&time<a.until);
+  const running1=id=>active.find(a=>a.actor===P&&a.id===id&&time<a.until);
+  const enabled=id=>!!running1(id);
+  /* 심법으로 재사용 시간이 35% 이상 줄면(70단계) 비전을 둘까지 함께 켠다 (사용자 2026-12-27) */
+  const slots=()=>yeongongCooldownSeconds(100)<=65?2:1;
+  const full=()=>live().length>=slots();
   const previousKill=killEnemy;
   killEnemy=function(enemy,...args){
     const result=previousKill(enemy,...args);
@@ -12049,29 +12054,30 @@ let resetTestSecret=null;
     showTitle(secretArts[id].name,'비전 무공을 익혔다');
     onGear();
   };
-  /* 비전마다 따로 쉰다. 하나를 쓰는 동안에는 다른 비전을 쓸 수 없고, 끝난 비전만 5분 쉰다. */
+  /* 비전마다 따로 쉰다. 함께 켤 수 있는 수(slots)가 차면 다른 비전을 쓸 수 없고, 쓴 비전만 5분 쉰다. */
   const secretCost=id=>innerEnergyCost(id==='extinction'?260:175);
   function activate(pickedId){
-    const id=typeof pickedId==='string'?pickedId:learned().find(key=>cooldown(key)<=0),art=secretArts[id];
-    if(!art||!learned().includes(id)||!running||!P.alive||!canFight()||remaining()>0||cooldown(id)>0)return;
+    const id=typeof pickedId==='string'?pickedId:learned().find(key=>!enabled(key)&&cooldown(key)<=0),art=secretArts[id];
+    if(!art||!learned().includes(id)||!running||!P.alive||!canFight()||full()||enabled(id)||cooldown(id)>0)return;
     if(!spendInnerEnergy(secretCost(id))){toast('내공이 부족하다');return;}
-    active={id,actor:P,until:time+art.seconds,pulse:time+1};
+    active=[...live(),{id,actor:P,until:time+art.seconds,pulse:time+1}];
     Q.secretCooldowns={...(Q.secretCooldowns||{}),[id]:Date.now()+(art.seconds+cooldownDuration())*1000};
     showTitle(art.name,'비전 무공');
     if(id==='extinction')castExtinction();
     save();
   }
   const selected=()=>learned().includes(Q.secretSelected)?Q.secretSelected:learned()[0];
-  const remaining=()=>active?.actor===P?Math.max(0,active.until-time):0;
-  const current=()=>remaining()>0?active.id:null;
+  /* id 를 주면 그 비전의, 안 주면 켜진 것 가운데 가장 오래 남은 시간 */
+  const remaining=id=>live().reduce((most,a)=>id&&a.id!==id?most:Math.max(most,a.until-time),0);
+  const current=()=>live()[0]?.id||null;
   const cooldownDuration=()=>yeongongCooldownSeconds(secretBaseCooldown);
-  const cooldown=(id=selected())=>current()===id?0:
+  const cooldown=(id=selected())=>enabled(id)?0:
     Math.min(secretBaseCooldown,Math.max(0,((Q.secretCooldowns?.[id]||0)-Date.now())/1000));
   function select(id){
     if(!learned().includes(id)||remaining()>0)return;
     Q.secretSelected=id;save();
   }
-  Object.assign(secretUIControl,{learned,selected,remaining,current,cooldown,cooldownDuration,select,activate,secretCost});
+  Object.assign(secretUIControl,{learned,selected,remaining,current,cooldown,cooldownDuration,select,activate,secretCost,enabled,slots,full});
   function castExtinction(){
     const actor=P,map=M,power=strongestMartialStrike()*5;
     P.anim={type:'palm',t:.64,max:.64};
@@ -12167,8 +12173,9 @@ let resetTestSecret=null;
   const previousUpdate=update;
   update=function(...args){
     const result=previousUpdate(...args);
-    if(enabled('gale')&&time>=active.pulse){
-      active.pulse++;
+    const gale=running1('gale');
+    if(gale&&time>=gale.pulse){
+      gale.pulse++;
       hitCircle(P.x,P.y,175,strongestMartialStrike()*.3,90,e=>!e.dummy&&engagedOnly(e));
     }
     const visible=MOB&&running&&P.alive&&learned().length>0,nextOptions=learned().join(',');
@@ -12180,7 +12187,7 @@ let resetTestSecret=null;
       }
       selector.value=selected();
       const left=Math.ceil(remaining()),cool=Math.ceil(cooldown());
-      selector.disabled=left>0;button.disabled=left>0||cool>0;
+      selector.disabled=left>0;button.disabled=full()||cool>0;
       button.textContent=left?'발동 '+left+'초':cool?'대기 '+cool+'초':'비전 (Y)';
     }
     return result;
@@ -12655,13 +12662,13 @@ taeheoHeadAnchors.idle_unarmed=taeheoHeadAnchors.idle_fist;
     const ids=secretUIControl.learned();
     if(!row.childElementCount||shown!==ids.join(','))build([...ids]);
     if(ticks++%20===0)place();
-    const using=secretUIControl.current(),left=secretUIControl.remaining();
+    const full=secretUIControl.full();
     for(const [id,b] of buttons){
       if(!id)continue;
       const wait=secretUIControl.cooldown(id);
-      const state=using===id?'on':wait>0?'cool':using?'wait':'ready';
+      const state=secretUIControl.enabled(id)?'on':wait>0?'cool':full?'wait':'ready';
       if(b.dataset.state!==state){b.dataset.state=state;b.setAttribute('aria-disabled',state!=='ready');}
-      const label=state==='on'?Math.ceil(left)+'초':secretArts[id].name;
+      const label=state==='on'?Math.ceil(secretUIControl.remaining(id))+'초':secretArts[id].name;
       const span=b.querySelector('span'),clock=b.querySelector('b');
       if(span.textContent!==label)span.textContent=label;
       const count=state==='cool'?String(Math.ceil(wait)):'';
@@ -12704,7 +12711,7 @@ taeheoHeadAnchors.idle_unarmed=taeheoHeadAnchors.idle_fist;
     tab.style.cssText='background:#7a4a1f;border-color:#ffe08a;color:#ffe9bd';
     const owned=secretUIControl.learned(),box=document.createElement('section');
     box.id='mg-secrets';
-    box.innerHTML=Object.entries(secretArts).map(([id,art])=>
+    box.innerHTML='<p><b>함께 켜기</b> · '+(secretUIControl.slots()>1?'비전을 둘까지 함께 켤 수 있다.':'연공 「심법」 70단계(재사용 시간 35% 단축)부터 비전을 둘까지 함께 켤 수 있다.')+'</p>'+Object.entries(secretArts).map(([id,art])=>
       `<p><b>${art.name}</b> · ${art.description}<small>${art.seconds?'지속 '+art.seconds+'초':'즉시 발동'} · 발동 후 재사용 ${Math.ceil(secretUIControl.cooldownDuration())}초 · ${owned.includes(id)?'익힘':'아직 못 익힘 (이계에서 비급을 얻는다)'}</small></p>`).join('');
     list.replaceChildren(box);
     return result;
@@ -14809,7 +14816,7 @@ function yeongongCooldownSeconds(base){
     ['step','보법','이동 속도',.3,80,'%',20],
     ['dan','단전','최대 내공',50,200,'',100],
     ['mai','기맥','내공 회복 속도',1.2,130,'%',30],
-    ['sim','심법','필살기·비전 재사용 시간 단축 (새로 사용 시)',.5,100,'%']
+    ['sim','심법','필살기·비전 재사용 시간 단축 (새로 사용 시) · 70단계부터 비전을 둘까지 함께 켠다',.5,100,'%']
   ];
   const AURA_STEPS=[30,60,90];
   const firstRank=7;
@@ -14949,13 +14956,14 @@ function yeongongCooldownSeconds(base){
   }
   function ygBuy(keys2,all=false){
     if(!unlocked())return;
-    paid();let spent=0;
+    paid();let spent=0;const slotsBefore=secretUIControl.slots();
     for(const key of keys2){
       const row=ITEMS_Y.find(r=>r[0]===key);let step=level(key);
       const max=Math.min(keyLimit(row),all?Infinity:step+1);
       while(step<max&&P.silver>=cost(step)){const price=cost(step++);P.silver-=price;spent+=price;store().paid+=price;store().levels[key]=step;}
     }
     if(all)message=`사용한 은자 ${spent.toLocaleString()}`;
+    if(slotsBefore<secretUIControl.slots())message='이제 비전 무공을 둘까지 함께 켤 수 있다';
     if(spent)save();
     ygRender();
   }
@@ -18384,7 +18392,7 @@ function grantProgressEquipmentReward(id){
 /* ===== Claude: 99_auto_arts ===== */
 /* 99: 자동 사냥 중 비전 무공과 궁극기를 알아서 쓰는 켜기/끄기 (사용자 2026-12-20).
    - 자동 사냥(P.auto)이 켜져 있고, 가까이 보이는 적이 있을 때만 쓴다.
-   - 비전은 고른 비전을 먼저, 쉬는 중이면 다른 익힌 비전 중 쓸 수 있는 것을 쓴다. 내공이 모자라면 기다린다.
+   - 비전은 고른 비전을 먼저, 쉬는 중이면 다른 익힌 비전 중 쓸 수 있는 것을 쓴다. 심법 70단계부터는 둘까지 이어서 켠다. 내공이 모자라면 기다린다.
    - 설정은 이 기기에 저장한다(캐릭터와 상관없이 유지). 기본은 꺼짐. */
 {
   const KEY='hscj_auto_arts_v1';
@@ -18395,9 +18403,9 @@ function grantProgressEquipmentReward(id){
   function autoArts(){
     if(!running||!P.alive||!P.auto||time<nextTry||!near())return;
     nextTry=time+1;
-    if(state.arts&&secretUIControl.learned&&secretUIControl.learned().length&&secretUIControl.remaining()<=0){
+    if(state.arts&&secretUIControl.learned&&secretUIControl.learned().length&&!secretUIControl.full()){
       const ids=secretUIControl.learned(),sel=secretUIControl.selected();
-      const ready=id=>secretUIControl.cooldown(id)<=0&&P.mp>=secretUIControl.secretCost(id);
+      const ready=id=>!secretUIControl.enabled(id)&&secretUIControl.cooldown(id)<=0&&P.mp>=secretUIControl.secretCost(id);
       const id=ready(sel)?sel:ids.find(ready);
       if(id){secretUIControl.activate(id);return;}
     }
@@ -18441,7 +18449,6 @@ function grantProgressEquipmentReward(id){
     return result;
   };
 }
-
 
 /* ===== Claude: 99_inner_power ===== */
 /* 99: 공속 수정 + 내공 개편 (사용자 2026-12-20, 계획안: 클로드패치\내공_개편_계획안.md)
@@ -22481,7 +22488,7 @@ const OUTER_BOOKS=[];
   /* 계열별 위력 보정: 500초씩 재니 보정 없이도 모두 1.18~1.23배였다. 휘두르는 속도에 상한이 있는 권(1초 6번)은 못 빨라진 몫이 한 대의 위력으로 바뀐다 (측정값은 클로드패치\이계의층_인수인계.md) */
   const FORM_POWER={fist:1,sword:1,saber:1,spear:1,axe:1};
   window.OUTER_FORM_POWER=FORM_POWER;
-  const formless=()=>secretUIControl.current?.()==='formless';
+  const formless=()=>!!secretUIControl.enabled?.('formless');
   const aspd0=aspdMul;
   aspdMul=function(g){
     const speed=aspd0(g);
@@ -22508,7 +22515,7 @@ const OUTER_BOOKS=[];
 
   /* ---------- 기공진 ---------- */
   const RADIUS=330,DRAIN=.5,DRAIN_SECONDS=10,SLOW=.5,PULL=78,HOLD=72;
-  const fieldOn=()=>secretUIControl.current?.()==='field'&&P.alive;
+  const fieldOn=()=>!!secretUIControl.enabled?.('field')&&P.alive;
   /* 문파대전·비무장의 인물과 허수아비, 아직 싸우지 않는 사람은 빼놓는다 */
   const caught=e=>!e.dead&&!e.dummy&&!e.sectArena&&!e.ally&&!e.friendly&&!e.follower&&!needDuel(e)&&engagedOnly(e)&&
     Math.hypot(e.x-P.x,e.y-P.y)<RADIUS+(e.r||0);
@@ -22547,7 +22554,7 @@ const OUTER_BOOKS=[];
   drawFx=function(...args){
     const result=ground0(...args);
     if(!fieldOn())return result;
-    const left=secretUIControl.remaining(),grow=Math.min(1,(secretArts.field.seconds-left)/.5),fade=Math.min(1,left/.6),R=RADIUS*grow;
+    const left=secretUIControl.remaining('field'),grow=Math.min(1,(secretArts.field.seconds-left)/.5),fade=Math.min(1,left/.6),R=RADIUS*grow;
     const [x,y]=toS(P.x,P.y);
     ctx.save();ctx.globalAlpha=fade;
     const g=ctx.createRadialGradient(x,y,R*.1,x,y,R*1.42);
@@ -22564,7 +22571,7 @@ const OUTER_BOOKS=[];
     const result=top0(...args);
     if(!fieldOn())return result;
     /* 둥근 막: 바닥 원을 밑면으로 하는 얇은 반구 */
-    const left=secretUIControl.remaining(),grow=Math.min(1,(secretArts.field.seconds-left)/.5),fade=Math.min(1,left/.6),R=RADIUS*grow;
+    const left=secretUIControl.remaining('field'),grow=Math.min(1,(secretArts.field.seconds-left)/.5),fade=Math.min(1,left/.6),R=RADIUS*grow;
     const [x,y]=toS(P.x,P.y),wide=R*Math.SQRT2,tall=R*.92;
     ctx.save();ctx.globalAlpha=fade;
     const g=ctx.createRadialGradient(x,y-tall*.2,wide*.35,x,y-tall*.2,wide);
