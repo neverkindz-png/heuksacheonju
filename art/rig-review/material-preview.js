@@ -7,21 +7,36 @@
   };
   const cloth=asset('art/pungjin-atlas.png'),heads=asset('art/heads-atlas.png');
   const turningCloth=asset('art/pungjin-turn-atlas.png'),turningHeads=asset('art/heads-turn-atlas.png');
-  const weaponSets={pungjin:'풍진',heukcheon:'흑천',rift:'이계',iron:'철혈',seokrin:'석린'};
+  const weaponSets={pungjin:'풍진',heukcheon:'흑천',rift:'이계',iron:'철혈',seokrin:'석린',starter:'무명',saint:'검성'};
   const sets={...weaponSets};
   const weaponNames={fist:'권갑',sword:'검',saber:'도',spear:'창',axe:'부'};
   const weapons={};
+  // Accessories use the clothing rig's joints and do not affect its pose.
+  const relicJewelry=asset('art/saint-jewelry.png');
+  const ringSlots=['ring','ring2'];
+  const accessories={
+    R_acc:{image:relicJewelry,rect:[94,40,409,612],slots:['acc'],label:'검성의 옥패'},
+    R_neck:{image:relicJewelry,rect:[550,34,520,621],slots:['neck'],label:'청심'},
+    R_ring:{image:relicJewelry,rect:[1138,160,443,391],slots:ringSlots,label:'검성의 반지 · 음'},
+    R_ring2:{image:relicJewelry,rect:[1674,151,458,402],slots:ringSlots,label:'검성의 반지 · 양'}
+  };
+  const namedWeapons={
+    starter:{fist:'철권갑',sword:'청강검',saber:'유엽도',spear:'백철창',axe:'개산부'},
+    saint:{fist:'검성의 권갑 · 무형',sword:'검성의 검 · 무명',saber:'검성의 도 · 무한',spear:'검성의 창 · 무극',axe:'검성의 부 · 무애'}
+  };
   const mounts={
     pungjin:{sword:[[99,25],[15,117]],saber:[[94,31],[15,112]],spear:[[60,69],[112,10]],axe:[[61,68],[107,24]]},
     heukcheon:{sword:[[91,34],[18,116]],saber:[[92,34],[15,116]],spear:[[62,67],[113,10]],axe:[[60,67],[106,22]]},
     rift:{sword:[[26,100],[116,8]],saber:[[23,102],[115,12]],spear:[[60,68],[116,10]],axe:[[60,67],[108,24]]},
     iron:{sword:[[82,312],[357,27]],saber:[[96,311],[328,24]],spear:[[129,268],[358,19]],axe:[[110,269],[280,78]]},
-    seokrin:{sword:[[83,307],[351,25]],saber:[[92,310],[329,18]],spear:[[125,262],[352,18]],axe:[[118,272],[261,66]]}
+    seokrin:{sword:[[83,307],[351,25]],saber:[[92,310],[329,18]],spear:[[125,262],[352,18]],axe:[[118,272],[261,66]]},
+    starter:{sword:[[88,305],[359,14]],saber:[[99,308],[324,22]],spear:[[130,273],[361,18]],axe:[[117,281],[277,77]]},
+    saint:{sword:[[88,308],[357,16]],saber:[[96,312],[323,17]],spear:[[131,275],[360,12]],axe:[[129,274],[274,74]]}
   };
-  const gauntletRects={iron:[0,0,153,242],seokrin:[0,0,157,281]};
+  const gauntletRects={iron:[0,0,153,242],seokrin:[0,0,157,281],starter:[0,0,158,253],saint:[0,0,165,295]};
   for(const [set,label] of Object.entries(weaponSets))for(const [kind,name] of Object.entries(weaponNames)){
     const [origin,tip]=mounts[set][kind]||[null,null];
-    weapons[set+'_'+kind]={label:label+' '+name,kind,image:asset('art/'+set+'-'+kind+'.png'),origin,tip,rect:gauntletRects[set],
+    weapons[set+'_'+kind]={label:namedWeapons[set]?.[kind]||label+' '+name,kind,image:asset('art/'+set+'-'+kind+'.png'),origin,tip,rect:gauntletRects[set],
       size:({sword:54,saber:57,spear:62,axe:54}[kind]||0)*(set==='rift'?1.12:1)};
   }
   const pieces={
@@ -35,6 +50,14 @@
   const sideCloth={vest:[138,35,245,391],tails:[966,31,281,408],hat:[47,543,354,240],forearm:[998,470,256,386]};
   const backCloth={vest:[523,30,306,392],tails:[1380,33,308,407],hat:[451,546,433,215],boot:[1445,484,187,344]};
   const costumeAtlases={
+    starter:{image:asset('art/starter-atlas.png'),vest:[[87,46,251,329],[478,49,171,319],[783,47,245,315]],
+      tails:[[66,399,287,310],[443,398,208,310],[764,400,283,305]],hat:[1117,101,285,167],
+      upperArm:[1179,396,151,309],forearm:[143,768,129,280],thigh:[441,751,219,309],shin:[830,759,158,300],
+      boot:[1147,814,234,213],tailHeight:45,hatWidth:39,hatHeight:22},
+    saint:{image:asset('art/saint-atlas.png'),vest:[[92,26,238,339],[480,31,175,335],[789,33,238,328]],
+      tails:[[50,382,325,336],[434,382,235,335],[747,384,326,333]],hat:[1170,57,174,308],
+      upperArm:[1177,396,171,323],forearm:[138,762,134,291],thigh:[447,750,211,313],shin:[822,754,160,307],
+      boot:[1151,811,234,224],tailHeight:53,hatWidth:21,hatHeight:37},
     iron:{image:asset('art/iron-atlas.png'),vest:[[86,54,248,234],[481,48,162,237],[780,52,250,237]],
       tails:[[76,400,269,292],[463,401,171,284],[779,400,262,292]],hat:[1158,92,199,170],
       upperArm:[1183,401,148,299],forearm:[145,774,123,269],thigh:[449,749,200,309],shin:[831,765,154,288],boot:[1150,811,224,216],tailHeight:42,hatWidth:28,hatHeight:18},
@@ -103,6 +126,14 @@
       span(ctx,'forearm',joint.elbow,joint.hand,spec.fore*(side?1.16:1),4,4,behind,
         coat?.image||(side?turningCloth:cloth),coat?.forearm||(side?sideCloth.forearm:pieces.forearm));
       if(weapon?.kind==='fist')gauntlet(ctx,weapon,joint);
+      else {
+        const ring=accessories[joint===L?slots.ring:slots.ring2];
+        if(ring){
+          const [dx,dy]=vector(joint.elbow,joint.hand);
+          ctx.save();ctx.translate(joint.hand.x,joint.hand.y);ctx.rotate(Math.atan2(dy,dx)-Math.PI/2);
+          sprite(ctx,ring.image,ring.rect,-2,-2,4,4);ctx.restore();
+        }
+      }
     };
     ctx.save();ctx.translate(x,y);ctx.scale(mirror?-scale:scale,scale);ctx.globalAlpha*=alpha;shadow(ctx,p.air);
     arm(far,true);
@@ -118,6 +149,15 @@
     ctx.save();ctx.translate(belly.x,belly.y);
     ctx.rotate((hip.x-chest.x)*-.015);
     sprite(ctx,coat?.image||clothSheet,coat?.vest[direction]||fabric.vest,-vestWidth/2,chest.y-belly.y-8,vestWidth,hip.y-chest.y+10);ctx.restore();
+    const necklace=accessories[slots.neck],tablet=accessories[slots.acc];
+    if(necklace&&!back){
+      const width=vestWidth*(side?.22:.30);
+      sprite(ctx,necklace.image,necklace.rect,chest.x-(side?width*.14:width/2),chest.y-3,width,width*.93);
+    }
+    if(tablet&&!back){
+      const width=vestWidth*.16;
+      sprite(ctx,tablet.image,tablet.rect,hip.x-vestWidth*.27,hip.y-5,width,width*2.25);
+    }
     arm(near,false);
     const faceRect=(side?sideFaces:back?backFaces:faces)[body],headWidth=spec.head*(side?1.17:1);
     sprite(ctx,side||back?turningHeads:heads,faceRect,head.x-headWidth/2,head.y-18,headWidth,32);
@@ -128,9 +168,10 @@
     ctx.restore();
     return {x:mirror?-R.hand.x:R.hand.x,y:R.hand.y,angle:p.grip};
   }
-  const textures=[cloth,heads,turningCloth,turningHeads,...Object.values(costumeAtlases).map(c=>c.image),...Object.values(weapons).map(w=>w.image)];
-  const api={paintCharacter,loaded:false,weapons,sets,weaponSets};
-  api.ready=Promise.all(textures.map(image=>image.decode())).then(()=>{api.loaded=true;});
+  const textures=new Set([cloth,heads,turningCloth,turningHeads,...Object.values(costumeAtlases).map(c=>c.image),
+    ...Object.values(weapons).map(w=>w.image),...Object.values(accessories).map(entry=>entry.image)]);
+  const api={paintCharacter,loaded:false,weapons,sets,weaponSets,accessories};
+  api.ready=Promise.all(Array.from(textures,image=>image.decode())).then(()=>{api.loaded=true;});
   window.TexturedLayeredCharacter=api;
   const $=id=>document.getElementById(id);
   const panels=[...document.querySelectorAll('canvas[data-body]')].map(canvas=>({canvas,ctx:canvas.getContext('2d')}));
@@ -141,6 +182,14 @@
     for(const [id,name] of Object.entries(sets))select.add(new Option(name,id));
     slots[select.dataset.costume]=select.value;
     select.onchange=()=>{slots[select.dataset.costume]=select.value;};
+  }
+  for(const select of document.querySelectorAll('[data-accessory]')){
+    const slot=select.dataset.accessory;
+    for(const [id,entry] of Object.entries(accessories)){
+      if(entry.slots.includes(slot))select.add(new Option(entry.label,id));
+    }
+    select.onchange=()=>{if(select.value)slots[slot]=select.value;else delete slots[slot];};
+    select.closest('label').hidden=select.options.length===1;
   }
   const weaponSelect=$('weapon-select');
   weaponSelect.add(new Option('맨손','none'));

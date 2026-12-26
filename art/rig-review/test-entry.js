@@ -4,6 +4,7 @@ if(typeof RELEASE_TEST_BUILD!=='undefined'&&RELEASE_TEST_BUILD){
   const drawLegacy=packHero;
   const textures=window.TexturedLayeredCharacter;
   const kinds=['fist','sword','saber','spear','axe'];
+  const starterWeapons={w_cgg:'fist',w_cg:'sword',w_yy:'saber',w_bcc:'spear',w_gsb:'axe'};
   const types={male:'남성',female:'여성',elder:'노년 남성',elderFemale:'노년 여성'};
   const mode={source:'off',body:'male',sample:{hat:'pungjin',armor:'pungjin',pants:'pungjin',shoes:'pungjin',weapon:'rift_sword'}};
   const storeSlots=()=>Object.fromEntries(['hat','armor','pants','shoes'].map(slot=>[slot,slotSet(P.equip[slot],slot)]));
@@ -14,18 +15,29 @@ if(typeof RELEASE_TEST_BUILD!=='undefined'&&RELEASE_TEST_BUILD){
     if(id==='IR_'+slot)return 'rift';
     if(id==='ER_'+slot)return 'iron';
     if(id===gsetId(1,slot))return 'seokrin';
+    if(id==='R_'+slot)return 'saint';
+    if(['C0_', 'C1_', 'C2_'].some(prefix=>id===prefix+slot))return 'starter';
     return null;
   }
   function currentLook(){
     if(mode.source==='sample')return mode.sample;
-    if(mode.source!=='equip')return null;
-    const slots=storeSlots();
+    if(mode.source!=='equip'&&mode.source!=='visual')return null;
+    const sageLook=mode.source==='visual'&&textures.sets.saint&&heroLookKey()==='sageV2';
+    if(mode.source==='visual'&&!sageLook)return null;
+    const slots=sageLook?{hat:'saint',armor:'saint',pants:'saint',shoes:'saint'}:storeSlots();
     if(Object.values(slots).includes(null))return null;
     const id=P.equip.weapon;
     const kind=ITEMS[id]?.weapon;
-    const set=kinds.includes(kind)?slotSet(id,kind):null;
-    if(id&&!set)return null;
-    return {...slots,weapon:set?set+'_'+kind:'none'};
+    const set=starterWeapons[id]===kind&&kind?'starter':kinds.includes(kind)?slotSet(id,kind):null;
+    const weapon=set?set+'_'+kind:'none';
+    if(id&&!textures.weapons[weapon])return null;
+    const accessories={};
+    for(const part of ['neck','acc','ring','ring2']){
+      const item=P.equip[part];
+      const entry=textures.accessories[item];
+      if(entry&&entry.slots.includes(part))accessories[part]=item;
+    }
+    return {...slots,...accessories,weapon};
   }
   packHero=function(sx,sy,ghost,gface){
     const api=window.TexturedLayeredCharacter,look=currentLook();
@@ -62,10 +74,16 @@ if(typeof RELEASE_TEST_BUILD!=='undefined'&&RELEASE_TEST_BUILD){
     if(mode.source==='off'){status.textContent='기존 외형을 표시합니다.';return;}
     if(!currentLook()){status.textContent='현재 장비 조합은 기존 외형을 표시합니다. 지원하는 장비 조합이나 혼착 견본으로 검수할 수 있습니다.';return;}
     if(!window.TexturedLayeredCharacter?.loaded){status.textContent='복식 그림을 불러오는 중입니다.';return;}
-    status.textContent=mode.source==='sample'?'선택한 혼착 견본을 필드에 표시합니다.':'실제로 착용한 장비를 필드에 표시합니다.';
+    status.textContent={
+      sample:'선택한 혼착 견본을 필드에 표시합니다.',
+      equip:'실제로 착용한 장비를 필드에 표시합니다.',
+      visual:'현재 선택한 검성 외형과 실제 착용한 무기·장신구를 필드에 표시합니다.'
+    }[mode.source];
   }
   panel.append(make('h2','캐릭터 혼착 검수'),help,status);
-  select('적용 방식','layered-qa-mode',[['off','기존 외형'],['equip','실제 착용 장비'],['sample','혼착 견본']],value=>mode.source=value);
+  const modes=[['off','기존 외형'],['equip','실제 착용 장비'],['sample','혼착 견본']];
+  if(textures.sets.saint)modes.push(['visual','검성 형상변환']);
+  select('적용 방식','layered-qa-mode',modes,value=>mode.source=value);
   select('체형','layered-qa-body',Object.entries(types),value=>mode.body=value);
   const names=textures.sets;
   for(const [slot,label] of [['hat','삿갓'],['armor','갑의'],['pants','바지'],['shoes','신']]){
@@ -76,6 +94,11 @@ if(typeof RELEASE_TEST_BUILD!=='undefined'&&RELEASE_TEST_BUILD){
   const weaponOptions=Object.entries(textures.weapons).map(([id,weapon])=>[id,weapon.label]);
   weaponOptions.push(['none','맨손']);
   select('무기','layered-qa-weapon',weaponOptions,value=>mode.sample.weapon=value).value=mode.sample.weapon;
+  for(const [slot,label] of [['neck','목걸이'],['acc','옥패'],['ring','반지 첫째 칸'],['ring2','반지 둘째 칸']]){
+    const options=Object.entries(textures.accessories)
+      .filter(([,entry])=>entry.slots.includes(slot)).map(([id,entry])=>[id,entry.label]);
+    if(options.length)select(label,'layered-qa-'+slot,[['','착용 안 함'],...options],value=>mode.sample[slot]=value);
+  }
   const compare=make('a','네 체형 나란히 보기');compare.href=new URL('네_체형_풍진_검수.html',textureRoot).href;compare.target='_blank';compare.rel='noopener';
   const close=make('button','필드에서 보기','layered-qa-close');close.type='button';close.className='ghost sm';close.onclick=()=>panel.close();
   footer.append(compare,close);panel.append(footer);document.body.append(panel);

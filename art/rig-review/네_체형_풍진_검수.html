@@ -27,7 +27,13 @@ figure{margin:0;background:#251f19;border:1px solid #4d4334;border-radius:8px;ov
   <button type="button" id="hat" aria-pressed="false">머리 장비</button><button type="button" id="game-size" aria-pressed="false">인게임 크기</button><button type="button" id="pause" aria-pressed="false">정지</button>
 </div>
 <div class="bar" aria-label="장착 부위">
-  <label>삿갓 <select data-costume="hat"></select></label><label>갑의 <select data-costume="armor"></select></label><label>바지 <select data-costume="pants"></select></label><label>신 <select data-costume="shoes"></select></label><label>무기 <select id="weapon-select"></select></label>
+  <label>머리 장비 <select data-costume="hat"></select></label><label>갑의 <select data-costume="armor"></select></label><label>바지 <select data-costume="pants"></select></label><label>신 <select data-costume="shoes"></select></label><label>무기 <select id="weapon-select"></select></label>
+</div>
+<div class="bar" aria-label="장신구">
+  <label>목걸이 <select data-accessory="neck"><option value="">착용 안 함</option></select></label>
+  <label>옥패 <select data-accessory="acc"><option value="">착용 안 함</option></select></label>
+  <label>반지 첫째 칸 <select data-accessory="ring"><option value="">착용 안 함</option></select></label>
+  <label>반지 둘째 칸 <select data-accessory="ring2"><option value="">착용 안 함</option></select></label>
 </div>
 <section class="grid" aria-label="네 체형">
   <figure><canvas width="278" height="246" data-body="male" aria-label="남성의 복식 검수"></canvas><figcaption>남성</figcaption></figure>
