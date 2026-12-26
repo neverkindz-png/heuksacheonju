@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 22:40:12 cc734fc · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 22:49:02 f356748 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3382,7 +3382,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 22:40:12 cc734fc · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 22:49:02 f356748 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -11232,8 +11232,35 @@ const combatAccuracy=entity=>Math.round(realmStep(entity.realm||0)*2+
   (entity===P?gear('acc'):entity.acc??(entity.boss?8:entity.elite?3:0)));
 const combatEvasion=entity=>Math.round(realmStep(entity.realm||0)*2+
   (entity===P?gear('eva'):entity.eva??(entity.boss?6:entity.elite?2:0)));
+/* 100%를 넘은 적중 (사용자 2026-12-26 "적중이 100%가 넘어가면 상대 회피 수치를 깎고, 이미 회피를 넘어서면 방어도도 깎자").
+   넘친 1마다 상대 회피를 1 깎고, 회피를 다 깎고도 남으면 남은 1마다 방어도를 1% 깎는다(최대 50%).
+   쓰는 값은 소지품 창에 보이는 적중·회피 %다. 서로에게 똑같이 적용된다.
+   적중 100%까지의 효과(가진 적중만큼 방어 무시, 최대 60%)는 09_sets.js 에 그대로 있다. */
+const accuracyPierceLimit=.5;
+function accuracyOverflow(attacker,defender){
+  const accuracy=attacker===P?gear('acc'):attacker?.acc??(attacker?.boss?8:attacker?.elite?3:0);
+  const extra=Math.max(0,accuracy-100);
+  if(!extra||!defender)return {evasion:0,defense:0};
+  const evasion=Math.max(0,defender===P?gear('eva'):defender.eva??(defender.boss?6:defender.elite?2:0));
+  const used=Math.min(extra,evasion);
+  return {evasion:used,defense:Math.min(accuracyPierceLimit,(extra-used)/100)};
+}
 const combatHitChance=(attacker,defender,bonus=0)=>Math.max(.35,Math.min(.99,
-  .90+combatAccuracyGap(attacker,defender)*.008+bonus));
+  .90+(combatAccuracyGap(attacker,defender)+accuracyOverflow(attacker,defender).evasion)*.008+bonus));
+{
+  const calcBefore=calc;
+  calc=function(attacker,defender,...args){
+    const result=calcBefore(attacker,defender,...args);
+    const cut=accuracyOverflow(attacker,defender).defense;
+    if(!cut||!result||typeof result.v!=='number')return result;
+    const duel=martialDuelPair(attacker,defender);
+    let defense=defender===P?pDef(duel):defender.def||0;
+    if(attacker===P&&defender!==P)defense*=1-Math.min(.6,gear('acc')/100);
+    const shown=value=>Math.max(0,duel?martialDuelDefense(value):value);
+    result.v=Math.max(1,Math.round(result.v*(60+shown(defense))/(60+shown(defense*(1-cut)))));
+    return result;
+  };
+}
 const martialOpponent=entity=>!!(entity.npc||entity.patrol||entity.feud||entity.chapter8Enemy||
   entity.human&&!['trav','merc','gwb'].includes(entity.type));
 function martialDuelPair(attacker,defender){
@@ -14482,7 +14509,7 @@ function innerEnergyRecovery(){
     '공격':'기본 공격과 무공의 피해를 높입니다.',
     '공격력':'기본 공격과 무공의 피해를 높입니다.',
     '방어':'받는 피해를 줄입니다.',
-    '적중':'상대의 회피를 뚫고 공격을 맞힐 가능성을 높입니다.',
+    '적중':'상대의 회피를 뚫고 공격을 맞힐 가능성을 높입니다. 100%를 넘은 만큼 상대 회피를 깎고, 그래도 남으면 상대 방어도를 깎습니다(최대 50%).',
     '경공':'달리기와 경공 이동에 영향을 줍니다.'
   };
   const style=document.createElement('style');
@@ -22551,13 +22578,14 @@ const OUTER_BOOKS=[];
      1층은 이계 4강, 2층은 천외 무기·방어구와 이계무공을 얻은 몸, 3층은 장신구까지 갖춘 몸을 기준으로 잡았다.
      hit = 한 대의 최소 피해(최대 체력 비율). 환술 분신은 체력에 비례해 때리므로, 이것이 없으면 장비가 좋아질수록 환술보다 쉬워진다.
      acc = 적중(단련한 회피에 거의 다 빗나가던 것을 막는다), aggro = 알아채는 거리(환술처럼 여럿이 몰려온다).
+     eva = 회피. 100%를 넘은 적중이 방어도를 깎게 된 뒤에도(32_hit_and_stagger) 환술보다 무르지 않게 한다.
      잰 값은 클로드패치\이계의층_인수인계.md. 값을 바꾸면 반드시 환술 던전과 나란히 잰다. */
 const OUTER_FLOORS=[
-  {id:'outer_1',n:1,name:'이계의층 · 무너진 병기고',theme:10,skin:'outerA',hp:750000,def:930,atk:18000,hit:.024,acc:100,aggro:240,boss:'병기고를 삼킨 자',bossHp:2100000,bossAtk:21000,bossArt:'rift_brute',
+  {id:'outer_1',n:1,name:'이계의층 · 무너진 병기고',theme:10,skin:'outerA',hp:750000,def:930,atk:18000,hit:.024,acc:100,eva:10,aggro:240,boss:'병기고를 삼킨 자',bossHp:2100000,bossAtk:21000,bossArt:'rift_brute',
     silver:[10000,11500],bossSilver:[27000,32000],drop:'천외 무기·방어구 · 이계무공서 · 비전 비급',arts:['rift_soldier','rift_patrol']},
-  {id:'under_2',n:2,name:'이계의층 · 눈먼 보고',theme:6,skin:'outerB',hp:920000,def:970,atk:22500,hit:.0265,acc:110,aggro:240,boss:'보옥을 문 자',bossHp:2700000,bossAtk:27000,bossArt:'rift_envoy',
+  {id:'under_2',n:2,name:'이계의층 · 눈먼 보고',theme:6,skin:'outerB',hp:920000,def:970,atk:22500,hit:.0265,acc:110,eva:15,aggro:240,boss:'보옥을 문 자',bossHp:2700000,bossAtk:27000,bossArt:'rift_envoy',
     silver:[16000,18500],bossSilver:[43000,50000],drop:'천외 장신구 · 이계무공서 · 비전 비급',arts:['rift_patrol','rift_brute']},
-  {id:'abyss_3',n:3,name:'이계의층 · 이름 없는 바닥',theme:4,skin:'outerC',hp:1080000,def:1010,atk:25500,hit:.027,acc:120,aggro:240,boss:'열한째의 그림자',bossHp:3400000,bossAtk:31000,bossArt:'rift_envoy',
+  {id:'abyss_3',n:3,name:'이계의층 · 이름 없는 바닥',theme:4,skin:'outerC',hp:1080000,def:1010,atk:25500,hit:.027,acc:120,eva:20,aggro:240,boss:'열한째의 그림자',bossHp:3400000,bossAtk:31000,bossArt:'rift_envoy',
     silver:[26000,30000],bossSilver:[74000,86000],drop:'천외석(강화 재료) · 우두머리는 천외정수',arts:['rift_soldier','rift_brute','rift_patrol']}
 ];
 {
@@ -22639,7 +22667,7 @@ const OUTER_FLOORS=[
     e.art=isBoss?f.bossArt:ET[e.type].outerArtKey;
     e.s=isBoss?2.15:e.art==='rift_brute'?1.62:e.art==='rift_patrol'?1.5:1.35;
     e.maxHp=isBoss?f.bossHp:f.hp;e.hp=e.maxHp*fraction;
-    e.def=f.def+(isBoss?60:0);e.acc=f.acc;e.aggro=Math.max(e.aggro||0,f.aggro);
+    e.def=f.def+(isBoss?60:0);e.acc=f.acc;e.eva=f.eva;e.aggro=Math.max(e.aggro||0,f.aggro);
     /* 피해 = 공격 × 60 ÷ (60 + 방어). 최소 피해 비율을 공격력으로 되돌려 큰 쪽을 쓴다 */
     const least=f.hit*pMaxHp()*(60+pDef())/60;
     e.atk=Math.round(isBoss?Math.max(f.bossAtk,least*f.bossAtk/f.atk):Math.max(f.atk,least));
