@@ -7,7 +7,8 @@
   };
   const cloth=asset('art/pungjin-atlas.png'),heads=asset('art/heads-atlas.png');
   const turningCloth=asset('art/pungjin-turn-atlas.png'),turningHeads=asset('art/heads-turn-atlas.png');
-  const weaponSets={pungjin:'풍진',heukcheon:'흑천',rift:'이계',iron:'철혈',seokrin:'석린',starter:'무명',saint:'검성'};
+  const hands=asset('art/hands-atlas.png');
+  const weaponSets={pungjin:'풍진',heukcheon:'흑천',rift:'이계',iron:'철혈',seokrin:'석린',starter:'무명',saint:'검성',hanwol:'한월',noejeong:'뇌정'};
   const sets={...weaponSets};
   const weaponNames={fist:'권갑',sword:'검',saber:'도',spear:'창',axe:'부'};
   const weapons={};
@@ -31,9 +32,12 @@
     iron:{sword:[[82,312],[357,27]],saber:[[96,311],[328,24]],spear:[[129,268],[358,19]],axe:[[110,269],[280,78]]},
     seokrin:{sword:[[83,307],[351,25]],saber:[[92,310],[329,18]],spear:[[125,262],[352,18]],axe:[[118,272],[261,66]]},
     starter:{sword:[[88,305],[359,14]],saber:[[99,308],[324,22]],spear:[[130,273],[361,18]],axe:[[117,281],[277,77]]},
-    saint:{sword:[[88,308],[357,16]],saber:[[96,312],[323,17]],spear:[[131,275],[360,12]],axe:[[129,274],[274,74]]}
+    saint:{sword:[[88,308],[357,16]],saber:[[96,312],[323,17]],spear:[[131,275],[360,12]],axe:[[129,274],[274,74]]},
+    hanwol:{sword:[[84,309],[366,20]],saber:[[98,309],[330,20]],spear:[[133,277],[378,15]],axe:[[112,279],[286,79]]},
+    noejeong:{sword:[[86,305],[361,13]],saber:[[90,314],[333,12]],spear:[[133,271],[378,10]],axe:[[128,276],[284,72]]}
   };
-  const gauntletRects={iron:[0,0,153,242],seokrin:[0,0,157,281],starter:[0,0,158,253],saint:[0,0,165,295]};
+  const gauntletRects={iron:[0,0,153,242],seokrin:[0,0,157,281],starter:[0,0,158,253],saint:[0,0,165,295],
+    hanwol:[0,0,174,261],noejeong:[0,0,163,303]};
   for(const [set,label] of Object.entries(weaponSets))for(const [kind,name] of Object.entries(weaponNames)){
     const [origin,tip]=mounts[set][kind]||[null,null];
     weapons[set+'_'+kind]={label:namedWeapons[set]?.[kind]||label+' '+name,kind,image:asset('art/'+set+'-'+kind+'.png'),origin,tip,rect:gauntletRects[set],
@@ -47,9 +51,20 @@
   const faces={male:[150,20,385,580],female:[759,61,337,539],elder:[171,647,368,562],elderFemale:[745,700,365,503]};
   const sideFaces={male:[73,4,348,420],female:[525,20,317,405],elder:[945,10,337,428],elderFemale:[1394,48,331,384]};
   const backFaces={male:[101,447,289,409],female:[538,462,267,394],elder:[969,450,291,408],elderFemale:[1402,496,290,368]};
+  const handRects={male:[83,48,426,585],female:[653,61,368,557],elder:[1153,46,434,590],elderFemale:[1741,65,365,563]};
   const sideCloth={vest:[138,35,245,391],tails:[966,31,281,408],hat:[47,543,354,240],forearm:[998,470,256,386]};
   const backCloth={vest:[523,30,306,392],tails:[1380,33,308,407],hat:[451,546,433,215],boot:[1445,484,187,344]};
   const costumeAtlases={
+    hanwol:{image:asset('art/hanwol-atlas.png'),vest:[[72,24,281,358],[472,25,177,352],[766,24,284,327]],
+      tails:[[64,383,289,336],[449,383,198,327],[762,383,294,336]],hat:[1137,58,240,241],
+      upperArm:[1183,381,159,332],forearm:[132,755,135,303],thigh:[429,745,233,322],shin:[815,742,181,320],
+      boot:[1143,796,244,238],tailHeight:48,hatWidth:33,hatHeight:34},
+    noejeong:{image:asset('art/noejeong-atlas.png'),vest:[[74,37,280,340],[480,34,173,343],[767,39,282,327]],
+      tails:[[63,392,303,326],[450,394,208,326],[758,393,299,326]],
+      hatImage:asset('art/noejeong-band.png'),hatViews:[[53,216,628,202],[742,231,685,291],[1475,212,647,350]],
+      hatWidths:[1.01,1.18,1.01],hatHeights:[7,10,12],hatOffset:-10,
+      upperArm:[1175,399,164,321],forearm:[136,761,135,300],thigh:[431,746,237,320],shin:[824,758,160,308],
+      boot:[1144,803,247,238],tailHeight:48},
     starter:{image:asset('art/starter-atlas.png'),vest:[[87,46,251,329],[478,49,171,319],[783,47,245,315]],
       tails:[[66,399,287,310],[443,398,208,310],[764,400,283,305]],hat:[1117,101,285,167],
       upperArm:[1179,396,151,309],forearm:[143,768,129,280],thigh:[441,751,219,309],shin:[830,759,158,300],
@@ -126,13 +141,15 @@
       span(ctx,'forearm',joint.elbow,joint.hand,spec.fore*(side?1.16:1),4,4,behind,
         coat?.image||(side?turningCloth:cloth),coat?.forearm||(side?sideCloth.forearm:pieces.forearm));
       if(weapon?.kind==='fist')gauntlet(ctx,weapon,joint);
-      else {
+      else{
         const ring=accessories[joint===L?slots.ring:slots.ring2];
-        if(ring){
-          const [dx,dy]=vector(joint.elbow,joint.hand);
-          ctx.save();ctx.translate(joint.hand.x,joint.hand.y);ctx.rotate(Math.atan2(dy,dx)-Math.PI/2);
-          sprite(ctx,ring.image,ring.rect,-2,-2,4,4);ctx.restore();
-        }
+        const [dx,dy]=vector(joint.elbow,joint.hand);
+        const width=spec.fore*.66;
+        ctx.save();ctx.translate(joint.hand.x,joint.hand.y);ctx.rotate(Math.atan2(dy,dx)-Math.PI/2);
+        if(joint===L)ctx.scale(-1,1);
+        sprite(ctx,hands,handRects[body],-width/2,-2,width,width*1.25);
+        if(ring)sprite(ctx,ring.image,ring.rect,-1.4,2.3,2.8,2.8);
+        ctx.restore();
       }
     };
     ctx.save();ctx.translate(x,y);ctx.scale(mirror?-scale:scale,scale);ctx.globalAlpha*=alpha;shadow(ctx,p.air);
@@ -161,14 +178,17 @@
     arm(near,false);
     const faceRect=(side?sideFaces:back?backFaces:faces)[body],headWidth=spec.head*(side?1.17:1);
     sprite(ctx,side||back?turningHeads:heads,faceRect,head.x-headWidth/2,head.y-18,headWidth,32);
-    if(hat){
+    if(hat&&hatLook?.hatViews){
+      const width=headWidth*hatLook.hatWidths[direction];
+      sprite(ctx,hatLook.hatImage,hatLook.hatViews[direction],head.x-width/2,head.y+hatLook.hatOffset,width,hatLook.hatHeights[direction]);
+    }else if(hat){
       const width=hatLook?.hatWidth||52,height=hatLook?.hatHeight||19;
       sprite(ctx,hatLook?.image||clothSheet,hatLook?.hat||fabric.hat,head.x-width/2,head.y-24-(height>24?13:4),width,height);
     }
     ctx.restore();
     return {x:mirror?-R.hand.x:R.hand.x,y:R.hand.y,angle:p.grip};
   }
-  const textures=new Set([cloth,heads,turningCloth,turningHeads,...Object.values(costumeAtlases).map(c=>c.image),
+  const textures=new Set([cloth,heads,turningCloth,turningHeads,hands,...Object.values(costumeAtlases).flatMap(c=>c.hatImage?[c.image,c.hatImage]:[c.image]),
     ...Object.values(weapons).map(w=>w.image),...Object.values(accessories).map(entry=>entry.image)]);
   const api={paintCharacter,loaded:false,weapons,sets,weaponSets,accessories};
   api.ready=Promise.all(Array.from(textures,image=>image.decode())).then(()=>{api.loaded=true;});
