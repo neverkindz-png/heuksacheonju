@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 14:34:40 efa1cd6 · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 15:42:07 960b22d · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3381,7 +3381,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 14:34:40 efa1cd6 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 15:42:07 960b22d · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -14074,7 +14074,7 @@ function livingFactionPower(faction){
   };
   function dungeonEncounter(){
     const id=M?.id;
-    if(!DUNGEONS[id]||war8()||id==='sect_arena'){expedition=null;return;}
+    if(!DUNGEONS[id]||war8()||id==='sect_arena'||id==='otherland'){expedition=null;return;}
     if(expedition?.id!==id)expedition={id,map:null,unit:null,party:false};
     if(expedition.map!==M){
       const site=otherworldById.get(id),required=site?.[3]??DUNGEONS[id].minRealm??1;
@@ -16845,7 +16845,9 @@ const artUpgrade=(()=>{
   const sceneKinds={rift_soldier:'soldier',rift_patrol:'patrol',rift_brute:'brute',rift_envoy:'envoy'};
   const dungeonKinds={ash:'soldier',basalt:'brute',clay:'brute'};
   const sceneScale={soldier:1.3,patrol:1.5,brute:1.9,envoy:1.75};
-  const stoneTints={basalt:'grayscale(.8) contrast(1.1)',clay:'sepia(.25) saturate(1.22)'};
+  const stoneTints={basalt:'grayscale(.8) contrast(1.1)',clay:'sepia(.25) saturate(1.22)',
+    /* 이계의 열 사람 가운데 둘 (15장). 고유 동작 그림이 올 때까지 색과 몸집으로 가른다 */
+    chamwol:'grayscale(.9) brightness(1.5) contrast(1.08)',jinak:'sepia(.75) saturate(1.5) hue-rotate(-14deg) brightness(.82)'};
   const tinted=new Map();
   function load(kind){
     if(sheets.has(kind))return sheets.get(kind);
@@ -16876,7 +16878,7 @@ const artUpgrade=(()=>{
     const source=load(kind)[sheet];
     if(!loaded(source))return false;
     const type=actor.riftSkin||actor.otherworldType;
-    const image=kind==='brute'&&stoneTints[type]?stoneArt(source,type,sheet):source;
+    const image=stoneTints[type]&&(kind==='brute'||type==='chamwol')?stoneArt(source,type,sheet):source;
 
     let col=0;
     if(sheet==='stand')col=Math.floor(time*1.6+(actor.x||0)*.01)%4;
@@ -18795,6 +18797,7 @@ setTimeout(boot,60);
    - 즉위: 서막이 끝나 제1장이 시작되는 때(Q.pqDone). 이 시점의 무혼을 Q.oldCultLord.frozen 에 적고 다시는 오르지 않는다.
    - 무혼: 칠존급. 검마(1125)·패산군(1110)의 시작값과 같은 높이에서 시작해 재위 중에만 조금 자란다.
      서막을 이미 지난 저장은 상한값에서 멈춘 것으로 본다.
+   - 마교가 무림을 침범할 때 참전하지 않는다(사용자 2026-12-26). 침공·강호대전 장면과 전투의 마교 편에 넣지 말 것.
    - 칠존 호칭은 주지 않는다. 물러난 뒤에는 마월별원에 머문다. */
 {
   const ID='old_cult_lord',NAME='적월천마';
@@ -18805,7 +18808,13 @@ setTimeout(boot,60);
     const wongi=reigning()?Math.min(LIMIT,Math.round(START+hours*PER_HOUR)):(Q?.oldCultLord?.frozen??LIMIT);
     return {wongi,realm:realmForWongi(wongi)};
   };
-  const retiredTalk=()=>say([
+  /* 마교 침공(step 22)부터 강호대전이 끝날 때(39)까지 */
+  const warTalk=()=>say([
+    [ME,'총단이 비었던데, 여기 계셨습니까.'],
+    [NAME,'그 아이의 싸움이다. 내가 나서면 이겨도 내가 이긴 것이 되고, 져도 내가 진 것이 되지.'],
+    [NAME,'장로들이 세 번 찾아왔다. 세 번 다 차만 마시고 갔어. 나는 이 산을 내려가지 않는다.']
+  ]);
+  const retiredTalk=()=>Q.step>=22&&Q.step<40?warTalk():say([
     [NAME,'구연의 주인이 이 늙은이를 다 찾아왔군.'],
     [ME,'총단의 의자는 이제 비워 두셨다고 들었습니다.'],
     [NAME,'쫓겨난 게 아니다. 그 아이가 앉을 만해졌을 때 내가 먼저 일어났지. 의자는 하나고, 둘이 앉으면 부러진다.'],
@@ -18893,6 +18902,10 @@ setTimeout(boot,60);
      boss    우두머리. adds 는 체력이 줄 때 나오는 무리
      dungeon 던전 id 에서 n 마리와 우두머리
      hub     의뢰판. need 개를 마치면 다음으로 갈 수 있다
+     duel    bosses 와 결투. 쓰러지지 않고 무릎을 꿇었다 일어난다. 모두 합쳐 falls 번 꿇리면 끝 (15장)
+     run     from → to 로 secs 초 안에 달아난다. chase 가 뒤쫓고 block 이 길을 막는다. 문(rift)이 그동안 좁아진다 (15장)
+   단계에 map:'던전 id' 를 적으면 강호가 아니라 그 지도에서 진행한다. 자리는 mapSites:{id:[칸x,칸y]},
+     들어가는 곳은 gateSite(강호의 자리 id). 지도는 questEngine.maps 에 등록한다. scene 을 적으면 대화 뒤에 영상을 튼다(talk·go).
    저장: Q[key]={m:큰 단계, job:맡은 의뢰, jobs:{id:{i,done,saved,fail}}, w:물결, pick:{}, dk,db}
      물결·매복·닫은 균열·막아 낸 큰 무리(hs) 단위로 저장한다. 쓰러지거나 껐다 켜면 그 물결부터 이어진다.
    같은 편(R.cast)은 WA 배열의 그림 배우이고, 적(R.units)은 mobs 의 진짜 몹이다. 적은 가까운 편을 노리기도 한다. */
@@ -18910,7 +18923,10 @@ const questEngine={};
     basalt:{art:['rift_brute'],name:'현무암 거령',elite:'현무암 파성장'},
     /* 계약병: 이계의 힘을 산 사람들. 이계 갑옷이 몸에 붙어 버렸다 (9장부터) */
     pact:{mob:'ash',art:['rift_patrol'],name:'계약병',elite:'계약병 우두머리'},
-    hound:{mob:'ash',art:['rift_patrol'],name:'이계 추적병',elite:'추적대 조장'}};
+    hound:{mob:'ash',art:['rift_patrol'],name:'이계 추적병',elite:'추적대 조장'},
+    guard:{mob:'clay',art:['rift_patrol'],name:'왕성 파수병',elite:'왕성 파수장'}};
+  const maps=questEngine.maps=new Map();
+  const onMap=st=>st?.map?M!==WORLD&&M.id===st.map:M===WORLD;
 
   /* ---------- 진행 상태 ---------- */
   const chapter=()=>running&&Q?QUEST_CHAPTERS.find(c=>c.unlocked()&&(state(c).m<c.steps.length||state(c).extra))||null:null;
@@ -18936,6 +18952,7 @@ const questEngine={};
   /* ---------- 자리 찾기 ---------- */
   const roomy=(x,y,need)=>{let ok=0;for(let k=0;k<12;k++)if(lineOk(x,y,x+Math.cos(k*.5236)*330,y+Math.sin(k*.5236)*330,20))ok++;return ok>=need;};
   function site(c,id){
+    if(c.mapSites?.[id])return [(c.mapSites[id][0]+.5)*T,(c.mapSites[id][1]+.5)*T];
     if(c.cache.has(id))return c.cache.get(id);
     const raw=c.sites[id],[tx,ty]=typeof raw==='function'?raw():raw;
     let best=null;
@@ -18983,11 +19000,23 @@ const questEngine={};
 
   /* ---------- 적 ---------- */
   const parse=text=>text.split(',').map(p=>{const m=/^(\+?)(\w+):(\d+)$/.exec(p.trim());return {t:m[2],elite:!!m[1],n:+m[3]};});
+  /* 총공세와 이계의 군은 흑사천주를 보고 병력을 고른다 (tough 를 켠 장: 8~15장).
+     공격력 × 가장 센 무공의 위력, 체력 × 방어를 무혼 1,100대의 몸과 견주어 적의 체력과 공격력을 올린다.
+     1보다 작아지지 않으므로 약한 몸이라고 적이 약해지지는 않는다 */
+  function might(c,rank){
+    if(!c.tough)return {hp:1,atk:1};
+    let art=6;
+    for(const g of Object.values(MG))if(activeMartial(g)&&(g.tier===1||P.learned.includes(g.id)))art=Math.max(art,g.pow*(g.hits||1)/g.spd*(.68+.32*(P.mast[g.id]||0)/100));
+    const edge=realmMul(P.realm,rank)*(1+pCrit()*(critPower()-1)),guard=Math.max(.05,realmMul(rank,P.realm));   /* 경지 차이와 치명까지 본다 */
+    const hit=pAtk()*art*edge/9900,body=pMaxHp()*(60+pDef())/guard/7.9e6,[a,b]=c.tough;
+    /* 다 갖춘 몸은 세트 효과·궁극기까지 겹쳐 셈보다 훨씬 세다. 실제로 재어 맞춘 지수다 */
+    return {hp:a*Math.max(1,Math.min(150,hit**1.6)),atk:b*Math.max(1,Math.min(120,body**1.2))};
+  }
   function unit(c,type,elite,p,extra){
     const k=TYPE[type],e=makeMob(k.mob||type,p[0],p[1]);
-    const rank=canonicalRealm(Math.max(6,(P.realm||0)-(elite?1:2)));
-    e.hp=e.maxHp=Math.round(e.maxHp*(c.hpMul||1)*(elite?3:1));
-    e.atk=Math.round(e.atk*(c.atkMul||1)*(elite?1.2:1));
+    const rank=canonicalRealm(Math.max(6,(P.realm||0)-(elite?1:2))),up=might(c,rank);
+    e.hp=e.maxHp=Math.round(e.maxHp*(c.hpMul||1)*(elite?3:1)*up.hp*(extra?.soft||1));
+    e.atk=Math.round(e.atk*(c.atkMul||1)*(elite?1.2:1)*up.atk);
     Object.assign(e,{qe:true,keep:true,hostile:true,tm:'h',aggro:1100,realm:rank,riftSkin:k.mob||type,qeElite:elite,
       art:k.art[Math.floor(Math.random()*k.art.length)],name:elite?k.elite:k.name},extra||{});
     if(elite)e.s=(e.s||e.look?.s||1.36)*1.16;
@@ -19077,7 +19106,7 @@ const questEngine={};
       fx.push({k:'arc',x:a.x,y:a.y,a:a.face,spread:a.npc?2.1:1.5,r:a.npc?120:56,t:.16,max:.16,col:a.npc?'255,222,160':'215,208,190'});
       for(const e of a.npc?R.units.filter(e=>!e.dead&&Math.hypot(e.x-a.x,e.y-a.y)<a.reach+e.r):[t]){
         e.hp-=e.maxHp*a.power*(e.boss?.22:1);e.hitT=.12;
-        if(e.hp<=0){if(e.boss)e.hp=1;else{e.hp=1;killEnemy(e);}}
+        if(e.hp<=0){if(e.undying)kneelDown(e);else if(e.boss)e.hp=1;else{e.hp=1;killEnemy(e);}}
       }
     }
     R.cast=R.cast.filter(a=>{
@@ -19148,8 +19177,14 @@ const questEngine={};
   }
   function finish(c,saved){
     const st=step(c),s=state(c),auto=P.qa?.k==='main';
+    if(st.scene&&R.shown!==c.key+stepKey(c)){
+      R.shown=c.key+stepKey(c);dropUnits();
+      csPlay(st.scene(),[P.x,P.y],()=>finish(c,saved));
+      return;
+    }
+    R.shown='';
     const party=st.party,key=stepKey(c);
-    s.w=0;delete s.f;delete s.dk;delete s.db;delete s.hs;
+    s.w=0;delete s.f;delete s.dk;delete s.db;delete s.hs;delete s.rt;
     st.done?.(s,saved);
     P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;
     if(s.extra){
@@ -19174,7 +19209,7 @@ const questEngine={};
   function fail(c,text){
     const s=state(c),auto=P.qa?.k==='main';
     if(s.job)s.jobs[s.job].fail=(s.jobs[s.job].fail||0)+1;
-    s.w=0;delete s.f;
+    s.w=0;delete s.f;s.rt=(s.rt||0)+1;   /* 다시 달릴 때마다 시간을 조금 더 준다 (run) */
     clearRun();R.cool=time+4;
     P.qa=null;P.target=null;save();
     showTitle('막지 못했다',text);
@@ -19190,6 +19225,53 @@ const questEngine={};
   const near=(p,r)=>Math.hypot(P.x-p[0],P.y-p[1])<r;
   const waveText=(st,s)=>st.waves.length>1?`${s.w+1}/${st.waves.length} 물결 · 남은 적 ${alive().length}`:`남은 적 ${alive().length}`;
   const HANDLE={
+    /* 쓰러뜨릴 수 없는 상대. 무릎을 꿇린 횟수로 끝난다 */
+    duel(c,st,s){
+      const p=R.center=site(c,st.at);
+      if(!R.live){
+        if(!near(p,380))return;
+        if(st.intro&&!R.told){R.told=true;talkThen(st.intro);return;}
+        R.live=true;R.over=0;R.foes=[];const up=might(c,canonicalRealm(Math.max(6,P.realm||0)));
+        for(const b of st.bosses){
+          const at=spread(p,210,330)||p;
+          const e=makeBoss({id:'qe_'+c.key+'_'+b.skin,name:b.name,x:at[0]/T-.5,y:at[1]/T-.5,realm:canonicalRealm(Math.max(6,P.realm||0)),
+            hp:Math.round(b.hp*up.hp),atk:Math.round(b.atk*up.atk),def:b.def||60,col:b.col||'#c0a890',art:b.art,riftSkin:b.skin,s:b.s||1.8,desc:b.desc});
+          Object.assign(e,{qe:true,keep:true,hostile:true,tm:'h',awake:true,met:true,talked:true,undying:true,falls:0,rival:b.rival},b.extra);
+          R.foes.push(e);R.units.push(e);mobs.push(e);
+        }
+        engagedBoss=R.foes[0];
+      }
+      const falls=R.foes.reduce((n,e)=>n+e.falls,0);
+      R.bar=[st.t,'무릎을 꿇린 횟수 '+falls+'/'+st.falls+' · '+R.foes.map(e=>e.kneel>0?e.name+' 무릎':e.name+' '+Math.ceil(100*e.hp/e.maxHp)+'%').join(' · '),Math.min(1,falls/st.falls)];
+      if(!R.over&&falls>=st.falls&&R.foes.every(e=>e.falls)){R.over=time;for(const e of R.foes)e.kneel=99;}
+      if(R.over&&time-R.over>1.6){if(st.outro)talkThen(st.outro,()=>finish(c));else finish(c);}
+    },
+    run(c,st,s){
+      const a=site(c,st.from),b=site(c,st.to);
+      R.path||=roadOf(a,b);
+      if(!R.live){
+        R.center=a;
+        if(!near(a,340)||time<(R.cool||0))return;
+        if(st.intro&&!R.told){R.told=true;talkThen(st.intro);return;}
+        R.live=true;R.t=0;R.spawned=0;R.pi=0;R.next=time+3;
+        R.gate=prop(st.prop||'rift',st.name||'닫히는 문',b,0,{big:st.big||2.4,prog:0});
+      }
+      R.center=[P.x,P.y];
+      const secs=st.secs+Math.min(60,15*(s.rt||0)),total=R.path.length,left=secs-R.t;
+      R.gate.prog=Math.min(.96,R.t/secs);
+      for(const x of R.cast)if(x.fighter)x.home=[P.x-60,P.y+50];
+      for(let i=Math.min(total-1,R.pi+14);i>R.pi;i--)if(near(R.path[i],150)){R.pi=i;break;}
+      const wall=R.units.filter(e=>!e.dead&&e.block);
+      if(R.spawned<st.block.length&&R.pi>=total*(R.spawned+.8)/(st.block.length+1)){
+        pack(c,st.block[R.spawned++],R.path[Math.min(total-1,R.pi+7)],40,230,{block:true,soft:.4});toast('앞을 막아섰다! 뚫고 나간다','#ff9a7a');shake=7;
+      }
+      if(time>=R.next){R.next=time+(st.every||9);if(alive().length<(st.cap||14))pack(c,st.chase,R.path[Math.max(0,R.pi-8)],40,200,{soft:.6});}
+      for(const e of R.units)if(!e.dead&&!e.block&&dist(e,P)>1300)e.dead=true;
+      mobs=mobs.filter(e=>!(e.qe&&e.dead));
+      R.bar=[st.t,'남은 시간 '+Math.max(0,Math.ceil(left))+'초 · 길 '+Math.min(100,Math.round(100*R.pi/total))+'%'+(wall.length?' · 앞을 막은 적 '+wall.length:''),Math.max(0,left/secs)];
+      if(near(b,140)&&!wall.length&&R.spawned>=st.block.length)finish(c);
+      else if(left<=0)fail(c,st.lost||'문이 먼저 좁아졌다. 다시 달린다');
+    },
     go(c,st,s){
       const p=site(c,st.at);
       if(near(p,st.r||170))talkThen(st.lines,()=>finish(c));
@@ -19355,9 +19437,9 @@ const questEngine={};
         if(!near(p,380))return;
         if(st.intro&&!R.told){R.told=true;talkThen(st.intro);return;}
         R.live=true;
-        const at=spread(p,230,360)||p,b=st.boss;
+        const at=spread(p,230,360)||p,b=st.boss,up=might(c,canonicalRealm(Math.max(6,(P.realm||0)-1)));
         const e=makeBoss({id:'qe_'+c.key,name:b.name,x:at[0]/T-.5,y:at[1]/T-.5,realm:canonicalRealm(Math.max(6,(P.realm||0)-1)),
-          hp:b.hp,atk:b.atk,def:b.def||60,col:b.col||'#c0a890',art:b.art,riftSkin:b.skin,s:b.s||1.8,desc:b.desc});
+          hp:Math.round(b.hp*up.hp),atk:Math.round(b.atk*up.atk),def:b.def||60,col:b.col||'#c0a890',art:b.art,riftSkin:b.skin,s:b.s||1.8,desc:b.desc});
         Object.assign(e,{qe:true,keep:true,hostile:true,tm:'h',awake:true,met:true,talked:true});
         R.boss=e;R.units.push(e);mobs.push(e);engagedBoss=e;R.spawned=0;
         if(st.start)pack(c,st.start,p,300,470);
@@ -19392,13 +19474,20 @@ const questEngine={};
   /* ---------- 자동 진행: 싸움과 이동만 돕는다. manual 단계(결전)는 직접 싸운다 ---------- */
   function drive(c,st,s){
     if(P.qa?.k!=='main'||st.manual||!R.live){if(R.auto&&(P.qa?.k!=='main')){P.auto=false;R.auto=false;}return;}
+    if(st.k==='run'){
+      const wall=R.units.filter(e=>!e.dead&&e.block).sort((a,b)=>dist(a,P)-dist(b,P))[0];
+      if(wall){if(P.route){P.route=null;P.rgoal=null;}if(!P.auto)R.auto=true;P.auto=true;P.autoDummy=false;P.huntType=null;P.autoHome=[wall.x,wall.y];P.target=wall;P.moveTo=null;return;}
+      if(P.auto&&R.auto){P.auto=false;P.target=null;R.auto=false;}
+      if(!P.route&&time>=(R.reroute||0)){R.reroute=time+1;const b=site(c,st.to);routeTo2({x:b[0],y:b[1]});}
+      return;
+    }
     if(P.route)return;
     let foe=null,best=1e9;
     const limit=st.k==='rescue'||st.k==='seal'?460:1300;
     /* 지킬 것이 있으면 그 둘레의 적부터 친다 */
     const ward=st.k==='escort'?R.lead:st.k==='hold'?R.cast.filter(a=>a.prot&&!a.down&&!a.gone).sort((a,b)=>a.hp-b.hp)[0]:null;
-    for(const e of R.units)if(!e.dead){const d=(ward?dist(e,P)*.45+dist(e,ward)*.55:dist(e,P))+(e===P.target?-80:0)+(e.unreach>time?900:0);if(d<best){best=d;foe=e;}}
-    if(foe&&best<limit){
+    for(const e of R.units)if(!e.dead){const d=(ward?dist(e,P)*.45+dist(e,ward)*.55:dist(e,P))+(e===P.target?-80:0)+(e.unreach>time?900:0)+(e.kneel>0?5000:0);if(d<best){best=d;foe=e;}}
+    if(foe&&(best<limit||foe.kneel>0)){
       if(!P.auto)R.auto=true;
       P.auto=true;P.autoDummy=false;P.huntType=null;P.autoHome=[foe.x,foe.y];P.target=foe;P.moveTo=null;
       return;
@@ -19417,25 +19506,53 @@ const questEngine={};
   }
 
   let nextDrive=0,barKey='';
+  /* 이야기 지도(이계 땅)에서 할 일이 끝났으면 강호로 돌아온다 */
+  function leaveMap(st){
+    if(M===WORLD||!maps.has(M.id)||st?.map===M.id||DLG||CS||!P.alive||R.leaving)return;
+    R.leaving=true;const auto=P.qa?.k==='main',from=M;
+    later(1,()=>{
+      R.leaving=false;if(M!==from)return;
+      R.away=false;P.auto=false;P.target=null;P.route=null;P.moveTo=null;exitDungeon();
+      if(auto){P.qa={k:'main'};later(1.6,()=>{if(M===WORLD&&P.qa?.k==='main'&&!P.route)goMain();});}
+    });
+  }
+  const gateOf=c=>site(c,c.gateSite);
+  function enterMap(c,st){
+    const [x,y]=gateOf(c),d=DUNGEONS[st.map];
+    d.x=x/T-.5;d.y=y/T-2.5;
+    P.auto=false;P.farm=null;P.huntType=null;P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;R.away=false;
+    enterDungeon(st.map,1);
+  }
+  questEngine.enterMap=enterMap;
   function tick(dt){
     const c=chapter();
+    leaveMap(c&&step(c));
     if(!c){if(R.key){clearRun();R.key='';}bar();return;}
     const st=step(c),s=state(c),key=c.key+stepKey(c);
     if(key!==R.key){const keep=R.party&&st?.party===R.party;if(R.key&&!keep)clearRun();R.key=key;}
     if(!P.alive){if(R.live||R.cast.length)clearRun();bar();return;}
+    if(st?.map&&M===WORLD&&!INT&&!WAR&&!DLG&&!CS){
+      const g=gateOf(c),d=Math.hypot(P.x-g[0],P.y-g[1]);
+      if(d>260)R.away=true;
+      if(d<120&&(R.away||P.qa?.k==='main'))enterMap(c,st);
+      bar();return;
+    }
     if(!st||st.k==='hub'||st.k==='talk'){bar();return;}
     if(st.k==='dungeon'){dungeonTick(c,st,s);bar();return;}
-    if(M!==WORLD||INT||WAR){if(R.live||R.cast.length)clearRun();bar();return;}
+    if(!onMap(st)||INT||WAR){if(R.live||R.cast.length)clearRun();bar();return;}
     if(DLG||CS)return;
-    const p=R.live&&R.center||(st.k==='escort'?(s.f&&R.path?R.path[Math.min(R.path.length-1,s.fi||0)]:site(c,st.from)):site(c,st.at));
+    const p=R.live&&R.center||(st.k==='escort'?(s.f&&R.path?R.path[Math.min(R.path.length-1,s.fi||0)]:site(c,st.from)):site(c,st.at||st.from));
     const d=Math.hypot(P.x-p[0],P.y-p[1]);
     if(R.live&&d>(st.k==='rescue'?2400:1500)){clearRun();toast('싸움터를 떠났다 · 돌아가면 이어진다','#ffb0a0');bar();return;}
     if(d<1000&&(st.cast||st.troops)&&!R.built){buildCast(c,st,p);R.party=st.party||'';R.built=key;}
     if(R.built&&R.built!==key){R.built='';}
     castTick(dt);
+    if(st.k==='run'&&R.live)R.t+=dt;
     HANDLE[st.k](c,st,s,dt);
+    /* 자동 진행 중인데 싸움터 밖에 서 있으면 다시 길을 잡는다 (이야기 지도에 다시 들어왔을 때, 쓰러졌다 일어났을 때) */
+    if(P.qa?.k==='main'&&!R.live&&d>150&&!P.route&&!P.talkTo&&!DLG&&!CS&&time>=(R.nudge||0)){R.nudge=time+2;goMain();}
     if(time>=nextDrive){nextDrive=time+.2;if(R.key===c.key+stepKey(c)&&!DLG)drive(c,step(c),s);}
-    if(R.live&&time>=(R.leash||0)){
+    if(R.live&&st.k!=='run'&&time>=(R.leash||0)){
       R.leash=time+1.2;
       const span=st.k==='rescue'?1500:st.k==='seal'?1000:760;
       for(const e of R.units)if(!e.dead&&(e.unreach>time||Math.hypot(e.x-R.center[0],e.y-R.center[1])>span)){
@@ -19458,8 +19575,43 @@ const questEngine={};
   start=function(...args){dropCast();R.units=[];clearRun();R.key='';return priorStart.apply(this,args);};
 
   /* ---------- 처치 ---------- */
+  /* 이계의 열 사람: 무릎을 꿇었다가 다시 일어선다. 죽지 않는다 */
+  function kneelDown(e){
+    e.hp=1;
+    if(e.kneel>0)return;
+    e.kneel=6.5;e.falls++;e.charging=false;e.state='idle';shake=13;
+    burst(e.x,e.y,22,e.col,240);toast(e.name+'이(가) 무릎을 꿇었다','#e6d2b0');
+  }
+  const priorBoss=updBoss;
+  updBoss=function(b,dt,...args){
+    if(!b.qe)return priorBoss(b,dt,...args);
+    if(b.kneel>0){
+      b.kneel-=dt;b.hitT-=dt;b.state='idle';b.charging=false;
+      if(b.kneel<=0){b.hp=b.maxHp*(b.rise||.6);b.cd=.6;shake=11;toast(b.name+'이(가) 다시 일어선다','#ff9a7a');burst(b.x,b.y,16,b.col,200);}
+      return;
+    }
+    if(b.rival&&P.target!==b&&dist(b,P)>210&&!['wind','recover','act'].includes(b.state)){
+      const a=R.cast.find(a=>a.npc===b.rival&&!a.down&&!a.gone);
+      if(a){
+        b.cd-=dt;b.hitT-=dt;
+        const d=Math.hypot(a.x-b.x,a.y-b.y);b.state='idle';b.wm=false;
+        if(d>b.r+a.r+30){march(b,[a.x,a.y],dt,b.spd,b.r+a.r+24);b.state='chase';b.wm=true;return;}
+        b.face=Math.atan2(a.y-b.y,a.x-b.x);b.bite=(b.bite??1)-dt;
+        if(b.bite<=0){b.bite=1.7;fx.push({k:'arc',x:b.x,y:b.y,a:b.face,spread:2.2,r:120,t:.2,max:.2,col:'200,170,150'});hurt(a,95);}
+        return;
+      }
+    }
+    return priorBoss(b,dt,...args);
+  };
+  const priorEnemy=drawOtherworldEnemy;
+  drawOtherworldEnemy=function(a,x,y){
+    if(!(a.kneel>0))return priorEnemy(a,x,y);
+    ctx.save();ctx.translate(x,y);ctx.scale(1.04,.76);
+    const drawn=priorEnemy(a,0,0);ctx.restore();return drawn;
+  };
   const priorKill=killEnemy;
   killEnemy=function(e,...args){
+    if(e?.undying){kneelDown(e);return;}
     if(e?.qe&&e.dead)return;
     const counted=!e.dead;
     const result=priorKill(e,...args);
@@ -19495,6 +19647,7 @@ const questEngine={};
   };
   function where(c,st){
     if(!st)return null;
+    if(st.map&&M===WORLD)return gateOf(c);
     if(st.k==='talk')return npcPos(st.npc);
     if(st.k==='dungeon'){const d=DUNGEONS[st.id];return [(d.x+.5)*T,(d.y+.5)*T];}
     if(st.k==='hub')return null;
@@ -19504,12 +19657,12 @@ const questEngine={};
       if(t)return [t.x,t.y];
     }
     if(st.k==='escort'){const s=state(c);if(s.f){const a=site(c,st.from),b=site(c,st.to);R.path||=roadOf(a,b);return R.path[Math.min(R.path.length-1,s.fi||0)];}return site(c,st.from);}
-    return site(c,st.at);
+    return site(c,st.k==='run'?R.live?st.to:st.from:st.at);
   }
   const priorTarget=questTarget;
   questTarget=function(){
     const c=chapter();
-    if(!c||M!==WORLD||INT)return priorTarget();
+    if(!c||INT||M!==WORLD&&!(step(c)?.map&&onMap(step(c))))return priorTarget();
     return where(c,step(c));
   };
   const priorText=questText;
@@ -19535,12 +19688,14 @@ const questEngine={};
     const st=step(c);
     if(DLG||CS||WAR)return;
     if(INT){P.qa={k:'main'};exitBuilding();qaLater(()=>{if(!INT)goMain();},1.6);return;}
-    if(M!==WORLD){
+    if(M!==WORLD&&!(st?.map&&onMap(st))){
+      if(maps.has(M.id)){P.qa={k:'main'};return;}
       if(st?.k==='dungeon'&&M.id===st.id){P.qa={k:'main'};P.farm=st.id;P.auto=false;return;}
       noteDungeonExit('main');return;
     }
     if(!st)return;
     P.farm=null;
+    if(st.map&&M===WORLD){P.qa={k:'main'};const [x,y]=gateOf(c);if(Math.hypot(P.x-x,P.y-y)>100)routeTo2({x,y},st.t);return;}
     if(st.k==='hub'){
       P.qa=null;
       if(state(c).chain&&doneJobs(c)<c.need){takeNearest(c);return;}
@@ -19571,7 +19726,7 @@ const questEngine={};
   }
   function takeNearest(c){
     const s=state(c),left=c.jobs.filter(j=>!s.jobs[j.id]?.done);
-    const cost=j=>{const st=j.steps[0],p=site(c,st.at||st.from);return Math.hypot(p[0]-P.x,p[1]-P.y);};
+    const cost=j=>{const st=j.steps[0],p=st.map&&M===WORLD?gateOf(c):site(c,st.at||st.from);return Math.hypot(p[0]-P.x,p[1]-P.y);};
     if(left.length)takeJob(c,left.sort((a,b)=>cost(a)-cost(b))[0].id);
   }
   function openBoard(force){
@@ -19641,10 +19796,35 @@ const questEngine={};
   }
   function drawProp(a){
     const [x,y]=toS(a.x,a.y);
-    if(x<-160||x>VW+160||y<-60||y>VH+200)return;
+    const far=a.prop==='castle'?900:0;
+    if(x<-260-far||x>VW+260+far||y<-60-far||y>VH+330+far)return;
     ctx.save();ctx.translate(x,y);
-    ctx.fillStyle='rgba(16,11,8,.4)';ctx.beginPath();ctx.ellipse(0,0,a.prop==='rift'?34:40,12,0,0,7);ctx.fill();
-    if(a.prop==='rift'){
+    if(!['castle','names'].includes(a.prop)){ctx.fillStyle='rgba(16,11,8,.4)';ctx.beginPath();ctx.ellipse(0,0,(a.prop==='rift'?34:40)*(a.big||1),12*(a.big||1),0,0,7);ctx.fill();}
+    if(a.big)ctx.scale(a.big,a.big);
+    if(a.prop==='pillar'){
+      /* 봉인의 기둥: 다듬은 돌기둥과 새긴 줄 */
+      ctx.fillStyle='#5f5a50';ctx.fillRect(-26,-14,52,14);ctx.fillStyle='#7b7568';ctx.fillRect(-17,-128,34,116);
+      ctx.fillStyle='#8f897a';ctx.fillRect(-17,-128,11,116);ctx.fillStyle='#6a6458';ctx.fillRect(-24,-140,48,13);
+      ctx.strokeStyle='#38332a';ctx.lineWidth=1.6;ctx.strokeRect(-17,-128,34,116);ctx.strokeRect(-24,-140,48,13);ctx.strokeRect(-26,-14,52,14);
+      ctx.strokeStyle='#c49a52';ctx.lineWidth=2;for(let k=0;k<5;k++){const v=-116+k*21;ctx.beginPath();ctx.moveTo(-9,v);ctx.lineTo(8,v+3);ctx.moveTo(-1,v-5);ctx.lineTo(1,v+10);ctx.stroke();}
+    }else if(a.prop==='names'){
+      /* 이름의 벽: 길게 누운 돌벽에 빼곡한 이름 */
+      ctx.fillStyle='#3a332f';ctx.beginPath();ctx.moveTo(-190,0);ctx.lineTo(-184,-96);ctx.lineTo(-120,-118);ctx.lineTo(-20,-110);ctx.lineTo(70,-126);ctx.lineTo(176,-104);ctx.lineTo(192,0);ctx.closePath();ctx.fill();
+      ctx.lineWidth=2;ctx.strokeStyle='#1d1816';ctx.stroke();
+      /* 한 사람씩 다른 손으로 새긴 이름. 끝의 한 줄만 아이 키 높이에 서툴게 남아 있다 */
+      const F='김이박최정강조윤장임한오서신권황안송류홍',G='길순복덕만석금옥분례돌쇠두칠봉영춘삼연화';
+      ctx.textAlign='left';ctx.textBaseline='middle';
+      for(let r=0;r<7;r++)for(let k=0;k<11;k++){
+        const h=q=>hash(k+q*7,r+q*3,11),x0=-176+k*32,y0=-88+r*12.5;
+        if(r===6&&k>7||r===0&&(k<2||k>9))continue;
+        ctx.font=(9+Math.floor(h(1)*2))+'px serif';ctx.fillStyle=h(2)<.3?'#a39482':'#7d7064';
+        ctx.fillText(F[Math.floor(h(3)*F.length)]+G[Math.floor(h(4)*G.length)]+(h(5)<.75?G[Math.floor(h(6)*G.length)]:''),x0,y0+(h(7)-.5)*2);
+      }
+      ctx.save();ctx.translate(100,-14);ctx.rotate(-.08);ctx.font='13px serif';ctx.fillStyle='#d8c39a';ctx.fillText('진무',0,0);ctx.restore();
+      ctx.strokeStyle='#d8c39a';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(130,-20);ctx.lineTo(136,-20);ctx.stroke();
+    }else if(a.prop==='castle'){
+      inkProp('moonKeep',0,30,a.wide||900);
+    }else if(a.prop==='rift'){
       /* 세로로 찢어진 틈. 반짝임 없이 어둠과 가장자리만 그린다 */
       const k=1-(a.prog||0)*.75,w=20*k,h=118;
       const edge=(m)=>{ctx.beginPath();ctx.moveTo(0,-h);ctx.lineTo(w*.7*m,-h*.78);ctx.lineTo(w*.35*m,-h*.62);ctx.lineTo(w*1.05*m,-h*.4);ctx.lineTo(w*.55*m,-h*.2);ctx.lineTo(0,0);ctx.lineTo(-w*.6*m,-h*.24);ctx.lineTo(-w*.4*m,-h*.46);ctx.lineTo(-w*m,-h*.66);ctx.lineTo(-w*.35*m,-h*.84);ctx.closePath();};
@@ -19674,22 +19854,40 @@ const questEngine={};
     if(a.hitT>0){a.hitT-=1/60;}
     ctx.restore();
   }
+  /* 강호 밖의 이야기 지도에서는 본래 그리기가 WA(같은 편·시설)를 빼놓는다. 그리는 동안만 몹 줄에 끼워 앞뒤를 맞춘다 */
+  let tintGround=null;
+  const priorWorld=renderWorld;
+  renderWorld=function(...args){
+    if(M===WORLD||INT||CS||!maps.has(M.id))return priorWorld.apply(this,args);
+    const real=mobs;mobs=real.concat(WA);tintGround=maps.get(M.id).ground||null;
+    try{return priorWorld.apply(this,args);}finally{mobs=real;tintGround=null;}
+  };
+  const priorFx=drawFx;
+  drawFx=function(...args){
+    if(tintGround){ctx.save();ctx.globalCompositeOperation='multiply';ctx.fillStyle=tintGround;ctx.fillRect(-VW,-VH,VW*3,VH*3);ctx.restore();tintGround=null;}
+    return priorFx.apply(this,args);
+  };
+  const priorEnt=drawEnt;
+  drawEnt=function(e,...args){
+    if((e.qe||e.scenery)&&M!==WORLD&&WA.includes(e))return drawWarActor(e);
+    return priorEnt.call(this,e,...args);
+  };
   const priorActor=drawWarActor;
   drawWarActor=function(a){
-    if(a.prop){if(!a.gone)drawProp(a);return;}
+    if(a.prop){if(!a.gone){const s=questEngine.drawExtra?.(a);if(!s)drawProp(a);}return;}
     return priorActor(a);
   };
   const priorTags=drawTags;
   drawTags=function(...args){
     const result=priorTags.apply(this,args);
-    if(!R.cast.length||M!==WORLD||INT||CS)return result;
+    if(!R.cast.length||M!==WORLD&&!maps.has(M.id)||INT||CS)return result;
     const named=new Set();
     for(const a of R.cast){
       if(a.gone||a.down&&!a.npc)continue;
       if(!a.npc&&!a.prot&&!a.prop&&!a.tag)continue;
       const [x,y]=toS(a.x,a.y);
       if(!onScreen(x,y))continue;
-      const top=y-(a.prop==='rift'?132:a.prop==='wagon'?92:a.prop?156:a.npc?104:86);
+      const top=y-(a.prop==='rift'?132*(a.big||1):a.prop==='pillar'?152:a.prop==='wagon'?92:a.prop?156:a.npc?104:86);
       /* 여럿을 지킬 때는 이름표가 겹치지 않게 앞의 한 사람만 이름을 띄운다 */
       const crowd=a.prot&&!a.prop&&!a.trapped;
       if(!crowd||!named.has(a.name))tagText(x,top,a.name,a.prop==='rift'?'#d8c0e0':a.npc?'#ffe6b0':'#e8e2cf');
@@ -19709,7 +19907,7 @@ const questEngine={};
 {
   const at=(id,dx,dy)=>()=>[DUNGEONS[id].x+dx,DUNGEONS[id].y+dy];
   const C8=questChapter({
-    key:'ch8x',title:'제8장 · 이계전',need:3,hpMul:1.9,atkMul:1.35,
+    key:'ch8x',title:'제8장 · 이계전',need:3,tough:[1.5,3],hpMul:1.9,atkMul:1.35,
     /* 올극 시험판은 7장을 깨지 않아도 이야기(J) 창에서 바로 해 볼 수 있다 */
     unlocked:()=>Q.step>=59||TEST_MODE&&!!Q.ch8Try,
     board:'네 세력의 의뢰판',
@@ -20023,8 +20221,12 @@ const STORY_CH={
   10:{title:'제10장 · 원무제',max:6,job:34000,end:190000,open:()=>Q.step>=59&&(Q.ch9?.phase||0)>=10},
   11:{title:'제11장 · 열리는 문',max:5,job:38000,end:210000,open:()=>Q.step>=59&&(Q.ch10?.phase||0)>=6},
   12:{title:'제12장 · 네 개의 전선',max:6,job:42000,end:230000,open:()=>Q.step>=59&&(Q.ch11?.phase||0)>=5},
-  13:{title:'제13장 · 원무의 길',max:5,job:46000,end:250000,open:()=>Q.step>=59&&(Q.ch12?.phase||0)>=6}
+  13:{title:'제13장 · 원무의 길',max:5,job:46000,end:250000,open:()=>Q.step>=59&&(Q.ch12?.phase||0)>=6},
+  /* 14·15장은 원래 장이 없다. 토막(ch14a · ch15a)이 장 전체이고, 끝나면 close 가 phase 를 1로 올린다 */
+  14:{title:'제14장 · 총공세',max:1,job:50000,end:280000,open:()=>Q.step>=59&&(Q.ch13?.phase||0)>=5},
+  15:{title:'제15장 · 닫히는 문',max:1,job:54000,end:320000,open:()=>Q.step>=59&&(Q.ch14?.phase||0)>=1}
 };
+const STORY_LAST=15;
 const STORY_ARCS=[];
 const storyPhase=ch=>Q['ch'+ch]?.phase||0;
 function storyArc(def){
@@ -20036,7 +20238,10 @@ function storyArc(def){
     unlocked:()=>!!Q[def.key]?.extra||book.open()&&storyPhase(def.ch)===def.at&&!(fresh()&&def.skip?.()),
     advanced(s){
       def.advanced?.(s);
-      if(s.m>=this.steps.length)showTitle(def.doneTitle||book.title,def.doneText||'이야기가 이어진다');
+      if(s.m>=this.steps.length){
+        if(def.close)Q['ch'+def.ch]={...(Q['ch'+def.ch]||{}),phase:def.at+1};
+        showTitle(def.doneTitle||book.title,def.doneText||'이야기가 이어진다');
+      }
     },
     jobDone(job,g){
       const got=Q.arcGot||(Q.arcGot={}),id=def.key+':'+job.id;
@@ -20129,7 +20334,7 @@ function storyDungeon(d){
         if(Q.storyReplay?.ch===ch){
           /* 다시 하기를 끝까지 마쳤다. 뒤 장의 진행을 되돌려 놓는다 */
           const back=Q.storyReplay.back||{};
-          for(let n=ch+1;n<=13;n++)if(back['ch'+n])Q['ch'+n]=back['ch'+n];
+          for(let n=ch+1;n<=STORY_LAST;n++)if(back['ch'+n])Q['ch'+n]=back['ch'+n];
           delete Q.storyReplay;save();
         }
         if(Q.storyGot?.[ch]||DLG||CS||WAR||!P.alive||!earned(ch))continue;
@@ -20148,7 +20353,7 @@ function storyDungeon(d){
   start=function(...args){look=0;return begin.apply(this,args);};
 
   /* ---------- 다시 하기 · 시험판 바로 하기 ---------- */
-  const KEEP=()=>['step','riftStory','ch8x','ch9','ch10','ch11','ch12','ch13','taechoGiven',...STORY_ARCS.map(a=>a.key)];
+  const KEEP=()=>['step','riftStory','ch8x','ch9','ch10','ch11','ch12','ch13','ch14','ch15','taechoGiven',...STORY_ARCS.map(a=>a.key)];
   const stop=()=>{P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;P.auto=false;};
   function replay(ch){
     const back={};
@@ -20162,7 +20367,7 @@ function storyDungeon(d){
     for(let n=9;n<ch;n++)if(storyPhase(n)<STORY_CH[n].max)Q['ch'+n]={phase:STORY_CH[n].max,m2:1,wave:0,defeated:[]};
     Q['ch'+ch]=ch===9?{phase:0,m2:1}:ch===11?{phase:0,wave:0,defeated:[]}:ch===12?{phase:0,defeated:[],aid:false,westAid:false}:{phase:0};
     /* 뒤 장이 끝나 있으면 그 장의 완료 안내가 앞 장을 가린다. 잠시 치워 둔다 */
-    for(let n=ch+1;n<=13;n++)delete Q['ch'+n];
+    for(let n=ch+1;n<=STORY_LAST;n++)delete Q['ch'+n];
     if(ch===10)Q.taechoGiven=false;
     for(const a of arcsOf(ch))delete Q[a.key];
     stop();save();setupNpcs();
@@ -20175,6 +20380,12 @@ function storyDungeon(d){
     delete Q.storyReplay;stop();save();setupNpcs();toast('원래 이야기로 돌아간다','#9fd0ff');
   }
   window.STORY_REPLAY={replay,quit};
+  /* 마지막 장까지 마친 뒤의 안내 */
+  const text0=questText;
+  questText=function(...args){
+    if(running&&Q&&storyPhase(15)>=1&&!questEngine.chapter())return '<b>제15장 완료 · 닫히는 문</b><div class="sub">큰 문은 닫혔다. 강호에 남은 작은 틈은 이계 사냥터에서 지킨다.</div><div class="sub">이야기(J) 창에서 지난 장을 다시 하거나 토벌 의뢰를 맡을 수 있다.</div>';
+    return text0.apply(this,args);
+  };
   const list0=renderQL;
   renderQL=function(...args){
     list0.apply(this,args);
@@ -20213,7 +20424,7 @@ function storyDungeon(d){
      · 강태겸의 옛 부장 유강현이 계약장으로 나온다. */
 {
   const near=(id,dx,dy)=>()=>[DUNGEONS[id].x+dx,DUNGEONS[id].y+dy];
-  const base={ch:9,hpMul:2,atkMul:1.4};
+  const base={ch:9,tough:[1.5,3],hpMul:2,atkMul:1.4};
   const squad=[['gold',1,'목강'],['gold',1,'주곤'],['gold',1,'여하'],['gold',1,'서진'],['gold',1,'구소']];
 
   /* ---------- 1. 원정대가 떠날 길 ---------- */
@@ -20398,7 +20609,7 @@ function storyDungeon(d){
   /* ---------- 6. 회의장을 치는 밤 ---------- */
   const helped=s=>{const j=Q.ch9c?.jobs||{};return [['gu',3+(j.gym?.done?2:0)],['jp',j.jp?.done?3:1],['sp',j.sp?.done?3:1],['royal',j.royal?.done?3:1],['gold',j.den?.done?3:1]];};
   const night={party:'night',manual:true,troops:helped,cast:s=>[s.pick.side||'chunggae','general']};
-  storyArc({...base,key:'ch9f',at:9,hpMul:2.05,doneTitle:'날이 밝았다',doneText:'대표들이 회의장으로 들어간다',
+  storyArc({...base,key:'ch9f',at:9,tough:[1.5,3],hpMul:2.05,doneTitle:'날이 밝았다',doneText:'대표들이 회의장으로 들어간다',
     sites:{field:[770,325]},
     steps:[
       {k:'talk',npc:'yeonju',title:'회의장을 치는 밤',t:'연주와 회의장의 밤을 준비한다.',pick:'side',lines:[
@@ -20441,7 +20652,7 @@ function storyDungeon(d){
      · 패산군과 아이를 쫓아 나온 이계군을 막는다. 아이에게는 이름이 없어서 계약자가 살 수 없었다. 그래서 「진무진」이라는 이름이 무겁다. */
 {
   const near=(id,dx,dy)=>()=>[DUNGEONS[id].x+dx,DUNGEONS[id].y+dy];
-  const base={ch:10,hpMul:2.15,atkMul:1.45};
+  const base={ch:10,tough:[1.5,3],hpMul:2.15,atkMul:1.45};
 
   /* ---------- 1. 쪼개진 비문 ---------- */
   storyArc({...base,key:'ch10a',at:1,short:'비문',need:3,board:'쪼개진 비문',nextLabel:'설화에게 돌아간다',
@@ -20531,7 +20742,7 @@ function storyDungeon(d){
 
   /* ---------- 3. 이름 없는 아이 ---------- */
   const guard={party:'child',manual:true,cast:['hermit'],troops:()=>[['gold',3],['sp',Q.ch10a?.jobs?.pawn?.done?4:2],['jp',Q.ch10a?.jobs?.snow?.done?3:1]]};
-  storyArc({...base,key:'ch10c',at:4,hpMul:2.2,doneTitle:'지켜 낸 새벽',doneText:'오두막에서 패산군이 아이의 이야기를 한다',
+  storyArc({...base,key:'ch10c',at:4,tough:[1.5,3],hpMul:2.2,doneTitle:'지켜 낸 새벽',doneText:'오두막에서 패산군이 아이의 이야기를 한다',
     sites:{west:near('clay_west',5,3),mid:[380,640],village:[455,800]},
     steps:[
       {k:'kill',at:'west',title:'문을 넘어온 두 사람',t:'문을 넘어온 패산군의 뒤를 쫓는 무리를 막는다.',cast:['hermit'],party:'back',intro:[
@@ -20586,7 +20797,7 @@ function storyDungeon(d){
      · 외문은 밖에서만 두드리지 않는다. 묵장에게 이름을 판 사람이 성 안에도 있다.
      · 외문이 무너진 뒤의 밤. 흑사천주가 스승처럼 길 위에 줄 하나를 긋고 그 앞에 선다. */
 {
-  const base={ch:11,hpMul:2.3,atkMul:1.5};
+  const base={ch:11,tough:[1.5,3],hpMul:2.3,atkMul:1.5};
 
   /* ---------- 1. 다섯 봉화의 밤 ---------- */
   storyArc({...base,key:'ch11a',at:1,short:'봉화',need:3,board:'다섯 봉화의 밤',nextLabel:'황도로 들어간다',
@@ -20678,7 +20889,7 @@ function storyDungeon(d){
 
   /* ---------- 3. 무너진 외문의 밤 ---------- */
   const line={party:'line',manual:true,cast:['general'],troops:()=>{const j=Q.ch11a?.jobs||{};return [['royal',j.pass?.done?5:3],['gu',j.farm?.done?3:1],['jp',j.mill?.done?3:1],['sp',j.mine?.done?3:1],['gold',j.dock?.done?3:1]];}};
-  storyArc({...base,key:'ch11c',at:4,hpMul:2.35,doneTitle:'줄은 넘지 못했다',doneText:'대장군에게 외문의 피해를 보고한다',
+  storyArc({...base,key:'ch11c',at:4,tough:[1.5,3],hpMul:2.35,doneTitle:'줄은 넘지 못했다',doneText:'대장군에게 외문의 피해를 보고한다',
     sites:{ruin:[358,16],road:[361,32]},
     steps:[
       {k:'rescue',at:'ruin',title:'무너진 돌 아래',t:'무너진 외문 둘레에 갇힌 사람들을 찾는다. 다섯 명 이상.',cast:['general'],troops:[['royal',3]],who:'갇힌 금군',n:7,need:5,secs:330,guard:['ash:4','ash:3,basalt:1','hound:4'],intro:[
@@ -20714,7 +20925,7 @@ function storyDungeon(d){
        그래서 스승의 이름을 지우고, 언젠가 문을 다시 열려고 대를 이었다. 진무진은 그 남겨진 사람들의 마지막 후손이다.
      · 이 이야기가 13장의 질문이 된다: 문을 닫을 때 안에 있는 사람은 어떻게 되는가. (14·15장에서 흑사천주와 악호가 문 안으로 들어간다.) */
 {
-  const base={ch:12,hpMul:2.45,atkMul:1.55};
+  const base={ch:12,tough:[1.5,3],hpMul:2.45,atkMul:1.55};
   const untouched=()=>!!(Q.ch12?.frontBriefed||Q.ch12?.defeated?.length);
 
   /* ---------- 1. 설산 ---------- */
@@ -20783,7 +20994,7 @@ function storyDungeon(d){
 
   /* ---------- 5. 큰 문 앞 ---------- */
   const all={party:'gate',manual:true,cast:s=>['magyoju',s.pick.wing||'hermit'],troops:()=>{const j=Q.ch12e?.jobs||{};return [['ma',j.rice?.done?5:3],['royal',j.oath?.done?3:2],['jp',2],['sp',j.herb?.done?3:2],['gu',j.bell?.done?3:1]];}};
-  storyArc({...base,key:'ch12e',at:5,hpMul:2.5,short:'전선',need:2,board:'네 전선의 뒤편',nextLabel:'큰 문 앞으로 간다',
+  storyArc({...base,key:'ch12e',at:5,tough:[1.5,3],hpMul:2.5,short:'전선',need:2,board:'네 전선의 뒤편',nextLabel:'큰 문 앞으로 간다',
     boardNote:'전선은 버티고 있지만 뒤가 비었다. 두 곳을 돕고 큰 문 앞으로 간다. 도운 만큼 결전에 병력이 는다.',
     doneTitle:'먹이 마르다',doneText:'연주에게 네 전선의 일을 보고한다',
     sites:{rice:[395,300],riceTo:[425,235],oath:[455,235],herb:[330,430],bell:[610,330],gate:[381,30]},
@@ -20851,7 +21062,7 @@ function storyDungeon(d){
      · 문을 닫을 때 안에 있는 사람은 어떻게 되는가. 진무진의 물길이 그 답이다: 들어가는 길이 아니라 나오는 길. */
 {
   const near=(id,dx,dy)=>()=>[DUNGEONS[id].x+dx,DUNGEONS[id].y+dy];
-  const base={ch:13,hpMul:2.6,atkMul:1.6};
+  const base={ch:13,tough:[1.5,3],hpMul:2.6,atkMul:1.6};
 
   /* ---------- 1. 지하의 금군 ---------- */
   storyArc({...base,key:'ch13a',at:0,doneTitle:'마지막 모서리',doneText:'설화가 조각을 들고 기다린다',
@@ -20889,7 +21100,7 @@ function storyDungeon(d){
 
   /* ---------- 3. 다섯 기둥 ---------- */
   const last={party:'pillar',manual:true,cast:s=>['hermit',s.pick.with||'magyoju'],troops:()=>{const j=Q.ch13c?.jobs||{};return [['jp',j.ice?.done||j.bamboo?.done?4:2],['sp',j.south?.done?4:2],['gu',j.east?.done?4:2],['royal',j.north?.done?4:2],['ma',2]];}};
-  storyArc({...base,key:'ch13c',at:4,hpMul:2.65,short:'기둥',need:3,board:'다섯 기둥의 주춧돌',nextLabel:'마른 물길을 확인한다',
+  storyArc({...base,key:'ch13c',at:4,tough:[1.5,3],hpMul:2.65,short:'기둥',need:3,board:'다섯 기둥의 주춧돌',nextLabel:'마른 물길을 확인한다',
     boardNote:'기둥 다섯이 설 자리를 미리 다진다. 세 곳을 다지면 길이 열린다. 누가 어느 기둥에 설지는 총공세 때 정한다.',
     doneTitle:'기둥은 섰다',doneText:'산 아래에서 악호가 기다린다',
     sites:{ice:[300,215],bamboo:[130,415],south:[455,800],east:[765,318],north:[425,95],water:near('ash_south',5,4),field:[430,670]},
@@ -20963,6 +21174,469 @@ function storyDungeon(d){
     boss:'물길을 막은 자',hp:3.9,atk:1.36,silver:2.5,desc:'왕의 땅으로 이어지는 마른 물길의 바깥쪽'});
 }
 
+/* ===== Claude: zw_story_ch14 ===== */
+/* 제14장 · 총공세 — 큰 문의 앞자리를 되찾는다 (사용자 2026-12-26 시나리오 승인)
+   원래 장이 없으므로 토막 하나(ch14a)가 장 전체다. 끝나면 Q.ch14.phase=1 이 되고 15장이 열린다.
+   줄거리: 구소의 이름패 넷 → 다섯 세력의 준비(넷 이상) → 세 겹의 진 → 산을 진 거수 → 낫의 사자와 결판 → 다섯 기둥, 문 안으로.
+   지킬 것
+     · 이계의 왕은 나오지 않는다. 악호·마교와 싸우지 않는다.
+     · 전대 마교주 적월천마는 마교가 무림에 나올 때 참전하지 않는다(사용자). 마교군은 흑련호법이 이끈다. */
+{
+  for(const key of ['march','charge','envoy','five','enter']){
+    const im=new Image();im.onload=()=>{ART['chapter14_'+key]=im;};im.src=patchArtUrl('chapter14/'+key+'.jpg');
+  }
+  function* march(){
+    window.CH_FILM.still('chapter14_march');
+    yield ck.title('총공세','앞자리');
+    yield ck.say('','새벽에 깃발이 올랐다. 정파의 흰 깃발, 산채의 검은 깃발, 구연의 푸른 깃발, 금군의 누런 깃발. 그 사이에 마교의 붉은 깃발이 섰다.');
+    yield ck.say('악호','잘 들어라. 오늘 옆에 선 놈이 정파든 사파든 묻지 마라. 넘어지면 일으켜라. 그게 오늘 우리 교리다.');
+    yield ck.say('마교도','…교주님, 어제 교리하고 다릅니다.');
+    yield ck.say('악호','어제는 어제고.');
+  }
+  function* charge(){
+    window.CH_FILM.still('chapter14_charge');
+    yield ck.say('','진 셋이 무너지자 땅이 먼저 울렸다. 산인 줄 알았던 것이 일어섰다. 등에 성벽 한 채를 지고 있었다.');
+    yield ck.say('강태겸','저것이 외문을 부순 놈이오. 화살도 창도 안 들었소.');
+    yield ck.say(ME,'어디서 힘을 받는 겁니다. 뒤를 보세요. 틈이 셋입니다.');
+  }
+  function* envoy(){
+    window.CH_FILM.still('chapter14_envoy');
+    yield ck.say('','문 앞에 한 사람만 남아 있었다. 낫을 든 사자였다. 발아래 줄이 하나 그어져 있었다.');
+    yield ck.say('낫을 든 사자','검성이 그은 줄이다. 너도 그었지. 넘지 말라고.');
+    yield ck.say(ME,'그랬지. 오늘은 내가 넘어간다.');
+    yield ck.say('구소','…단주님. 그날 넷이 여기서 죽었습니다. 이름을 불러도 되겠습니까.');
+    yield ck.say(ME,'크게 불러라. 저놈도 듣게.');
+  }
+  function* pillars(){
+    window.CH_FILM.still('chapter14_five');
+    yield ck.title('다섯 기둥','닫는 사람들');
+    yield ck.say('','패산군, 청연, 연주, 백설린, 강태겸. 다섯이 저마다의 기둥에 손을 얹었다. 땅에 금빛 줄이 이어졌다.');
+    yield ck.say('남궁혁','향 하나 탈 동안은 문이 안 닫힌다. 그 뒤로는 우리도 못 멈춘다. 알아들었느냐?');
+    yield ck.say(ME,'향, 제일 긴 걸로 골랐죠?');
+    yield ck.say('남궁혁','…세 개를 이어 붙였다. 어서 가거라.');
+    window.CH_FILM.still('chapter14_enter');
+    yield ck.say('악호','서른 해 전에도 이랬지. 네가 앞에 가고 내가 투덜대고.');
+    yield ck.say(ME,'그때는 과일 서리였고.');
+    yield ck.say('악호','그러니까. 많이 컸다, 우리.');
+    yield ck.say('','두 사람이 붉은 빛 안으로 걸어 들어갔다. 등 뒤에서 다섯 기둥이 울기 시작했다.');
+  }
+  [['네 깃발과 붉은 깃발',4,march],['산을 진 거수',8,charge],['넘지 말라던 줄',11,envoy],['다섯 기둥, 문 안으로',14,pillars]].forEach(([name,m,scene])=>{
+    (window.CH_REPLAY||(window.CH_REPLAY=[])).push({ch:14,name,seen:()=>(Q.ch14a?.m||0)>=m||(Q.ch14?.phase||0)>=1,scene:()=>scene});
+  });
+
+  const jobs=()=>Q.ch14a?.jobs||{};
+  const all={party:'assault',cast:s=>['magyoju','heukyeom',s.pick.wing||'general'],
+    troops:()=>{const j=jobs();return [['ma',j.ma?.done?6:3],['royal',j.royal?.done?4:2],['jp',j.jp?.done?4:2],['sp',j.sp?.done?4:2],['gu',j.gu?.done?4:2]];}};
+  const five={party:'five',cast:['hermit','chunggae','yeonju','bingju','general'],troops:all.troops};
+  const duel={...all,party:'last',manual:true,cast:['magyoju']};
+  storyArc({ch:14,at:0,close:true,tough:[2,5],key:'ch14a',hpMul:2.75,atkMul:1.65,short:'총공세',need:4,board:'총공세 준비',nextLabel:'큰 문 앞으로 간다',
+    boardNote:'다섯 세력이 저마다 발이 묶여 있다. 네 곳을 풀면 진군할 수 있다. 도운 세력은 결전에 더 많이 온다.',
+    doneTitle:'문 안으로',doneText:'다섯 기둥이 문을 붙들고 있다. 향이 타기 전에 돌아와야 한다',
+    sites:{line1:[372,66],line2:[378,48],line3:[384,38],gate:[381,30],
+      jp:[250,240],sp:[470,300],gu:[640,300],guTo:[560,260],royal:[425,95],ma:[300,330],maTo:[352,250]},
+    steps:[
+      {k:'talk',npc:'sg9',title:'이름패 넷',t:'흑사천의 구소를 만난다.',lines:[
+        ['구소','단주님. 나무를 좀 깎았습니다. 이름패 넷입니다. 저 말고 그날 못 돌아온 넷이요.'],
+        ['@ME','…잘 깎았네. 손은 왜 그래.'],
+        ['구소','글씨를 처음 배웠습니다. 이름만은 제 손으로 쓰고 싶어서요. 이걸 들고 가겠습니다. 싸움은 못 해도 드는 건 합니다.'],
+        ['@ME','문 앞자리를 되찾아야 기둥을 세워. 그 자리가 그날 거기야.'],
+        ['구소','압니다. 그래서 가는 겁니다.']]},
+      {k:'hub',title:'총공세 준비',t:'의뢰판에서 먼저 도울 세력을 정한다.'},
+      {k:'talk',npc:'general',title:'진군의 날',t:'강태겸과 진군할 순서를 정한다.',pick:'wing',lines:[
+        ['강태겸','진은 세 겹이오. 앞의 둘은 병사고, 셋째는 파성장들이오. 그 뒤에 뭐가 있는지는 정찰병이 못 돌아와서 모르오.'],
+        ['강태겸','마교주는 벌써 와 있소. 내 병사들과 같은 솥에서 밥을 먹더군. …이십 년 군문에 그런 아침은 처음이오.'],
+        ['강태겸','그대 곁에 한 사람 더 서야 하오. 누구로 하겠소?']],
+        choices:()=>[
+          {id:'general',label:'강태겸',say:[['강태겸','병사들에게 뒤를 맡기는 건 오랜만이오. 나쁘지 않군.']]},
+          {id:'chunggae',label:'청연',say:[['청연','선두요? …귀찮지만, 뒤에 있으면 궁금해서 더 귀찮소.']]},
+          {id:'hyeolsu',label:'적혈채주 백무진',say:[['적혈채주 백무진','산길만 뚫어 봤는데 평지도 비슷하겠지. 앞에 있는 걸 치우면 길이니까.']]}]},
+      {k:'go',at:'line1',...all,title:'네 깃발과 붉은 깃발',t:'큰 문 남쪽 벌판에서 연합군과 만난다.',scene:march,lines:[
+        ['흑련호법','교주님께서 지휘를 제게 맡기셨소. 검은 갑옷 백, 붉은 갑옷 이백. 천주의 신호로 움직이겠소.'],
+        ['@ME','신호는 뭘로 할까요?'],
+        ['흑련호법','교주님 말씀으로는, 천주가 뛰기 시작하면 그게 신호라더군.']]},
+      {k:'kill',at:'line1',...all,title:'첫째 진 · 창의 벽',t:'첫째 진을 뚫는다.',waves:['ash:12','ash:8,hound:5','+ash:3,ash:7','+ash:2,+clay:1,ash:6']},
+      {k:'hold',at:'line2',...all,title:'둘째 진 · 충차',t:'문루를 부술 충차가 올라올 때까지 지킨다.',prop:'wagon',name:'충차',hp:4000,secs:210,cap:14,
+        pool:['ash','ash','hound','clay','basalt'],surge:['hound:9','+basalt:1,+ash:2,ash:4','+clay:2,ash:6'],lost:'충차가 부서졌다. 다음 충차를 올린다'},
+      {k:'kill',at:'line3',...all,title:'셋째 진 · 파성장',t:'파성장들의 진을 무너뜨린다.',waves:['basalt:4,ash:5','clay:4,+ash:2,ash:3','+basalt:2,+clay:1,ash:5','+basalt:2,+clay:2,+ash:2'],outro:[
+        ['흑련호법','셋째 진이 열렸소. 교주님, 쉬셨다 가시지요.'],
+        ['악호','저놈이 안 쉬는데 내가 어떻게 쉬어.'],
+        ['@ME','쉬고 싶은데 네가 안 쉬잖아.'],['흑련호법','…두 분이 서른 해를 이러셨소?']]},
+      {k:'go',at:'gate',...all,title:'산을 진 거수',t:'큰 문 앞으로 나아간다.',scene:charge,lines:[
+        ['','문 앞이 조용했다. 너무 조용했다. 능선 하나가 숨을 쉬고 있었다.']]},
+      {k:'seal',at:'gate',...all,title:'산을 진 거수',t:'거수에게 힘을 보내는 틈 셋을 닫아 멈춰 세운다.',name:'힘을 보내는 틈',n:3,sec:6.5,pack:['+ash:2,ash:5','basalt:2,ash:5','+clay:1,clay:2,ash:4'],pack2:'ash:7'},
+      {k:'boss',at:'gate',...all,title:'산을 진 거수',t:'멈춰 선 거수를 쓰러뜨린다.',boss:{name:'산을 진 거수',hp:520000,atk:395,def:86,art:'rift_brute',skin:'basalt',s:3.1,desc:'등에 성벽을 지고 외문을 부순 거대 거수'},
+        start:'ash:5',adds:['ash:9','+basalt:2,ash:4','+clay:2,+ash:2,ash:3'],outro:[
+        ['','거수가 무릎부터 무너졌다. 등에 진 성벽이 흘러내렸다. 황도 외문의 벽돌이었다.'],
+        ['강태겸','…우리 외문이오. 저걸 지고 있었구려.'],['@ME','도로 가져다 쌓죠. 금은 좀 갔어도.']]},
+      {k:'go',at:'gate',...duel,manual:false,title:'넘지 말라던 줄',t:'문 앞에 선 사람에게 간다. 결전은 직접 싸운다.',scene:envoy,lines:[
+        ['악호','저놈은 네 거지?'],['@ME','응. 이건 내가 해야 돼.'],
+        ['악호','알아. 난 옆에서 잔챙이만 치울게. …넘어지면 부르고.']]},
+      {k:'boss',at:'gate',...duel,title:'낫의 사자',t:'원정대를 벤 사자와 결판을 낸다.',boss:{name:'낫을 든 사자',hp:560000,atk:405,def:84,art:'rift_envoy',skin:'ash',s:2.1,desc:'검성이 막아섰고, 흑사천주가 막아섰던 자'},
+        start:'ash:4',adds:['ash:8','+hound:3,hound:4','+ash:4,ash:3'],outro:[
+        ['','낫이 부러졌다. 사자는 부러진 자루를 짚고 한참 서 있었다.'],
+        ['낫을 든 사자','나는 열에 들지 못했다. 왕께서 고르신 열 사람. 그 아래가 나다. …안에 들어가면 알게 될 거다. 네가 이긴 것이 무엇이었는지.'],
+        ['@ME','구소. 이름.'],
+        ['구소','박두칠. 하운. 곽서방. 연이. …넷입니다.'],
+        ['낫을 든 사자','…박두칠. 하운. 곽서방. 연이. 기억하지. 이름을 들고 온 자는 처음이니.'],
+        ['','사자는 줄 바깥쪽으로 넘어졌다. 구소가 이름패 넷을 그 줄 위에 나란히 세웠다.']]},
+      {k:'hold',at:'gate',...five,title:'다섯 기둥',t:'기둥 다섯이 설 때까지 앞자리를 지킨다.',prop:'pillar',name:'봉인의 기둥',hp:4300,secs:230,cap:15,
+        pool:['ash','ash','clay','basalt','hound'],surge:['ash:9','+basalt:2,ash:5','+hound:3,hound:6','+clay:2,+ash:2,ash:4'],intro:[
+        ['남궁혁','자리는 정했다. 산은 내가, 대숲은 청연이, 결계는 연주가, 눈은 설린이가, 관문은 대장군이.'],
+        ['백설린','다들 떨리세요? 저만 떨려요?'],['청연','떨리는 건 아니고, 졸리오.'],
+        ['연주','셋 셀 동안 손을 떼지 마시오. 셋이 아주 길 거요.']],lost:'기둥이 흔들렸다. 다시 세운다'},
+      {k:'go',at:'gate',...five,title:'문 안으로',t:'악호와 함께 큰 문 앞에 선다.',scene:pillars,lines:[
+        ['구소','단주님. 이번에는 제가 밖에서 기다리겠습니다. 다섯이 들어가서 하나 나온 문이니까… 둘이 들어가면 둘이 나오셔야 합니다.'],
+        ['@ME','셈이 맞아야지. 약속할게.']]}
+    ],
+    jobs:[
+      {id:'jp',name:'끊긴 산길',side:'정파',desc:'정파 연합의 길목이 이계 추적대에게 끊겼다. 앞서간 척후 제자들이 돌아오지 않았다.',result:g=>`정파의 길이 열렸다 · 척후 ${g.saved||0}명 구출`,steps:[
+        {k:'rescue',at:'jp',t:'흩어진 척후 제자들을 찾는다. 다섯 명 이상.',cast:['yeoncheong'],who:'척후 제자',n:8,need:5,secs:360,guard:['hound:5','+hound:1,hound:3','ash:4,basalt:1']},
+        {k:'kill',at:'jp',t:'길목을 막은 추적대를 벤다.',cast:['yeoncheong'],troops:[['jp',5]],waves:['hound:9','+hound:3,hound:5','+ash:3,basalt:2,ash:2'],outro:[
+          ['서청운','사형. 정파 어른들이 마교 옆에 서도 되느냐고 밤새 다투셨습니다.'],['@ME','그래서?'],
+          ['서청운','청연 어르신이 "옆에 서기 싫으면 앞에 서시오" 하셔서 끝났습니다.']]}]},
+      {id:'sp',name:'산채의 화약',side:'사파',desc:'산채들이 모은 화약을 고갯길에 숨겨 두었다. 냄새를 맡은 무리가 몰려온다.',result:()=>'화약을 지켜 냈다',steps:[
+        {k:'hold',at:'sp',t:'화약 더미를 지킨다.',cast:['hyeolsu','sapa_lord'],troops:[['sp',5]],prop:'wagon',name:'화약 수레',hp:3700,secs:180,cap:14,pool:['ash','hound','clay'],surge:['hound:8','+clay:1,ash:5','+ash:3,hound:4'],lost:'화약 절반이 젖었다. 남은 것을 다시 지킨다'},
+        {k:'boss',at:'sp',t:'화약을 노린 대장을 쓰러뜨린다.',cast:['hyeolsu','sapa_lord'],troops:[['sp',4]],boss:{name:'불씨를 삼킨 거령',hp:300000,atk:372,def:78,art:'rift_brute',skin:'clay',s:2.1,desc:'화약을 삼키러 온 적토 거령'},adds:['clay:3,ash:3','+clay:1,ash:6'],outro:[
+          ['사공무','삼십 년 모은 화약이오. 관군한테 쓰려고.'],['@ME','…오늘은 관군이 옆에 있는데요.'],['사공무','그러게 말이오. 오래 살고 볼 일이지.']]}]},
+      {id:'gu',name:'구연의 다리',side:'구연',desc:'구연맹 병력이 건널 다리가 끊겼다. 다리 목재를 실은 수레를 옮겨야 한다.',result:g=>`다리를 이었다 · 목수 ${g.saved||0}명 무사`,steps:[
+        {k:'escort',from:'gu',to:'guTo',t:'다리 목재 수레를 서쪽 나루까지 옮긴다.',cast:['yeonju','gd_0'],troops:[['gu',4]],who:'목수',name:'목재 수레',people:7,folkHp:140,speed:86,hp:4000,ambush:['ash:8','hound:8','+ash:3,ash:5','+pact:3,pact:4']},
+        {k:'kill',at:'guTo',t:'나루를 차지하러 온 군을 막는다.',cast:['yeonju','gd_0'],troops:[['gu',5]],waves:['ash:9,basalt:1','+ash:3,+basalt:1,ash:4']}]},
+      {id:'royal',name:'관문의 북소리',side:'조정',desc:'관문의 북이 울려야 금군 본대가 움직인다. 북을 치러 간 병사들이 갇혔다.',result:()=>'관문의 북이 울렸다',steps:[
+        {k:'kill',at:'royal',t:'관문을 에워싼 군을 걷어 낸다.',cast:['general'],troops:[['royal',5]],waves:['ash:9','clay:3,ash:5','+ash:3,+basalt:1,ash:4']},
+        {k:'hold',at:'royal',t:'북이 백 번 울릴 때까지 지킨다.',cast:['general'],troops:[['royal',6]],prop:'gate',name:'관문의 북',hp:3900,secs:190,cap:14,pool:['ash','ash','basalt','hound'],surge:['ash:9','+basalt:2,ash:4','+ash:3,hound:4'],lost:'북이 찢어졌다. 새 북을 올린다'}]},
+      {id:'ma',name:'마교의 길',side:'마교',desc:'마교군이 정파 마을 앞에서 멈췄다. 마을 사람들이 길을 안 내준다. 그 사이로 이계군이 온다.',result:g=>`마교군이 마을을 지나왔다 · 마을 사람 ${g.saved||0}명 무사`,steps:[
+        {k:'go',at:'ma',t:'길 위에 멈춘 마교군을 만난다.',cast:['heukyeom'],troops:[['ma',5]],party:'ma',lines:[
+          ['흑련호법','교주님께서 마을 하나도 건드리지 말라 하셨소. 그래서 사흘째 서 있소.'],
+          ['마을 노인','스무 해 전에 저 깃발이 우리 마을을 태웠소. 못 비키오.'],
+          ['흑련호법','…그때 나는 말단이었소. 말리지 못했소. 그건 변명이 안 되오. 앉아서 기다리겠소.'],
+          ['','그때 숲이 흔들렸다. 이계의 깃발이었다.']]},
+        {k:'hold',at:'ma',t:'마교군과 함께 마을 사람들을 지킨다.',cast:['heukyeom'],troops:[['ma',6]],party:'ma',people:9,folkHp:190,who:'마을 사람',secs:190,cap:14,pool:['ash','clay','hound'],surge:['ash:8','+clay:1,hound:6','+ash:3,+hound:2,ash:3'],lost:'마을 사람들이 흩어졌다. 다시 모아 지킨다'},
+        {k:'kill',at:'maTo',t:'달아나는 무리를 쫓아 북쪽 길을 연다.',cast:['heukyeom'],troops:[['ma',6]],waves:['ash:8,clay:1','+clay:2,+ash:2,ash:3'],outro:[
+          ['마을 노인','지나가시오. 용서한 건 아니오. …물은 저쪽에 있소. 마시고 가시오.'],
+          ['흑련호법','고맙소. 돌아올 때도 이 길로, 이 속도로 지나가겠소.']]}]}
+    ]});
+
+  /* 산을 진 거수의 등짐: 무너진 외문의 성벽. 그림은 거령 그림을 쓰고 성벽만 얹는다 */
+  const beast=drawOtherworldEnemy;
+  drawOtherworldEnemy=function(a,x,y){
+    const drawn=beast(a,x,y);
+    if(drawn&&a.name==='산을 진 거수'){
+      ctx.save();ctx.translate(x,y-232);ctx.rotate(Math.sin(a.walk||0)*.02);
+      ctx.fillStyle='#6b5f52';ctx.strokeStyle='#2c251f';ctx.lineWidth=2;
+      ctx.fillRect(-92,-46,184,50);ctx.strokeRect(-92,-46,184,50);
+      ctx.fillStyle='#7d7061';for(let k=0;k<6;k++){ctx.fillRect(-92+k*32,-64,20,18);ctx.strokeRect(-92+k*32,-64,20,18);}
+      ctx.strokeStyle='#40372e';ctx.lineWidth=1.3;for(let r=0;r<3;r++){ctx.beginPath();ctx.moveTo(-92,-34+r*13);ctx.lineTo(92,-34+r*13);ctx.stroke();for(let k=0;k<7;k++){ctx.beginPath();ctx.moveTo(-78+k*26+(r%2)*12,-46+r*13);ctx.lineTo(-78+k*26+(r%2)*12,-34+r*13);ctx.stroke();}}
+      ctx.restore();
+    }
+    return drawn;
+  };
+
+  storyDungeon({ch:14,id:'beast_spine',name:'거수의 등',main:'basalt',x:470,y:70,theme:8,mobs:[['basalt',7],['ash',5],['clay',3]],
+    boss:'성벽을 진 새끼 거수',hp:4.2,atk:1.42,silver:2.8,desc:'쓰러진 거수의 등에 남은 성벽 폐허'});
+}
+
+/* ===== Claude: zw_story_ch15 ===== */
+/* 제15장 · 닫히는 문 — 큰 문으로 들어가 마른 물길로 나온다 (사용자 2026-12-26 시나리오 승인)
+   토막 하나(ch15a)가 장 전체다. 대부분을 새 지도 「이계의 땅」(LAND)에서 진행한다.
+   줄거리: 문 안 → 마른 물길 → 이름의 벽 → 끌려간 사람들(의뢰 넷 이상) → 왕의 성 뒤뜰 → 참월과 1대1 → 참월·진악과 2대2(악호와 함께)
+           → 여덟의 발소리, "돌아가자" → 두 번의 탈출 → 표식불 → 천 명의 이름 → 진무진의 이름 → 두 잔.
+   지킬 것
+     · 왕은 나오지 않고 싸우지도 않는다. 옥좌의 기척만 있다.
+     · 참월과 진악은 이기지 못한다. 무릎을 꿇려도 일어선다(duel). 난이도를 낮추지 않는다.
+     · 전대 마교주 적월천마는 나오지 않는다.
+   참월·진악의 고유 동작 그림은 아직 없다. 이계 사자·거령 동작에 색을 입혀 쓴다(92). 새 그림이 오면 92의 stoneTints 대신 바꾼다. */
+{
+  const LAND='otherland',N0=200;
+  for(const key of ['two','chamwol','return']){
+    const im=new Image();im.onload=()=>{ART['chapter15_'+key]=im;};im.src=patchArtUrl('chapter15/'+key+'.jpg');
+  }
+  /* ---------- 이계의 땅 ---------- */
+  const ROOM={gate:[24,30,12],ford:[52,46,11],wall:[92,70,15],quarry:[58,100,13],lamp:[122,38,13],well:[96,116,14],
+    bones:[134,92,14],pens:[52,140,13],yard:[166,62,17],exit:[98,168,13]};
+  const LINKS=[['gate','ford'],['ford','wall'],['wall','quarry'],['wall','lamp'],['wall','well'],['wall','bones'],['quarry','pens'],
+    ['bones','yard'],['bones','well'],['well','exit'],['pens','exit']];
+  let land=null;
+  function buildLand(){
+    const n=N0,tiles=new Uint8Array(n*n).fill(TL.MOUNT),reg=new Uint8Array(n*n).fill(10),dist=new Int32Array(n*n).fill(30);
+    const wob=(x,y)=>(hash(x>>2,y>>2,91)-.5)*2.4;
+    const disk=(cx,cy,r,t)=>{for(let y=Math.floor(cy-r-2);y<=cy+r+2;y++)for(let x=Math.floor(cx-r-2);x<=cx+r+2;x++)
+      if(x>2&&y>2&&x<n-3&&y<n-3&&Math.hypot(x-cx,y-cy)<=r+(t===TL.GROUND?wob(x,y):0))tiles[y*n+x]=t;};
+    for(const [a,b] of LINKS){
+      const [ax,ay]=ROOM[a],[bx,by]=ROOM[b],len=Math.hypot(bx-ax,by-ay),px=-(by-ay)/len,py=(bx-ax)/len;
+      for(let i=0;i<=len;i++){const f=i/len,bend=Math.sin(f*Math.PI*2)*3.2;disk(ax+(bx-ax)*f+px*bend,ay+(by-ay)*f+py*bend,4.3,TL.GROUND);}
+    }
+    for(const [x,y,r] of Object.values(ROOM))disk(x,y,r,TL.GROUND);
+    /* 왕의 성 뒤뜰만 다듬은 돌바닥이다 */
+    disk(ROOM.yard[0],ROOM.yard[1],14,TL.PLAZA);
+    /* 뜰 안쪽은 성벽이다. 성 뒤로 돌아 들어가지 못한다 */
+    for(let y=ROOM.yard[1]-22;y<=ROOM.yard[1]+22;y++)for(let x=ROOM.yard[0]-22;x<=ROOM.yard[0]+22;x++)
+      if(x-ROOM.yard[0]+y-ROOM.yard[1]<-12&&tiles[y*n+x]!==TL.MOUNT)tiles[y*n+x]=TL.BUILD;
+    const img=mkCanvas(n,n),g=img.getContext('2d'),im=g.createImageData(n,n);
+    for(let i=0;i<n*n;i++)im.data.set([...(tiles[i]===TL.MOUNT?[24,15,15]:tiles[i]===TL.PLAZA?[120,104,96]:[104,54,48]),255],i*4);
+    g.putImageData(im,0,0);
+    return {n,tiles,reg,dist,img};
+  }
+  Object.defineProperty(DUNGEONS,LAND,{value:{name:'이계의 땅',x:0,y:0,theme:10,floors:1,mobs:[['ash',1]],rec:'제15장',
+    boss:{name:'이계',realm:1,hp:1,atk:1,def:0,range:5,col:'#aaa'}},configurable:true,enumerable:false,writable:true});
+  questEngine.maps.set(LAND,{ground:'#b4625a'});   /* 땅빛: 바닥에만 입힌다. 화면 필터가 아니다 */
+  const inLand=()=>M!==WORLD&&M?.id===LAND;
+  {
+    const gen=genDungeon;
+    genDungeon=function(id,floor,...args){
+      if(id!==LAND)return gen(id,floor,...args);
+      land||=buildLand();
+      const st=questEngine.step(arc),room=ROOM[st?.enter||'wall'];
+      /* 들어오는 자리는 지금 단계에서 가장 가까운 안전한 방이다. 쓰러져도 여기서 다시 시작한다 */
+      const start=(room[1]+6)*N0+room[0]-6,tiles=land.tiles.slice();tiles[start]=TL.UP;
+      return {kind:'dungeon',id,fl:1,n:N0,tiles,reg:land.reg,start,end:start,dist:land.dist,armed:false,img:land.img,questMap:true};
+    };
+    const limit=dungeonMobLimit;dungeonMobLimit=function(...args){return inLand()?0:limit(...args);};
+    const spawn=dunMobSpawn;dunMobSpawn=function(...args){if(inLand())return;return spawn(...args);};
+    const lord=dunBossSpawn;dunBossSpawn=function(...args){if(inLand())return;return lord(...args);};
+    const tick=dunTick;dunTick=function(...args){if(inLand())return;return tick(...args);};
+    const boss=makeBoss;
+    makeBoss=function(o,...args){const b=boss(o,...args);if(o?.id==='d_'+LAND)b.dead=true;return b;};
+    const enter=enterDungeon;
+    enterDungeon=function(id,...args){
+      if(id===LAND&&M===WORLD){questEngine.site(arc,'water');later(.5,()=>{if(inLand())showTitle('이계의 땅','붉은 달 아래');});}
+      return enter(id,...args);
+    };
+    const back=respawn;
+    respawn=function(...args){
+      const here=inLand(),auto=P.qa?.k==='main';
+      const result=back.apply(this,args);
+      if(here)later(.4,()=>{
+        if(M!==WORLD||questEngine.chapter()!==arc||!questEngine.step(arc)?.map)return;
+        questEngine.enterMap(arc,questEngine.step(arc));
+        if(auto){P.qa={k:'main'};later(1.4,()=>{if(inLand()&&!P.route)goMain();});}
+      });
+      return result;
+    };
+  }
+
+  /* 지도에 늘 서 있는 것들 */
+  const decor=[['castle',ROOM.yard,-6,-6,{name:'왕의 성',wide:1300}],['names',ROOM.wall,-4,-4,{name:'이름의 벽'}],
+    ['rift',ROOM.gate,-5,-5,{name:'큰 문',big:2.7}],['beacon',ROOM.exit,-2,-2,{name:'표식불'}]]
+    .map(([prop,[x,y],dx,dy,o])=>({prop,x:(x+dx+.5)*T,y:(y+dy+.5)*T,r:20,hp:0,maxHp:0,z:0,vz:0,down:0,state:'idle',still:true,keep:true,scenery:true,look:{s:1},...o}));
+  const step0=update;
+  update=function(dt){
+    const result=step0(dt);
+    if(inLand()&&!CS){for(const a of decor)if(!WA.includes(a))WA.push(a);}
+    else if(!inLand()&&WA.some(a=>a.scenery))WA=WA.filter(a=>!a.scenery);
+    return result;
+  };
+  const tags0=drawTags;
+  drawTags=function(...args){
+    const result=tags0.apply(this,args);
+    if(inLand()&&!CS)for(const a of decor){const [x,y]=toS(a.x,a.y);if(onScreen(x,y))tagText(x,y-(a.prop==='rift'?360:a.prop==='castle'?40:a.prop==='names'?140:156),a.name,'#d8c4b8');}
+    return result;
+  };
+
+  /* ---------- 영상 ---------- */
+  function* two(){
+    window.CH_FILM.still('chapter15_two');
+    yield ck.title('열 가운데 둘','');
+    yield ck.say('','계단 위의 옥좌에서는 아무 소리도 나지 않았다. 계단 아래 무릎 꿇은 둘이 천천히 일어섰다.');
+    yield ck.say('참월','셋째 자리, 참월이다. 달을 베어 본 적이 있어 그리 부른다.');
+    yield ck.say('진악','…여섯째. 진악. 누르면 산도 눕는다.');
+    yield ck.say('악호','왕은?');
+    yield ck.say('참월','왕께서는 너희를 보지 않으신다. 우리로 충분하다고 여기신다.');
+    yield ck.say('악호','다행이네. 나도 안 보고 싶었어.');
+  }
+  function* pair(){
+    window.CH_FILM.still('chapter15_chamwol');
+    yield ck.say('참월','세 번이나 무릎을 꿇은 것은 천 년 만이다. …진악.');
+    yield ck.say('진악','그래. 눕히자.');
+    yield ck.say('악호','야. 한 놈씩이다.');
+    yield ck.say(ME,'누가 큰 놈 맡을래?');
+    yield ck.say('악호','어릴 때도 큰 놈은 내가 맡았어.');
+  }
+  function* back(){
+    window.CH_FILM.still('chapter15_return');
+    yield ck.title('닫히는 문','');
+    yield ck.say('','물길 끝에서 두 사람이 기어 나왔다. 등 뒤에서 붉은 빛이 바늘구멍만 해졌다가, 꺼졌다.');
+    yield ck.say('','강호의 다섯 곳에서 다섯 사람이 동시에 손을 뗐다. 백설린은 주저앉았고, 청연은 선 채로 잠들었다.');
+    yield ck.say('악호','…살았냐?');
+    yield ck.say(ME,'아파. 그러니까 살았어.');
+    yield ck.say('진무진','둘이 들어가서 둘 나왔어요. 구소 아저씨! 셈이 맞아요!');
+  }
+  function* cups(){
+    window.CH_FILM.still('chapter13_cups');
+    yield ck.title('두 잔','');
+    yield ck.say('악호','두 잔 남겨 둔 거, 이걸로 끝이다. 나는 내일 총단으로 간다. 애들 밥 먹여야지.');
+    yield ck.say(ME,'또 와. 외상은 달아 둘 테니까.');
+    yield ck.say('악호','저 위에 열이 남았어. 둘이서 둘도 못 이겼고.');
+    yield ck.say(ME,'그러니까 배워야지. 나도, 너도, 저 애도.');
+    yield ck.say('','마당에서 진무진이 권을 내질렀다. 아직 어깨가 먼저 나갔다. 두 사람은 한참 그걸 보고 있었다.');
+    yield ck.say('악호','어깨가 먼저 나가네.');
+    yield ck.say(ME,'너도 그랬어.');
+    yield ck.say('','해가 졌다. 하늘은 붉지 않았다.');
+  }
+  [['열 가운데 둘',7,two],['참월과 진악',9,pair],['물길 끝의 불',14,back],['두 잔',17,cups]].forEach(([name,m,scene])=>{
+    (window.CH_REPLAY||(window.CH_REPLAY=[])).push({ch:15,name,seen:()=>(Q.ch15a?.m||0)>=m||(Q.ch15?.phase||0)>=1,scene:()=>scene});
+  });
+
+  const chamwol={name:'참월',skin:'chamwol',art:'rift_envoy',s:1.95,col:'#cdd6e2',def:84,desc:'이계의 열 사람 가운데 셋째. 빠르게 베는 자',extra:{spd:275,wind:.46,range:138}};
+  const jinak={name:'진악',skin:'jinak',art:'rift_brute',s:2.35,col:'#b98a5a',def:96,desc:'이계의 열 사람 가운데 여섯째. 무겁게 짓누르는 자',extra:{spd:135,wind:.98,range:168,spin:true}};
+  const L={map:LAND},ak={cast:['magyoju']},saved=()=>Object.values(Q.ch15a?.jobs||{}).reduce((n,j)=>n+(j.saved||0),0);
+  const arc=storyArc({ch:15,at:0,close:true,tough:[2,5],key:'ch15a',hpMul:2.95,atkMul:1.72,short:'이계',need:4,board:'끌려간 사람들',nextLabel:'왕의 성 뒤뜰로 간다',
+    boardNote:'총공세 전에 황도 외문에서 끌려온 사람들이 이계 곳곳에 흩어져 있다. 네 곳에서 데리고 나오면 뒤뜰로 갈 수 있다.',
+    doneTitle:'제15장 완료 · 닫히는 문',doneText:'하늘은 붉지 않았다',gateSite:'front',
+    sites:{front:[381,30],water:()=>[DUNGEONS.ash_south.x+5,DUNGEONS.ash_south.y+4]},mapSites:Object.fromEntries(Object.entries(ROOM).map(([k,v])=>[k,[v[0],v[1]]])),
+    steps:[
+      {k:'go',at:'ford',...L,...ak,enter:'gate',title:'문 안',t:'큰 문으로 들어가 마른 물길을 찾는다.',lines:[
+        ['','하늘이 붉었다. 달도 붉었다. 바람에서 쇠 냄새가 났다.'],
+        ['악호','저 애가 여기서 살았다고?'],['@ME','응. 아침마다 해가 뜨는지 확인한다는 게 무슨 뜻인지 알겠다.'],
+        ['','큰길로는 군대가 지나갔다. 진무진이 그려 준 그림대로, 길 아래에 물이 말라 버린 도랑이 있었다.']]},
+      {k:'kill',at:'ford',...L,...ak,enter:'gate',title:'마른 물길',t:'물길을 지키는 파수를 소리 없이 치운다.',waves:['guard:7','hound:6,guard:3','+guard:2,guard:5'],outro:[
+        ['악호','소리 없이 치우자며.'],['@ME','네가 먼저 소리쳤잖아.'],['악호','…발가락을 밟았단 말이야.']]},
+      {k:'go',at:'wall',...L,...ak,enter:'ford',title:'이름의 벽',t:'물길을 따라 안쪽으로 들어간다.',lines:[
+        ['','물길 옆 벽에 글자가 있었다. 한 줄이 아니었다. 벽이 전부 이름이었다.'],
+        ['@ME','무덤에 있던 이름이야. 원무가 적은 천 명. 순서까지 같아.'],
+        ['악호','안에서는 이 사람들이 직접 새긴 거네. 우리 여기 있다고.'],
+        ['','벽 끝, 아이 키 높이에 서툰 글씨가 있었다. 「진무」. 그다음 글자는 획이 하나뿐이었다.'],
+        ['@ME','…새기다가 잡혔거나, 뛰었거나.'],
+        ['악호','마저 새겨 줄까?'],['@ME','아니. 걔가 직접 하게 하자.'],
+        ['','벽 너머에서 우는 소리가 들렸다. 새 목소리들이었다. 황도 말씨였다.']]},
+      {k:'hub',...L,enter:'wall',title:'끌려간 사람들',t:'의뢰판에서 먼저 갈 곳을 정한다.'},
+      {k:'hold',at:'wall',...L,...ak,enter:'wall',title:'벽 앞에서',t:'데려온 사람들이 물길로 내려갈 때까지 벽 앞을 지킨다.',people:9,folkHp:210,who:'끌려온 사람',secs:210,cap:15,
+        pool:['guard','hound','ash','clay'],surge:['hound:9','+guard:2,guard:4','+clay:2,+hound:2,ash:4'],intro:[
+          ['황도 사람','저, 여기 이름을 새겨도 됩니까? 못 나갈 것 같아서요.'],
+          ['@ME','새기지 마세요. 새기면 남는 사람이 되니까.'],
+          ['악호','나가서 새겨. 객잔 기둥이든 어디든. 내가 술 사 줄 테니까.']],lost:'사람들이 흩어졌다. 다시 벽 앞에 모은다'},
+      {k:'kill',at:'bones',...L,...ak,enter:'wall',title:'뒤뜰로 가는 길',t:'왕성 파수장들이 지키는 뼈밭을 뚫는다.',waves:['guard:9','+guard:2,guard:6','+guard:3,+basalt:1,hound:5','+guard:4,guard:4']},
+      {k:'go',at:'yard',...L,...ak,enter:'bones',title:'왕의 성 뒤뜰',t:'성 뒤뜰로 들어간다. 여기부터 결전은 직접 싸운다.',scene:two,lines:[
+        ['','돌바닥이 깔린 뜰이었다. 성은 산보다 높았고, 창에는 불이 하나도 없었다.'],
+        ['악호','…있네. 위에.'],['@ME','봐?'],['악호','안 봐. 아는 거지. 산 밑에 서면 산이 있는 줄 알잖아.'],
+        ['@ME','목표는 저게 아니야. 문을 여는 힘이 이 뜰에서 나가. 다섯이 닫는 동안 여기서 못 열게만 하면 돼.']]},
+      {k:'duel',at:'yard',...L,enter:'bones',manual:true,title:'참월',t:'참월을 세 번 무릎 꿇린다.',falls:3,bosses:[{...chamwol,hp:300000,atk:398}],intro:[
+        ['악호','빠른 놈이다. 나보다 빨라.'],['@ME','그럼 내가 하지. 너는 저 큰 놈이 못 끼어들게 봐 줘.'],
+        ['참월','한 줄만 긋겠다. 넘어오면 베고, 안 넘어와도 벤다.'],['@ME','줄은 이제 지겨워.']],outro:[
+        ['','세 번째로 무릎을 꿇은 참월이 웃었다. 벤 자리마다 달빛처럼 메워지고 있었다.'],
+        ['참월','베었구나. 그런데 어쩌지. 우리는 왕께서 기억하시는 동안 죽지 않는다.']]},
+      {k:'go',at:'yard',...L,...ak,enter:'bones',title:'2대 2',t:'악호와 나란히 선다.',scene:pair,lines:[
+        ['악호','저거 죽는 거 맞냐?'],['@ME','안 죽어. 근데 무릎 꿇는 동안은 문을 못 열어.'],
+        ['악호','그럼 계속 꿇리면 되겠네.'],['@ME','향 세 개 탈 때까지만.']]},
+      {k:'duel',at:'yard',...L,...ak,enter:'bones',manual:true,title:'참월과 진악',t:'악호와 함께 둘을 모두 다섯 번 무릎 꿇린다.',falls:5,
+        bosses:[{...chamwol,hp:270000,atk:398},{...jinak,hp:350000,atk:415,rival:'magyoju'}],outro:[
+        ['','둘이 나란히 무릎을 꿇었다. 뜰이 조용해졌다. 그리고 계단 위쪽에서 발소리가 났다. 하나, 둘… 여덟이었다.'],
+        ['악호','여덟.'],['@ME','응. 여덟.'],
+        ['악호','내가 넷 맡으면…'],['@ME','돌아가자.'],
+        ['악호','…네 입에서 그 말이 나오네.'],
+        ['@ME','이기러 온 게 아니야. 닫으러 왔지. 다 됐어. 밖에 다섯이 버티고 있고, 물길에 사람들이 있어. 뛰자.'],
+        ['악호','그래. 오늘은 네가 형 해라.']]},
+      {k:'run',from:'yard',to:'well',...L,...ak,enter:'yard',title:'탈출',t:'여덟이 뜰에 닿기 전에 우물터까지 달린다.',secs:105,every:8,cap:16,name:'좁아지는 틈',
+        chase:'+guard:1,hound:4',block:['guard:6','+guard:2,clay:3'],intro:[
+        ['진악','간다.'],['참월','보내라. 문이 닫히면 저들도 이름만 남는다.']]},
+      {k:'hold',at:'well',...L,...ak,enter:'well',title:'우물터',t:'마지막 사람들이 우물을 지나갈 때까지 막는다.',people:9,folkHp:230,who:'끌려온 사람',secs:190,cap:16,
+        pool:['guard','hound','hound','ash'],surge:['+hound:3,hound:6','+guard:3,guard:4','+guard:3,+clay:2,hound:4'],intro:[
+        ['황도 사람','아직 뒤에 노인들이 있어요!'],
+        ['악호','문 닫힌다는데.'],['@ME','묵장이 그랬지. 안에 누가 있는지 꼭 세어 보라고.'],
+        ['악호','…하나, 둘. 셌어. 저기까지 데리고 가자.']],lost:'사람들이 흩어졌다. 다시 우물터로 모은다'},
+      {k:'run',from:'well',to:'exit',...L,...ak,enter:'well',title:'표식불',t:'물길 끝의 불을 보고 달린다. 문이 닫히고 있다.',secs:95,every:7,cap:18,name:'닫히는 문',big:2.7,
+        chase:'+guard:2,hound:4',block:['+guard:1,guard:6','+guard:3,hound:4'],done(){const p=questEngine.site(arc,'water');WST.ex=p[0];WST.ey=p[1];},intro:[
+        ['','물길 저 끝에 작은 불이 있었다. 진무진이 밖에서 피운 불이었다. 좁아진 틈으로 그 불만 보였다.'],
+        ['악호','저거 보고 뛰면 되는 거지?'],['@ME','응. 앞만 봐.'],['악호','누가 할 소리.']]},
+      {k:'go',at:'water',...ak,title:'물길 끝',t:'마른 물길 밖으로 나온다.',scene:back,lines:[
+        ['진무진','…보여요. 두 사람이에요. 두 사람 다예요!']]},
+      {k:'talk',npc:'general',title:'천 명의 이름',t:'북천왕궁의 강태겸을 만난다.',lines:[
+        ['강태겸','금위영 석벽을 비웠소. 폐하께서 손수 첫 이름을 새기셨소. 원무가 적은 순서대로, 천 명이오.'],
+        ['강태겸','데리고 나온 사람들은 모두 집으로 보냈소. 한 노인이 돌아가지 않고 저 벽을 닦고 있소. 자기 증조부의 이름이 있다더군.'],
+        ['@ME','끝에 자리 하나만 비워 주세요. 새기다 만 이름이 있어서요.'],
+        ['강태겸','비워 두었소. 아이 키 높이로.']]},
+      {k:'talk',npc:'jin10',title:'새기다 만 이름',t:'패산군의 오두막에서 진무진을 만난다.',lines:[
+        ['진무진','벽에 제 이름 봤어요? 끝까지 못 썼는데. 발소리가 나서요.'],
+        ['@ME','황도에 똑같은 벽이 있어. 마지막 자리는 비워 뒀고.'],
+        ['','진무진은 사흘을 걸어가서, 획 하나를 긋고, 한참 손을 멈췄다가, 나머지를 다 썼다. 「진무진」.'],
+        ['진무진','…이거 다 쓰니까, 이상하게 안 무서워요. 이제 여기 남는 이름이 아니라 나온 이름이죠?'],
+        ['남궁혁','원무가 보았으면 울었겠구나.'],['@ME','어르신이 우시는데요.'],['남궁혁','연기가 매워서다.']]},
+      {k:'talk',npc:'e4',title:'두 잔',t:'천하객잔에서 악호를 만난다.',scene:cups,lines:[
+        ['설화','처마 고쳤어요. 탄 자국은 그대로 뒀고요. 악호 오라버니는 벌써 앉아 있어요. 안주부터 다 먹었고요.'],
+        ['@ME','내 거는?'],['설화','두 잔 남겨 뒀대요. 그건 안 마셨어요.']]}
+    ],
+    jobs:[
+      {id:'quarry',name:'채석장',side:'이계 서쪽',desc:'성벽 돌을 캐는 곳. 흩어져 묶인 사람들을 찾아 풀어 준다.',result:g=>`채석장에서 ${g.saved||0}명을 데려왔다`,steps:[
+        {k:'rescue',at:'quarry',...L,...ak,enter:'wall',t:'채석장에 묶인 사람들을 푼다. 다섯 명 이상.',who:'끌려온 사람',n:7,need:5,secs:330,r0:260,r1:330,guard:['guard:4','+guard:1,guard:2','hound:4']},
+        {k:'kill',at:'quarry',...L,...ak,enter:'wall',t:'뒤쫓아 온 파수들을 막는다.',waves:['guard:7,clay:1','+guard:3,guard:4'],outro:[
+          ['황도 석공','제가 쌓은 외문 벽돌을 여기서 다시 봤습니다. 짐승 등에 얹더군요.'],['@ME','그거, 도로 가져왔어요. 다시 쌓으셔야 돼요.']]}]},
+      {id:'lamp',name:'등불대',side:'이계 북쪽',desc:'등불이 켜지면 성에서 물길이 보인다. 등불지기들을 치우고 불을 끈다.',result:()=>'등불을 껐다. 물길이 어둠에 묻혔다',steps:[
+        {k:'kill',at:'lamp',...L,...ak,enter:'wall',t:'등불대의 파수들을 벤다.',waves:['guard:8','+guard:2,ash:6','+guard:3,hound:5']},
+        {k:'seal',at:'lamp',...L,...ak,enter:'wall',t:'불을 대는 틈 셋을 닫는다.',name:'등불의 틈',n:3,sec:6,pack:['ash:6','guard:5','+guard:2,guard:3'],pack2:'ash:6',outro:null}]},
+      {id:'well',name:'우물터',side:'이계 남쪽',desc:'물길로 내려가는 하나뿐인 우물. 두레박이 내려가는 동안 지켜야 한다.',result:()=>'우물로 내려가는 길을 냈다',steps:[
+        {k:'hold',at:'well',...L,...ak,enter:'wall',t:'두레박을 놓을 때까지 우물을 지킨다.',prop:'gate',name:'우물 틀',hp:4000,secs:190,cap:15,pool:['guard','ash','hound'],surge:['hound:8','+guard:2,ash:5','+clay:2,guard:4'],lost:'우물 틀이 부러졌다. 새로 세운다'}]},
+      {id:'pens',name:'가축 우리',side:'이계 남서쪽',desc:'거령에게 먹일 것을 가두는 우리. 우리지기를 쓰러뜨려야 문이 열린다.',result:g=>`우리에서 ${g.saved||0}명을 데려왔다`,steps:[
+        {k:'boss',at:'pens',...L,...ak,enter:'quarry',t:'우리지기를 쓰러뜨린다.',boss:{name:'우리지기',hp:360000,atk:392,def:84,art:'rift_brute',skin:'clay',s:2.2,desc:'거령에게 먹이를 주는 자'},start:'guard:4',adds:['clay:3,guard:3','+guard:3,hound:4']},
+        {k:'escort',from:'pens',to:'quarry',...L,...ak,enter:'quarry',t:'우리에 갇혔던 사람들을 채석장 쪽 물길까지 데려간다.',who:'끌려온 사람',name:'손수레',people:7,folkHp:200,speed:90,hp:4100,ambush:['hound:8','+guard:2,guard:4','+guard:3,hound:3']}]},
+      {id:'bones',name:'뼈밭',side:'이계 동쪽',desc:'추적대가 냄새를 맡으려고 모이는 곳. 추적대장을 쓰러뜨리면 뒤가 조용해진다.',result:()=>'추적대가 흩어졌다',steps:[
+        {k:'kill',at:'bones',...L,...ak,enter:'wall',t:'뼈밭에 모인 추적대를 흩는다.',waves:['hound:10','+hound:3,hound:6']},
+        {k:'boss',at:'bones',...L,...ak,enter:'wall',t:'추적대장을 쓰러뜨린다.',boss:{name:'냄새를 잊지 않는 자',hp:340000,atk:396,def:82,art:'rift_patrol',skin:'ash',s:2.05,desc:'황도 외문까지 갔다 온 추적대장'},start:'hound:4',adds:['hound:8','+hound:4,hound:3']}]}
+    ]});
+  for(const job of arc.jobs)for(const st of job.steps)if(!st.outro)delete st.outro;
+  window.CH15={arc,LAND,ROOM,saved};
+
+  storyDungeon({ch:15,id:'shut_gate',name:'닫힌 문 앞',main:'clay',x:425,y:55,theme:10,mobs:[['clay',5],['ash',6],['basalt',5]],
+    boss:'문을 못 넘은 파수장',hp:4.6,atk:1.5,silver:3.1,desc:'문이 닫힐 때 이쪽에 남은 왕성의 파수들'});
+}
+
+/* ===== Claude: zw_fix_stuck_hunt ===== */
+/* 본편 막힘 방지 (Claude 2026-12-26)
+   본편 7·27·33·47단계는 정해진 수의 적을 모두 쓰러뜨려야 넘어간다. 그런데 마지막 하나가
+   산에 갇힌 칸에 서면 걸어서는 닿지 못해 이야기가 그대로 멈췄다(5장 단혼협 어귀 19/20에서 실제로 확인).
+   닿지 못하는 적이 2초 넘게 남아 있으면 주인공이 볼 수 있는 가까운 자리로 걸어 나온 것으로 한다.
+   체력·공격력·수는 바꾸지 않는다. */
+{
+  const HUNT={7:'sjinf',27:'sjinf',33:'sjinf',47:'sealj'};
+  let look=0;
+  function openSpot(){
+    for(let k=0;k<60;k++){
+      const a=Math.random()*6.28,d=230+Math.random()*170,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;
+      if(canStand(x,y,16,true)&&lineOk(x,y,P.x,P.y,11))return [x,y];
+    }
+    return null;
+  }
+  const prior=update;
+  update=function(dt,...rest){
+    const result=prior.call(this,dt,...rest);
+    look-=dt;
+    if(look>0||M!==WORLD||INT||CS||DLG||WAR||!P.alive)return result;
+    look=1;
+    const type=HUNT[Q.step];if(!type)return result;
+    for(const m of mobs){
+      if(m.type!==type||m.dead||dist(m,P)>1500)continue;
+      if(!(m.unreach>time)){m.lostT=0;continue;}
+      if((m.lostT=(m.lostT||0)+1)<2)continue;
+      const p=openSpot();if(!p)break;
+      m.x=m.hx=p[0];m.y=m.hy=p[1];m.unreach=0;m.lostT=0;m.state='chase';
+    }
+    return result;
+  };
+}/* 성장 이야기 자동 진행이 문파 회당 안에서 멈추던 문제.
+   문주가 회당에 있을 때 자동 진행은 문 앞까지 가서 안으로 들어가지만, 성장 이야기를 이어 주는 arcTick 은
+   건물 안에서 쉬기 때문에 문간에 그대로 서 있었다(서막의 백연도 앞에서 몇 분씩 멈춤). 안에서도 이어 준다. */
+{
+  let idle=0;
+  const prior=update;
+  update=function(dt,...rest){
+    const result=prior.call(this,dt,...rest);
+    if(!INT||P.qa?.k!=='arc'||DLG||CS||WAR||P.talkTo||P.route||P.moveTo||!P.alive){idle=0;return result;}
+    idle+=dt;
+    if(idle>1.2){idle=0;goArc();}
+    return result;
+  };
+}/* 태초무공서 자동 읽기 막기.
+   자동 사냥이 가방의 비급을 스스로 읽을 때(trainTick) 자연경 · 무혼 2,465 조건을 보지 않아서,
+   10장에서 얻은 다섯 권이 무혼 1,700대에 바로 익혀졌다. 손으로 읽을 때와 같은 조건을 자동에도 지킨다.
+   이미 익힌 사람의 무공은 빼앗지 않는다. */
+{
+  const prior=trainTick;
+  trainTick=function(dt){
+    if(trT-dt>0||(P.realmCap||0)>=13)return prior(dt);
+    const held=P.bag.filter(id=>ITEMS[id]?.taecho);
+    if(!held.length)return prior(dt);
+    P.bag=P.bag.filter(id=>!ITEMS[id]?.taecho);
+    try{return prior(dt);}finally{P.bag.push(...held);}
+  };
+}
 /* ===== Claude: zx_geomma_alive ===== */
 /* 검마는 죽지 않았다 (사용자 2026-12-25 "검마가 죽은 뒤로 안 나오는 것 같은데 안 죽은 걸로 하고 나오게 하자")
    원본 7장(c7After)은 Q.step>=58이면 검마를 away·gone7로 숨겼다(순위표·문파대전·살아 있는 강호에서 빠졌다).
