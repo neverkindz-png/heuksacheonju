@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 18:37:28 b269c7a · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 19:24:29 a4899a0 · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3381,7 +3381,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 18:37:28 b269c7a · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 19:24:29 a4899a0 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -8959,8 +8959,10 @@ function nonArmorSetDrop(level){
       set('상승무공',`${P.learned.filter(id=>MG[id]&&MG[id].tier===2).length}/${n(2)}`);
       set('절세무공',`${P.learned.filter(id=>MG[id]&&MG[id].tier===3&&!MG[id].taecho).length}/${n(3)}`);
       /* 태초무공은 절세와 따로 한 줄 (사용자 2026-12-16) */
-      const zc=dts.find(x=>x.textContent==='절세무공')?.nextElementSibling,taecho=Object.values(MG).filter(g=>g.taecho);
-      if(zc&&taecho.length&&!st.querySelector('[data-tc]')){const dt=document.createElement('dt');dt.textContent='태초무공';dt.dataset.tc=1;const dd=document.createElement('dd');dd.textContent=`${taecho.filter(g=>P.learned.includes(g.id)).length}/${taecho.length}`;zc.after(dt,dd);}
+      const zc=dts.find(x=>x.textContent==='절세무공')?.nextElementSibling,taecho=Object.values(MG).filter(g=>g.taecho&&!g.outerArt),outer=Object.values(MG).filter(g=>g.outerArt);
+      if(zc&&taecho.length&&!st.querySelector('[data-tc]')){const dt=document.createElement('dt');dt.textContent='태초무공';dt.dataset.tc=1;const dd=document.createElement('dd');dd.textContent=`${taecho.filter(g=>P.learned.includes(g.id)).length}/${taecho.length}`;zc.after(dt,dd);
+        const learned=outer.filter(g=>P.learned.includes(g.id)).length;
+        if(learned){const dt2=document.createElement('dt');dt2.textContent='이계무공';const dd2=document.createElement('dd');dd2.textContent=learned+'/'+outer.length;dd.after(dt2,dd2);}}
       const sp=dts.find(x=>x.textContent==='경공');
       if(sp&&!st.querySelector('[data-gx]')){
         let after=sp.nextElementSibling;
@@ -10029,7 +10031,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(lv==null&&!heroLookKey())return IM;
     return null;
   }
-  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha'],[5,'cheonwon'],[6,'taeheo'],[7,'geongon'],[8,'muryang'],[9,'heukcheon'],[10,'golden-corps'],[11,'rift-equipment']]);
+  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha'],[5,'cheonwon'],[6,'taeheo'],[7,'geongon'],[8,'muryang'],[9,'heukcheon'],[10,'golden-corps'],[11,'rift-equipment'],[12,'outer-equipment']]);
   const variants=new Map([[4,'jeokhaHatOff'],[5,'cheonwonHatOff'],[6,'taeheoHatOff'],[7,'geongonHatOff'],[8,'muryangHoodOff'],[9,'heukcheonSatgatOff'],[10,'goldenCorpsHoodOff']]);
   const geongonHead={"walk":[[97,50],[101,51],[97,50],[101,50],[91,50],[101,51],[98,49],[101,49],[102,46],[101,46],[105,46],[107,46]],"fist":[[101,40],[101,40],[101,41],[101,40],[94,40],[99,40],[98,41],[98,40],[101,40],[101,40],[101,40],[101,40]],"sword":[[102,45],[101,45],[98,60],[92,45],[100,47],[96,47],[98,60],[89,47],[100,46],[97,47],[80,61],[89,47]],"saber":[[105,62],[102,66],[104,80],[99,66],[102,62],[100,67],[109,81],[102,67],[99,57],[99,65],[100,80],[100,65]],"spear":[[96,50],[94,50],[85,70],[83,50],[89,48],[91,53],[80,71],[75,50],[96,52],[95,52],[76,69],[78,52]],"axe":[[105,72],[105,70],[100,87],[99,70],[104,72],[103,75],[105,89],[99,72],[106,68],[100,78],[100,90],[98,73]],"kick":[[101,44],[102,46],[87,46],[100,44],[90,45],[92,46],[79,45],[96,45],[94,42],[98,45],[82,47],[101,44]],"hurt":[[98,41],[98,42],[95,46],[98,41],[94,39],[93,41],[85,43],[95,40],[100,42],[96,42],[86,45],[100,42]],"idle_fist":[[100,43],[100,43],[100,43],[100,43],[93,43],[93,43],[93,43],[93,43],[101,43],[101,43],[101,43],[101,43]],"idle_sword":[[98,43],[98,43],[98,43],[98,43],[95,40],[95,40],[95,40],[95,40],[99,43],[99,43],[99,43],[99,43]],"idle_saber":[[90,40],[90,40],[90,40],[90,40],[91,39],[91,39],[91,39],[91,39],[104,41],[104,41],[104,41],[104,41]],"idle_spear":[[101,51],[101,51],[101,51],[101,51],[91,49],[91,49],[91,49],[91,49],[99,52],[99,52],[99,52],[99,52]],"idle_axe":[[100,44],[100,44],[100,44],[100,44],[97,45],[97,45],[97,45],[97,45],[101,43],[101,43],[101,43],[101,43]],"idle_unarmed":[[100,43],[100,43],[100,43],[100,43],[93,43],[93,43],[93,43],[93,43],[101,43],[101,43],[101,43],[101,43]]};
   const geongonAnchorIndex=new Map([['fist',1],['sword',2],['saber',3],['spear',4],['axe',5]]);
@@ -10064,7 +10066,43 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   window.setHatIsOff=lv=>!!Q[variants.get(lv)];
   window.toggleSetHat=lv=>{if(variants.has(lv))Q[variants.get(lv)]=!window.setHatIsOff(lv);};
   const displayed=new Map(),repaintOnLoad=new Map();
-  let riftSheets;
+  let riftSheets,outerSheets,scytheSheets;
+  const wide=set=>!!set&&(set===riftSheets||set===outerSheets||set===scytheSheets);
+  /* 천외 창(낫)은 Codex 전신 시안에서 자른 그림을 쓴다. 다른 무기의 전신 그림은 아직 없다 */
+  function loadScytheSheets(){
+    if(scytheSheets)return scytheSheets;
+    scytheSheets={};
+    for(const [key,file] of [["stand","stand"],["walk","walk"],["spear","attack"]]){
+      const image=new Image();image.spriteKey=key;image.src=patchArtUrl("outer-equipment/scythe-"+file+".png");scytheSheets[key]=image;
+    }
+    scytheSheets.stand.addEventListener("load",()=>{if(visualSetLv()===12){drawPortrait();if(ui.inv)renderInv();if(ui.char)renderChar();}},{once:true});
+    return scytheSheets;
+  }
+  /* 천외 세트(zw_outer_set.js). Codex 그림이 art/outer-equipment/ 에 들어오면 window.OUTER_SET_ART=true 한 줄로 바뀐다.
+     그 전에는 이계 복식 그림을 검은 뼈 빛으로 어둡게 눌러 쓴다(살빛이 물들지 않게 색상은 돌리지 않는다). */
+  const OUTER_TINT='contrast(1.24) brightness(.62) sepia(.22) saturate(1.25)';
+  function loadOuterSheets(){
+    if(outerSheets)return outerSheets;
+    if(window.OUTER_SET_ART){
+      outerSheets={};
+      for(const key of ['stand','walk','hurt','kick','fist','sword','saber','spear','axe']){
+        const image=new Image();image.spriteKey=key;image.src=patchArtUrl('outer-equipment/'+key+'.png');outerSheets[key]=image;
+      }
+      return outerSheets;
+    }
+    const source=loadRiftSheets();outerSheets={};
+    for(const key of Object.keys(source)){
+      const from=source[key],paint=()=>{
+        const c=mkCanvas(from.naturalWidth,from.naturalHeight),g=c.getContext('2d');
+        g.filter=OUTER_TINT;g.drawImage(from,0,0);
+        c.complete=true;c.naturalWidth=c.width;c.spriteKey=key;outerSheets[key]=c;
+        if(key==='stand'&&visualSetLv()===12){drawPortrait();if(ui.inv)renderInv();if(ui.char)renderChar();}
+      };
+      outerSheets[key]=from;
+      if(ok(from))paint();else from.addEventListener('load',paint,{once:true});
+    }
+    return outerSheets;
+  }
   function loadRiftSheets(){
     if(riftSheets)return riftSheets;
     riftSheets={};
@@ -10085,6 +10123,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   function levelSheets(lv){
     if(lv===0)return IM;
     if(lv===11)return loadRiftSheets();
+    if(lv===12)return !window.OUTER_SET_ART&&PL.weapon==="spear"?loadScytheSheets():loadOuterSheets();
     const folder=setFolders.get(lv);
     if(!folder)return null;
     if(lv===6){
@@ -10143,7 +10182,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     finally{pqPlain=plain;if(off===undefined)delete Q.hatOff;else Q.hatOff=off;}
   }
   packHero=function(sx,sy,ghost,gface){
-    if(![10,11].includes(visualSetLv())&&window.formUnlocked&&!window.formUnlocked()){
+    if(![10,11,12].includes(visualSetLv())&&window.formUnlocked&&!window.formUnlocked()){
       if(drawTraining(sx,sy,ghost,gface))return true;
       const pose=playerSt();
       if(ghost)Object.assign(pose,{face:gface??pose.face,alpha:Math.min(.6,ghost),anim:null});
@@ -10164,7 +10203,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     let sheet,col,lean=0,lift=0;
     const atk=!ghost&&P.anim&&set[PL.weapon];
     /* 경공 극(유풍보 99.99): 다리를 움직이지 않고 공중에 뜬 채 그대로 날아간다 */
-    const rift=set===riftSheets;
+    const rift=wide(set);
     const fly=!ghost&&!atk&&(P.moving&&P.gong||rift&&P.dashT>0);
     const hurt=!ghost&&isStaggered(P)&&ok(set.hurt);
     if(hurt){
@@ -10214,7 +10253,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(!ghost)previousFrames.set(row,{sheet,col});
     const age=pqPlain()?pqAge():1;
     const k=(INT?94/80:1)*HERO_H/SPR_H*age,fl=floatH();
-    const width=set===riftSheets?280:CELL,center=width/2;
+    const width=wide(set)?280:CELL,center=width/2;
     const steady=!!(set.guan||set.golden||set.satgat)&&sheet.spriteKey?.startsWith('idle_');
     if(steady)col=0;
     const breathing=steady&&!ghost&&!fly?Math.sin(time*3)*.7:0;
@@ -10224,11 +10263,24 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     else{const sh=fly?.7:1;ctx.fillStyle=`rgba(28,24,16,${(.29*sh).toFixed(3)})`;ctx.beginPath();ctx.ellipse(sx+4,sy,18*sh,5.5*sh,.1,0,7);ctx.fill();}
     /* 공중에서는 발끝이 아래를 향하도록 몸을 발 쪽 기준이 아니라 허리 기준으로 기울인다 */
     ctx.translate(sx,y);if(lean){const hy=-FOOT*k*.45;ctx.translate(0,hy);ctx.rotate(lean);ctx.translate(0,-hy);}if(mirror)ctx.scale(-1,1);
-    const frameArt=set===riftSheets?sheet:artUpgrade.wear(sheet,set.satgat?'black':set===IM?'pungjin':'set');
+    const frameArt=wide(set)?sheet:artUpgrade.wear(sheet,set.satgat?'black':set===IM?'pungjin':'set');
     ctx.drawImage(frameArt,col*width,row*CELL,width,CELL,-center*k,-FOOT*k,width*k,CELL*k);
     drawHeadwear(ctx,set,sheet,col,row,-CX*k,-FOOT*k,k);
+    /* 무형검: 그림 속 무기 자리만 형광으로 덮는다. 자리는 미리 잘라 둔 그림이라 파일로 열어도 된다 (art/formless) */
+    const neon=!ghost&&window.outerFormless?.()&&neonSheet(set,sheet);
+    if(ok(neon))ctx.drawImage(neon,col*width,row*CELL,width,CELL,-center*k,-FOOT*k,width*k,CELL*k);
     ctx.restore();
     return true;
+  }
+  const neonSheets=new Map();
+  function neonSheet(set,sheet){
+    if(!sheet.spriteKey)for(const key in IM)if(IM[key]===sheet)sheet.spriteKey=key;
+    const key=sheet.spriteKey;
+    const folder=set===IM?"pungjin":set===scytheSheets?"outer-scythe":wide(set)?"rift-equipment":[...externalSets].find(([,s])=>s===set)?.[0];
+    if(!folder||!(folder==="outer-scythe"||/^(fist|kick|(idle_)?(sword|saber|spear|axe))$/.test(key)))return null;
+    const id=folder+"-"+key;
+    if(!neonSheets.has(id)){const image=new Image();image.src=patchArtUrl("formless/"+id+".png");neonSheets.set(id,image);}
+    return neonSheets.get(id);
   }
 
   /* 정면 서 있는 그림 한 장 (몸만 잘라낸 캔버스): 옷 고르기 칸 · 소지품 인물 그림에 쓴다 */
@@ -10274,8 +10326,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     const covered=headwearOn(set);
     const cache=covered?coveredFronts:fronts;
     if(cache.has(sheet))return cache.get(sheet);
-    const width=set===riftSheets?280:CELL;
-    const frameArt=set===riftSheets?sheet:artUpgrade.wear(sheet,set.satgat?'black':set===IM?'pungjin':'set');
+    const width=wide(set)?280:CELL;
+    const frameArt=wide(set)?sheet:artUpgrade.wear(sheet,set.satgat?'black':set===IM?'pungjin':'set');
     const c=document.createElement('canvas');c.width=width;c.height=CELL;const g=c.getContext('2d');
     g.drawImage(frameArt,col*width,0,width,CELL,0,0,width,CELL);
     if(covered)drawHeadwear(g,set,sheet,col,0,0,0,1);
@@ -10344,7 +10396,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
 
   /* 소지품 · 인물 정보의 큰 그림도 풍진으로 */
   const prevStage=heroStageArt;
-  const inTraining=()=>pqPlain()&&visualSetLv()==null||![10,11].includes(visualSetLv())&&window.formUnlocked&&!window.formUnlocked();
+  const inTraining=()=>pqPlain()&&visualSetLv()==null||![10,11,12].includes(visualSetLv())&&window.formUnlocked&&!window.formUnlocked();
   heroStageArt=function(){
     try{
       const set=spriteSet(0);
@@ -10777,13 +10829,15 @@ const sageOutfitStats=Object.fromEntries(['armor','hat','pants','shoes'].map(par
   ];
   const craft=[
     ['taeheo','태허','L_','legendV2'],['geongon','건곤','U_','ascendV2'],
-    ['muryang','무량','Z_','crimsonV2'],['heukcheon','흑천','T_','trueBlackV2'],['rift-equipment','이계 복식','IR_',null]
+    ['muryang','무량','Z_','crimsonV2'],['heukcheon','흑천','T_','trueBlackV2'],['rift-equipment','이계 복식','IR_',null],['outer-equipment','천외 복식','OW_',null]
   ];
   const names=new Map([['sage','검성'],...[...field,...craft].map(([key,name])=>[key,name])]);
   const spriteLevels=new Map([...field,...craft].map(([key],level)=>[key,level]));
   const ready=new Set(['sage',...[...spriteLevels].filter(([,level])=>window.hasSetSprites(level)).map(([key])=>key)]);
   spriteLevels.set('rift-equipment',11);
   ready.add('rift-equipment');
+  spriteLevels.set('outer-equipment',12);
+  ready.add('outer-equipment');
   names.set('golden-corps','황금단 도포');
   spriteLevels.set('golden-corps',10);
   ready.add('golden-corps');
@@ -11363,12 +11417,12 @@ function protectMartialAction(actor,action,skill,interval){
   const baseRank=4;
   const baseLimit=(baseRank+1)*5;
   const breakthroughCost=180000;
-  const level=key=>Math.max(0,Math.min(110,Math.floor(Number(Q.training?.levels?.[key])||0)));
+  const level=key=>Math.max(0,Math.min(130,Math.floor(Number(Q.training?.levels?.[key])||0)));
   const rank=()=>Math.max(0,P.realmCap||0);
   const unlocked=()=>rank()>=firstRank;
   /* 환골탈태한 뒤에는 경지에 따라 최대 30단계를 더 올릴 수 있다(자연경에서 +30). 그 위로는 올릴 수 없다 (사용자 2026-12-15) */
   const extraLimit=()=>Q.training?.reborn?Math.round(30*Math.min(rank(),14)/14):0;
-  const limit=()=>unlocked()?5*(1+(Q.training?.reborn?rank():Math.min(rank(),baseRank)))+extraLimit():0;
+  const limit=()=>unlocked()?5*(1+(Q.training?.reborn?rank():Math.min(rank(),baseRank)))+extraLimit()+(Q.training?.reborn&&window.outerRealm?.()?25:0):0;   /* 천외경: 항목마다 25단계 더 */
   const cost=step=>Math.round(100+45*step+20*step**2*(1+Math.floor(step/5)*.13));
   /* 흡정은 5단계 0.5%, 많아야 20단계 2%. 20단계를 채워야 환골탈태가 열린다. 이미 환골탈태한 사람도 20단계까지는 올릴 수 있다. */
   const keyLimit=key=>key==='drain'?Math.min(20,limit()):limit();
@@ -11924,7 +11978,10 @@ const secretArts={
   gale:{name:'선풍',seconds:25,description:'주변 적에게 매초 회오리 피해를 준다.'},
   realm:{name:'월경진기',seconds:20,description:'전투 중 경지가 두 단계 오른다. 높은 경지의 상대에게 효과가 크다.'},
   reach:{name:'장권',seconds:25,description:'공격 사거리가 1.85배 넓어진다.'},
-  extinction:{name:'천지진멸',seconds:0,description:'화면에 보이는 모든 적에게 최강 무공의 500% 피해를 준다.'}
+  extinction:{name:'천지진멸',seconds:0,description:'화면에 보이는 모든 적에게 최강 무공의 500% 피해를 준다.'},
+  /* 이계의층에서만 떨어진다. 효과는 zw_outer_arts.js */
+  field:{name:'기공진',seconds:15,outer:true,description:'둥근 기막을 펼친다. 안에 든 적은 끌려오며 느려지고, 10초에 걸쳐 최대 체력의 50%를 잃는다.'},
+  formless:{name:'무형검',seconds:20,outer:true,description:'무기가 형체를 잃고 빛만 남는다. 몸이 가벼워져 공격 속도가 20% 빨라진다.'}
 };
 const secretUIControl={};
 const secretBaseCooldown=300;
@@ -11943,7 +12000,7 @@ let resetTestSecret=null;
   killEnemy=function(enemy,...args){
     const result=previousKill(enemy,...args);
     if(enemy.otherworldType!=='ash'||!otherworldById.has(M.id)||Math.random()>=(enemy.boss?.001:.0002))return result;
-    const available=ids.filter(id=>!learned().includes(id)&&!P.bag.includes(book(id))&&!P.store.includes(book(id)));
+    const available=ids.filter(id=>!secretArts[id].outer&&!learned().includes(id)&&!P.bag.includes(book(id))&&!P.store.includes(book(id)));
     if(!available.length)return result;
     const id=pick(available);
     dropItem(enemy.x,enemy.y,book(id));
@@ -12170,6 +12227,7 @@ let resetTestSecret=null;
     heading.textContent='비전 무공 · 회백계';
     section.append(heading);
     for(const [id,art] of Object.entries(secretArts)){
+      if(art.outer)continue;
       const row=document.createElement('div');
       row.textContent=(learned().includes(id)?'습득 · ':'미습득 · ')+art.name+' · '+art.description;
       section.append(row);
@@ -12217,6 +12275,8 @@ let resetTestSecret=null;
     realm:'<path d="M5 39 17 23l7 8 9-12 10 20H5ZM17 17l7-7 7 7m-7-7v13"/><circle cx="34" cy="10" r="3"/>',
     reach:'<path d="M4 34 39 13m-10 1 11-2-4 10M12 26l7 11M6 31l8 11m8-24 12-7"/>',
     extinction:'<path d="m24 4-3 12 5 5-6 6 3 17m-3-17-8 3-3 10m16-19 9 3 7 12M21 16l-10-1-6-6m29 15 7-7"/>',
+    field:'<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="4"/><path d="M24 6v9m0 18v9M6 24h9m18 0h9M12 12l6 6m12 12 6 6"/>',
+    formless:'<path d="M10 40 38 8M7 35l8 8"/><path d="M18 40 44 12M4 26 26 4" stroke-dasharray="3 5"/>',
     locked:'<rect x="12" y="20" width="24" height="20" rx="3"/><path d="M17 20v-5a7 7 0 1 1 14 0v5m-7 7v6"/>'
   };
   const picture=id=>`<svg viewBox="0 0 48 48" aria-hidden="true">${pictures[id||'locked']}</svg>`;
@@ -12285,7 +12345,7 @@ let resetTestSecret=null;
   };
   function renderMenu(){
     const hint=document.createElement('p');
-    hint.textContent='회백계 사냥터의 회백 강시와 우두머리에게서 비급을 얻습니다.';
+    hint.textContent='회백계 사냥터의 회백 강시와 우두머리에게서 비급을 얻습니다. 기공진과 무형검은 이계의층 1·2층에서 나옵니다.';
     const grid=document.createElement('div');
     grid.className='sa-grid';
     for(const [id,art] of Object.entries(secretArts)){
@@ -13312,7 +13372,7 @@ const PRIMARY_MARTIALS=new Set();
   }
 }
 function martialPrimaryLabel(g){
-  if(g.taecho)return '<span class="mg-taecho-label">태초 · </span>';
+  if(g.taecho)return '<span class="mg-taecho-label">'+(g.outerArt?'이계':'태초')+' · </span>';
   return PRIMARY_MARTIALS.has(g.id)
     ? '<span class="mg-primary-label" style="color:#ffd179;font-size:.88em">주력 · </span>'
     : '';
@@ -13761,8 +13821,9 @@ function livingFactionPower(faction){
     /* 문파대전 문도·병사는 문파 세력에 맞춘 경지·무혼(cultivation)을 넘겨 같은 공식으로 계산한다. */
     const named=person.cultivation||namedCultivationFor(person.id);
     const veteran=person.seed%29===0;
-    const realm=named?.realm??Math.min(realmForWongi(ordinaryWongiLimit),baseRealm==null?(veteran?9:5+person.seed%3):Math.max(baseRealm,11),
+    const rawRealm=named?.realm??Math.min(realmForWongi(ordinaryWongiLimit),baseRealm==null?(veteran?9:5+person.seed%3):Math.max(baseRealm,11),
       (baseRealm??(1+Number(person.seed%12===0)+(veteran?Math.min(3,Math.floor(secondPhase/3)):0)))+Math.floor(Math.log2(1+trained)));
+    const realm=named?rawRealm:window.outerStepRealm?.(rawRealm)??rawRealm;   /* 15장 뒤 한 단계 성장 (zw_outer_realm.js) */
     const masteryProgress=named?named.wongi/170:Math.min(trained,ordinaryWongiLimit/170);
     const master=Math.min(.9999,.18+masteryProgress*.035);
     const tier=Math.min(6,Math.floor(masteryProgress/1.6)+(realm>=4?2:0));
@@ -14183,17 +14244,20 @@ const namedCultivationPlan=Object.freeze({
   hermit:{start:1110,gate:0,rate:27,early:1580,late:2154,senior:[8,1270],retireAfterRift:true},
   geomma:{start:1125,gate:0,rate:41,early:1609,late:2140,senior:[9,1300]},
   /* 사파 보강 (사용자 2026-12-25 "사파가 너무 약하다", zy_sapa_power.js):
-     사파련 총맹주 사공무는 칠존은 아니지만 칠존만큼 강하다 → 마교주 악호와 같은 성장표.
-     사파 2인자 백무진은 마교 2인자 흑련호법과 같은 성장표(예전에는 이 목록에 없어 일반 무림인 상한에 묶여 일류에 머물렀다). */
-  sapa_lord:{start:345,gate:330,rate:168,early:1609,late:2464,
-    milestones:[[0,345,549],[5,500,659],[11,655,869],[15,875,1230],[21,1490,1609]]},
-  hyeolsu:{start:820,gate:0,rate:42,early:1369,late:2115}
-});
+     사파련 총맹주 사공무는 청연·악호가 약할 때부터 강했다: 처음부터 현경이고, 두 사람이 모두 자연경에 오르면
+     그때 생사경에 올라 거기서 멈춘다 (사용자 2026-12-26). 백무진은 늘 그 아래다. 단계는 namedCultivationStage 에서 정한다.
+     사파 1인자 자리는 훗날 진무진이 차지한다. */
+  sapa_lord:{start:1160,gate:0,rate:40,early:1609,late:2154,accession:1870},
+  hyeolsu:{start:1110,gate:0,rate:36,early:1369,late:2115,accession:1760}});
 const namedCultivationIds=Object.keys(namedCultivationPlan);
 let ordinaryWongiLimit=Math.min(...Object.values(namedCultivationPlan).map(plan=>plan.start))-1;
 const outsideOrdinaryGrowth=npc=>npc?.id==='gs_old'||npc?.id==='gs_m';
 function namedCultivationStage(id,rift){
   const plan=namedCultivationPlan[id];
+  if(id==='sapa_lord'||id==='hyeolsu'){
+    const risen=['chunggae','magyoju'].every(rival=>namedProgressWongi(rival)>=REALM_AT[12]);
+    return {floor:risen?plan.accession:plan.start,cap:risen?plan.late:plan.early,rate:plan.rate,unlockedByStory:true};
+  }
   const milestones=plan.milestones;
   let index=(milestones?.length||0)-1;
   while(index>=0&&Q.step<milestones[index][0])index--;
@@ -14228,6 +14292,7 @@ function promoteRiftSuccessors(){
   save();
 }
 function npcStoryCultivation(id,wongi){
+  if(id==='hyeolsu')return Math.min(wongi,namedProgressWongi('sapa_lord')-10);   /* 사파 2인자는 늘 1인자 아래 */
   if(id==='hermit'||id==='yeonju')return Math.max(REALM_AT[10]+30,Math.min(REALM_AT[12]-1,wongi));   /* 칠존 두 사람은 마교 2인자보다 위 */
   if(id==='yeoncheong')return Q.riftSuccessorsAscended
     ?Math.max(REALM_AT[10],Math.min(REALM_AT[12]-1,wongi))
@@ -14686,18 +14751,18 @@ function yeongongCooldownSeconds(base){
 }
 {
   const ITEMS_Y=[
-    ['rep','연환','기본 공격이 확률로 한 번 더 나갑니다',.75,90,'%'],
-    ['qi','운기','공속',.4,100,'%'],
-    ['step','보법','이동 속도',.3,80,'%'],
-    ['dan','단전','최대 내공',50,200,''],
-    ['mai','기맥','내공 회복 속도',1.2,130,'%'],
+    ['rep','연환','기본 공격이 확률로 한 번 더 나갑니다',.75,90,'%',20],
+    ['qi','운기','공속',.4,100,'%',30],
+    ['step','보법','이동 속도',.3,80,'%',20],
+    ['dan','단전','최대 내공',50,200,'',100],
+    ['mai','기맥','내공 회복 속도',1.2,130,'%',30],
     ['sim','심법','필살기·비전 재사용 시간 단축 (새로 사용 시)',.5,100,'%']
   ];
   const AURA_STEPS=[30,60,90];
   const firstRank=7;
   const unlocked=()=>!!running&&(P.realmCap||0)>=firstRank;
   const store=()=>(Q.yeongong??={levels:{}});
-  const level=key=>Math.max(0,Math.min(200,Math.floor(Number(Q.yeongong?.levels?.[key])||0)));
+  const level=key=>Math.max(0,Math.min(300,Math.floor(Number(Q.yeongong?.levels?.[key])||0)));
   const total=()=>ITEMS_Y.reduce((sum,row)=>sum+level(row[0]),0);
   /* 앞당긴 구간에는 기존 첫 한도 30을 사용하고, 기존 경지별 한도는 유지한다. */
   const existingLimits=[30,40,50,70,100];
@@ -14705,12 +14770,13 @@ function yeongongCooldownSeconds(base){
     const cap=P.realmCap||0;
     if(cap<firstRank)return 0;
     /* 공허경(무혼 3,280)부터 한도를 더 연다: 130, 무혼 4,181 이상 160 (사용자 2026-12-20) */
+    if(window.outerRealm?.())return 300;   /* 천외경(무혼 4,300): 항목별 최대에 일곱째 값을 더한다 (zw_outer_realm.js) */
     if(cap>=14&&(P.wongi||0)>=4181)return 160;
     if(cap>=14&&(P.wongi||0)>=3280)return 130;
     return existingLimits[Math.max(0,Math.min(existingLimits.length-1,cap-10))];
   };
-  const keyLimit=row=>Math.min(row[4],realmLimit());
-  const cost=step=>Math.round(2*(100+45*step+20*step**2*(1+Math.floor(step/5)*.13)));   /* 5배 → 2배(이전 판 가격): 연공이 너무 비싸다(사용자 2026-12-20) */
+  const keyLimit=row=>Math.min(row[4]+(window.outerRealm?.()?row[6]||0:0),realmLimit());
+  const cost=at=>{const step=Math.min(at,200);return Math.round(2*(100+45*step+20*step**2*(1+Math.floor(step/5)*.13)));};   /* 200단계부터는 값이 더 오르지 않는다. 5배 → 2배(이전 판 가격): 연공이 너무 비싸다(사용자 2026-12-20) */
   const amount=row=>level(row[0])*row[3];
 
   /* 효과 */
@@ -14718,9 +14784,9 @@ function yeongongCooldownSeconds(base){
   gear=function(key){
     const base=prevGear(key);
     if(!Q||!Q.yeongong)return base;
-    if(key==='mp')return base+level('dan')*50;
+    if(key==='mp')return base+level('dan')*50;   /* 대환단(+20)보다 은자가 비싼 만큼 단계당 50 */
     if(key==='spd')return base+level('step')*.3;
-    if(key==='aspd')return base+Math.min(level('qi')*.4,40);
+    if(key==='aspd')return base+Math.min(level('qi')*.4,52);   /* 장비 공속과 합쳐 +40까지만 인정하던 상한은 뺐다(은자 낭비 방지, 사용자 2026-12-20) */
     return base;
   };
   const prevRecovery=innerEnergyRecovery;
@@ -14910,10 +14976,11 @@ function yeongongCooldownSeconds(base){
     ygOpen();event.preventDefault();
   });
 }
+
 /* ===== Claude: 72_secret_wongi ===== */
 /* 비전 무공을 익히면 무혼 +30씩 (사용자 2026-12-15). 비전은 여섯 가지라 최대 +180. 올극 시험판은 모두 익힌 것으로 센다. */
 {
-  const SECRET_WONGI=30,SECRET_COUNT=6;
+  const SECRET_WONGI=30,SECRET_COUNT=Object.keys(secretArts).length;   /* 이계의층의 기공진·무형검까지 여덟 */
   const prior=calcRealm;
   calcRealm=function(){
     const up=prior();
@@ -15844,7 +15911,7 @@ function yeongongCooldownSeconds(base){
     /* 태초무공은 다른 조건 없이 자연경이면 익힌다 */
     if(P.learned.includes(it.learn)){toast('이미 익힌 무공이다');return;}
     P.learned.push(it.learn);P.mast[it.learn]=TEST_MODE?99.99:0;P.mg[MG[it.learn].line]=it.learn;P.bag.splice(i,1);
-    calcRealm();showTitle('태초무공 · '+MG[it.learn].name,LINES[MG[it.learn].line].n);burst(P.x,P.y,40,'#ffd08a',500);if(typeof renderInv==='function'&&ui.inv)renderInv();save();
+    calcRealm();showTitle((MG[it.learn].outerArt?'이계무공 · ':'태초무공 · ')+MG[it.learn].name,LINES[MG[it.learn].line].n);burst(P.x,P.y,40,'#ffd08a',500);if(typeof renderInv==='function'&&ui.inv)renderInv();save();
   };
   /* 태초무공 수련은 어디서나 같은 계열 절세(균형)의 초당 5분의 1 (사용자 2026-12-16 "너무 빠르게 오른다").
      전에는 이계 적의 최소 수련치가 타수마다 붙어 태초검이 절세보다 빨리 올랐다. 기준 무공만 한 번 계산해 나눈다 */
@@ -16212,6 +16279,7 @@ function martialPowerLabel(g,stats){
     ' · 초당 위력 '+Math.round(stats.power/stats.seconds).toLocaleString('ko-KR');
 }
 
+
 /* ===== Claude: 79_enhance ===== */
 /* 풍진·흑천·이계 장비 강화. 같은 장비를 하나 더 가지면 그것을 써서 +1, 최대 +4.
    강화 단계는 Q.tEnh[id]. 그 장비의 공격 · 방어 · 체력: 1강 +10% · 2강 +20% · 3강 +32% · 4강 +75%.
@@ -16224,7 +16292,8 @@ function martialPowerLabel(g,stats){
   const blackParts=SET_PARTS.map(part=>'T_'+part);
   const windParts=SET_PARTS.map(part=>gsetId(0,part));
   const riftParts=SET_PARTS.map(part=>'IR_'+part);
-  const effectSets=[['흑천',blackParts],['이계',riftParts]];
+  const outerParts=SET_PARTS.map(part=>'OW_'+part);   /* 천외 세트: 장비는 zw_outer_set.js, 강화는 재료로 한다 */
+  const effectSets=[['흑천',blackParts],['이계',riftParts],['천외',outerParts]];
   const PARTS=[...windParts,...blackParts,...riftParts];
   const enhancementStats=new Set(STATS.map(([key])=>key));
   const windJewels={acc:'풍진 옥패',neck:'풍진 목걸이',ring:'풍진 반지 · 음',ring2:'풍진 반지 · 양'};
@@ -16323,7 +16392,7 @@ function martialPowerLabel(g,stats){
 
   const oldDrop=dropItem;
   let huntReward=false,killZone=null;
-  const huntKey=()=>M.illusionRun?'rift':M.id==='cheonwon'?'wind':otherworldById.has(M.id)?'black':null;
+  const huntKey=()=>M.outerFloor?'outer':M.illusionRun?'rift':M.id==='cheonwon'?'wind':otherworldById.has(M.id)?'black':null;
   const huntParts={wind:windParts,black:blackParts,rift:riftParts};
   dropItem=function(x,y,id,...args){
     if(!huntReward&&Object.hasOwn(BASE,id))return;
@@ -16364,6 +16433,7 @@ function martialPowerLabel(g,stats){
     }
     if(!eligible||!enemy.dead)return result;
     lastKill={zone,at:time};
+    if(zone==='outer')return result;   /* 이계의층 드랍은 zw_outer_dungeon.js */
     if(Math.random()>=DROP_CHANCE[zone==='rift'?'black':zone])return result;
     const id=chooseHuntDrop(huntParts[zone]);
     huntReward=true;
@@ -16410,7 +16480,7 @@ function martialPowerLabel(g,stats){
   document.head.append(style);
   const panel=document.createElement('dialog');panel.id='eh-panel';panel.setAttribute('aria-labelledby','eh-title');
   const head=document.createElement('header');head.className='tr-heading';
-  const title=document.createElement('h2');title.id='eh-title';title.textContent='강화 · 풍진·흑천·이계';
+  const title=document.createElement('h2');title.id='eh-title';title.textContent='강화 · 풍진·흑천·이계·천외';
   const closeBtn=document.createElement('button');closeBtn.type='button';closeBtn.textContent='닫기 (Esc)';closeBtn.onclick=()=>panel.close();
   head.append(title,closeBtn);
   const body=document.createElement('div');body.className='tr-body';
@@ -16459,6 +16529,7 @@ function martialPowerLabel(g,stats){
       card.append(heading,st,eff,btn);grid.append(card);
     }
     body.replaceChildren(info,requirements,...effects,grid);
+    window.outerEnhanceSection?.(body,()=>{rename();ehRender();});
     if(TEST_MODE)for(const [label,ids] of effectSets)body.insertBefore(testRow(label,ids),info);
   }
   /* 올극 시험판: 흑천이나 이계 한 벌을 바로 입고 원하는 강화 단계로 바꿔 본다 (본편에는 없다) */
@@ -16507,9 +16578,9 @@ function martialPowerLabel(g,stats){
       if(!parts.includes(id)||ITEMS[id].slot!==slot)return 0;
       level=Math.min(level,lv(id));
     }
-    return level;
+    return parts===outerParts?Math.max(3,level):level;   /* 천외 세트는 0강부터 세트 효과가 모두 켜진다 */
   }
-  const activeSetLv=()=>setLv(P.equip?.armor==='IR_armor'?riftParts:blackParts);
+  const activeSetLv=()=>setLv(P.equip?.armor==='OW_armor'?outerParts:P.equip?.armor==='IR_armor'?riftParts:blackParts);
   window.blackSetLv=()=>setLv(blackParts);
   const prevCrit=critPower;critPower=function(){return prevCrit()+(activeSetLv()>=1?.1:0);};
   const prevMv=mvMul;mvMul=function(){return prevMv()*(activeSetLv()>=2?1.08:1);};
@@ -16563,6 +16634,7 @@ function equipmentItemIcon(item,size=32){
   icon.dataset.item=item.id;
   return icon;
 }
+
 
 /* ===== Claude: 80_talk_guard ===== */
 /* 80: 할 말(talk)이 없는 NPC에게 말을 걸면 게임이 멈추던 버그 (사용자 2026-12-16).
@@ -16858,6 +16930,9 @@ const artUpgrade=(()=>{
   const stoneTints={basalt:'grayscale(.8) contrast(1.1)',clay:'sepia(.25) saturate(1.22)',
     /* 이계의 열 사람 가운데 둘 (15장). 고유 동작 그림이 올 때까지 색과 몸집으로 가른다 */
     chamwol:'grayscale(.9) brightness(1.5) contrast(1.08)',jinak:'sepia(.75) saturate(1.5) hue-rotate(-14deg) brightness(.82)'};
+  /* 이계의층(zw_outer_dungeon.js) */
+  Object.assign(stoneTints,{outerA:'sepia(.35) hue-rotate(-38deg) saturate(1.9) brightness(.82)',outerB:'grayscale(.55) hue-rotate(110deg) saturate(1.4) brightness(.9)',
+    outerC:'grayscale(.75) sepia(.3) hue-rotate(200deg) saturate(2) brightness(.72)'});
   const tinted=new Map();
   function load(kind){
     if(sheets.has(kind))return sheets.get(kind);
@@ -16871,7 +16946,7 @@ const artUpgrade=(()=>{
   }
   const loaded=im=>im?.complete&&im.naturalWidth===800&&im.naturalHeight===600;
   function stoneArt(image,type,pose){
-    const key=type+':'+pose;
+    const key=type+':'+pose+':'+image.src;
     if(tinted.has(key))return tinted.get(key);
     const art=mkCanvas(800,600),g=art.getContext('2d');
     g.filter=stoneTints[type];
@@ -16888,13 +16963,13 @@ const artUpgrade=(()=>{
     const source=load(kind)[sheet];
     if(!loaded(source))return false;
     const type=actor.riftSkin||actor.otherworldType;
-    const image=stoneTints[type]&&(kind==='brute'||type==='chamwol')?stoneArt(source,type,sheet):source;
+    const image=stoneTints[type]&&(kind==='brute'||type==='chamwol'||actor.outerUnit)?stoneArt(source,type,sheet):source;
 
     let col=0;
     if(sheet==='stand')col=Math.floor(time*1.6+(actor.x||0)*.01)%4;
     else if(sheet==='walk')col=Math.floor(Math.max(0,actor.walk||0)*1.7)%4;
     else if(state==='wind')col=(actor.st??0)>=(actor.wind||.55)*.55?0:1;
-    else if(state==='act'&&(actor.ch9VaultGuardian||actor.ch11Envoy||actor.ch12Captain||actor.qe)){
+    else if(state==='act'&&(actor.outerUnit||actor.ch9VaultGuardian||actor.ch11Envoy||actor.ch12Captain||actor.qe)){
       if(actor.charging)col=2;
       else if(actor.st>1)col=(actor.vaultPoseTime||0)<.24?0:1;
       else col=actor.st>.16?2:3;
@@ -16916,7 +16991,7 @@ const artUpgrade=(()=>{
   const nativeDungeon=drawOtherworldEnemy;
   drawOtherworldEnemy=function(actor,x,y){
     const kind=sceneKinds[actor.art]||dungeonKinds[actor.otherworldType];
-    if(kind&&(!actor.boss||actor.ch9VaultGuardian||actor.ch11Envoy||actor.ch12Captain||actor.qe)){
+    if(kind&&(!actor.boss||actor.outerUnit||actor.ch9VaultGuardian||actor.ch11Envoy||actor.ch12Captain||actor.qe)){
       const base=actor.s||actor.look?.s||1.3;
       const size=kind==='brute'?base*1.16:kind==='patrol'?1.5:base;
       if(drawRiftUnit(actor,kind,x,y,size))return true;
@@ -17802,7 +17877,7 @@ function retiredSetItem(id){
   return ITEMS[id].gset>0||!!ITEMS[id].drag||/^[LUZ]_/.test(id);
 }
 function setHuntEquipment(id){
-  return typeof id==='string'&&/^(Spj|T|IR)_/.test(id);
+  return typeof id==='string'&&/^(Spj|T|IR|OW)_/.test(id);
 }
 function equipmentMayDrop(id){
   return !!ITEMS[id]&&!retiredSetItem(id)&&(!setHuntEquipment(id)||id===activeSetHuntDropId);
@@ -18322,6 +18397,7 @@ function grantProgressEquipmentReward(id){
     let cap=CAP_BY_REALM[r];
     if(r>=14&&(P.wongi||0)>=3280)cap=50000;
     if((P.wongi||0)>=4181)cap=60000;
+    if(window.outerRealm?.()&&r>=14)cap=100000;   /* 천외경(무혼 4,300) */
     return cap;
   };
   window.innerPowerCap=innerCap;
@@ -22162,6 +22238,581 @@ const LATE_GATES={8:1420,mid:1500,9:1580,10:1660,11:1740,12:1820,13:1900};
     boss:'틈을 지키던 것',hp:1.35,atk:1.02,silver:1.35,desc:'흑월궁 감옥 아래, 재 냄새가 나는 찬 바람이 새는 곳'});
 }
 
+/* ===== Claude: zw_outer_arts ===== */
+/* 이계무공 5종과 새 비전 둘 (사용자 2026-12-26). 이계의층 1·2층에서 비급이 떨어진다 (zw_outer_dungeon.js)
+   - 이계무공: 태초무공과 같은 계산을 쓰되 초당 위력만 4% 높다. 계열마다 하나, 균형형. 속공·강공은 나중에 다른 곳에서 나온다.
+     문파대전에서는 태초무공과 같이 아무도 쓰지 못한다(taecho 표시를 함께 쓴다).
+   - 기공진(field): 반경 안의 적을 끌어당기고 움직임과 공격을 절반으로 늦추며, 10초에 걸쳐 최대 체력의 50%를 깎는다.
+   - 무형검(formless): 공속 +20%. 계열마다 실제로 잰 초당 피해가 같은 비율로 오르게 FORM_POWER 로 맞춘다. */
+const OUTER_ARTS={
+  fist:{name:'멸계붕권',d:'이계의 층벽을 무너뜨린 주먹'},
+  sword:{name:'천외유혼검',d:'문 너머를 떠도는 넋을 벤 검'},
+  saber:{name:'겁화참마도',d:'꺼지지 않는 불로 거령을 가른 도'},
+  spear:{name:'황천귀겸창',d:'낫처럼 휘어 목을 거두는 창'},
+  axe:{name:'나락개천부',d:'바닥 없는 층을 쪼개 연 부'}
+};
+const OUTER_BOOKS=[];
+{
+  const RATE=1.04,EXTRA_WONGI=42;   /* 절세 몫 40 + 42 = 권당 82 (태초무공은 60) */
+  for(const line of LINE_ORDER){
+    const base=MG[line+'24'],id=line+'28',art=OUTER_ARTS[line];
+    const g=MG[id]=Object.assign({},base,{id,name:art.name,outerArt:true,kind:'bal',rng:base.rng+5,
+      pow:+(base.pow*RATE).toFixed(2),d:art.d+'. 자연경에서 무혼 2,465에 이른 몸만 견딘다.'});
+    g.basicPow=base.basicPow*RATE;
+    delete g.tm;
+    const book='bk_'+id;OUTER_BOOKS.push(book);
+    ITEMS[book]={id:book,slot:'book',name:`「${art.name}」 이계무공서`,g:4,learn:id,taecho:1,outerBook:line,price:0,
+      desc:`${LINES[line].n} 이계무공. ${art.d}. 자연경에서 무혼 2,465에 이르러야 읽을 수 있다.`};
+  }
+  const calc0=calcRealm;
+  calcRealm=function(){
+    let up=calc0(),extra=0;
+    /* 78번이 태초무공 몫(+20)을 이미 더했다. 이계무공은 나머지만 더한다 */
+    for(const id of OUTER_BOOKS){const art=ITEMS[id].learn;if((P.learned||[]).includes(art))extra+=Math.min(99.99,P.mast[art]||0)/99.99*(EXTRA_WONGI-20);}
+    if(extra){
+      P.wongi+=Math.round(extra);
+      const r=realmForWongi(P.wongi);
+      if(r>canonicalRealm(P.realmCap??r)){P.realmCap=r;P.realmSel=r;P.realm=r;up=true;}
+    }
+    return up;
+  };
+  const SOURCE='이계의층 1층 · 2층 (일반 0.15% · 우두머리 5%)';
+  for(const id of ['secret_field','secret_formless']){OUTER_BOOKS.push(id);ITEMS[id].outerBook=id;ITEMS[id].desc+=' '+SOURCE+'.';}
+  const source0=sourceOf2;
+  sourceOf2=function(item){return item?.outerBook?[SOURCE]:source0(item);};
+  const glyph={fist:'拳',sword:'劍',saber:'刀',spear:'槍',axe:'斧',secret_field:'陣',secret_formless:'無'};
+  const icons=new Map(),icon0=drawIcon;
+  drawIcon=function(item,size=52){
+    if(!item?.outerBook)return icon0(item,size);
+    const key=item.id+':'+size;
+    if(icons.has(key))return icons.get(key);
+    const canvas=mkCanvas(size,size),g=canvas.getContext('2d');g.scale(size/52,size/52);
+    g.fillStyle='#120608';g.fillRect(8,4,35,44);g.fillStyle='#2a0f16';g.fillRect(12,7,26,37);
+    g.strokeStyle='#b0485a';g.lineWidth=1.5;g.strokeRect(12,7,26,37);g.fillStyle='#d9cbb2';g.fillRect(39,9,2,33);
+    g.strokeStyle='#6b2432';g.beginPath();g.moveTo(14,12);g.quadraticCurveTo(25,20,36,12);g.moveTo(14,40);g.quadraticCurveTo(25,32,36,40);g.stroke();
+    g.textAlign='center';g.fillStyle='#f0a7a0';g.font='bold 18px serif';g.fillText(glyph[item.outerBook]||'秘',25,32);
+    const image=canvas.toDataURL();icons.set(key,image);return image;
+  };
+
+  /* ---------- 무형검 ---------- */
+  const FORM_SPEED=1.2;
+  /* 계열별 위력 보정: 500초씩 재니 보정 없이도 모두 1.18~1.23배였다. 휘두르는 속도에 상한이 있는 권(1초 6번)은 못 빨라진 몫이 한 대의 위력으로 바뀐다 (측정값은 클로드패치\이계의층_인수인계.md) */
+  const FORM_POWER={fist:1,sword:1,saber:1,spear:1,axe:1};
+  window.OUTER_FORM_POWER=FORM_POWER;
+  const formless=()=>secretUIControl.current?.()==='formless';
+  const aspd0=aspdMul;
+  aspdMul=function(g){
+    const speed=aspd0(g);
+    if(!formless())return speed;
+    return g?.minSwingSeconds?Math.min(speed*FORM_SPEED,g.spd*(P.gangsin>0?.9:1)/g.minSwingSeconds):speed*FORM_SPEED;
+  };
+  const formPower=g=>formless()?FORM_SPEED*(FORM_POWER[g?.line]||1):1;
+  const ratio0=window.aspdRatio;
+  window.aspdRatio=g=>ratio0(g)*formPower(g);
+  const damage0=calc;
+  calc=function(attacker,defender,mult,...rest){
+    if(attacker===P&&hitByBasic&&formless())mult*=formPower(MG[hitByBasic]);
+    return damage0(attacker,defender,mult,...rest);
+  };
+  /* 무기 자체가 형광으로 빛난다: 빛은 25b_pj_hero 가 그림 속 무기 자리에 얹는다. 여기서는 몸 가장자리의 옅은 빛만 */
+  window.outerFormless=formless;
+  const ent0=drawEnt;
+  drawEnt=function(e){
+    if(e!==P||!P.alive||!formless())return ent0.apply(this,arguments);
+    ctx.save();ctx.shadowColor='rgba(185,255,74,.55)';ctx.shadowBlur=7*DPR;
+    let result;try{result=ent0.apply(this,arguments);}finally{ctx.restore();}
+    return result;
+  };
+
+  /* ---------- 기공진 ---------- */
+  const RADIUS=330,DRAIN=.5,DRAIN_SECONDS=10,SLOW=.5,PULL=78,HOLD=72;
+  const fieldOn=()=>secretUIControl.current?.()==='field'&&P.alive;
+  /* 문파대전·비무장의 인물과 허수아비, 아직 싸우지 않는 사람은 빼놓는다 */
+  const caught=e=>!e.dead&&!e.dummy&&!e.sectArena&&!e.ally&&!e.friendly&&!e.follower&&!needDuel(e)&&engagedOnly(e)&&
+    Math.hypot(e.x-P.x,e.y-P.y)<RADIUS+(e.r||0);
+  let cast=0,wasOn=false,toll=new Map();
+  const mob0=updMob;
+  updMob=function(e,dt,...rest){
+    if(!fieldOn()||!caught(e))return mob0.call(this,e,dt,...rest);
+    if(e.reflectionReady)e.reflectionReady+=dt*SLOW;
+    return mob0.call(this,e,dt*SLOW,...rest);
+  };
+  const boss0=updBoss;
+  updBoss=function(b,dt,...rest){return boss0.call(this,b,fieldOn()&&caught(b)?dt*SLOW:dt,...rest);};
+  const update0=update;
+  update=function(dt){
+    const on=running&&fieldOn();
+    if(on&&!wasOn){cast++;toll=new Map();}
+    wasOn=on;
+    if(on&&!paused()&&!DLG&&!CS){
+      for(const e of [...mobs]){
+        if(!caught(e))continue;
+        const d=Math.hypot(P.x-e.x,P.y-e.y);
+        if(d>HOLD+(e.r||0)){const step=Math.min(PULL*dt,d-HOLD);moveEnt(e,(P.x-e.x)/d*step,(P.y-e.y)/d*step,false);}
+        if(!e.boss)e.aggro2=true;else if(!e.awake)wakeBoss(e);
+        const mark=toll.get(e)||{lost:0,shown:0,at:time};toll.set(e,mark);
+        const share=Math.min(DRAIN-mark.lost,DRAIN/DRAIN_SECONDS*dt);
+        if(share<=0)continue;
+        const cut=e.maxHp*share;mark.lost+=share;mark.shown+=cut;e.hp-=cut;
+        if(time-mark.at>=1||e.hp<=0){floater(e.x,e.y,Math.round(mark.shown).toLocaleString('ko-KR'),'#a9c8ff',15);mark.at=time;mark.shown=0;}
+        if(e.hp<=0){e.hp=0;killEnemy(e);}
+      }
+    }
+    return update0(dt);
+  };
+  const ring=(radius,n=64)=>{ctx.beginPath();for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,[x,y]=toS(P.x+Math.cos(a)*radius,P.y+Math.sin(a)*radius);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}ctx.closePath();};
+  const ground0=drawFx;
+  drawFx=function(...args){
+    const result=ground0(...args);
+    if(!fieldOn())return result;
+    const left=secretUIControl.remaining(),grow=Math.min(1,(secretArts.field.seconds-left)/.5),fade=Math.min(1,left/.6),R=RADIUS*grow;
+    const [x,y]=toS(P.x,P.y);
+    ctx.save();ctx.globalAlpha=fade;
+    const g=ctx.createRadialGradient(x,y,R*.1,x,y,R*1.42);
+    g.addColorStop(0,'rgba(20,18,54,.42)');g.addColorStop(.7,'rgba(52,70,140,.16)');g.addColorStop(1,'rgba(140,175,255,.26)');
+    ctx.fillStyle=g;ring(R);ctx.fill();
+    /* 안으로 빨려 드는 물결 */
+    for(let i=0;i<4;i++){const k=1-((time*.42+i/4)%1);ctx.strokeStyle=`rgba(150,180,255,${.30*k*(1-k)*4})`;ctx.lineWidth=2.2;ring(Math.max(20,R*k));ctx.stroke();}
+    ctx.strokeStyle='rgba(176,204,255,.72)';ctx.lineWidth=2.6;ring(R);ctx.stroke();
+    ctx.restore();
+    return result;
+  };
+  const top0=drawFxTop;
+  drawFxTop=function(...args){
+    const result=top0(...args);
+    if(!fieldOn())return result;
+    /* 둥근 막: 바닥 원을 밑면으로 하는 얇은 반구 */
+    const left=secretUIControl.remaining(),grow=Math.min(1,(secretArts.field.seconds-left)/.5),fade=Math.min(1,left/.6),R=RADIUS*grow;
+    const [x,y]=toS(P.x,P.y),wide=R*Math.SQRT2,tall=R*.92;
+    ctx.save();ctx.globalAlpha=fade;
+    const g=ctx.createRadialGradient(x,y-tall*.2,wide*.35,x,y-tall*.2,wide);
+    g.addColorStop(0,'rgba(120,150,255,0)');g.addColorStop(.82,'rgba(130,165,255,.05)');g.addColorStop(1,'rgba(180,205,255,.20)');
+    ctx.fillStyle=g;ctx.strokeStyle='rgba(190,212,255,.34)';ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.ellipse(x,y,wide,tall,0,Math.PI,Math.PI*2);ctx.ellipse(x,y,wide,wide/2,0,0,Math.PI);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.ellipse(x,y,wide,tall,0,Math.PI,Math.PI*2);ctx.stroke();
+    ctx.restore();
+    return result;
+  };
+  window.outerArtsProbe=()=>({cast,field:fieldOn(),formless:formless(),toll:[...toll.values()].map(m=>m.lost)});
+}
+/* ===== Claude: zw_outer_dungeon ===== */
+/* 이계의층 1 · 2 · 3층 (사용자 2026-12-26). 제15장을 마치면 열린다(시험판은 처음부터).
+   - 층마다 따로 된 한 층짜리 던전이다. 그래야 자동 반복 사냥(P.farm)과 자동 사냥(P.auto)이 어느 층에서나 그대로 돈다.
+   - 들판의 문은 하나다(1층 자리). 걸어 들어가면 층을 고르고, 드랍 창에서는 층을 바로 고른다.
+   - 1층: 천외 무기·방어구 / 2층: 천외 장신구 / 1·2층: 이계무공서 5권 + 기공진·무형검 비급 / 3층: 천외석, 우두머리는 천외정수
+   - 처치 한 번에 품목마다 확률 한 번. 이미 가진 것은 나오지 않는다. 우두머리는 45초 뒤 다시 나타난다.
+   적의 수치는 (2026-12-26 측정: 막 15장을 마친 흑천 4강은 1층에서 겨우 버티고, 이계 4강은 1분에 약 9마리, 천외 4강은 약 15마리) calibrate() 한 곳에서 정한다(낳는 곳마다 곱하는 배율과 무관). */
+const OUTER_FLOORS=[
+  {id:'outer_1',n:1,name:'이계의층 · 무너진 병기고',theme:10,skin:'outerA',hp:150000,def:100,atk:1500,boss:'병기고를 삼킨 자',bossHp:900000,bossAtk:3000,bossArt:'rift_brute',
+    silver:[3300,3900],drop:'천외 무기·방어구 · 이계무공서 · 비전 비급',arts:['rift_soldier','rift_patrol']},
+  {id:'under_2',n:2,name:'이계의층 · 눈먼 보고',theme:6,skin:'outerB',hp:180000,def:110,atk:1700,boss:'보옥을 문 자',bossHp:1100000,bossAtk:3350,bossArt:'rift_envoy',
+    silver:[3600,4300],drop:'천외 장신구 · 이계무공서 · 비전 비급',arts:['rift_patrol','rift_brute']},
+  {id:'abyss_3',n:3,name:'이계의층 · 이름 없는 바닥',theme:4,skin:'outerC',hp:215000,def:120,atk:1900,boss:'열한째의 그림자',bossHp:1400000,bossAtk:3700,bossArt:'rift_envoy',
+    silver:[4000,4700],drop:'천외석(강화 재료) · 우두머리는 천외정수',arts:['rift_soldier','rift_brute','rift_patrol']}
+];
+{
+  const RATE={gear:.003,gearBoss:.03,book:.0015,bookBoss:.05,stone:.50,stoneBoss:3,core:.20,daehwan:5};
+  window.OUTER_RATE=RATE;
+  const byId=new Map(OUTER_FLOORS.map(f=>[f.id,f]));
+  const open=()=>TEST_MODE||window.outerEra();
+  window.outerFloorsOpen=open;
+  const base=otherworldSpecies.ash;
+  for(const f of OUTER_FLOORS){
+    const mobs=f.arts.map((art,i)=>{
+      const type=f.id+'_'+i;
+      ET[type]={...base,name:['층벽의 병사','층벽의 순찰자','층벽의 거령'][['rift_soldier','rift_patrol','rift_brute'].indexOf(art)],outerArtKey:art,
+        beast:art==='rift_brute'?'golem':null,look:null,r:art==='rift_brute'?27:22,spd:art==='rift_brute'?128:165};
+      return [type,art==='rift_brute'?2:3];
+    });
+    const d={name:f.name,x:452,y:212,theme:f.theme,floors:1,lay:'abyss',mobs,rec:'제15장 완료 · '+f.drop,
+      boss:{...DUNGEONS.ash_south.boss,name:f.boss,otherworldType:null,beast:null,look:null,realm:base.realm+.6,desc:'이계의층 '+f.n+'층의 주인',col:'#c0596a',outerBoss:true}};
+    if(f.n===1)DUNGEONS[f.id]=d;
+    else{
+      /* 2·3층은 1층과 같은 문을 쓴다. 들판에 문이 셋 생기지 않게 목록에서는 숨긴다(환술 던전과 같은 방식) */
+      const first=DUNGEONS[OUTER_FLOORS[0].id];
+      delete d.x;delete d.y;
+      Object.defineProperties(d,{x:{get:()=>first.x},y:{get:()=>first.y}});
+      Object.defineProperty(DUNGEONS,f.id,{configurable:true,value:d});
+    }
+    GDUN[f.id]=5;
+  }
+  const world0=genWorld;
+  genWorld=function(...args){
+    const result=world0(...args),d=DUNGEONS[OUTER_FLOORS[0].id];
+    const gate=c7Open(d.x,d.y,0,40,(x,y)=>!townAt(x,y,4)&&!Object.entries(DUNGEONS).some(([id,o])=>id!==OUTER_FLOORS[0].id&&Math.hypot(o.x*T-x,o.y*T-y)<14*T));
+    if(gate){d.x=Math.floor(gate[0]/T);d.y=Math.floor(gate[1]/T);}
+    clearDisk(d.x,d.y,2,TL.GROUND);tset(d.x,d.y,TL.ENTR);
+    return result;
+  };
+  const map0=genDungeon;
+  genDungeon=function(id,...args){const map=map0(id,...args);if(byId.has(id))map.outerFloor=byId.get(id).n;return map;};
+  const layout0=sharedFarmingLayout;
+  sharedFarmingLayout=id=>byId.has(id)||layout0(id);
+  let picked=false;
+  const go=id=>{picked=true;try{enterDungeon(id,1);}finally{picked=false;}};
+  const enter0=enterDungeon;
+  enterDungeon=function(id,...args){
+    if(byId.has(id)){
+      if(!open()){P.enterDun=null;P.moveTo=null;P.farm=null;toast('이계의층은 제15장 「닫히는 문」을 마치면 열린다','#eab868');return false;}
+      if(!picked&&M===WORLD&&!P.farm&&id===OUTER_FLOORS[0].id){
+        P.enterDun=null;P.moveTo=null;
+        if(!DLG)say([['','닫힌 문 아래로 세 갈래 숨소리가 올라온다. 어느 층으로 내려갈까.']],null,
+          [...OUTER_FLOORS.map(f=>({label:`${f.n}층 · ${f.drop}`,fn:()=>go(f.id)})),{label:'물러난다 (Esc)',fn:()=>{}}]);
+        return false;
+      }
+    }
+    return enter0(id,...args);
+  };
+
+  /* 화면 제목은 「이름 + M.fl + 층」이다. 실제로는 층마다 한 층짜리라 보이는 글자만 맞춘다 */
+  const hud0=drawHud;
+  drawHud=function(...args){
+    const result=hud0(...args);
+    if(M?.outerFloor){const el=rgname,text=DUNGEONS[M.id].name+' '+M.outerFloor+'층';if(el&&el.textContent!==text)el.textContent=text;}
+    return result;
+  };
+  const worldMap0=drawWorldMap;
+  drawWorldMap=function(...args){
+    if(!M?.outerFloor)return worldMap0(...args);
+    const real=M.fl;M.fl=M.outerFloor;
+    try{return worldMap0(...args);}finally{M.fl=real;}
+  };
+
+  /* ---------- 적 ---------- */
+  function calibrate(e){
+    const f=byId.get(M?.id);
+    if(!f||e.outerSet||e.dead)return;
+    const isBoss=!!e.boss;
+    if(!isBoss&&!ET[e.type]?.outerArtKey)return;
+    const fraction=e.maxHp?e.hp/e.maxHp:1;
+    e.outerSet=1;e.outerUnit=true;e.riftSkin=f.skin;e.otherworldType='ash';e.tuned=1;e.tm='h';
+    e.art=isBoss?f.bossArt:ET[e.type].outerArtKey;
+    e.s=isBoss?2.15:e.art==='rift_brute'?1.62:e.art==='rift_patrol'?1.5:1.35;
+    e.maxHp=isBoss?f.bossHp:f.hp;e.hp=e.maxHp*fraction;
+    e.def=f.def+(isBoss?60:0);e.atk=isBoss?f.bossAtk:f.atk;
+    e.realm=P.realm;e.silver=isBoss?[12000+f.n*1500,14500+f.n*1700]:f.silver;
+    if(isBoss){e.r=Math.max(e.r||0,34);e.spd=175;}
+  }
+  window.outerCalibrate=calibrate;
+  const update0=update;
+  update=function(dt){
+    if(running&&M?.outerFloor)for(const e of mobs)if(!e.outerSet)calibrate(e);
+    return update0(dt);
+  };
+  const calc0=calc;
+  calc=function(a,d,...rest){
+    if(M?.outerFloor){if(a&&a!==P&&!a.outerSet)calibrate(a);if(d&&d!==P&&!d.outerSet)calibrate(d);}
+    return calc0(a,d,...rest);
+  };
+
+  /* ---------- 드랍 ---------- */
+  const held=id=>window.outerGearOwned(id)||loot.some(l=>!l.got&&l.id===id);
+  const bookHeld=id=>{
+    const it=ITEMS[id];
+    if(it.secret)return secretUIControl.learned().includes(it.secret)&&!TEST_MODE||(Q.secretArts||[]).includes(it.secret)||held(id);
+    return bookHave(id)||held(id);
+  };
+  const isJewel=id=>['acc','neck','ring','ring2'].includes(id.slice(3));
+  const gearOf=n=>OUTER_GEAR.filter(id=>isJewel(id)===(n===2)&&!held(id));
+  const lay=(e,id)=>{if(id)loot.push({x:e.x+(Math.random()-.5)*60,y:e.y+(Math.random()-.5)*60,id,t:0,pull:!!(P.auto||P.farm)});};
+  window.outerGearLeft=gearOf;
+  const kill0=killEnemy;
+  killEnemy=function(e,...args){
+    const n=M?.outerFloor,was=!e||e.dead;
+    const result=kill0(e,...args);
+    if(!n||was||!e.dead||!e.outerSet)return result;
+    const boss=!!e.boss;
+    if(n<3){
+      if(Math.random()<(boss?RATE.gearBoss:RATE.gear)){const left=gearOf(n);if(left.length){const id=pick(left);lay(e,id);toast('천외 장비 발견 · '+ITEMS[id].name,'#ffb0a0');}}
+      if(Math.random()<(boss?RATE.bookBoss:RATE.book)){const left=OUTER_BOOKS.filter(id=>!bookHeld(id));if(left.length){const id=pick(left);lay(e,id);toast('비급 발견 · '+ITEMS[id].name,'#ffb0a0');}}
+    }else{
+      if(boss){for(let i=0;i<RATE.stoneBoss;i++)lay(e,'m_outer');if(Math.random()<RATE.core){lay(e,'m_outercore');toast('천외정수가 떨어졌다','#d9b4ff');}}
+      else if(Math.random()<RATE.stone)lay(e,'m_outer');
+    }
+    if(boss)for(let i=0;i<RATE.daehwan;i++)lay(e,'c_dh');
+    return result;
+  };
+  /* 무공 수련은 환술 던전과 같은 속도 */
+  const mast0=mastGain;
+  mastGain=function(g,e,...rest){return mast0(g,e,...rest)*(e?.outerSet&&!e.boss?1.04:1);};
+
+  /* ---------- 드랍 창 ---------- */
+  const guide0=renderDrops2;
+  renderDrops2=function(...args){
+    const result=guide0(...args),list=$('dropwlist');
+    if(!list)return result;
+    const section=document.createElement('section');section.className='it';section.style.display='block';section.dataset.outerFloors='1';
+    const title=document.createElement('b');title.textContent='이계의층';
+    const note=document.createElement('p');
+    note.textContent=open()?'층마다 우두머리가 45초 뒤 다시 나타납니다. 1층은 천외 무기·방어구, 2층은 천외 장신구(일반 0.3% · 우두머리 3%), 1·2층은 이계무공서와 기공진·무형검 비급(일반 0.15% · 우두머리 5%), 3층은 천외석(일반 50% · 우두머리 3개)과 천외정수(우두머리 20%)가 나옵니다.'
+      :'제15장 「닫히는 문」을 마치면 열립니다.';
+    section.append(title,note);
+    const inside=!!M?.outerFloor;
+    for(const f of OUTER_FLOORS){
+      const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0';
+      const label=document.createElement('span');label.style.flex='1 1 220px';
+      const left=f.n<3?gearOf(f.n).length:0;
+      label.textContent=f.n+'층 · '+f.name.slice(7)+(open()&&f.n<3?` · 못 얻은 장비 ${left}`:'');
+      const button=(text,fn,off)=>{const b=document.createElement('button');b.type='button';b.className='sm';b.textContent=text;b.disabled=off;b.onclick=fn;row.append(b);return b;};
+      row.append(label);
+      const blocked=!open()||!P.alive||!!INT||!(M===WORLD||inside);
+      button(M?.id===f.id?'지금 있는 층':'들어가기',()=>{if(DLG||CS||WAR)return;$('dropw').hidden=true;P.farm=null;P.auto=false;P.qa=null;P.route=null;go(f.id);},blocked||M?.id===f.id).dataset.outerEnter=f.id;
+      button(P.farm===f.id?'자동 사냥 멈추기':'자동 사냥',()=>{
+        if(DLG||CS||WAR)return;
+        $('dropw').hidden=true;
+        if(P.farm===f.id){farmToggle(f.id);return;}
+        if(P.farm)farmToggle(P.farm);
+        P.route=null;P.qa=null;
+        if(M?.id!==f.id)go(f.id);
+        P.farm=f.id;P.auto=false;toast(f.name+' 자동 사냥을 시작한다 (이동키를 누르면 멈춤)','#ffe0a0');
+      },blocked).dataset.outerFarm=f.id;
+      section.append(row);
+    }
+    list.prepend(section);
+    return result;
+  };
+}
+/* ===== Claude: zw_outer_realm ===== */
+/* 15장 뒤의 성장 (사용자 2026-12-26)
+   1) 천외경(天外境): 무혼 4,300 (사용자 「신규 경지는 4300에 만들자. 그럼 내실을 올릴 기회도 생기니」).
+      이전까지 모든 무공이 극이면 4,240이라, 이계무공 하나(82)나 새 비전 둘(30×2)을 더 익히면 닿는다.
+      4,300 = 천외경 초입, 4,710 = 천외경 절정. 절정은 이계무공 5권과 새 비전 2개까지 모두 극이어야 닿는다(4,240 + 82×5 + 60 = 4,710).
+      저장된 정수 경지(14)는 그대로 두고 공허경처럼 이름과 한도만 연다.
+      내공 한도 60,000 → 100,000 (99_inner_power) · 단련 한도 +25 (33_training) · 연공 한도 확장 (71_yeongong)
+   2) 15장을 마치면 다른 무림인도 한 경지씩 자란다. 무혼을 다음 경지의 같은 자리로 옮기므로 서로의 순서(교주 > 2인자)는 바뀌지 않는다.
+      전대 마교주는 무혼이 멈춘 사람이라 그대로다. 사공무(사파 1인자)는 생사경에 머물고 백무진은 그 아래다. */
+const OUTER_REALM=Object.freeze({name:'천외경 초입',threshold:4300,color:'#c79bff'});
+const OUTER_PEAK=Object.freeze({name:'천외경 절정',threshold:4710,color:'#ff9fb4'});
+window.outerRealm=()=>!!P&&(P.realmCap||0)>=14&&(P.wongi||0)>=OUTER_REALM.threshold;
+/* 15장을 한 번이라도 마쳤는가. 「다시 하기」로 진행이 잠시 지워져도 유지한다 */
+window.outerEra=()=>!!Q&&(!!Q.outerEra||!!Q.storyGot?.[15]||storyPhase(15)>=1);
+{
+  const outerOf=(rank,wongi)=>rank!==REALMS.length-1?null:wongi>=OUTER_PEAK.threshold?OUTER_PEAK:wongi>=OUTER_REALM.threshold?OUTER_REALM:null;
+  const name0=visibleRealmName;
+  visibleRealmName=function(rank,wongi=P.wongi){return outerOf(rank,wongi)?.name||name0(rank,wongi);};
+  const color0=realmColor;
+  realmColor=function(level,wongi=0){return outerOf(Math.floor(canonicalRealm(level)),wongi)?.color||color0(level,wongi);};
+  const rows0=realmLadderRows;
+  realmLadderRows=function(){return [...rows0(),...[OUTER_REALM,OUTER_PEAK].map(r=>({name:r.name,threshold:r.threshold,key:r.name}))];};
+  const ladder0=drawCharacterLadder;
+  drawCharacterLadder=function(...args){
+    const result=ladder0(...args);
+    [...document.querySelectorAll('#char-realm-ladder li')].slice(-2).forEach((li,i)=>{const s=li.querySelector('span');if(s)s.style.color=[OUTER_REALM,OUTER_PEAK][i].color;});
+    return result;
+  };
+  /* 천외경 초입은 두 단계, 절정은 세 단계만큼 공격과 치명타가 더해진다 */
+  const strength0=currentRealmStrength;
+  currentRealmStrength=function(){return strength0()+(P.realm>=14&&window.outerRealm()?P.wongi>=OUTER_PEAK.threshold?3:2:0);};
+  const calc0=calcRealm;
+  let above=null;
+  calcRealm=function(){
+    const up=calc0();
+    const now=!window.outerRealm()?0:P.wongi>=OUTER_PEAK.threshold?2:1;
+    if(above!==null&&now>above&&running)later(1.2,()=>showTitle('경지 상승 · '+(now===2?OUTER_PEAK:OUTER_REALM).name,now===2?'더는 바깥이 없다 · 익힌 모든 무공이 극에 이르렀다':'하늘 밖에 섰다 · 내공 한도 100,000 · 단련과 연공의 한도가 열린다'));
+    above=now;
+    return up;
+  };
+
+  /* ---------- 다른 무림인의 성장 ---------- */
+  const EDGE=[0,100,200,330,470,620,950,1610,2155,2465,2800,3280];
+  const stepUp=wongi=>{
+    let i=0;while(i+1<EDGE.length&&wongi>=EDGE[i+1])i++;
+    if(i>=EDGE.length-2)return wongi;
+    const f=(wongi-EDGE[i])/(EDGE[i+1]-EDGE[i]);
+    return Math.min(EDGE[i+2]-1,Math.round(EDGE[i+1]+f*(EDGE[i+2]-EDGE[i+1])));
+  };
+  const stepRealm=realm=>realm<0?realm:realmForWongi(stepUp(REALM_AT[Math.floor(canonicalRealm(realm))]??0));
+  window.outerStepWongi=wongi=>window.outerEra()?stepUp(wongi):wongi;
+  window.outerStepRealm=realm=>window.outerEra()?stepRealm(realm):realm;
+  const FROZEN=new Set(['old_cult_lord','sapa_lord','hyeolsu']);
+  const named0=namedCultivationFor;
+  namedCultivationFor=function(id){
+    const record=named0(id);
+    if(!record||!window.outerEra()||FROZEN.has(id))return record;
+    const wongi=stepUp(record.wongi);
+    return {...record,wongi,realm:realmForWongi(wongi)};
+  };
+  const wongi0=npcWongi;
+  npcWongi=function(npc,...args){
+    const w=wongi0(npc,...args);
+    return !window.outerEra()||namedCultivationFor(npc?.id)?w:stepUp(w);
+  };
+  const realm0=npcTrueRealm;
+  npcTrueRealm=function(npc,...args){
+    const r=realm0(npc,...args);
+    return !window.outerEra()||namedCultivationFor(npc?.id)?r:stepRealm(r);
+  };
+
+  let next=0;
+  const update0=update;
+  update=function(dt){
+    const result=update0(dt);
+    if(running&&Q&&time>=next){
+      next=time+2;
+      if(!Q.outerEra&&window.outerEra()&&!Q.storyReplay&&!DLG&&!CS&&!WAR&&!INT&&P.alive&&M===WORLD&&(Q.storyGot?.[15]||TEST_MODE)){
+        Q.outerEra=1;RANK=null;save();
+        say([
+          ['','큰 문이 닫힌 뒤로 강호의 새벽이 달라졌다. 문 너머에서 새어 나온 기운이 산과 강에 스몄다.'],
+          ['','정파도 사파도 마교도 그 기운을 마시고 한 경지씩 올라섰다. 무혼 순위의 숫자가 하룻밤에 모두 바뀌었다.'],
+          ['설화','천주님, 닫힌 문 아래에서 틈이 하나 나왔어요. 세 층이에요. 아래로 갈수록… 숨소리가 들린대요.'],
+          [ME,'아직 끝이 아니라는 말이군.']
+        ],()=>showTitle('이계의층','드랍(이계 사냥터) 창에서 1층 · 2층 · 3층을 골라 들어간다'));
+      }
+    }
+    return result;
+  };
+  const start0=start;
+  start=function(...args){next=0;above=null;const result=start0.apply(this,args);RANK=null;return result;};
+}
+/* ===== Claude: zw_outer_set ===== */
+/* 천외 세트와 확률 강화 (사용자 2026-12-26)
+   - 이계의층 1층: 무기 5 + 방어구 4, 2층: 장신구 4. 3층의 천외석으로 1~4강 (성공 80 · 60 · 40 · 20%). 실패하면 재료만 모두 사라지고 단계는 그대로다.
+   - 3층 우두머리의 천외정수를 함께 쓰면 성공률 +30%.
+   - 수치: 공격·방어·체력은 흑천 기본값 × 2.72 (이계 4강 = 1.5 × 1.75 = 2.625배보다 3.6% 높다). 나머지는 이계 장비의 1.1배.
+     강화 상승폭은 다른 세트와 같다(+10 · 20 · 32 · 75%). 세트 효과 셋은 0강부터 모두 켜진다(79_enhance setLv).
+   - 그림: 아이콘 13개와 낫을 든 몸은 Codex 시안을 잘라 쓴다(art/outer-equipment). 권·검·도·부를 든 몸은 그림이 올 때까지 물들인 이계 복식이다 (GPT요청\천외세트_이계의층_Codex_디자인_요청.md) */
+const OUTER_ENH=Object.freeze({gain:[0,.10,.20,.32,.75],chance:[.8,.6,.4,.2],cost:[10,20,30,40],coreBonus:.3,max:4});
+const OUTER_GEAR=[...GSET_PARTS,'acc','neck','ring','ring2'].map(part=>'OW_'+part);
+{
+  const ENH=['atk','def','hp'],REST=['mp','crit','spd','eva','acc','aspd','luk','leg0'];
+  const NAME={hat:'천외 귀면관',armor:'천외 골갑',pants:'천외 각갑',shoes:'천외 답영화',
+    fist:'천외 귀조권',sword:'천외 장혈검',saber:'천외 참귀대도',spear:'천외 사령겸',axe:'천외 장절부',
+    acc:'천외 안패',neck:'천외 골환',ring:'천외 반지 · 음',ring2:'천외 반지 · 양'};
+  const BASE={};
+  for(const id of OUTER_GEAR){
+    const part=id.slice(3),rift=ITEMS['IR_'+part],black=ITEMS['T_'+part];
+    const jewel=['acc','neck','ring','ring2'].includes(part);
+    const item={id,name:NAME[part],slot:rift.slot,g:4,price:0,outerSet:part,
+      desc:`이계의층 ${jewel?'2층':'1층'}에서 부족한 부위부터 얻는다 (일반 0.3% · 우두머리 3%). 3층의 천외석으로 4강까지 강화한다.`};
+    if(rift.weapon)item.weapon=rift.weapon;
+    for(const stat of ENH)if(black[stat])item[stat]=Math.round(black[stat]*2.72);
+    for(const stat of REST)if(rift[stat])item[stat]=Math.round(rift[stat]*1.1*10)/10;
+    ITEMS[id]=item;BASE[id]=item.name;
+  }
+  ITEMS.m_outer={id:'m_outer',name:'천외석',slot:'mat',g:3,price:0,outerMat:'stone',desc:'천외 세트를 강화하는 돌. 이계의층 3층에서 나온다.'};
+  ITEMS.m_outercore={id:'m_outercore',name:'천외정수',slot:'mat',g:4,price:0,outerMat:'core',desc:'천외 세트 강화의 성공률을 30% 올린다. 이계의층 3층 우두머리가 낮은 확률로 떨어뜨린다.'};
+  const level=id=>Math.max(0,Math.min(OUTER_ENH.max,(Q?.tEnh?.[id])|0));
+  const bonus=(id,stat,n)=>Math.round((ITEMS[id][stat]||0)*OUTER_ENH.gain[n]);
+  const mats=()=>(Q.outerMat??={stone:0,core:0});
+  const owned=id=>Object.values(P.equip||{}).includes(id)||P.bag.includes(id)||(P.store||[]).includes(id);
+  window.outerGearOwned=owned;
+  const rename=()=>{for(const id of OUTER_GEAR)ITEMS[id].name=BASE[id]+(Q&&level(id)?' +'+level(id):'');};
+
+  const gear0=gear;
+  gear=function(stat){
+    let value=gear0(stat);
+    if(ENH.includes(stat))for(const id of Object.values(P.equip||{}))if(id&&BASE[id]&&level(id))value+=bonus(id,stat,level(id));
+    return value;
+  };
+  const allow0=allowedNewReward;
+  allowedNewReward=id=>!!BASE[id]||allow0(id);
+  const slot0=eqSlot;
+  eqSlot=item=>item?.id==='OW_ring'?'ring':item?.id==='OW_ring2'?'ring2':slot0(item);
+  const equip0=equip;
+  equip=function(index){
+    const id=P.bag[index];
+    if(id!=='OW_ring'&&id!=='OW_ring2')return equip0(index);
+    const slot=id.slice(3),old=P.equip[slot];
+    P.equip[slot]=id;P.bag.splice(index,1);if(old)P.bag.push(old);
+    toast('착용: '+ITEMS[id].name);onGear();
+  };
+  const source0=sourceOf2;
+  sourceOf2=item=>item&&(BASE[item.id]||item.outerMat)?[item.desc]:source0(item);
+
+  /* 주운 재료는 가방 칸을 쓰지 않고 숫자로 모은다 */
+  const update0=update;let tick=0;
+  update=function(dt){
+    const result=update0(dt);
+    if(!running||!Q||!P?.bag)return result;
+    let got=false;
+    for(const [id,key] of [['m_outer','stone'],['m_outercore','core']])
+      for(let i=P.bag.indexOf(id);i>=0;i=P.bag.indexOf(id)){P.bag.splice(i,1);mats()[key]++;got=true;}
+    if(got)save();
+    if(--tick<=0){tick=60;rename();}
+    return result;
+  };
+  const start0=start;
+  start=function(...args){const result=start0.apply(this,args);if(running)rename();return result;};
+
+  /* ---------- 강화 ---------- */
+  let useCore=false;
+  const chanceOf=(id,core)=>Math.min(1,OUTER_ENH.chance[level(id)]+(core?OUTER_ENH.coreBonus:0));
+  /* roll 은 측정용이다. 게임에서는 넘기지 않는다 */
+  function attempt(id,core=false,roll=Math.random()){
+    const n=level(id),bag=mats();
+    if(!BASE[id]||n>=OUTER_ENH.max||!owned(id))return null;
+    const cost=OUTER_ENH.cost[n];
+    if(bag.stone<cost||core&&bag.core<1)return null;
+    const chance=chanceOf(id,core);
+    bag.stone-=cost;if(core)bag.core--;
+    const won=roll<chance;
+    if(won)(Q.tEnh??={})[id]=n+1;
+    rename();onGear();save();
+    return won;
+  }
+  window.OUTER_ENHANCE={attempt,level,mats,chanceOf};
+  window.outerEnhanceSection=(body,refresh)=>{
+    const have=OUTER_GEAR.filter(owned),bag=mats();
+    if(!have.length&&!bag.stone&&!bag.core&&!window.outerFloorsOpen?.())return;
+    const section=document.createElement('section');section.dataset.outerEnhance='1';
+    const head=document.createElement('p');head.className='tr-funds';
+    head.innerHTML='<b>천외 세트 · 재료 강화</b><br>이계의층 3층에서 모은 천외석으로 강화합니다. 성공률은 1강 80% · 2강 60% · 3강 40% · 4강 20%이고, <b>실패하면 쓴 재료가 모두 사라집니다</b>(장비와 강화 단계는 그대로). 세트 효과는 다섯 부위를 갖추면 0강부터 모두 켜집니다.';
+    const funds=document.createElement('p');funds.className='tr-funds';
+    funds.textContent=`천외석 ${bag.stone.toLocaleString('ko-KR')}개 · 천외정수 ${bag.core.toLocaleString('ko-KR')}개 `;
+    const label=document.createElement('label'),box=document.createElement('input');
+    box.type='checkbox';box.checked=useCore&&bag.core>0;box.disabled=bag.core<1;box.dataset.outerCore='1';
+    box.onchange=()=>{useCore=box.checked;refresh();};
+    label.append(box,' 천외정수를 함께 쓴다 (성공률 +30%)');funds.append(label);
+    if(TEST_MODE){
+      const add=document.createElement('button');add.type='button';add.className='sm';add.textContent='시험판 · 재료 채우기';
+      add.onclick=()=>{bag.stone+=2000;bag.core+=30;save();refresh();};funds.append(' ',add);
+    }
+    const grid=document.createElement('div');grid.className='tr-grid';
+    for(const id of OUTER_GEAR){
+      const n=level(id),mine=owned(id),core=useCore&&bag.core>0,cost=OUTER_ENH.cost[n];
+      const card=document.createElement('div');card.className='tr-card';
+      const row=document.createElement('div');row.className='gear-card-heading';
+      const name=document.createElement('b');name.className='tr-name';name.textContent=BASE[id]+' '+'★'.repeat(n)+'☆'.repeat(OUTER_ENH.max-n);
+      row.append(equipmentItemIcon(ITEMS[id]),name);
+      const state=document.createElement('small');
+      state.textContent=!mine?'아직 없음 · 이계의층 '+(['acc','neck','ring','ring2'].includes(id.slice(3))?'2층':'1층'):n>=OUTER_ENH.max?'4강 완료':`천외석 ${cost}개 · 성공률 ${Math.round(chanceOf(id,core)*100)}%`;
+      const effect=document.createElement('small');
+      effect.textContent=[['atk','공격'],['def','방어'],['hp','체력']].filter(([k])=>ITEMS[id][k]).map(([k,t])=>`${t} +${bonus(id,k,n)}`+(n<OUTER_ENH.max?` → +${bonus(id,k,n+1)}`:'')).join(' · ');
+      const button=document.createElement('button');button.type='button';button.className='sm';button.dataset.outerEh=id;
+      button.textContent=n>=OUTER_ENH.max?'4강 완료':!mine?'장비 필요':bag.stone<cost?`천외석 ${cost-bag.stone}개 부족`:`${n+1}강 시도`;
+      button.disabled=!mine||n>=OUTER_ENH.max||bag.stone<cost;
+      button.onclick=()=>{
+        const pct=Math.round(chanceOf(id,core)*100);
+        if(!confirm(`${BASE[id]} ${n+1}강 · 성공률 ${pct}%\n천외석 ${cost}개${core?'와 천외정수 1개':''}를 씁니다. 실패하면 재료는 돌아오지 않습니다. 시도할까요?`))return;
+        const won=attempt(id,core);
+        if(won===null)return;
+        showTitle(won?`${BASE[id]} +${n+1}`:'강화 실패',won?'강화 성공':`천외석 ${cost}개가 부서졌다 · ${BASE[id]}은(는) 그대로다`);
+        refresh();
+      };
+      card.append(row,state,effect,button);grid.append(card);
+    }
+    section.append(head,funds,grid);
+    body.prepend(section);
+  };
+
+  /* ---------- 아이콘 ---------- */
+  const BONE='#d8c9ae',BONE_D='#8d7a62',GLOW='#ff5a4a';
+  const P2=(g,points,fill,stroke,w=1.2)=>{g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke();}};
+  const MAT={
+    m_outer(g){P2(g,[[48,6],[72,26],[80,58],[58,90],[28,84],[14,50],[26,22]],'#3a2630','#0d080a',2.4);P2(g,[[48,6],[52,46],[80,58],[72,26]],'#6d4a58');P2(g,[[26,22],[52,46],[28,84],[14,50]],'#53343f');g.strokeStyle=GLOW;g.lineWidth=2.6;g.beginPath();g.moveTo(44,18);g.lineTo(52,46);g.lineTo(38,62);g.lineTo(46,82);g.moveTo(52,46);g.lineTo(70,52);g.stroke();},
+    m_outercore(g){for(let i=0;i<7;i++){const a=i/7*Math.PI*2-.3;P2(g,[[48+Math.cos(a-.3)*24,48+Math.sin(a-.3)*24],[48+Math.cos(a)*44,48+Math.sin(a)*44],[48+Math.cos(a+.3)*24,48+Math.sin(a+.3)*24]],BONE,BONE_D);}g.fillStyle='#1c0a26';g.beginPath();g.arc(48,48,27,0,7);g.fill();g.fillStyle='#7d3fd0';g.beginPath();g.arc(48,48,20,0,7);g.fill();g.fillStyle='#e6cfff';g.beginPath();g.ellipse(48,48,5,17,0,0,7);g.fill();}
+  };
+  const cache=new Map(),icon0=drawIcon;
+  drawIcon=function(item,size=52){
+    const paint=item?.outerMat?MAT[item.id]:null;
+    if(!paint&&!item?.outerSet)return icon0(item,size);
+    if(item.outerSet)return patchArtUrl('outer-equipment/'+({acc:'plaque',neck:'necklace',ring:'ring-yin',ring2:'ring-yang'}[item.outerSet]||item.outerSet+'-icon')+'.png');
+    if(cache.has(item.id))return cache.get(item.id);
+    const c=mkCanvas(96,96),g=c.getContext('2d');g.lineJoin='round';
+    paint(g);
+    const url=c.toDataURL();cache.set(item.id,url);return url;
+  };
+}
 /* ===== Claude: zx_geomma_alive ===== */
 /* 검마는 죽지 않았다 (사용자 2026-12-25 "검마가 죽은 뒤로 안 나오는 것 같은데 안 죽은 걸로 하고 나오게 하자")
    원본 7장(c7After)은 Q.step>=58이면 검마를 away·gone7로 숨겼다(순위표·문파대전·살아 있는 강호에서 빠졌다).
@@ -22198,7 +22849,7 @@ const LATE_GATES={8:1420,mid:1500,9:1580,10:1660,11:1740,12:1820,13:1900};
 /* ===== Claude: zy_sapa_power ===== */
 /* 사파 보강 (사용자 2026-12-25)
    "사파가 이상하리만큼 약하다. 사파 2인자도 너무 약하고 그 외에 강한 인물이 전혀 없다" →
-   - 사파련 총맹주 「혈천패왕」 사공무(sapa_lord): 사파의 1인자. 칠존은 아니지만 칠존만큼 강하다(성장표는 마교주 악호와 같다, 62_named_cultivation).
+   - 사파련 총맹주 「혈천패왕」 사공무(sapa_lord): 사파의 1인자. 칠존이 아니다. 처음부터 현경이고, 청연·악호가 모두 자연경에 오르면 생사경에 올라 거기서 멈춘다(62_named_cultivation). 훗날 진무진이 1인자 자리를 차지한다.
      사령궁에 머문다.
    - 사파 2인자 적혈채주 백무진(hyeolsu): 성장 목록에 넣어 마교 2인자 흑련호법처럼 자란다(화경 → 현경 → 균열 뒤 생사경).
    - 사파 사대흉성: 「독수귀」 묘천(독운방), 「귀검랑」 하후진(귀검장), 「혈랑」 종리한(혈랑곡), 「흑룡」 백웅(흑룡채의 수장, 원래 있던 인물).
