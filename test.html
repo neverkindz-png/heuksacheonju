@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 00:45:38 ad077f4 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 05:19:21 ae550ad · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3382,7 +3382,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 00:45:38 ad077f4 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 05:19:21 ae550ad · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -12013,7 +12013,7 @@ const secretArts={
   reach:{name:'장권',seconds:25,description:'공격 사거리가 1.85배 넓어진다.'},
   extinction:{name:'천지진멸',seconds:0,description:'화면에 보이는 모든 적에게 최강 무공의 500% 피해를 준다.'},
   /* 이계의층에서만 떨어진다. 효과는 zw_outer_arts.js */
-  field:{name:'기공진',seconds:15,outer:true,description:'둥근 기막을 펼친다. 안에 든 적은 끌려오며 느려지고, 10초에 걸쳐 최대 체력의 50%를 잃는다.'},
+  field:{name:'기공진',seconds:15,outer:true,description:'둥근 기막을 펼친다. 안에 든 적은 끌려오며 느려지고, 10초에 걸쳐 최대 체력의 50%를 잃는다. 1대1로 겨루는 무림인은 15%.'},
   formless:{name:'무형검',seconds:20,outer:true,description:'무기가 형체를 잃고 빛만 남는다. 몸이 가벼워져 공격 속도가 20% 빨라진다.'}
 };
 const secretUIControl={};
@@ -19183,6 +19183,8 @@ const questEngine={};
     e.atk=Math.round(e.atk*(c.atkMul||1)*(elite?1.2:1)*up.atk);
     Object.assign(e,{qe:true,keep:true,hostile:true,tm:'h',aggro:1100,realm:rank,...(k.human?{duel:true}:{riftSkin:k.mob||type}),qeElite:elite,
       art:k.art[Math.floor(Math.random()*k.art.length)],name:elite?k.elite:k.name},extra||{});
+    /* 맞수(청연·악호)가 곁에 있으면 적도 더 단단하게 나온다: 싸움이 쉬워지지 않고 둘이 나눠 맡게 된다 */
+    if(!extra?.block&&R.cast.some(a=>PEER[a.npc]))e.hp=e.maxHp=Math.round(e.maxHp*1.15);
     if(elite)e.s=(e.s||e.look?.s||1.36)*1.16;
     if(elite)e.silver=e.silver.map(v=>v*4);
     R.units.push(e);mobs.push(e);
@@ -19213,13 +19215,47 @@ const questEngine={};
   function own(a,extra){Object.assign(a,{qe:true,keep:true,hostile:true,face:a.face||0},extra);R.cast.push(a);return a;}
   /* 마을에서는 정체를 숨긴 이름이지만 싸움터에서는 본이름으로 부른다 */
   const FULL={hermit:'패산군 남궁혁',general:'대장군 강태겸'};
+  /* 함께 싸우는 이름난 고수 (사용자 2026-12-27 "15장에서 악호랑 같이 싸워 보니 악호가 너무 약하고 나만 너무 세더라")
+     적의 체력은 주인공의 힘에 맞춰 불어나는데 고수의 한 칼은 늘 체력의 3%였다. 그래서 주인공이 세질수록 짐이 됐다.
+     이제 주인공이 1초에 깎는 몫을 재어 그 일정한 비율(share)로 친다. 청연·악호는 .85: 비등하지만 주인공이 살짝 앞선다.
+     주인공이 손을 놓고 있어도 제 몫의 바닥(floor)은 한다. 이름난 고수가 여럿이면 몫을 나눠 갖는다. */
+  const PEER={magyoju:.85,chunggae:.85};
+  const pace={mob:{rate:0,sum:0},boss:{rate:0,sum:0},at:0};
+  const paceFloor={mob:.06,boss:.004};
+  function paceNote(e,part){pace[e.boss?'boss':'mob'].sum+=part;}
+  function paceTick(dt){
+    pace.at+=dt;if(pace.at<1)return;
+    /* 오를 때는 빨리, 쉴 때는 천천히 따라간다 */
+    for(const k of ['mob','boss']){const p=pace[k],now=p.sum/pace.at;p.rate+=(now-p.rate)*(now>p.rate?.16:.09);p.sum=0;}
+    pace.at=0;
+  }
+  function heroRate(a,kind){
+    const heroes=R.cast.filter(b=>b.npc&&b.share&&!b.down&&!b.gone),total=heroes.reduce((n,b)=>n+b.share,0);
+    return Math.max(paceFloor[kind]*a.share,pace[kind].rate*a.share*Math.min(1,1.25/Math.max(.01,total)));
+  }
+  function heroStrike(a){
+    const art=time>=a.artAt&&npcSignatureFor(a.npc,livingWeapons[a.npc]||'sword',12,1,true);
+    const gap=1.05+Math.random()*.35,reach=a.reach*(art?1.45:1);
+    a.cd=gap;a.act=.26;
+    if(art){a.artAt=time+6+Math.random()*2;floater(a.x,a.y,art.name,'#d8b5ef',16);shake=Math.max(shake,3);}
+    fx.push({k:'arc',x:a.x,y:a.y,a:a.face,spread:art?2.8:2.1,r:reach,t:.18,max:.18,col:art?LINES[art.line].col:'255,222,160'});
+    const hit=R.units.filter(e=>!e.dead&&Math.hypot(e.x-a.x,e.y-a.y)<reach+e.r),mobsHit=hit.filter(e=>!e.boss).length;
+    for(const e of hit){
+      const rate=heroRate(a,e.boss?'boss':'mob')*(art?1.7:.88);
+      /* 여럿을 함께 베면 한 놈에게 가는 몫은 나뉜다. 보스에게는 상대의 몸이 단단해진 만큼(guard) 덜 든다 */
+      const part=e.boss?Math.min(.05,rate*gap):Math.min(.55,rate*gap/Math.max(1,mobsHit));
+      e.hp-=e.maxHp*part*(.9+Math.random()*.2);e.hitT=.12;a.dealt=(a.dealt||0)+Math.min(part,(e.hp+e.maxHp*part)/e.maxHp);
+      floater(e.x,e.y,Math.max(1,Math.round(e.maxHp*part)),'#e9cf9a',14);
+      if(e.hp<=0){if(e.undying)kneelDown(e);else if(e.boss)e.hp=1;else{e.hp=1;killEnemy(e);}}
+    }
+  }
   function buildCast(c,st,center){
     const list=typeof st.troops==='function'?st.troops(state(c)):st.troops||[];
     const heroes=typeof st.cast==='function'?st.cast(state(c)):st.cast||[];
     const near=()=>spread(center,60,190)||center;
     for(const id of heroes){
       if(R.cast.some(a=>a.npc===id&&!a.gone))continue;
-      const p=near(),a=own(hero(id,center,0,0,{side:0}),{home:p,fighter:true,power:.03,reach:120,hp:900,maxHp:900,spd:250});
+      const p=near(),a=own(hero(id,center,0,0,{side:0}),{home:p,fighter:true,power:.03,reach:PEER[id]?150:120,hp:PEER[id]?3400:1500,maxHp:PEER[id]?3400:1500,spd:PEER[id]?300:260,share:PEER[id]||.4,artAt:time+3});
       a.x=p[0];a.y=p[1];a.name=FULL[id]||a.name;
     }
     for(const [kind,n,name] of list){
@@ -19249,6 +19285,7 @@ const questEngine={};
     knock(a);a.fell=time;
   }
   function castTick(dt){
+    paceTick(dt);
     for(const a of R.cast){
       if(a.gone||a.prop)continue;
       actorTick(a,dt,false);
@@ -19261,14 +19298,15 @@ const questEngine={};
         for(const e of R.units)if(!e.dead){const d=Math.hypot(e.x-a.x,e.y-a.y)+Math.random()*60;if(d<best){best=d;a.tgt=e;}}
       }
       const t=a.tgt;
-      if(!t){march(a,a.home,dt,a.spd,40);continue;}
+      if(!t){if(a.npc&&a.hp<a.maxHp)a.hp=Math.min(a.maxHp,a.hp+a.maxHp*.04*dt);march(a,a.home,dt,a.spd,40);continue;}
       const d=Math.hypot(t.x-a.x,t.y-a.y);
       if(d>t.r+(a.npc?58:26)){march(a,[t.x,t.y],dt,a.spd,t.r+22);continue;}
       a.face=Math.atan2(t.y-a.y,t.x-a.x);
       if(a.cd>0||a.act>0)continue;
-      a.cd=a.npc?1.7+Math.random()*.6:.95+Math.random()*.5;a.act=.26;
-      fx.push({k:'arc',x:a.x,y:a.y,a:a.face,spread:a.npc?2.1:1.5,r:a.npc?120:56,t:.16,max:.16,col:a.npc?'255,222,160':'215,208,190'});
-      for(const e of a.npc?R.units.filter(e=>!e.dead&&Math.hypot(e.x-a.x,e.y-a.y)<a.reach+e.r):[t]){
+      if(a.npc){heroStrike(a);continue;}
+      a.cd=.95+Math.random()*.5;a.act=.26;
+      fx.push({k:'arc',x:a.x,y:a.y,a:a.face,spread:1.5,r:56,t:.16,max:.16,col:'215,208,190'});
+      for(const e of [t]){
         e.hp-=e.maxHp*a.power*(e.boss?.22:1);e.hitT=.12;
         if(e.hp<=0){if(e.undying)kneelDown(e);else if(e.boss)e.hp=1;else{e.hp=1;killEnemy(e);}}
       }
@@ -19435,6 +19473,13 @@ const questEngine={};
     return f?priorTag.call(this,x,y,f.name+' · '+OUTER_SUPREME.name,OUTER_SUPREME.color,...rest):priorTag.call(this,x,y,text,color,...rest);
   };
   /* 한 대의 몫을 묶는다: 강한 몸도 무시하지 못하고, 약한 몸도 한 방에 쓰러지지 않는다 */
+  const priorHit=hitEnemy;
+  hitEnemy=function(e,...args){
+    if(!e?.qe||e.dead)return priorHit(e,...args);
+    const before=e.hp,result=priorHit(e,...args);
+    if(e.hp<before)paceNote(e,Math.min(1,(before-Math.max(0,e.hp))/Math.max(1,e.maxHp)));
+    return result;
+  };
   const priorCalc=calc;
   calc=function(attacker,defender,mult,...args){
     const result=priorCalc(attacker,defender,mult,...args);
@@ -19676,6 +19721,7 @@ const questEngine={};
         const e=makeBoss({id:'qe_'+c.key,name:b.name,x:at[0]/T-.5,y:at[1]/T-.5,realm:canonicalRealm(Math.max(6,(P.realm||0)-1)),
           hp:Math.round(b.hp*up.hp),atk:Math.round(b.atk*up.atk),def:b.def||60,col:b.col||'#c0a890',...(b.human?{human:true,look:b.look}:{look:{robe:'#4a4440',trim:'#1d1a18',s:b.s||1.8},art:b.art,riftSkin:b.skin}),s:b.s||1.8,desc:b.desc});
         Object.assign(e,{qe:true,keep:true,hostile:true,tm:'h',awake:true,met:true,talked:true,...(b.human?{duel:true}:{})});
+        if(R.cast.some(a=>PEER[a.npc]))e.hp=e.maxHp=Math.round(e.maxHp*1.15);   /* 맞수가 곁에 있을 때 (unit 과 같다) */
         R.boss=e;R.units.push(e);mobs.push(e);engagedBoss=e;R.spawned=0;
         if(st.start)pack(c,st.start,p,300,470);
       }
@@ -22515,7 +22561,7 @@ const OUTER_BOOKS=[];
   };
 
   /* ---------- 기공진 ---------- */
-  const RADIUS=330,DRAIN=.5,DRAIN_SECONDS=10,SLOW=.5,PULL=78,HOLD=72;
+  const RADIUS=330,DRAIN=.5,DRAIN_SECONDS=10,SLOW=.5,PULL=78,HOLD=72,DUEL_DRAIN=.15;   /* 1대1로 겨루는 무림인은 내공으로 버텨 15%만 잃는다 (zw_z_rival_duel.js) */
   const fieldOn=()=>!!secretUIControl.enabled?.('field')&&P.alive;
   /* 문파대전·비무장의 인물과 허수아비, 아직 싸우지 않는 사람은 빼놓는다 */
   const caught=e=>!e.dead&&!e.dummy&&!e.sectArena&&!e.ally&&!e.friendly&&!e.follower&&!needDuel(e)&&engagedOnly(e)&&
@@ -22541,7 +22587,7 @@ const OUTER_BOOKS=[];
         if(d>HOLD+(e.r||0)){const step=Math.min(PULL*dt,d-HOLD);moveEnt(e,(P.x-e.x)/d*step,(P.y-e.y)/d*step,false);}
         if(!e.boss)e.aggro2=true;else if(!e.awake)wakeBoss(e);
         const mark=toll.get(e)||{lost:0,shown:0,at:time};toll.set(e,mark);
-        const share=Math.min(DRAIN-mark.lost,DRAIN/DRAIN_SECONDS*dt);
+        const drain=window.rivalDuel?.tierOf(e)?DUEL_DRAIN:DRAIN,share=Math.min(drain-mark.lost,drain/DRAIN_SECONDS*dt);
         if(share<=0)continue;
         const cut=e.maxHp*share;mark.lost+=share;mark.shown+=cut;e.hp-=cut;
         if(time-mark.at>=1||e.hp<=0){floater(e.x,e.y,Math.round(mark.shown).toLocaleString('ko-KR'),'#a9c8ff',15);mark.at=time;mark.shown=0;}
@@ -23523,6 +23569,66 @@ GCOL[OUTER_GRADE]='#35f2d0';
   panel.addEventListener('keydown',event=>event.stopPropagation());
   panel.addEventListener('keyup',event=>{keys[event.code]=false;event.stopPropagation();});
   const pause0=hardPause;hardPause=function(...args){return panel.open||pause0.apply(this,args);};
+}
+/* ===== Claude: zw_z_rival_duel ===== */
+/* 이름난 무림인과의 1대1 (사용자 2026-12-27 "내가 무림인들과 막상 싸워보면 겁나 약하다 … 한두 방에 죽이는 상황은 나오지 않길 바란다.
+     청연과 악호는 비등비등하지만 내가 살짝 우위인 기분이어야 한다")
+   까닭: 거리 비무(streetDuel)의 상대에게는 한 대의 한도가 아예 없었다. 흑천 4강으로 재니 청풍검법 1~3초, 절세 검법 0.1~1.2초였고
+     절세 한 대가 청연 체력의 82%, 강태겸 체력의 132%였다. 상대는 주인공을 쓰러뜨리는 데 17~190초가 걸렸다.
+   규칙: 싸움의 길이를 초로 정한다. 한 대의 크기가 아니라 1초에 깎을 수 있는 몫(1/win)을 묶으므로 연타도, 큰 한 방도 똑같이 걸린다.
+     - win  : 다 갖춘 주인공이 쉬지 않고 칠 때 상대를 쓰러뜨리는 데 걸리는 초. 위력이 큰 무공과 치명타는 최대 1.6배 빨리 깎는다.
+     - fall : 상대가 쉬지 않고 칠 때 주인공이 쓰러지는 초. 방어가 아무리 높아도 이보다 느려지지 않는다. 회피·경공·환단은 그대로 통한다.
+     - worst: 주인공이 덜 갖췄을 때도 fall 보다 이 배수 넘게 빨리 쓰러지지는 않는다. 한두 방은 서로에게 없다.
+     - burst: 첫 한 대가 깎을 수 있는 최대 몫.
+     - lean : 경지가 한 단계 벌어질 때마다 달라지는 배수. 청연·악호는 작게 두어 늘 맞수로 남는다. 주인공이 낮으면 모두 1.2배씩 밀린다.
+     약한 주인공의 피해는 한도에 닿지 않으므로 예전 그대로다. 상대의 수치는 낮추지 않았다.
+   무림인끼리의 싸움, 문파대전(여럿), 이계 몬스터·보스, 이야기 전투는 바뀌지 않는다. */
+{
+  const TIER={
+    rival:{win:32,fall:26,burst:.085,lean:1.04,worst:1.7},   /* 청연 · 악호 */
+    grand:{win:23,fall:36,burst:.11,lean:1.08,worst:3},    /* 칠존 · 2인자 · 후계자 · 문주처럼 이름난 사람 */
+    named:{win:14,fall:52,burst:.16,lean:1.12,worst:6},    /* 그 밖의 비무 상대 */
+    plain:{win:5.5,fall:110,burst:.3,lean:1.18,worst:Infinity}};  /* 길에서 만나는 무림인 */
+  const RIVALS=new Set(['chunggae','magyoju']);
+  const clamp=(value,low,high)=>Math.max(low,Math.min(high,value));
+  const single=()=>{const units=window.sectArenaState?.()?.match?.units;return !!units&&Math.max(units[0].length,units[1].length)<=1;};
+  const cache=new WeakMap();
+  function tierOf(unit){
+    if(!unit||unit===P||unit.qe||unit.dummy)return null;
+    const arena=!!unit.sectArena;
+    if(!unit.living&&!(unit.streetDuel&&unit.npc))return null;
+    if(arena&&!single())return null;
+    if(cache.has(unit))return cache.get(unit);
+    const id=String(unit.living?.npcId||unit.npc?.id||unit.living?.id||'').replace(/^sa_/,'');
+    const npc=unit.npc||npcs.find(n=>n.id===id);
+    const tier=RIVALS.has(id)?TIER.rival:namedCultivationFor(id)||npc?.lord||npc?.strong?TIER.grand:npc||arena?TIER.named:TIER.plain;
+    cache.set(unit,tier);return tier;
+  }
+  const meters=new WeakMap();
+  const meterOf=(unit,tier)=>{let m=meters.get(unit);if(!m||m.at>time)meters.set(unit,m={left:tier.burst,at:time,struck:time-.6});return m;};
+  const previous=calc;
+  calc=function(attacker,defender,mult,...args){
+    const result=previous(attacker,defender,mult,...args);
+    if(!result||!(result.v>1)||attacker!==P&&defender!==P)return result;
+    const other=attacker===P?defender:attacker,tier=tierOf(other);
+    if(!tier)return result;
+    const gap=clamp(realmStep(P.realm??0)-realmStep(other.realm??0),-4,4),edge=Math.pow(gap<0?1.2:tier.lean,gap);
+    const m=meterOf(other,tier),force=clamp(Math.pow(Math.max(.1,mult)/3.36,.28),.85,1.4)*(result.crit?1.14:1);
+    if(attacker===P){
+      const rate=edge/tier.win;
+      m.left=Math.min(tier.burst,m.left+(time-m.at)*rate);m.at=time;
+      const room=Math.max(m.left,rate*.02)*force,share=result.v/Math.max(1,other.maxHp),dealt=room*(1-Math.exp(-share/room));
+      m.left=Math.max(0,m.left-dealt/force);
+      result.v=Math.max(1,Math.round(other.maxHp*dealt));
+    }else{
+      /* 지난번에 맞은 뒤로 흐른 만큼을 한 대에 담는다. 오래 피했다고 몰아서 맞지는 않는다 */
+      const span=clamp(time-m.struck,.12,1.5);m.struck=time;
+      const least=pMaxHp()*span/(tier.fall*edge)*(.85+Math.random()*.3);
+      result.v=Math.round(Math.max(least,Math.min(result.v,least*tier.worst)));
+    }
+    return result;
+  };
+  window.rivalDuel={TIER,tierOf};
 }
 /* ===== Claude: zx_geomma_alive ===== */
 /* 검마는 죽지 않았다 (사용자 2026-12-25 "검마가 죽은 뒤로 안 나오는 것 같은데 안 죽은 걸로 하고 나오게 하자")
