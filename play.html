@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 13:16:35 ef59a7e · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 14:08:19 7a80f0a · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3381,7 +3381,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 13:16:35 ef59a7e · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 14:08:19 7a80f0a · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -10292,6 +10292,32 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(x1<x0)return null;const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
     cache.set(sheet,o);return o;
   }
+  /* 환술 던전(98)의 세트 환영을 그린다. 지우면 환술 던전에서 그리기 오류가 난다 */
+  window.drawIllustratedSetActor=function(actor,level,weapon,x,y,scale=1){
+    const set=levelSheets(level);
+    if(!set)return false;
+    const [,dir]=faceDir(actor.face||0),row=ROW[dir];
+    const attacking=actor.state==='wind'||actor.state==='recover'||actor.state==='act';
+    const moving=actor.state==='chase'||actor.wm||actor.moving;
+    const action=attacking?weapon:moving?'walk':'idle_'+weapon;
+    const sheet=[set[action],set['idle_'+weapon],set.stand,set.walk].find(ok);
+    if(!sheet)return false;
+    const col=sheet===set[action]&&attacking?actor.state==='wind'?1:2+Number(actor.st<.15):
+      moving?Math.floor(Math.max(0,actor.walk||0)*1.6)%4:Math.floor(time*2)%4;
+    const k=scale*HERO_H/SPR_H;
+    ctx.save();
+    ctx.fillStyle='rgba(28,24,16,.29)';
+    ctx.beginPath();ctx.ellipse(x,y,17*scale,5*scale,0,0,7);ctx.fill();
+    ctx.translate(x,y);
+    if(dir===3)ctx.scale(-1,1);
+    if(actor.hitT>0)ctx.filter='brightness(1.15)';
+    ctx.drawImage(artUpgrade.wear(sheet,level===0?'pungjin':'set'),col*CELL,row*CELL,CELL,CELL,
+      -CX*k,-FOOT*k,CELL*k,CELL*k);
+    drawHeadwear(ctx,set,sheet,col,row,-CX*k,-FOOT*k,k);
+    ctx.restore();
+    return true;
+  };
+
   window.pjFront=front;
   window.setSpritePreview=function(lv,weapon){
     const set=levelSheets(lv);
@@ -13596,128 +13622,10 @@ function renderEstateRecovery(win){
     if(estateLayer&&!estateLayer.hidden)renderEstateRecovery(estateLayer.firstElementChild);
   };
 }
+/* 제8장 이야기 본편은 2026-12-26에 「장 퀘스트 장치」로 새로 썼다 → zw_quest_engine.js · zw_rift_chapter8.js
+   여기에는 다른 파일이 쓰는 것(병사·전후 복구·설화의 경지)만 남긴다. */
 {
   chapter8Ids.length=0;
-  const stages=[
-    {title:'사라진 파견대',npc:'yeonju',goal:'구연맹의 연주에게 실종된 파견대 이야기를 듣는다.'},
-    {title:'이계의 존재 확인',site:'basalt_north',goal:'북쪽 암굴 바깥의 수색 지점에서 파견 흔적을 확인한다.'},
-    {title:'두 사람',site:'basalt_north',goal:'국경 마을로 내려오는 이계인 둘을 막는다.',wave:['basalt','clay']},
-    {title:'한 장의 방어선',npc:'yeonju',goal:'연주에게 돌아가 네 세력과 방어 계획을 정한다.'},
-    {title:'강호를 지키는 밤',site:'ash_south',goal:'남쪽 고분의 균열 앞에서 이계인 셋을 막는다.',wave:['clay','ash','ash']},
-    {title:'아직 문은 열려 있다',npc:'e4',goal:'천하객잔의 설화에게 돌아가 방어 결과를 전한다.'}
-  ];
-  const state=()=>Q.riftStory||(Q.riftStory={phase:0,kills:[]});
-  const active=()=>running&&Q.step>=59&&state().phase<stages.length;
-  const current=()=>stages[state().phase];
-  const worldReadyForStory=()=>M===WORLD&&!INT&&!DLG&&!WAR&&!CS&&P.alive;
-  const sites=new Map();
-  function sitePoint(id){
-    if(sites.has(id))return sites.get(id);
-    const d=DUNGEONS[id];
-    const x=(d.x+3.5)*T,y=(d.y+3.5)*T;
-    const point=c7Open(d.x+3,d.y+3,0,12,(px,py)=>canStand(px,py,22,true))||[x,y];
-    sites.set(id,point);
-    return point;
-  }
-  function location(){
-    const stage=current();
-    return stage.npc?npcPos(stage.npc):sitePoint(stage.site);
-  }
-  function advance(phase){
-    if(state().phase!==phase)return;
-    estateDefenseAftermath(phase);
-    state().phase++;
-    if(state().phase>=stages.length)rememberRiftWarClear(Q);
-    state().kills=[];
-    state().aid=0;
-    P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;
-    save();
-    if(state().phase>=stages.length)showTitle('제8장 · 이계전 완료','강호의 방어선이 버텼다');
-    else showTitle(stages[state().phase].title,stages[state().phase].goal);
-  }
-  const scripts={
-    0:[
-      ['연주','마교와 옛 신지가 버티던 땅 너머에서, 어느 쪽의 술법으로도 설명할 수 없는 자국이 발견됐네.'],
-      ['연주','네 사람이 확인하러 갔는데 아무도 돌아오지 않았어. 북쪽 암굴까지만 가서 무슨 일이 있었는지 보고 오게.'],
-      ['@ME','굴 안으로 들어가지는 않겠습니다. 돌아올 길부터 확인하죠.']
-    ],
-    1:[
-      ['','무너진 초소 아래에서 파견대 네 사람의 시신을 찾았다. 가장 늦게 적힌 기록에는 발자국이 둘뿐이라고 적혀 있었다.'],
-      ['','기록에 옮겨 그린 이계의 추방 명부에는 돌거인과 바위왕의 문양이 나란히 있었다. 옆에는 같은 지위가 적혀 있었다. 최하층 주민.'],
-      ['@ME','우리가 바위왕이라 부른 놈도 저쪽에선 쫓겨난 주민에 불과했군. 그럼 이번에 넘어온 둘은 뭐지?'],
-      ['피난민','둘이었어요. 하나가 성문을 무너뜨리고, 다른 하나는 우리가 도망치는 길을 막았어요.'],
-      ['@ME','산길로 올라가세요. 마을 쪽은 제가 막겠습니다.']
-    ],
-    3:[
-      ['연주','두 사람에게 관문 하나를 잃었네. 흑사천 연무장도 무너졌네. 파견 의뢰 수입으로 부상병을 치료하고 본진을 복구하게.'],
-      ['서청운','정파가 부상자와 피난민을 빼내겠습니다.'],
-      ['패산군','사파는 산길을 막지. 마을로 돌아 들어가는 길은 내가 맡겠네.'],
-      ['대장군','정부군이 도하로를 막고 보급을 맡겠다. 구연은 균열 앞을 지켜 주게.'],
-      ['설화','손님들 술은 나중에 따를게요. 마교의 흑련호법과 사흘을 맞붙었을 때도 마루는 남았는데, 저자들이 오면 사람부터 빼야겠어요.'],
-      ['@ME','상대가 넘어오면 네 곳에서 신호를 올립니다. 우리 쪽 선에서 끝냅시다.']
-    ],
-    5:[
-      ['설화','다섯이 넘어왔는데 강호가 온통 들썩거렸네요. 보급 창고는 무너졌지만 피난길 끝까지 사람들을 보냈어요.'],
-      ['@ME','검마하고도 겨룰 수 있는 사람이 그동안 술이나 따랐으니까.'],
-      ['설화','사람들이 잔 앞에서 웃는 게 좋아서 장사를 한 거예요. 수련 빠진 건 인정할게요. 다음에 저것들이 사람들한테 손대면, 누가 오든 제가 먼저 나갈 거고요.'],
-      ['연주','문은 아직 열려 있다. 정파, 사파, 조정, 구연이 각자 지키던 자리를 그대로 맡자.']
-    ]
-  };
-  function dialogue(phase){
-    say(scripts[phase],()=>{
-      advance(phase);
-    });
-  }
-  const talk=talkTo;
-  talkTo=function(npc,...args){
-    if(active()&&npc?.id===current().npc&&!DLG)return dialogue(state().phase);
-    return talk(npc,...args);
-  };
-  function spawnWave(stage,phase,x,y){
-    stage.wave.forEach((type,index)=>{
-      if(state().kills.includes(index)||mobs.some(e=>!e.dead&&e.riftPhase===phase&&e.riftIndex===index))return;
-      for(let attempt=0;attempt<28;attempt++){
-        const angle=index*2.1+attempt*.6,radius=180+attempt*6;
-        const px=x+Math.cos(angle)*radius,py=y+Math.sin(angle)*radius;
-        if(!canStand(px,py,23,false)||!lineOk(x,y,px,py,11))continue;
-        const enemy=makeMob(type,px,py);
-        const realm=Math.max(11,(P.realm||0)-1);
-        const hp=phase===4?46000+index*6000:34000+index*6000;
-        Object.assign(enemy,{name:['균열을 넘은 선발자','이계 선봉','이계 추격자'][index],keep:true,
-          tm:'h',hostile:true,aggro:600,riftPhase:phase,riftIndex:index,realm,
-          hp,maxHp:hp,atk:Math.round(enemy.atk*1.19)});
-        mobs.push(enemy);
-        break;
-      }
-    });
-  }
-  const supportLines=['정부군의 화살','사파의 협공','정파의 엄호','구연 설화의 도'];
-  function supportDefense(){
-    const index=state().aid||0;
-    if(index>=supportLines.length)return;
-    const target=mobs.find(enemy=>!enemy.dead&&enemy.riftPhase===4
-      &&dist(enemy,P)<290&&enemy.hp/enemy.maxHp<.84-index*.14);
-    if(!target)return;
-    target.hp=Math.max(1,target.hp-target.maxHp*(.06+.04*livingFactionPower(["government","unorthodox","orthodox","union"][index])));
-    target.hitT=.15;
-    burst(target.x,target.y,11,'#dfc294',120);
-    toast(supportLines[index],'#ffe0a0');
-    state().aid=index+1;
-    save();
-  }
-  const kill=killEnemy;
-  killEnemy=function(enemy,...args){
-    if(enemy.riftPhase!=null&&active()&&enemy.riftPhase===state().phase){
-      if(state().kills.includes(enemy.riftIndex))return;
-      const phase=state().phase;
-      const result=kill(enemy,...args);
-      state().kills.push(enemy.riftIndex);
-      if(state().kills.length>=stages[phase].wave.length)advance(phase);else save();
-      return result;
-    }
-    return kill(enemy,...args);
-  };
-  let nextCheck=0;
   let nextRealmSync=0;
   const updateBefore=update;
   update=function(dt){
@@ -13728,48 +13636,8 @@ function renderEstateRecovery(win){
       const rank=seolhwaRealm(seolhwa);
       if(rank!=null)seolhwa.realm=seolhwa.eraSet=rank;
     }
-    if(!active()||!worldReadyForStory()||time<nextCheck)return result;
-    nextCheck=time+.25;
-    const phase=state().phase,stage=current();
-    if(!stage.site)return result;
-    const [x,y]=location();
-    if(Math.hypot(P.x-x,P.y-y)>260)return result;
-    if(stage.wave){
-      spawnWave(stage,phase,x,y);
-      if(phase===4)supportDefense();
-    }else dialogue(phase);
     return result;
   };
-  const originalTarget=questTarget;
-  questTarget=function(){
-    if(active()&&M===WORLD&&!INT)return location();
-    return originalTarget();
-  };
-  const originalText=questText;
-  questText=function(){
-    if(!active())return originalText();
-    const stage=current();
-    return '<b>제8장 · 이계전</b><div class="sub">'+stage.title+'</div><div class="sub">'+stage.goal+
-      (stage.wave?' ('+state().kills.length+'/'+stage.wave.length+')':'')+'</div>';
-  };
-  const originalGo=goMain;
-  goMain=function(){
-    if(!active())return originalGo();
-    if(!worldReadyForStory()){toast('바깥에서 이계전 퀘스트를 진행하세요.');return;}
-    const stage=current(),[x,y]=location();
-    const npc=stage.npc?npcs.find(n=>n.id===stage.npc):null;
-    if(Math.hypot(P.x-x,P.y-y)<85&&npc){talkTo(npc);return;}
-    const enemy=mobs.find(e=>!e.dead&&e.riftPhase===state().phase);
-    if(enemy&&dist(P,enemy)<340){P.target=enemy;return;}
-    routeTo2(npc?{x,y,npc}:{x,y},stage.goal);
-  };
-  openChapter8=function(){
-    if(!running)return;
-    if(Q.step<59){toast('제7장을 마치면 제8장 이계전이 열립니다.');return;}
-    if(!active()){toast('제8장 이계전을 마쳤습니다.');return;}
-    goMain();
-  };
-  chapter8Start=openChapter8;
   const realm=npcTrueRealm;
   function seolhwaRealm(npc){
     if(npc?.id!=='e4'||Q.step<31)return null;
@@ -13779,8 +13647,6 @@ function renderEstateRecovery(win){
   npcTrueRealm=function(npc,...args){
     return seolhwaRealm(npc)??realm(npc,...args);
   };
-  const button=$('bchapter8');
-  if(button){button.textContent='제8장 이계전';button.onclick=()=>openChapter8();}
   for(const test of document.querySelectorAll('#start button')){
     if(test.textContent==='올극 · 8장 수련 시험')test.textContent='올극 · 이계전 시험';
   }
@@ -14304,12 +14170,15 @@ function livingFactionPower(faction){
 const namedCultivationPlan=Object.freeze({
   chunggae:{start:410,gate:330,rate:155,early:1609,late:2464,
     milestones:[[0,410,569],[5,525,689],[11,690,889],[15,905,1240],[21,1515,1609]]},
-  magyoju:{start:345,gate:330,rate:168,early:1609,late:2464,
-    milestones:[[0,345,549],[5,500,659],[11,655,869],[15,875,1230],[21,1490,1609]]},
+  /* 21단계부터는 생사경이다. 2인자 흑련호법(1,610)보다 늘 위에 있어야 한다 */
+  magyoju:{start:345,gate:330,rate:168,early:1690,late:2464,
+    milestones:[[0,345,549],[5,500,659],[11,655,869],[15,875,1230],[21,1650,1690]]},
   e4:{start:235,gate:200,rate:57,early:1369,late:2115},
   bingju:{start:255,gate:200,rate:81,early:1300,late:2050},
   yeoncheong:{start:230,gate:200,rate:83,early:1300,late:2080},
-  heukyeom:{start:820,gate:0,rate:42,early:1369,late:2115},
+  /* 마교 2인자 (사용자 2026-12-26 「악호가 교주가 되는 시점에 2인자도 생사경, 칠존에 버금가게」).
+     서막에는 820, 악호가 교주에 오르면(서막 끝) 곧바로 생사경 1,610. 어린 교주를 떠받친 섭정이라는 설정이다. 칠존 호칭은 없다. */
+  heukyeom:{start:820,gate:0,rate:42,early:1369,late:2115,accession:[1610,1625]},
   yeonju:{start:940,gate:0,rate:29,early:1480,late:2100,senior:[7,1050],retireAfterRift:true},
   general:{start:865,gate:0,rate:37,early:1490,late:2120},
   hermit:{start:1110,gate:0,rate:27,early:1580,late:2154,senior:[8,1270],retireAfterRift:true},
@@ -14331,6 +14200,9 @@ function namedCultivationStage(id,rift){
   while(index>=0&&Q.step<milestones[index][0])index--;
   const milestone=milestones?.[index];
   const senior=Q.step<40?plan.senior:null;
+  /* 설화는 흑련호법과 사흘을 비긴 뒤(31단계)로 같은 경지에 선다 */
+  const deputy=id==='heukyeom'||id==='e4'&&Q.step>=31?namedCultivationPlan.heukyeom.accession:null;
+  if(deputy&&!(typeof pqOn==='function'&&pqOn()))return {floor:deputy[0],cap:rift?plan.late:deputy[1],rate:plan.rate,unlockedByStory:true};
   const minimum=id==='hermit'&&Q.step>=50?1150:plan.start;
   return {
     floor:milestone?.[1]??minimum,
@@ -14348,7 +14220,7 @@ function promoteRiftSuccessors(){
   save();
 }
 function npcStoryCultivation(id,wongi){
-  if(id==='hermit'||id==='yeonju')return Math.max(REALM_AT[10],Math.min(REALM_AT[12]-1,wongi));
+  if(id==='hermit'||id==='yeonju')return Math.max(REALM_AT[10]+30,Math.min(REALM_AT[12]-1,wongi));   /* 칠존 두 사람은 마교 2인자보다 위 */
   if(id==='yeoncheong')return Q.riftSuccessorsAscended
     ?Math.max(REALM_AT[10],Math.min(REALM_AT[12]-1,wongi))
     :Math.max(REALM_AT[7],Math.min(REALM_AT[10]-1,wongi));
@@ -14358,6 +14230,8 @@ function namedCultivationFor(id){
   const offset=regionalMasterOffsets[id];
   if(Number.isFinite(offset))return {wongi:REALM_AT[7]+offset,realm:7};
   if(id==='jinmujin'&&Q.riftSuccessorsAscended)return {wongi:REALM_AT[10],realm:10};
+  /* 전대 마교주는 이 성장표에 넣지 않는다: 멈춘 무혼이 ordinaryWongiLimit(일반 무림인 상한)을 끌어내리기 때문이다 (zw_old_cult_lord.js) */
+  if(id==='old_cult_lord'&&window.oldCultLordCultivation)return window.oldCultLordCultivation();
   const original=namedProgressWongi(id);
   if(original===null)return null;
   const wongi=npcStoryCultivation(id,original);
@@ -15052,31 +14926,8 @@ function yeongongCooldownSeconds(base){
   };
 }
 /* ===== Claude: 73_replay_chapter8 ===== */
-/* 이야기(J) 창에 「8장 다시 하기」 (사용자 2026-12-15). 8장 진행 기록만 처음으로 되돌린다. 무공·경지·재물은 그대로. */
-{
-  const prevQL=renderQL;
-  renderQL=function(){
-    prevQL();
-    const list=$('qlwlist');
-    if(!list||!Q||Q.step<59||!(Q.riftStory&&Q.riftStory.phase>0))return;
-    const done=Q.riftStory.phase>=6;
-    const row=document.createElement('div');row.className='it';
-    row.innerHTML='<div class="l"><b style="color:#9fd0ff">제8장 이계전</b><div class="st">'+(done?'끝냈다':'진행 중 · '+Q.riftStory.phase+'/6')+' · 다시 하면 연주를 만나는 처음부터 이어진다 (무공·경지·재물은 그대로)</div></div><div class="r"></div>';
-    const button=document.createElement('button');button.className='ghost sm';button.textContent='8장 다시 하기';
-    button.onclick=()=>{
-      if(!confirm('제8장 이계전을 처음부터 다시 합니다. 무공·경지·재물은 그대로입니다. 진행할까요?'))return;
-      for(const enemy of mobs)if(enemy.riftPhase!=null)enemy.dead=true;
-      rememberRiftWarClear(Q);
-      Q.riftStory={phase:0,kills:[],aid:0};
-      P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;
-      save();
-      toast('제8장 이계전을 처음부터 다시 시작한다','#9fd0ff');
-      renderQL();
-    };
-    row.querySelector('.r').append(button);
-    list.appendChild(row);
-  };
-}
+/* 「8장 다시 하기」는 zw_rift_chapter8.js 로 옮겼다 (2026-12-26 새 8장) */
+
 /* ===== Claude: 74_chapter8_label ===== */
 /* 8장 이계전을 마치면 본편 칸의 「제7장 완료」를 「제8장 완료」로 보여 준다 (사용자 2026-12-15) */
 {
@@ -17047,7 +16898,7 @@ const artUpgrade=(()=>{
     if(sheet==='stand')col=Math.floor(time*1.6+(actor.x||0)*.01)%4;
     else if(sheet==='walk')col=Math.floor(Math.max(0,actor.walk||0)*1.7)%4;
     else if(state==='wind')col=(actor.st??0)>=(actor.wind||.55)*.55?0:1;
-    else if(state==='act'&&(actor.ch9VaultGuardian||actor.ch11Envoy||actor.ch12Captain)){
+    else if(state==='act'&&(actor.ch9VaultGuardian||actor.ch11Envoy||actor.ch12Captain||actor.qe)){
       if(actor.charging)col=2;
       else if(actor.st>1)col=(actor.vaultPoseTime||0)<.24?0:1;
       else col=actor.st>.16?2:3;
@@ -17069,7 +16920,7 @@ const artUpgrade=(()=>{
   const nativeDungeon=drawOtherworldEnemy;
   drawOtherworldEnemy=function(actor,x,y){
     const kind=sceneKinds[actor.art]||dungeonKinds[actor.otherworldType];
-    if(kind&&(!actor.boss||actor.ch9VaultGuardian||actor.ch11Envoy||actor.ch12Captain||actor.illusionShadow)){
+    if(kind&&(!actor.boss||actor.ch9VaultGuardian||actor.ch11Envoy||actor.ch12Captain||actor.qe)){
       const base=actor.s||actor.look?.s||1.3;
       const size=kind==='brute'?base*1.16:kind==='patrol'?1.5:base;
       if(drawRiftUnit(actor,kind,x,y,size))return true;
@@ -18020,7 +17871,10 @@ function grantProgressEquipmentReward(id){
   // Calibrated in the local preview with a fully trained player, Heukcheon +4
   // and a defense of 911 on both targets.
   const trialStats={defense:911,reflectionHp:663000,envoyHp:1781000,envoyAttack:16};
-  function illusionEntryAvailable(){return TEST_MODE||P.realmCap>=13;}
+  /* 환술 던전은 이계 장을 어느 정도 지난 뒤에만 열린다 (사용자 2026-12-26 「환술던전은 반드시 이계 장을 어느정도 완료한 뒤에 나와야해」).
+     보스가 「은발 이계 사자의 영」이므로, 그 사자를 처음 만나 막아 내는 제11장을 마친 뒤로 잡았다. 자연경 조건은 그대로 둔다. */
+  const illusionStoryDone=()=>(Q.ch11?.phase||0)>=5||(Q.ch12?.phase||0)>0||(Q.ch13?.phase||0)>0;
+  function illusionEntryAvailable(){return TEST_MODE||illusionStoryDone()&&P.realmCap>=13;}
   function prepareIllusionCombatActor(actor){
     if(!M.illusionRun||!actor||!(actor.illusionSkill||actor.illusionShadow))return;
     if(!actor.illusionCalibrated){
@@ -18076,7 +17930,8 @@ function grantProgressEquipmentReward(id){
   const oldEnter=enterDungeon;
   enterDungeon=function(id,floor,...args){
     if(aliases.has(id)&&!illusionEntryAvailable()){
-      toast('자연경 · 무혼 2,465에 이르면 환술 던전이 열립니다.','#eab868');
+      P.farm=null;
+      toast(illusionStoryDone()?'자연경 · 무혼 2,465에 이르면 환술 던전이 열립니다.':'환술 던전은 제11장 「열리는 문」을 마친 뒤에 열립니다.','#eab868');
       return;
     }
     return oldEnter(id,floor,...args);
@@ -18224,7 +18079,7 @@ function grantProgressEquipmentReward(id){
     const detail=document.createElement('p');
     const unlocked=illusionEntryAvailable();
     detail.textContent=unlocked?'분신·보스 처치 시 이계 장비 1.5%. 금강불괴·태식심법 비급은 분신 0.3%, 보스 10%. 보스는 45초 뒤 다시 나타나며, 격파 시 미보유 태초무공서와 대환단 5개를 떨어뜨립니다.':
-      '입장 조건 · 자연경에서 무혼 2,465 달성';
+      '입장 조건 · 제11장 「열리는 문」 완료'+(illusionStoryDone()?' (달성)':'')+' · 자연경에서 무혼 2,465 달성'+(P.realmCap>=13?' (달성)':'');
     section.append(title,detail);
     for(const id of aliases.keys()){
       const button=document.createElement('button');
@@ -18945,6 +18800,1211 @@ function grantProgressEquipmentReward(id){
 
 requestAnimationFrame(frame);
 setTimeout(boot,60);
+
+/* ===== Claude: zw_old_cult_lord ===== */
+/* 전대 마교주 (사용자 2026-12-26)
+   "악호가 교주가 되기 전에 마교주가 존재해야 되지 않냐? 무혼 순위를 봐도 보이질 않아.
+    악호가 마교주가 되는 시점부터 이전 마교주는 무혼이 멈춰 있으면 되고, 실제는 칠존급으로."
+   - 유년기 영상(c-07)에 이름 없이 나오는 「당시 마교주」가 바로 이 사람이다.
+   - 본명은 게임에서도 밝히지 않는다(소설\구성 「옛 마교주의 이름은 밝히지 않는다」). 별호 「적월천마」만 쓴다.
+   - 재위: 서막(pqOn) 동안. 이때 악호는 검성의 뜰에 있는 아이(okc_y)라서 총단의 교주 악호는 순위와 총단에서 감춘다.
+   - 즉위: 서막이 끝나 제1장이 시작되는 때(Q.pqDone). 이 시점의 무혼을 Q.oldCultLord.frozen 에 적고 다시는 오르지 않는다.
+   - 무혼: 칠존급. 검마(1125)·패산군(1110)의 시작값과 같은 높이에서 시작해 재위 중에만 조금 자란다.
+     서막을 이미 지난 저장은 상한값에서 멈춘 것으로 본다.
+   - 칠존 호칭은 주지 않는다. 물러난 뒤에는 마월별원에 머문다. */
+{
+  const ID='old_cult_lord',NAME='적월천마';
+  const START=1120,LIMIT=1180,PER_HOUR=20;
+  const reigning=()=>typeof pqOn==='function'&&!!Q&&pqOn();
+  window.oldCultLordCultivation=()=>{
+    const hours=Math.max(0,Number(Q?.livingWorld?.seconds)||0)/3600;
+    const wongi=reigning()?Math.min(LIMIT,Math.round(START+hours*PER_HOUR)):(Q?.oldCultLord?.frozen??LIMIT);
+    return {wongi,realm:realmForWongi(wongi)};
+  };
+  const retiredTalk=()=>say([
+    [NAME,'구연의 주인이 이 늙은이를 다 찾아왔군.'],
+    [ME,'총단의 의자는 이제 비워 두셨다고 들었습니다.'],
+    [NAME,'쫓겨난 게 아니다. 그 아이가 앉을 만해졌을 때 내가 먼저 일어났지. 의자는 하나고, 둘이 앉으면 부러진다.'],
+    [NAME,'교주로 있을 때는 자고 나면 강해져야 했다. 내려오니 그럴 까닭이 없더군. 그날 이후로 내 무공은 한 치도 자라지 않았다.'],
+    [NAME,'그래도 얕보지는 마라. 멈췄다는 것이 약해졌다는 말은 아니니까.']
+  ]);
+  const reignTalk=()=>say([
+    [NAME,'검성의 뜰에서 온 아이로군.'],
+    [NAME,'거기에 우리 아이가 하나 있을 텐데. 끌고 오라고는 하지 않았다. 제 발로 돌아오게 하라고 했지.'],
+    [NAME,'가서 만두나 먹어라. 네가 이 의자를 겁내지 않는 걸 보니, 그 아이가 왜 안 오는지 알겠군.']
+  ]);
+  let homeRetired=null;
+  function add(){
+    if(npcs.some(n=>n.id===ID))return;
+    const n=addNpc({id:ID,name:NAME,title:'전대 마교주',town:'mawol',dx:0,dy:-3,realm:7,
+      look:{robe:'#2b0c14',trim:'#8d8578',weapon:'sword',blade:'#5a1420',kind:'musa',longhair:true,beard:true,hair:'#d8d4cc',s:1.1},
+      talk:()=>reigning()?reignTalk():retiredTalk()});
+    homeRetired=[n.x,n.y];
+  }
+  const prevSetup=setupNpcs;
+  setupNpcs=function(...args){
+    const result=prevSetup.apply(this,args);
+    try{add();}catch(error){console.error('[old_cult_lord]',error);}
+    return result;
+  };
+  let applied=null,hidMagyoju=false;
+  function place(){
+    const n=npcs.find(a=>a.id===ID),lord=npcs.find(a=>a.id==='magyoju');
+    if(!n||!homeRetired)return;
+    const now=reigning();
+    if(!now&&!(Q.oldCultLord?.frozen>0)){
+      /* 악호가 교주에 오른 순간: 재위 중에 쌓은 만큼에서 멈춘다. 서막을 거치지 않은 저장은 상한값 */
+      const hours=Math.max(0,Number(Q.livingWorld?.seconds)||0)/3600;
+      Q.oldCultLord={frozen:applied===true?Math.min(LIMIT,Math.round(START+hours*PER_HOUR)):LIMIT};
+    }
+    if(now&&Q.oldCultLord)delete Q.oldCultLord;
+    if(lord){
+      if(now){if(!lord.away){lord.away=true;hidMagyoju=true;}}
+      else if(hidMagyoju){lord.away=false;hidMagyoju=false;}
+    }
+    if(applied===now)return;
+    applied=now;
+    const title=now?'마교주 · 천마(天魔)':'전대 마교주 · 마월별원에 머문다';
+    if(n.title0!=null)n.title0=title;
+    n.title=title;
+    if(now&&lord){n.town='magyo';n.court=lord.court;n.alwaysIn=lord.alwaysIn;n.x=lord.x;n.y=lord.y;}
+    else{n.town='mawol';n.court=null;n.alwaysIn=false;[n.x,n.y]=homeRetired;}
+    RANK=null;
+  }
+  const prevUpdate=update;
+  let nextLook=0;
+  update=function(dt){
+    const result=prevUpdate(dt);
+    if(running&&time>=nextLook){nextLook=time+1;try{place();}catch(error){console.error('[old_cult_lord]',error);}}
+    return result;
+  };
+  const prevStart=start;
+  start=function(...args){applied=null;hidMagyoju=false;nextLook=0;return prevStart.apply(this,args);};
+  /* 순위: 서막에는 전대만 마교주다 */
+  const prevList=rankList;
+  rankList=function(...args){
+    if(!RANK)rankBuild();
+    const rows=prevList.apply(this,args);
+    if(!reigning())return rows;
+    const kept=rows.filter(row=>row.n?.id!=='magyoju');
+    kept.forEach((row,i)=>{row.rk=i+1;});
+    return kept;
+  };
+}
+
+/* ===== Claude: zw_quest_engine ===== */
+/* 장 퀘스트 장치 (사용자 2026-12-26)
+   "장이 5~10분 만에 끝난다. 이동과 대화만 있다. 밖에서 스토리대로 전투도 하고 도모도 하고, 한 장에 최소 한두 시간."
+   장마다 코드를 새로 짜지 않고 자료(steps · jobs · sites)만 적으면 되게 만든 공용 장치다. 첫 사용처는 zw_rift_chapter8.js.
+
+   questChapter({key,title,unlocked,steps,jobs,need,sites,...}) 로 장을 하나 등록한다.
+   단계 종류(k)
+     talk    npc 와 대화. lines, choices
+     go      at 에 도착하면 lines
+     kill    waves 를 차례로 막는다. 예) ['ash:5','ash:4,+basalt:1']  앞의 + 는 정예
+     hold    at 의 시설(prop) 또는 사람들(people)을 secs 초 지킨다. 무너지면 실패, 다시 도전
+     escort  from → to 로 수레와 피난민을 데려간다. ambush 를 길 위에서 만난다
+     rescue  흩어진 생존자 n 명을 secs 초 안에 찾는다. need 명 이상이면 성공
+     seal    균열 n 개를 닫는다. 곁에 서 있어야 닫히고 도중에 한 번 더 쏟아진다
+     boss    우두머리. adds 는 체력이 줄 때 나오는 무리
+     dungeon 던전 id 에서 n 마리와 우두머리
+     hub     의뢰판. need 개를 마치면 다음으로 갈 수 있다
+   저장: Q[key]={m:큰 단계, job:맡은 의뢰, jobs:{id:{i,done,saved,fail}}, w:물결, pick:{}, dk,db}
+     물결·매복·닫은 균열 단위로 저장한다. 쓰러지거나 껐다 켜면 그 물결부터 이어진다.
+   같은 편(R.cast)은 WA 배열의 그림 배우이고, 적(R.units)은 mobs 의 진짜 몹이다. 적은 가까운 편을 노리기도 한다. */
+const QUEST_CHAPTERS=[];
+function questChapter(def){
+  def.cache=new Map();
+  QUEST_CHAPTERS.push(def);
+  return def;
+}
+const questEngine={};
+{
+  const R={key:'',live:false,units:[],cast:[],props:[],center:null,t:0,next:0,spawned:0,party:'',auto:false,bar:null};
+  const TYPE={ash:{art:['rift_soldier','rift_soldier','rift_patrol'],name:'회백계 병사',elite:'회백계 돌격장'},
+    clay:{art:['rift_brute'],name:'적토 거령',elite:'적토 파성장'},
+    basalt:{art:['rift_brute'],name:'현무암 거령',elite:'현무암 파성장'}};
+
+  /* ---------- 진행 상태 ---------- */
+  const chapter=()=>running&&Q?QUEST_CHAPTERS.find(c=>c.unlocked()&&(state(c).m<c.steps.length||state(c).extra))||null:null;
+  function state(c){
+    if(!Q[c.key]){Q[c.key]={m:0,job:null,jobs:{},w:0,pick:{}};c.migrate?.(Q[c.key]);}
+    const s=Q[c.key];s.jobs||={};s.pick||={};
+    return s;
+  }
+  const jobOf=(c,id)=>c.jobs.find(j=>j.id===id);
+  function step(c){
+    if(!c)return null;
+    const s=state(c);
+    if(s.extra)return jobOf(c,s.extra)?.steps[s.xi||0]||null;
+    const main=c.steps[s.m];
+    if(!main||main.k!=='hub')return main||null;
+    return s.job?jobOf(c,s.job)?.steps[s.jobs[s.job]?.i||0]||null:main;
+  }
+  const stepKey=c=>{const s=state(c);return s.extra?'x'+s.extra+':'+(s.xi||0):s.m+':'+(s.job||'')+':'+(s.job?s.jobs[s.job]?.i||0:0);};
+  const doneJobs=c=>c.jobs.filter(j=>state(c).jobs[j.id]?.done).length;
+  const ready=()=>running&&P.alive&&M===WORLD&&!INT&&!DLG&&!WAR&&!CS&&!(typeof TN!=='undefined'&&TN);
+  Object.assign(questEngine,{R,chapter,state,step,doneJobs});
+
+  /* ---------- 자리 찾기 ---------- */
+  const roomy=(x,y,need)=>{let ok=0;for(let k=0;k<12;k++)if(lineOk(x,y,x+Math.cos(k*.5236)*330,y+Math.sin(k*.5236)*330,20))ok++;return ok>=need;};
+  function site(c,id){
+    if(c.cache.has(id))return c.cache.get(id);
+    const raw=c.sites[id],[tx,ty]=typeof raw==='function'?raw():raw;
+    let best=null;
+    const home=[HOME[0],HOME[1]];
+    for(const need of [10,8,6]){
+      for(let r=0;r<36&&!best;r+=6){
+        const p=c7Open(tx,ty,r,r+6,(x,y)=>!townAt(x,y,4)&&roomy(x,y,need));
+        if(p&&findPath2(home[0],home[1],p[0],p[1],1500000))best=p;
+      }
+      if(best)break;
+    }
+    best||=c7Open(tx,ty,0,40,(x,y)=>canStand(x,y,24,true))||[(tx+.5)*T,(ty+.5)*T];
+    c.cache.set(id,best);
+    return best;
+  }
+  questEngine.site=site;
+  const spread=(center,r0,r1,tries=40,size=20)=>{
+    for(let k=0;k<tries;k++){
+      const a=Math.random()*6.283,r=r0+Math.random()*(r1-r0),x=center[0]+Math.cos(a)*r,y=center[1]+Math.sin(a)*r;
+      if(canStand(x,y,size,false)&&lineOk(center[0],center[1],x,y,12))return [x,y];
+    }
+    return null;
+  };
+
+  /* 길찾기는 꺾이는 점만 주므로 56픽셀 간격으로 잘게 나눈다(행렬의 진행률·매복 자리 계산용) */
+  function roadOf(a,b){
+    const raw=findPath2(a[0],a[1],b[0],b[1],1500000)||[b],out=[];
+    let [x,y]=a;
+    for(const [gx,gy] of raw){
+      const d=Math.hypot(gx-x,gy-y),n=Math.max(1,Math.ceil(d/56));
+      for(let i=1;i<=n;i++)out.push([x+(gx-x)*i/n,y+(gy-y)*i/n]);
+      x=gx;y=gy;
+    }
+    return out;
+  }
+
+  /* ---------- 적 ---------- */
+  const parse=text=>text.split(',').map(p=>{const m=/^(\+?)(\w+):(\d+)$/.exec(p.trim());return {t:m[2],elite:!!m[1],n:+m[3]};});
+  function unit(c,type,elite,p,extra){
+    const e=makeMob(type,p[0],p[1]),k=TYPE[type];
+    const rank=canonicalRealm(Math.max(6,(P.realm||0)-(elite?1:2)));
+    e.hp=e.maxHp=Math.round(e.maxHp*(c.hpMul||1)*(elite?3:1));
+    e.atk=Math.round(e.atk*(c.atkMul||1)*(elite?1.2:1));
+    Object.assign(e,{qe:true,keep:true,hostile:true,tm:'h',aggro:1100,realm:rank,riftSkin:type,qeElite:elite,
+      art:k.art[Math.floor(Math.random()*k.art.length)],name:elite?k.elite:k.name},extra||{});
+    if(elite)e.s=(e.s||e.look?.s||1.36)*1.16;
+    if(elite)e.silver=e.silver.map(v=>v*4);
+    R.units.push(e);mobs.push(e);
+    return e;
+  }
+  function pack(c,text,center,r0=300,r1=480,extra){
+    const out=[];
+    for(const g of parse(text))for(let i=0;i<g.n;i++){
+      const p=spread(center,r0,r1)||spread(center,120,r1,80,14);
+      if(p)out.push(unit(c,g.t,g.elite,p,extra));
+    }
+    return out;
+  }
+  const alive=()=>R.units.filter(e=>!e.dead);
+  function dropUnits(){
+    if(R.units.length){
+      const set=new Set(R.units);
+      for(const e of R.units)e.dead=true;
+      mobs=mobs.filter(e=>!set.has(e));projs=projs.filter(p=>!set.has(p.src));
+      if(set.has(P.target))P.target=null;
+      if(set.has(P.sel))P.sel=null;
+      if(set.has(engagedBoss))engagedBoss=null;
+    }
+    R.units=[];
+  }
+
+  /* ---------- 같은 편 ---------- */
+  function own(a,extra){Object.assign(a,{qe:true,keep:true,hostile:true,face:a.face||0},extra);R.cast.push(a);return a;}
+  function buildCast(c,st,center){
+    const list=typeof st.troops==='function'?st.troops(state(c)):st.troops||[];
+    const heroes=typeof st.cast==='function'?st.cast(state(c)):st.cast||[];
+    const near=()=>spread(center,60,190)||center;
+    for(const id of heroes){
+      if(R.cast.some(a=>a.npc===id&&!a.gone))continue;
+      const p=near(),a=own(hero(id,center,0,0,{side:0}),{home:p,fighter:true,power:.03,reach:120,hp:900,maxHp:900,spd:250});
+      a.x=p[0];a.y=p[1];
+    }
+    for(const [kind,n,name] of list){
+      const have=R.cast.filter(a=>a.troop===kind&&!a.down).length;
+      for(let i=have;i<n;i++){
+        const p=near();
+        own(soldier(kind,0,p[0],p[1]),{troop:kind,home:p,fighter:true,power:.011,reach:46,hp:150,maxHp:150,spd:205,name:name||SOLD[kind].nm});
+      }
+    }
+  }
+  function person(p,extra){return own(soldier('plain',0,p[0],p[1]),{prot:true,name:'피난민',hp:100,maxHp:100,spd:150,home:p,...extra});}
+  function prop(kind,name,p,hp,extra){
+    const a=mkA({x:p[0],y:p[1],name,side:0,r:20,hp,maxHp:hp,still:true});
+    own(a,{prop:kind,prot:hp>0,home:p,...extra});R.props.push(a);
+    return a;
+  }
+  function dropCast(){
+    if(R.cast.length){const set=new Set(R.cast);WA=WA.filter(a=>!set.has(a));}
+    R.cast=[];R.props=[];
+  }
+  function hurt(a,n){
+    if(a.down||a.gone)return;
+    a.hitT=.12;a.hp-=n;
+    if(a.hp>0)return;
+    if(a.prop){a.hp=0;a.gone=a.prop!=='rift';burst(a.x,a.y,30,'#6a4a2a',260);shake=8;return;}
+    if(a.npc){a.hp=0;a.rest=time+14;a.down=.01;a.dx=1;return;}   /* 이름난 고수는 잠시 뒤 다시 일어선다 */
+    knock(a);a.fell=time;
+  }
+  function castTick(dt){
+    for(const a of R.cast){
+      if(a.gone||a.prop)continue;
+      actorTick(a,dt,false);
+      if(a.down){if(a.rest&&time>a.rest){a.rest=0;a.down=0;a.hp=a.maxHp*.6;a.state='idle';}continue;}
+      if(a.walkTo){march(a,a.walkTo,dt,a.spd,10);continue;}
+      if(!a.fighter)continue;
+      a.look2=(a.look2||0)-dt;
+      if(a.look2<=0||!a.tgt||a.tgt.dead){
+        a.look2=.5+Math.random()*.4;a.tgt=null;let best=700;
+        for(const e of R.units)if(!e.dead){const d=Math.hypot(e.x-a.x,e.y-a.y)+Math.random()*60;if(d<best){best=d;a.tgt=e;}}
+      }
+      const t=a.tgt;
+      if(!t){march(a,a.home,dt,a.spd,40);continue;}
+      const d=Math.hypot(t.x-a.x,t.y-a.y);
+      if(d>t.r+(a.npc?58:26)){march(a,[t.x,t.y],dt,a.spd,t.r+22);continue;}
+      a.face=Math.atan2(t.y-a.y,t.x-a.x);
+      if(a.cd>0||a.act>0)continue;
+      a.cd=a.npc?1.7+Math.random()*.6:.95+Math.random()*.5;a.act=.26;
+      fx.push({k:'arc',x:a.x,y:a.y,a:a.face,spread:a.npc?2.1:1.5,r:a.npc?120:56,t:.16,max:.16,col:a.npc?'255,222,160':'215,208,190'});
+      for(const e of a.npc?R.units.filter(e=>!e.dead&&Math.hypot(e.x-a.x,e.y-a.y)<a.reach+e.r):[t]){
+        e.hp-=e.maxHp*a.power*(e.boss?.22:1);e.hitT=.12;
+        if(e.hp<=0){if(e.boss)e.hp=1;else{e.hp=1;killEnemy(e);}}
+      }
+    }
+    R.cast=R.cast.filter(a=>{
+      const gone=a.fell&&time-a.fell>14||a.gone&&!a.prop;
+      if(gone){const i=WA.indexOf(a);if(i>=0)WA.splice(i,1);}
+      return !gone;
+    });
+    for(const a of R.cast)if(!WA.includes(a)&&!(a.prop&&a.gone))WA.push(a);
+  }
+  function march(a,p,dt,speed,stop){
+    const dx=p[0]-a.x,dy=p[1]-a.y,d=Math.hypot(dx,dy);
+    if(d<=stop)return true;
+    const s=Math.min(speed*dt,d);
+    const ox=a.x,oy=a.y;
+    moveEnt(a,dx/d*s,dy/d*s,false);
+    if(Math.hypot(a.x-ox,a.y-oy)<s*.2){const side=(a.turn||=Math.random()<.5?1:-1);moveEnt(a,-dy/d*s*side,dx/d*s*side,false);if(Math.random()<dt)a.turn=-side;}
+    a.face=Math.atan2(dy,dx);a.walk+=dt*10;if(!(a.act>0))a.state='chase';
+    return false;
+  }
+
+  /* 적의 눈: 주인공이 멀면 가까운 우리 편이나 지키는 것을 노린다 */
+  const priorMob=updMob;
+  updMob=function(e,dt){
+    if(!e.qe)return priorMob(e,dt);
+    if(e.hold){
+      if(dist(e,P)<430||e.hp<e.maxHp)e.hold=false;
+      else{e.hitT-=dt;return;}
+    }
+    const dp=dist(e,P);
+    if(P.target===e&&dp<330||dp<185||['wind','recover','act'].includes(e.state))return priorMob(e,dt);
+    e.eye=(e.eye||0)-dt;
+    if(e.eye<=0||!e.prey||e.prey.down||e.prey.gone){
+      e.eye=.7+Math.random()*.5;e.prey=null;let best=Math.min(720,dp*.9);
+      for(const a of R.cast){
+        if(a.down||a.gone||a.trapped||a.prop==='rift')continue;
+        const d=Math.hypot(a.x-e.x,a.y-e.y)*(a.prot?.6:1);
+        if(d<best){best=d;e.prey=a;}
+      }
+    }
+    const a=e.prey;
+    if(!a)return priorMob(e,dt);
+    e.cd-=dt;e.hitT-=dt;e.leapCd-=dt;
+    if(Math.abs(e.kx)+Math.abs(e.ky)>5){moveEnt(e,e.kx*dt,e.ky*dt,false);const f=Math.pow(.004,dt);e.kx*=f;e.ky*=f;}
+    const d=Math.hypot(a.x-e.x,a.y-e.y);
+    e.state='idle';
+    if(d>e.r+a.r+20){march(e,[a.x,a.y],dt,e.spd,e.r+a.r+14);e.state='chase';e.wm=true;return;}
+    e.wm=false;e.face=Math.atan2(a.y-e.y,a.x-e.x);
+    e.bite=(e.bite??.5)-dt;
+    if(e.bite<=0){
+      e.bite=1.35+Math.random()*.5;
+      fx.push({k:'arc',x:e.x,y:e.y,a:e.face,spread:1.6,r:70,t:.15,max:.15,col:'200,150,130'});
+      hurt(a,(e.qeElite?22:11)*(a.npc?1.4:1));
+    }
+  };
+
+  /* ---------- 단계 넘기기 ---------- */
+  function clearRun(keep){
+    dropUnits();
+    if(!keep)dropCast();
+    else{
+      for(const a of R.props){const i=WA.indexOf(a);if(i>=0)WA.splice(i,1);}
+      R.cast=R.cast.filter(a=>!a.prop&&!a.prot);R.props=[];
+      WA=WA.filter(a=>!a.qe||R.cast.includes(a));
+    }
+    if(R.auto){P.auto=false;P.huntType=null;R.auto=false;}
+    Object.assign(R,{live:false,t:0,next:0,spawned:0,center:keep?R.center:null,bar:null,path:null,lead:null,targets:null,boss:null,told:false});
+    if(!keep)R.party='';
+  }
+  function finish(c,saved){
+    const st=step(c),s=state(c),auto=P.qa?.k==='main';
+    const party=st.party,key=stepKey(c);
+    s.w=0;delete s.f;delete s.dk;delete s.db;
+    st.done?.(s,saved);
+    P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;
+    if(s.extra){
+      s.xi=(s.xi||0)+1;
+      if(!jobOf(c,s.extra).steps[s.xi]){const job=jobOf(c,s.extra);delete s.extra;delete s.xi;c.extraDone?.(job);}
+    }else if(s.job){
+      const j=s.jobs[s.job],job=jobOf(c,s.job);
+      j.i=(j.i||0)+1;
+      if(saved!=null)j.saved=(j.saved||0)+saved;
+      if(!job.steps[j.i]){j.done=1;s.job=null;c.jobDone?.(job,j,s);}
+    }else{s.m++;c.advanced?.(s);}
+    const now=step(c);
+    const keep=!!party&&now?.party===party&&stepKey(c)!==key;
+    clearRun(keep);
+    save();
+    if(now&&!s.extra&&now.t)showTitle(now.title||c.title,now.t);
+    if(auto&&now&&!now.manual)go2(1.3);
+  }
+  const go2=s=>{P.qa={k:'main'};qaLater(()=>goMain(),s);};
+  questEngine.finish=finish;
+  function fail(c,text){
+    const s=state(c),auto=P.qa?.k==='main';
+    if(s.job)s.jobs[s.job].fail=(s.jobs[s.job].fail||0)+1;
+    s.w=0;delete s.f;
+    clearRun();R.cool=time+4;
+    P.qa=null;P.target=null;save();
+    showTitle('막지 못했다',text);
+    if(auto)go2(5);
+  }
+  function talkThen(lines,fn,choices){
+    if(DLG)return;
+    P.moveTo=null;P.target=null;
+    say(lines,()=>fn?.(),choices);
+  }
+
+  /* ---------- 단계별 진행 ---------- */
+  const near=(p,r)=>Math.hypot(P.x-p[0],P.y-p[1])<r;
+  const waveText=(st,s)=>st.waves.length>1?`${s.w+1}/${st.waves.length} 물결 · 남은 적 ${alive().length}`:`남은 적 ${alive().length}`;
+  const HANDLE={
+    go(c,st,s){
+      const p=site(c,st.at);
+      if(near(p,st.r||170))talkThen(st.lines,()=>finish(c));
+    },
+    kill(c,st,s){
+      const p=R.center=site(c,st.at);
+      if(!R.live){
+        if(!near(p,340))return;
+        if(st.intro&&!R.told){R.told=true;talkThen(st.intro);return;}
+        R.live=true;R.next=time;
+      }
+      if(!R.spawned){
+        if(time<R.next)return;
+        pack(c,st.waves[s.w],p,280,470,st.extra);R.spawned=1;
+        if(st.waves.length>1)toast(`${st.waves.length}번 중 ${s.w+1}번째 물결이 온다`,'#ffb98a');
+        return;
+      }
+      R.bar=[st.t,waveText(st,s),s.w/st.waves.length];
+      if(alive().length)return;
+      s.w++;dropUnits();R.spawned=0;R.next=time+2.4;
+      if(s.w>=st.waves.length){if(st.outro)talkThen(st.outro,()=>finish(c));else finish(c);}
+      else save();
+    },
+    hold(c,st,s,dt){
+      const p=R.center=site(c,st.at);
+      if(!R.live){
+        if(!near(p,340)||time<(R.cool||0))return;
+        if(st.intro&&!R.told){R.told=true;talkThen(st.intro);return;}
+        R.live=true;R.t=0;
+        if(st.prop)prop(st.prop,st.name,p,Math.round((st.hp||900)*(st.hpBonus?.(s)||1)));
+        else for(let i=0;i<st.people;i++)person(spread(p,20,90)||p);
+      }
+      R.t+=dt;
+      const guard=R.cast.filter(a=>a.prot),up=guard.filter(a=>!a.down&&!a.gone);
+      if(!up.length){fail(c,st.lost||'잠시 숨을 고르고 다시 지킨다');return;}
+      const left=Math.max(0,st.secs-R.t);
+      if(left>0&&time>=R.next){
+        R.next=time+1.5;
+        const room=(st.cap||8)-alive().length;
+        if(room>0){
+          const type=st.pool[Math.floor(Math.random()*st.pool.length)];
+          pack(c,type+':'+Math.min(2,room),p,360,520);
+        }
+        if(st.surge&&R.spawned<st.surge.length&&R.t>st.secs*(R.spawned+1)/(st.surge.length+1)){
+          pack(c,st.surge[R.spawned++],p,380,520);toast('더 큰 무리가 밀려온다!','#ff9a7a');shake=7;
+        }
+      }
+      R.bar=[st.t,(st.prop?`${st.name} ${Math.round(100*up[0].hp/up[0].maxHp)}%`:`지킨 사람 ${up.length}/${st.people}`)+(left>0?` · ${Math.ceil(left)}초`:` · 남은 적 ${alive().length}`),Math.min(1,R.t/st.secs)];
+      if(left<=0&&!alive().length)finish(c,st.people?up.length:Math.round(4*up[0].hp/up[0].maxHp));
+    },
+    escort(c,st,s,dt){
+      const a=site(c,st.from),b=site(c,st.to);
+      R.path||=roadOf(a,b);
+      if(!R.live){
+        const f=s.f||0,at=f?R.path[Math.min(R.path.length-1,s.fi||0)]:a;
+        R.center=at;
+        if(!near(at,340)||time<(R.cool||0))return;
+        if(st.intro&&!f&&!R.told){R.told=true;talkThen(st.intro);return;}
+        R.live=true;R.pi=s.fi||0;R.spawned=0;R.fight=false;
+        R.lead=prop('wagon',st.name||'피난 수레',at,st.hp||1100);
+        R.lead.trail=[at.slice()];
+        for(let i=0;i<(s.fp??st.people);i++)person(spread(at,40,110)||at,{slot:i});
+        R.len=R.path.length;
+      }
+      const w=R.lead,folk=R.cast.filter(x=>x.prot&&!x.prop),up=folk.filter(x=>!x.down);
+      R.center=[w.x,w.y];
+      if(w.gone||!up.length){
+        /* 이미 뚫은 매복은 다시 겪지 않는다. 마지막으로 길을 연 자리에서 남은 사람과 이어 간다 */
+        const back=s.f?{w:s.w,f:1,fi:s.fi,fp:Math.max(3,(s.fp||3)-1)}:null;
+        delete s.fi;delete s.fp;
+        fail(c,back?'행렬이 흩어졌다. 마지막으로 길을 연 곳에서 다시 모인다':'행렬이 흩어졌다. 다시 모아 떠난다');
+        if(back){Object.assign(s,back);save();}
+        return;
+      }
+      const foes=alive().length;
+      if(R.fight&&!foes){R.fight=false;s.w++;s.f=1;s.fi=R.pi;s.fp=up.length;save();toast('길이 열렸다 · 행렬이 다시 움직인다','#cfe6b0');for(const x of up)x.hp=Math.min(100,x.hp+30);w.hp=Math.min(w.maxHp,w.hp+w.maxHp*.15);}
+      const total=R.path.length,n=st.ambush.length;
+      if(!R.fight&&s.w<n&&R.pi>=total*(s.w+1)/(n+1.4)-1){
+        R.fight=true;pack(c,st.ambush[s.w],R.center,300,430);toast('매복이다! 수레를 지켜라','#ff9a7a');shake=6;
+      }
+      const moving=!foes&&dist(P,w)<560;
+      if(moving){
+        const g=R.path[R.pi];
+        if(!g||march(w,g,dt,st.speed||96,12)){R.pi++;}
+        const last=w.trail.at(-1);if(Math.hypot(w.x-last[0],w.y-last[1])>26)w.trail.push([w.x,w.y]);
+        if(w.trail.length>60)w.trail.shift();
+      }
+      for(const x of up){
+        const g=w.trail[Math.max(0,w.trail.length-3-x.slot*2)]||[w.x,w.y];
+        x.walkTo=Math.hypot(g[0]-x.x,g[1]-x.y)>30?g:null;
+      }
+      R.bar=[st.t,`수레 ${Math.round(100*w.hp/w.maxHp)}% · 사람 ${up.length}/${st.people} · 길 ${Math.min(100,Math.round(100*R.pi/total))}%`+(moving||foes?'':' · 곁에서 함께 걸어야 움직인다'),Math.min(1,R.pi/total)];
+      if(R.pi>=total&&!foes){delete s.fi;delete s.fp;finish(c,up.length);}
+    },
+    rescue(c,st,s,dt){
+      const p=R.center=site(c,st.at);
+      if(!R.live){
+        if(!near(p,340)||time<(R.cool||0))return;
+        if(st.intro&&!R.told){R.told=true;talkThen(st.intro);return;}
+        R.live=true;R.t=0;R.targets=[];
+        for(let i=0;i<st.n;i++){
+          let at=null;
+          for(let k=0;k<40&&!at;k++){
+            const a=(i+Math.random()*.5)/st.n*6.283,r=(st.r0||480)+Math.random()*(st.r1||460),x=p[0]+Math.cos(a)*r,y=p[1]+Math.sin(a)*r;
+            if(canStand(x,y,22,false)&&!townAt(x,y,2)&&findPath2(p[0],p[1],x,y,9000))at=[x,y];
+          }
+          at||=spread(p,220,420)||p;
+          const who=person(at,{name:'갇힌 사람',wait:0,trapped:true});
+          R.targets.push(who);
+          pack(c,typeof st.guard==='string'?st.guard:st.guard[i%st.guard.length],at,70,170,{hold:true,ward:i});
+        }
+      }
+      R.t+=dt;
+      const free=R.targets.filter(a=>a.free),lostN=R.targets.filter(a=>a.down).length;
+      for(const a of R.targets){
+        if(a.free||a.down)continue;
+        const guards=R.units.some(e=>!e.dead&&Math.hypot(e.x-a.x,e.y-a.y)<250);
+        if(dist(P,a)<95&&!guards){a.wait+=dt;if(a.wait>1.4){a.free=true;a.name='구한 사람';a.hp=100;a.walkTo=spread(p,20,90)||p;toast(`사람을 구했다 · ${free.length+1}/${st.n}`,'#cfe6b0');}}
+        else a.wait=0;
+      }
+      const left=st.secs-R.t;
+      R.bar=[st.t,`구한 사람 ${free.length}/${st.n} · ${Math.max(0,Math.ceil(left))}초`,Math.max(0,left/st.secs)];
+      if(free.length+lostN>=st.n||left<=0){
+        if(free.length>=st.need)finish(c,free.length);
+        else fail(c,`${free.length}명뿐이었다. ${st.need}명은 데리고 나와야 한다`);
+      }
+    },
+    seal(c,st,s,dt){
+      const p=R.center=site(c,st.at);
+      if(!R.live){
+        if(!near(p,340))return;
+        if(st.intro&&!R.told){R.told=true;talkThen(st.intro);return;}
+        R.live=true;R.targets=[];
+        for(let i=s.w;i<st.n;i++){
+          let at=null;
+          for(let k=0;k<50&&!at;k++){
+            const a=(i+Math.random()*.4)/st.n*6.283+.5,r=340+Math.random()*260,x=p[0]+Math.cos(a)*r,y=p[1]+Math.sin(a)*r;
+            if(canStand(x,y,26,true)&&findPath2(p[0],p[1],x,y,9000))at=[x,y];
+          }
+          R.targets.push(prop('rift',st.name||'균열',at||spread(p,150,300)||p,0,{prog:0,wave:0}));
+        }
+      }
+      let near2=null;
+      for(const a of R.targets){
+        if(a.shut)continue;
+        const d=dist(P,a);
+        if(a.wave===0&&d<480){a.wave=1;pack(c,typeof st.pack==='string'?st.pack:st.pack[(s.w)%st.pack.length],[a.x,a.y],70,190);shake=6;}
+        const foes=R.units.some(e=>!e.dead&&Math.hypot(e.x-a.x,e.y-a.y)<330);
+        a.closing=false;
+        if(d<105&&!foes&&a.wave){a.closing=true;near2=a;a.prog+=dt/(st.sec||6);
+          if(a.wave===1&&a.prog>.5){a.prog=.5;a.wave=2;pack(c,st.pack2||'ash:3',[a.x,a.y],60,150);toast('닫히던 균열이 다시 벌어진다!','#ff9a7a');shake=9;}
+          if(a.prog>=1){a.shut=true;a.gone=true;const i=WA.indexOf(a);if(i>=0)WA.splice(i,1);s.w++;save();burst(a.x,a.y,24,'#8a7aa8',240);shake=10;toast(`균열을 닫았다 · ${s.w}/${st.n}`,'#d8c8f0');}
+        }
+      }
+      R.bar=[st.t,`닫은 균열 ${s.w}/${st.n}`+(near2?` · 닫는 중 ${Math.round(near2.prog*100)}%`:' · 적을 물리치고 균열 곁에 서라'),near2?near2.prog:s.w/st.n];
+      if(s.w>=st.n&&!alive().length)finish(c);
+    },
+    boss(c,st,s){
+      const p=R.center=site(c,st.at);
+      if(!R.live){
+        if(!near(p,380))return;
+        if(st.intro&&!R.told){R.told=true;talkThen(st.intro);return;}
+        R.live=true;
+        const at=spread(p,230,360)||p,b=st.boss;
+        const e=makeBoss({id:'qe_'+c.key,name:b.name,x:at[0]/T-.5,y:at[1]/T-.5,realm:canonicalRealm(Math.max(6,(P.realm||0)-1)),
+          hp:b.hp,atk:b.atk,def:b.def||60,col:b.col||'#c0a890',art:b.art,riftSkin:b.skin,s:b.s||1.8,desc:b.desc});
+        Object.assign(e,{qe:true,keep:true,hostile:true,tm:'h',awake:true,met:true,talked:true});
+        R.boss=e;R.units.push(e);mobs.push(e);engagedBoss=e;R.spawned=0;
+        if(st.start)pack(c,st.start,p,300,470);
+      }
+      const b=R.boss,k=b.hp/b.maxHp;
+      if(!b.dead&&st.adds&&R.spawned<st.adds.length&&k<1-(R.spawned+1)/(st.adds.length+1)){
+        pack(c,st.adds[R.spawned++],p,320,480);shake=9;
+        toast(`${b.name}이 무리를 부른다!`,'#ff9a7a');
+        if(R.spawned===1)b.p2=true;
+      }
+      R.bar=[st.t,b.dead?`남은 적 ${alive().length}`:`${b.name} ${Math.max(0,Math.ceil(k*100))}%`,Math.max(0,k)];
+      if(b.dead){for(const e of alive())if(!e.boss&&!e.retreat){e.retreat=true;e.hp=Math.min(e.hp,e.maxHp*.35);}}
+      if(!alive().length){if(st.outro)talkThen(st.outro,()=>finish(c));else finish(c);}
+    }
+  };
+
+  /* ---------- 던전 단계 ---------- */
+  function dungeonTick(c,st,s){
+    if(M===WORLD||M.id!==st.id)return;
+    /* 던전에 막 들어온 자동 진행은 반복 사냥 장치가 이어받는다 */
+    if(P.qa?.k==='main'&&!P.farm&&!DLG&&time>=(R.farmAt||0)){R.farmAt=time+.7;P.auto=false;P.huntType=null;P.farm=st.id;}
+    R.bar=[st.t,`처치 ${Math.min(s.dk||0,st.n)}/${st.n}`+(st.boss?` · 우두머리 ${s.db?'격파':'남음'}`:''),Math.min(1,(s.dk||0)/st.n)];
+    if((s.dk||0)>=st.n&&(!st.boss||s.db)&&!DLG){
+      const auto=P.qa?.k==='main';
+      if(P.farm===st.id)P.farm=null;
+      P.auto=false;P.target=null;P.moveTo=null;
+      const after=()=>{finish(c);if(auto){P.qa={k:'main'};later(1.2,()=>{if(M!==WORLD&&M.id===st.id&&P.alive){exitDungeon();later(1.8,()=>{if(P.qa?.k==='main'&&M===WORLD)goMain();});}});}else noteDungeonExit('main');};
+      if(st.outro)talkThen(st.outro,after);else after();
+    }
+  }
+
+  /* ---------- 자동 진행: 싸움과 이동만 돕는다. manual 단계(결전)는 직접 싸운다 ---------- */
+  function drive(c,st,s){
+    if(P.qa?.k!=='main'||st.manual||!R.live){if(R.auto&&(P.qa?.k!=='main')){P.auto=false;R.auto=false;}return;}
+    if(P.route)return;
+    let foe=null,best=1e9;
+    const limit=st.k==='rescue'||st.k==='seal'?460:1300;
+    /* 지킬 것이 있으면 그 둘레의 적부터 친다 */
+    const ward=st.k==='escort'?R.lead:st.k==='hold'?R.cast.filter(a=>a.prot&&!a.down&&!a.gone).sort((a,b)=>a.hp-b.hp)[0]:null;
+    for(const e of R.units)if(!e.dead){const d=(ward?dist(e,P)*.45+dist(e,ward)*.55:dist(e,P))+(e===P.target?-80:0)+(e.unreach>time?900:0);if(d<best){best=d;foe=e;}}
+    if(foe&&best<limit){
+      if(!P.auto)R.auto=true;
+      P.auto=true;P.autoDummy=false;P.huntType=null;P.autoHome=[foe.x,foe.y];P.target=foe;P.moveTo=null;
+      return;
+    }
+    if(P.auto&&R.auto){P.auto=false;P.target=null;R.auto=false;}
+    let goal=null;
+    if(st.k==='rescue')goal=R.targets.filter(a=>!a.free&&!a.down).sort((a,b)=>dist(a,P)-dist(b,P))[0];
+    else if(st.k==='seal')goal=R.targets.filter(a=>!a.shut).sort((a,b)=>dist(a,P)-dist(b,P))[0];
+    else if(st.k==='escort')goal=R.lead;
+    if(!goal&&foe)goal=foe;
+    if(!goal)return;
+    const d=dist(goal,P),stop=st.k==='escort'?130:55;
+    if(d<=stop){P.moveTo=null;return;}
+    if(lineOk(P.x,P.y,goal.x,goal.y,14))P.moveTo=[goal.x,goal.y];
+    else if(time>=(R.reroute||0)){R.reroute=time+1.5;routeTo2({x:goal.x,y:goal.y});}
+  }
+
+  let nextDrive=0,barKey='';
+  function tick(dt){
+    const c=chapter();
+    if(!c){if(R.key){clearRun();R.key='';}bar();return;}
+    const st=step(c),s=state(c),key=c.key+stepKey(c);
+    if(key!==R.key){const keep=R.party&&st?.party===R.party;if(R.key&&!keep)clearRun();R.key=key;}
+    if(!P.alive){if(R.live||R.cast.length)clearRun();bar();return;}
+    if(!st||st.k==='hub'||st.k==='talk'){bar();return;}
+    if(st.k==='dungeon'){dungeonTick(c,st,s);bar();return;}
+    if(M!==WORLD||INT||WAR){if(R.live||R.cast.length)clearRun();bar();return;}
+    if(DLG||CS)return;
+    const p=R.live&&R.center||(st.k==='escort'?(s.f&&R.path?R.path[Math.min(R.path.length-1,s.fi||0)]:site(c,st.from)):site(c,st.at));
+    const d=Math.hypot(P.x-p[0],P.y-p[1]);
+    if(R.live&&d>1500){clearRun();toast('싸움터를 떠났다 · 돌아가면 이어진다','#ffb0a0');bar();return;}
+    if(d<1000&&(st.cast||st.troops)&&!R.built){buildCast(c,st,p);R.party=st.party||'';R.built=key;}
+    if(R.built&&R.built!==key){R.built='';}
+    castTick(dt);
+    HANDLE[st.k](c,st,s,dt);
+    if(time>=nextDrive){nextDrive=time+.2;if(R.key===c.key+stepKey(c)&&!DLG)drive(c,step(c),s);}
+    if(R.live&&time>=(R.leash||0)){
+      R.leash=time+1.2;
+      const span=st.k==='rescue'?1500:st.k==='seal'?1000:760;
+      for(const e of R.units)if(!e.dead&&(e.unreach>time||Math.hypot(e.x-R.center[0],e.y-R.center[1])>span)){
+        const q=spread(R.center,160,330);if(q){e.x=q[0];e.y=q[1];e.unreach=0;}
+      }
+    }
+    bar();
+  }
+  {
+    const oldClear=clearRun;
+    clearRun=function(keep){oldClear(keep);R.built='';};
+  }
+  const priorUpdate=update;
+  update=function(dt){
+    const result=priorUpdate(dt);
+    if(running&&Q)try{tick(dt);}catch(error){if(R.err!==error.message){R.err=error.message;console.error('[quest_engine]',error);}}
+    return result;
+  };
+  const priorStart=start;
+  start=function(...args){dropCast();R.units=[];clearRun();R.key='';return priorStart.apply(this,args);};
+
+  /* ---------- 처치 ---------- */
+  const priorKill=killEnemy;
+  killEnemy=function(e,...args){
+    if(e?.qe&&e.dead)return;
+    const counted=!e.dead;
+    const result=priorKill(e,...args);
+    if(counted&&e.dead&&M!==WORLD){
+      const c=chapter(),st=step(c);
+      if(st?.k==='dungeon'&&M.id===st.id&&!e.living&&!e.npc){
+        const s=state(c);
+        if(e.boss)s.db=1;else s.dk=(s.dk||0)+1;
+        if(e.boss||s.dk%10===0)save();
+      }
+    }
+    return result;
+  };
+  const priorDeath=onBossDeath;
+  onBossDeath=function(b){
+    if(!b.qe)return priorDeath(b);
+    engagedBoss=null;shake=15;P.potions+=3;
+  };
+
+  /* ---------- 대화 · 안내 ---------- */
+  const priorTalk=talkTo;
+  talkTo=function(n,...args){
+    const c=chapter(),st=step(c);
+    if(st?.k==='talk'&&n?.id===st.npc&&!mobs.includes(n)&&!DLG&&!CS&&!WAR){
+      const s=state(c);
+      if(st.choices){
+        const pick=st.choices(s).map(o=>({label:o.label,fn:()=>{s.pick[st.pick]=o.id;if(o.say)say(o.say,()=>finish(c));else finish(c);}}));
+        say(st.lines,null,pick);
+      }else say(st.lines,()=>finish(c));
+      return;
+    }
+    return priorTalk.call(this,n,...args);
+  };
+  function where(c,st){
+    if(!st)return null;
+    if(st.k==='talk')return npcPos(st.npc);
+    if(st.k==='dungeon'){const d=DUNGEONS[st.id];return [(d.x+.5)*T,(d.y+.5)*T];}
+    if(st.k==='hub')return null;
+    if(R.live){
+      if(st.k==='escort'&&R.lead)return [R.lead.x,R.lead.y];
+      const t=(R.targets||[]).filter(a=>!a.free&&!a.down&&!a.shut).sort((a,b)=>dist(a,P)-dist(b,P))[0];
+      if(t)return [t.x,t.y];
+    }
+    if(st.k==='escort'){const s=state(c);if(s.f){const a=site(c,st.from),b=site(c,st.to);R.path||=roadOf(a,b);return R.path[Math.min(R.path.length-1,s.fi||0)];}return site(c,st.from);}
+    return site(c,st.at);
+  }
+  const priorTarget=questTarget;
+  questTarget=function(){
+    const c=chapter();
+    if(!c||M!==WORLD||INT)return priorTarget();
+    return where(c,step(c));
+  };
+  const priorText=questText;
+  questText=function(...args){
+    const c=chapter();
+    if(!c)return priorText.apply(this,args);
+    const s=state(c),st=step(c);
+    const main='<button class="ghost sm qbtn" data-q="main">'+(P.qa?.k==='main'?'■ 자동 진행 멈춤':'▶ 퀘스트 자동 진행')+(MOB?'':' (T)')+'</button>';
+    const board='<button class="ghost sm qbtn" data-q="qe-board">의뢰판 보기</button>';
+    const sub=t=>'<div class="sub">'+t+'</div>';
+    const job=jobOf(c,s.extra||s.job);
+    if(!st)return '<b>'+c.title+'</b>';
+    if(st.k==='hub')return '<b>'+c.title+'</b>'+sub(st.title)+sub(`마친 의뢰 ${doneJobs(c)}/${c.jobs.length} · ${doneJobs(c)>=c.need?'다음으로 갈 수 있다':`${c.need}곳을 도우면 길이 열린다`}`)+board;
+    const extra=st.k==='dungeon'?sub(`처치 ${Math.min(s.dk||0,st.n)}/${st.n}${st.boss?` · 우두머리 ${s.db?'격파':'남음'}`:''}`):
+      st.waves&&st.waves.length>1&&!R.live?sub(`물결 ${s.w}/${st.waves.length}`):'';
+    return '<b>'+c.title+'</b>'+sub(job?`${s.extra?'토벌 의뢰':'의뢰'} · ${job.name}`:st.title)+sub(st.t)+extra+
+      (st.manual?sub('결전은 직접 싸운다'):'')+main+(job?board:'');
+  };
+  const priorMain=goMain;
+  goMain=function(...args){
+    const c=chapter();
+    if(!c)return priorMain.apply(this,args);
+    const st=step(c);
+    if(DLG||CS||WAR)return;
+    if(INT){P.qa={k:'main'};exitBuilding();qaLater(()=>{if(!INT)goMain();},1.6);return;}
+    if(M!==WORLD){
+      if(st?.k==='dungeon'&&M.id===st.id){P.qa={k:'main'};P.farm=st.id;P.auto=false;return;}
+      noteDungeonExit('main');return;
+    }
+    if(!st)return;
+    P.farm=null;
+    if(st.k==='hub'){
+      P.qa=null;
+      if(state(c).chain&&doneJobs(c)<c.need){takeNearest(c);return;}
+      openBoard();return;
+    }
+    const p=where(c,st),d=Math.hypot(P.x-p[0],P.y-p[1]);
+    P.qa={k:'main'};
+    if(st.k==='talk'){
+      const npc=npcs.find(n=>n.id===st.npc);
+      if(d<85)talkTo(npc);else routeTo2({x:p[0],y:p[1],npc},st.t);
+    }else if(st.k==='dungeon'){
+      const go=()=>{const at=DUNGEONS[st.id];routeTo2({x:(at.x+.5)*T,y:(at.y+1.6)*T,dun:st.id},st.t);};
+      go();
+    }else if(R.live)return;
+    else if(d>120)routeTo2({x:p[0],y:p[1]},st.t);
+  };
+
+
+  /* ---------- 의뢰판 ---------- */
+  let layer=null;
+  function takeJob(c,id){
+    const s=state(c);
+    if(s.m>=c.steps.length){s.extra=id;s.xi=0;}
+    else{s.job=id;s.jobs[id]||={i:0};if(s.jobs[id].done)return;}
+    s.w=0;delete s.f;clearRun();save();
+    const st=step(c);showTitle(jobOf(c,id).name,st.t);
+    P.qa={k:'main'};goMain();
+  }
+  function takeNearest(c){
+    const s=state(c),left=c.jobs.filter(j=>!s.jobs[j.id]?.done);
+    const cost=j=>{const st=j.steps[0],p=site(c,st.at||st.from);return Math.hypot(p[0]-P.x,p[1]-P.y);};
+    if(left.length)takeJob(c,left.sort((a,b)=>cost(a)-cost(b))[0].id);
+  }
+  function openBoard(force){
+    const c=force||chapter();
+    if(!c)return;
+    if(!layer){layer=document.createElement('div');layer.id='qeboard';layer.className='ovl';layer.hidden=true;layer.style.zIndex='70';document.body.append(layer);
+      layer.addEventListener('pointerdown',e=>{if(e.target===layer)layer.hidden=true;});}
+    const s=state(c),after=s.m>=c.steps.length,atHub=c.steps[s.m]?.k==='hub';
+    layer.innerHTML='';layer.hidden=false;
+    const win=document.createElement('div');win.className='win panel';win.style.cssText='max-width:720px;width:94vw;max-height:88vh;overflow:hidden auto;box-sizing:border-box';
+    const h=document.createElement('h2');h.textContent=after?'이계 토벌 의뢰':c.board||'의뢰판';win.append(h);
+    const note=document.createElement('p');note.style.cssText='margin:2px 0 10px;color:#d8c8a0;font-size:13px;line-height:1.5';
+    note.textContent=after?c.extraNote:c.boardNote;win.append(note);
+    if(!after&&c.front){
+      const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin-bottom:10px';
+      for(const [name,v] of c.front(s)){
+        const cell=document.createElement('div');cell.style.cssText='font-size:12px;color:#e8dcc4';
+        cell.innerHTML=`${name} 방어도 ${v}%<div style="height:6px;background:#3a2016;margin-top:3px"><div style="height:6px;width:${v}%;background:${v>=70?'#7f9a52':v>=45?'#b8903c':'#a8462f'}"></div></div>`;
+        row.append(cell);
+      }
+      win.append(row);
+    }
+    const button=(text,fn,off)=>{const b=document.createElement('button');b.className='sm';b.textContent=text;b.disabled=!!off;b.onclick=()=>{layer.hidden=true;fn();};return b;};
+    for(const j of c.jobs){
+      const g=s.jobs[j.id],row=document.createElement('div');row.className='it';
+      const l=document.createElement('div');l.className='l';
+      const b=document.createElement('b');b.textContent=j.name;b.style.color='#ffe0a0';
+      const d=document.createElement('div');d.className='st';d.textContent=`${j.side} · ${j.desc}`;
+      const r=document.createElement('div');r.className='st';r.style.color='#cdb98a';
+      r.textContent=after?'보상 · '+c.extraReward:g?.done?j.result(g):'보상 · '+j.reward;
+      l.append(b,d,r);
+      const right=document.createElement('div');right.className='r';
+      const on=after?s.extra===j.id:s.job===j.id;
+      if(on)right.append(button('이어서 하기',()=>{P.qa={k:'main'};goMain();}),button('그만두기',()=>{if(after){delete s.extra;delete s.xi;}else s.job=null;s.w=0;delete s.f;clearRun();P.qa=null;P.route=null;save();}));
+      else if(!after&&g?.done){const t=document.createElement('span');t.textContent='완료';t.style.color='#8fe08a';right.append(t);}
+      else right.append(button(g?.i?'다시 맡는다':'맡는다',()=>takeJob(c,j.id),!after&&!atHub||!!(s.job||s.extra)));
+      row.append(l,right);win.append(row);
+    }
+    const foot=document.createElement('div');foot.style.cssText='display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px';
+    if(!after&&atHub&&!s.job){
+      const ok=doneJobs(c)>=c.need;
+      if(!ok)foot.append(button('가까운 곳부터 차례로',()=>{s.chain=1;takeNearest(c);}));
+      foot.append(button(ok?c.nextLabel:`${c.need}곳을 마치면 다음으로`,()=>{delete s.chain;s.m++;c.advanced?.(s);save();R.key='';const st=step(c);showTitle(st.title||c.title,st.t);P.qa={k:'main'};goMain();},!ok));
+    }
+    const x=document.createElement('button');x.className='ghost';x.textContent='닫기';x.onclick=()=>{layer.hidden=true;};
+    foot.append(x);win.append(foot);layer.append(win);
+  }
+  questEngine.openBoard=openBoard;
+  document.addEventListener('click',e=>{if(e.target.closest?.('[data-q="qe-board"]')){e.stopPropagation();openBoard();}},true);
+  addEventListener('keydown',e=>{if(e.code==='Escape'&&layer&&!layer.hidden){layer.hidden=true;e.stopImmediatePropagation();}},true);
+
+  /* ---------- 화면 ---------- */
+  const el=document.createElement('div');el.id='qebar';el.hidden=true;
+  const css=document.createElement('style');
+  css.textContent='#qebar{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:9;background:rgba(18,12,9,.88);border:1px solid #8f7440;border-radius:4px;padding:7px 16px;min-width:250px;max-width:min(560px,60vw);text-align:center;color:#f3dca0;font-weight:700;font-size:14px;pointer-events:none}#qebar i{display:block;height:5px;margin-top:6px;background:#3a2016}#qebar i b{display:block;height:5px;background:#b85a3c}#qebar small{display:block;color:#d8cdb8;font-weight:500;margin-top:4px}@media(max-width:1500px){body:not(.mob) #qebar{top:auto;bottom:108px;margin-top:0!important}}body.cson #qebar,body.mob.mwin #qebar{display:none}body.mob #qebar{top:calc(46px + var(--st,0px));max-width:52vw;min-width:170px;font-size:12px;padding:5px 9px}';
+  document.head.append(css);document.body.append(el);
+  function bar(){
+    const b=R.bar;
+    if(!b||CS||WAR){if(!el.hidden)el.hidden=true;barKey='';return;}
+    const key=b[0]+b[1]+Math.round(b[2]*100);
+    if(key===barKey)return;barKey=key;
+    const boss=typeof engagedBoss!=='undefined'&&engagedBoss&&!engagedBoss.dead;
+    el.style.marginTop=boss?'46px':'0';
+    el.hidden=false;el.textContent=b[0];
+    const i=document.createElement('i'),k=document.createElement('b'),s=document.createElement('small');
+    k.style.width=Math.max(0,Math.min(100,b[2]*100))+'%';i.append(k);s.textContent=b[1];el.append(i,s);
+  }
+  function drawProp(a){
+    const [x,y]=toS(a.x,a.y);
+    if(x<-160||x>VW+160||y<-60||y>VH+200)return;
+    ctx.save();ctx.translate(x,y);
+    ctx.fillStyle='rgba(16,11,8,.4)';ctx.beginPath();ctx.ellipse(0,0,a.prop==='rift'?34:40,12,0,0,7);ctx.fill();
+    if(a.prop==='rift'){
+      /* 세로로 찢어진 틈. 반짝임 없이 어둠과 가장자리만 그린다 */
+      const k=1-(a.prog||0)*.75,w=20*k,h=118;
+      const edge=(m)=>{ctx.beginPath();ctx.moveTo(0,-h);ctx.lineTo(w*.7*m,-h*.78);ctx.lineTo(w*.35*m,-h*.62);ctx.lineTo(w*1.05*m,-h*.4);ctx.lineTo(w*.55*m,-h*.2);ctx.lineTo(0,0);ctx.lineTo(-w*.6*m,-h*.24);ctx.lineTo(-w*.4*m,-h*.46);ctx.lineTo(-w*m,-h*.66);ctx.lineTo(-w*.35*m,-h*.84);ctx.closePath();};
+      edge(1.45);ctx.fillStyle='rgba(92,58,96,.55)';ctx.fill();
+      edge(1);ctx.fillStyle='#0b070d';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#a98aa2';ctx.stroke();
+    }else if(a.prop==='wagon'){
+      ctx.fillStyle='#2c1d12';ctx.fillRect(-36,-20,72,8);
+      ctx.fillStyle='#5b3f25';ctx.fillRect(-34,-42,68,24);ctx.strokeStyle='#2a1a0e';ctx.lineWidth=2;ctx.strokeRect(-34,-42,68,24);
+      for(const v of [-17,0,17]){ctx.beginPath();ctx.moveTo(v,-42);ctx.lineTo(v,-18);ctx.stroke();}
+      ctx.fillStyle='#8d7a58';ctx.beginPath();ctx.moveTo(-32,-42);ctx.quadraticCurveTo(0,-84,32,-42);ctx.closePath();ctx.fill();ctx.strokeStyle='#4e4028';ctx.stroke();
+      for(const v of [-21,21]){ctx.beginPath();ctx.arc(v,-9,12,0,7);ctx.fillStyle='#24170d';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#6a4a2a';ctx.stroke();ctx.lineWidth=1.5;for(let q=0;q<3;q++){const t=q*1.047+(a.walk||0)*.35;ctx.beginPath();ctx.moveTo(v-Math.cos(t)*11,-9-Math.sin(t)*11);ctx.lineTo(v+Math.cos(t)*11,-9+Math.sin(t)*11);ctx.stroke();}}
+    }else{
+      /* 봉화대 · 문루: 통나무 네 기둥과 받침 */
+      ctx.strokeStyle='#2a1a0e';ctx.lineWidth=2;
+      for(const v of [-24,18]){ctx.fillStyle='#53381f';ctx.fillRect(v,-92,8,92);ctx.strokeRect(v,-92,8,92);}
+      ctx.lineWidth=4;ctx.strokeStyle='#46301b';ctx.beginPath();ctx.moveTo(-22,-14);ctx.lineTo(24,-66);ctx.moveTo(24,-14);ctx.lineTo(-22,-66);ctx.stroke();
+      ctx.fillStyle='#6a4a2b';ctx.fillRect(-34,-100,70,11);ctx.lineWidth=2;ctx.strokeStyle='#2a1a0e';ctx.strokeRect(-34,-100,70,11);
+      if(a.prop==='beacon'){
+        const f=4*Math.sin(time*7+a.x);
+        ctx.fillStyle='#4a2f1a';ctx.fillRect(-20,-112,42,12);
+        ctx.fillStyle='#b4502a';ctx.beginPath();ctx.moveTo(-15,-112);ctx.quadraticCurveTo(-13,-134,-3,-146-f);ctx.quadraticCurveTo(4,-132,14,-138+f*.5);ctx.quadraticCurveTo(18,-122,16,-112);ctx.closePath();ctx.fill();
+        ctx.fillStyle='#e0a050';ctx.beginPath();ctx.moveTo(-8,-112);ctx.quadraticCurveTo(-5,-124,1,-130-f*.6);ctx.quadraticCurveTo(8,-122,9,-112);ctx.closePath();ctx.fill();
+      }else{
+        ctx.fillStyle='#3a2a20';ctx.beginPath();ctx.moveTo(-44,-100);ctx.lineTo(0,-128);ctx.lineTo(46,-100);ctx.closePath();ctx.fill();ctx.stroke();
+      }
+    }
+    if(a.hitT>0){a.hitT-=1/60;}
+    ctx.restore();
+  }
+  const priorActor=drawWarActor;
+  drawWarActor=function(a){
+    if(a.prop){if(!a.gone)drawProp(a);return;}
+    return priorActor(a);
+  };
+  const priorTags=drawTags;
+  drawTags=function(...args){
+    const result=priorTags.apply(this,args);
+    if(!R.cast.length||M!==WORLD||INT||CS)return result;
+    for(const a of R.cast){
+      if(a.gone||a.down&&!a.npc)continue;
+      if(!a.npc&&!a.prot&&!a.prop)continue;
+      const [x,y]=toS(a.x,a.y);
+      if(!onScreen(x,y))continue;
+      const top=y-(a.prop==='rift'?132:a.prop==='wagon'?92:a.prop?156:a.npc?104:86);
+      tagText(x,top,a.name,a.prop==='rift'?'#d8c0e0':a.npc?'#ffe6b0':'#e8e2cf');
+      const v=a.prop==='rift'?(a.prog||0):a.trapped&&!a.free?(a.wait>0?a.wait/1.4:null):a.prot&&a.hp<a.maxHp?a.hp/a.maxHp:null;
+      if(v!=null&&!(a.prop==='rift'&&!v)){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(x-28,top+5,56,5);ctx.fillStyle=a.prop==='rift'||a.trapped?'#b8a0c8':'#b85a3c';ctx.fillRect(x-28,top+5,56*Math.max(0,Math.min(1,v)),5);}
+    }
+    return result;
+  };
+}
+
+/* ===== Claude: zw_rift_chapter8 ===== */
+/* 제8장 · 이계전 (사용자 2026-12-26 새로 씀). 장치는 zw_quest_engine.js, 여기에는 이야기와 자료만 둔다.
+   줄거리는 예전 8장 그대로다: 사라진 파견대 → 이계인 둘 → 네 세력의 방어선 → 남쪽 고분의 밤 → 문은 아직 열려 있다.
+   그 사이를 전투와 의뢰로 채웠다. 균열을 넘어가지 않고 강호에서 지킨다는 원칙도 그대로다.
+   Q.riftStory.phase(0~6)는 다른 파일(41·61·62·75)이 읽으므로 단계마다 같이 맞춘다. */
+{
+  const at=(id,dx,dy)=>()=>[DUNGEONS[id].x+dx,DUNGEONS[id].y+dy];
+  const C8=questChapter({
+    key:'ch8x',title:'제8장 · 이계전',need:3,hpMul:1.9,atkMul:1.35,
+    /* 올극 시험판은 7장을 깨지 않아도 이야기(J) 창에서 바로 해 볼 수 있다 */
+    unlocked:()=>Q.step>=59||TEST_MODE&&!!Q.ch8Try,
+    board:'네 세력의 의뢰판',
+    boardNote:'세 곳을 도우면 북쪽 암굴로 갈 수 있다. 도운 세력은 마지막 싸움에 병력을 보낸다. 남은 의뢰도 암굴로 떠나기 전까지 맡을 수 있다.',
+    nextLabel:'북쪽 암굴로 떠난다',
+    extraNote:'작은 균열은 아직도 곳곳에서 벌어진다. 예전에 싸운 곳을 다시 지키고 보상을 받는다. 본편 진행에는 영향이 없다.',
+    extraReward:'은자 12,000 · 환단 3 · 무공 수련',
+    sites:{
+      post:[430,250],road:[412,206],border:at('basalt_north',4,4),
+      snow:[305,215],
+      cartFrom:[455,428],cartTo:[376,396],
+      pass:[548,300],
+      fireA:[352,112],fireB:[392,128],fireC:[300,128],
+      trailA:[748,432],trailB:[720,424],gate:[690,408],
+      tomb:at('ash_south',5,5)
+    },
+    steps:[
+      {k:'talk',phase:0,npc:'yeonju',title:'사라진 파견대',t:'구연맹의 연주에게 실종된 파견대 이야기를 듣는다.',lines:[
+        ['연주','마교와 옛 신지가 버티던 땅 너머에서, 어느 쪽의 술법으로도 설명할 수 없는 자국이 발견됐네.'],
+        ['연주','네 사람이 확인하러 갔는데 아무도 돌아오지 않았어. 마지막 초소는 북쪽 암굴로 가는 길목에 있네.'],
+        ['@ME','굴 안으로는 들어가지 않겠습니다. 돌아올 길부터 확인하죠.'],
+        ['연주','초소에서 보내던 봉화가 사흘째 꺼져 있네. 서둘러 주게.']]},
+      {k:'go',phase:1,at:'post',title:'꺼진 초소',t:'북쪽 길목의 마지막 초소를 찾아간다.',lines:[
+        ['','초소의 문은 바깥에서 안으로 부서져 있었다. 밥솥은 아직 불 위에 걸려 있고, 숟가락 넷이 가지런했다.'],
+        ['@ME','밥 먹다 당했군.'],
+        ['','등 뒤에서 자갈이 굴렀다. 사람의 걸음이 아니었다.']]},
+      {k:'kill',phase:1,at:'post',title:'꺼진 초소',t:'초소를 에워싼 정체 모를 병사들을 물리친다.',waves:['ash:5','ash:6,basalt:1','ash:4,basalt:2','+ash:2,ash:5'],outro:[
+        ['','쓰러진 자의 갑옷에는 이음매가 없었다. 피는 재처럼 식어 바람에 흩어졌다.'],
+        ['@ME','강시도 아니고 사람도 아니고. 어디서 온 놈들이야.'],
+        ['','발자국은 북쪽으로 이어졌다. 끌려간 자국도 함께였다.']]},
+      {k:'kill',phase:1,at:'road',title:'끌려간 자국',t:'끌려간 자국을 따라 북쪽 산길로 올라간다.',intro:[
+        ['','산길 한복판에 파견대의 깃발이 꽂혀 있었다. 일부러 꽂아 둔 것이었다.'],
+        ['@ME','미끼로군. 알고도 밟아 줘야 길이 열리겠지.']],waves:['ash:5,clay:1','ash:5,basalt:2','+clay:1,ash:5']},
+      {k:'go',phase:1,at:'border',title:'이계의 존재',t:'북쪽 암굴 바깥에서 파견대의 흔적을 찾는다.',lines:[
+        ['','무너진 바위 아래에서 파견대 네 사람의 시신을 찾았다. 가장 늦게 적힌 기록에는 발자국이 둘뿐이라고 적혀 있었다.'],
+        ['','기록에 옮겨 그린 이계의 추방 명부에는 돌거인과 바위왕의 문양이 나란히 있었다. 옆에는 같은 지위가 적혀 있었다. 최하층 주민.'],
+        ['@ME','우리가 바위왕이라 부른 놈도 저쪽에선 쫓겨난 주민에 불과했군. 그럼 이번에 넘어온 둘은 뭐지?'],
+        ['피난민','둘이었어요. 하나가 성문을 무너뜨리고, 다른 하나는 우리가 도망치는 길을 막았어요.'],
+        ['@ME','제 뒤에 붙으세요. 놈들이 곧 돌아옵니다.']]},
+      {k:'hold',phase:2,at:'border',title:'내려오는 것들',t:'국경 마을 사람들이 산길로 빠질 때까지 지킨다.',people:6,secs:150,cap:8,pool:['ash','ash','basalt'],surge:['ash:4,basalt:1','+ash:1,ash:4'],lost:'아무도 남지 않았다. 다시 처음부터 지켜 낸다'},
+      {k:'boss',phase:2,at:'border',title:'두 사람 · 첫째',t:'성문을 무너뜨린 자를 막는다.',intro:[
+        ['','사람들이 산길로 사라지자 산 위가 조용해졌다. 그리고 둘이 걸어 내려왔다.'],
+        ['균열을 넘은 선발자','……여기에도 싸울 줄 아는 것이 있군.'],
+        ['@ME','말은 통하네. 돌아가라는 말도 알아듣나?']],
+        boss:{name:'균열을 넘은 선발자',hp:105000,atk:275,art:'rift_brute',skin:'basalt',s:1.7,desc:'성문을 무너뜨린 자'}},
+      {k:'boss',phase:2,at:'border',title:'두 사람 · 둘째',t:'퇴로를 막던 자를 쓰러뜨린다.',
+        boss:{name:'이계 선봉',hp:125000,atk:290,art:'rift_patrol',skin:'ash',s:1.6,desc:'도망치는 길을 막던 자'},adds:['ash:4','ash:3,basalt:1'],outro:[
+        ['이계 선봉','둘을 막았다고 기뻐하지 마라. 우리는 길을 보러 온 것뿐이다.'],
+        ['@ME','길?'],
+        ['','대답은 재가 되어 흩어졌다. 멀리 흑사천 쪽 하늘에서 연기가 올랐다.']]},
+      {k:'talk',phase:3,npc:'yeonju',title:'한 장의 방어선',t:'연주에게 돌아가 네 세력과 방어 계획을 정한다.',lines:[
+        ['연주','두 사람에게 관문 하나를 잃었네. 그 사이 흑사천 연무장도 무너졌네. 파견 의뢰 수입으로 부상병을 치료하고 본진을 복구하게.'],
+        ['백설린','설산 아래 마을과 연락이 끊겼어요. 정파는 그쪽부터 찾아보겠습니다.'],
+        ['적혈채주 백무진','고갯길에 이상한 틈이 셋이나 벌어졌소. 사파 놈들 발이 묶였단 말이오.'],
+        ['대장군','황도로 이어지는 봉화 셋이 꺼졌소. 다음이 어디인지 알 길이 없소.'],
+        ['설화','남쪽에서 올라오는 피난 행렬이 객잔까지 못 오고 있어요.'],
+        ['@ME','몸은 하나인데 부르는 데가 다섯이네. 세 곳은 제가 갑니다. 나머지는 각자 버텨 주시죠.'],
+        ['연주','도운 곳의 병력은 마지막 싸움에서 우리 옆에 설 걸세. 어디부터 갈지는 천주가 정하게.']]},
+      {k:'hub',phase:3,title:'네 세력의 의뢰',t:'어디부터 도울지 의뢰판에서 정한다.'},
+      {k:'dungeon',phase:3,id:'basalt_north',n:40,boss:true,title:'북쪽 암굴',t:'북쪽 암굴에서 이계의 진군 표식을 찾는다.',outro:[
+        ['','암굴 가장 깊은 곳, 돌벽 하나가 통째로 지도였다. 강호의 산과 강이 정확하게 새겨져 있었다.'],
+        ['','표식은 하나를 향하고 있었다. 남쪽 고분. 날짜 대신 달이 그려져 있었다. 오늘 밤의 달이었다.'],
+        ['@ME','길을 보러 왔다더니, 벌써 다 그려 놨군.']]},
+      {k:'talk',phase:3,npc:'yeonju',title:'떠나기 전',t:'연주에게 돌아가 남쪽 고분에 함께 갈 사람을 정한다.',pick:'mate',lines:[
+        ['연주','남쪽 고분이라. 오늘 밤이면 시간이 없네.'],
+        ['연주','고수들은 저마다 지킬 곳이 있네. 천주와 함께 고분으로 갈 수 있는 사람은 하나뿐이야. 누구와 가겠나?']],
+        choices:()=>[
+          {id:'e4',label:'설화 (넓게 벤다)',say:[['설화','손님들 술은 나중에 따를게요. 마교의 흑련호법과 사흘을 맞붙었을 때도 마루는 남았는데, 저자들이 오면 사람부터 빼야겠어요.']]},
+          {id:'hermit',label:'패산군 남궁혁 (잘 버틴다)',say:[['남궁혁','나무는 내일 해도 되지. 가세.']]},
+          {id:'general',label:'대장군 강태겸 (금군을 더 데려온다)',say:[['대장군','금군 일부를 직접 이끌겠소. 고분 앞에 창을 세우리다.']]}]},
+      {k:'talk',phase:3,npc:'yeonju',title:'떠나기 전',t:'연주와 무엇을 먼저 준비할지 정한다.',pick:'ready',lines:[
+        ['연주','해가 지기 전에 하나는 손볼 수 있네. 봉화대를 단단히 할까, 균열 둘레에 쇠말뚝을 박아 둘까?']],
+        choices:()=>[
+          {id:'beacon',label:'봉화대를 단단히 한다',say:[['연주','통나무를 두 겹으로 두르게 하지. 불이 살아 있는 한 증원은 온다.']]},
+          {id:'stake',label:'쇠말뚝을 박아 둔다',say:[['연주','틈이 벌어지는 걸 늦출 수 있을 걸세. 닫는 데 드는 시간이 줄 거야.']]}]},
+      {k:'go',phase:4,at:'tomb',title:'강호를 지키는 밤',t:'남쪽 고분으로 간다. 결전은 직접 싸운다.',party:'night',lines:[
+        ['','달이 고분 위에 걸렸다. 흙이 숨을 쉬듯 부풀었다 가라앉았다.'],
+        ['@ME','상대가 넘어오면 네 곳에서 신호를 올립니다. 우리 쪽 선에서 끝냅시다.'],
+        ['','대답 대신 칼 뽑는 소리가 길게 이어졌다.']]},
+      {k:'kill',phase:4,at:'tomb',manual:true,title:'첫째 국면 · 선봉',t:'고분에서 쏟아지는 선봉을 막는다.',waves:['ash:9','ash:8,basalt:2','ash:7,clay:2,+ash:1','+ash:2,ash:6,basalt:1,clay:1']},
+      {k:'hold',phase:4,at:'tomb',manual:true,title:'둘째 국면 · 봉화',t:'증원을 부르는 봉화를 지킨다.',prop:'beacon',name:'신호 봉화',hp:2600,hpBonus:s=>s.pick.ready==='beacon'?1.6:1,secs:180,cap:11,pool:['ash','ash','clay','basalt'],surge:['ash:5','+basalt:1,ash:3','+ash:2,ash:4'],
+        intro:[['','봉화에 불이 붙었다. 어둠 속의 눈들이 일제히 불빛 쪽으로 돌아섰다.']],lost:'봉화가 꺼졌다. 불씨를 다시 살린다'},
+      {k:'kill',phase:4,at:'tomb',manual:true,title:'셋째 국면 · 파성장',t:'방어선을 부수러 온 거령 둘을 막는다.',intro:[
+        ['','땅이 두 번 울렸다. 거령 둘이 병사들을 밟으며 걸어 나왔다.']],waves:['+basalt:1,ash:6','+clay:1,ash:6','+basalt:1,+clay:1,ash:5']},
+      {k:'seal',phase:4,at:'tomb',manual:true,title:'넷째 국면 · 균열',t:'고분 둘레의 균열 셋을 닫는다.',n:3,sec:6,pack:['ash:4,basalt:1','ash:4,clay:1','ash:5,+ash:1'],pack2:'ash:4',intro:[
+        ['','고분 둘레의 땅이 세 군데로 찢어졌다. 적은 그 틈에서 끝없이 걸어 나왔다.'],['@ME','저걸 닫지 않으면 밤새 싸우겠군. 셋 다 닫는다.']]},
+      {k:'boss',phase:4,at:'tomb',manual:true,title:'다섯째 국면 · 선봉장',t:'이계 선봉장을 쓰러뜨린다.',intro:[
+        ['이계 선봉장','선발 둘이 돌아오지 않더군. 네가 그 둘을 막은 자냐.'],
+        ['@ME','길을 보러 왔다길래, 막혔다고 전해 달라고 했는데.'],
+        ['이계 선봉장','길은 하나가 아니다.']],
+        boss:{name:'이계 선봉장',hp:260000,atk:330,def:66,art:'rift_patrol',skin:'ash',s:1.95,desc:'남쪽 고분으로 넘어온 군의 우두머리'},start:'ash:4',adds:['ash:5,basalt:1','ash:4,clay:1','+ash:2'],outro:[
+        ['이계 선봉장','…막힌 것은… 이 문 하나다. 문은 다섯이다.'],
+        ['','선봉장이 무너지자 고분의 흙이 가라앉았다. 동쪽 하늘이 희끄무레했다.']]},
+      {k:'talk',phase:5,npc:'e4',title:'아직 문은 열려 있다',t:'천하객잔의 설화에게 돌아가 방어 결과를 전한다.',lines:[
+        ['설화','살아서 왔네요. 보급 창고는 무너졌지만 피난길 끝까지 사람들을 보냈어요.'],
+        ['@ME','검마하고도 겨룰 수 있는 사람이 그동안 술이나 따랐으니까.'],
+        ['설화','사람들이 잔 앞에서 웃는 게 좋아서 장사를 한 거예요. 수련 빠진 건 인정할게요. 다음에 저것들이 사람들한테 손대면, 누가 오든 제가 먼저 나갈 거고요.'],
+        ['연주','문은 아직 열려 있다. 정파, 사파, 조정, 구연이 각자 지키던 자리를 그대로 맡자.'],
+        ['@ME','문이 다섯이라더군요. 우리가 막은 건 하나입니다.'],
+        ['연주','…그럼 저들이 무엇인지부터 알아야겠군.']]}
+    ],
+    jobs:[
+      {id:'snow',name:'눈 속의 서른 집',side:'정파',desc:'설산 아래 마을이 하룻밤에 조용해졌다. 갇힌 사람들을 찾아낸다.',reward:'은자 25,000 · 대환단 · 환단 5 · 결전에 정파 무사',
+        result:g=>`${g.saved||0}명을 구했다 · 정파가 결전에 온다`,steps:[
+        {k:'go',at:'snow',t:'설산 아래 마을로 간다.',cast:['bingju'],lines:[
+          ['백설린','발자국이 마을로 들어가기만 하고 나온 게 없어요.'],
+          ['@ME','안에 있다는 뜻이네요. 살아 있든 아니든.'],
+          ['백설린','살아 있는 쪽으로 생각할게요. 흩어진 집이 여섯 채예요. 눈이 더 오기 전에 찾아야 해요.']]},
+        {k:'rescue',at:'snow',t:'흩어진 집에 갇힌 사람들을 구한다. 네 명 이상.',cast:['bingju'],n:6,need:4,secs:300,guard:['ash:3','ash:2,basalt:1','ash:4']},
+        {k:'kill',at:'snow',t:'되돌아온 무리를 마을 어귀에서 막는다.',cast:['bingju'],troops:[['jp',4]],waves:['ash:7,basalt:1','ash:6,clay:2','ash:5,basalt:2','+basalt:1,+ash:1,ash:4'],outro:[
+          ['백설린','서른 집 가운데 여덟 집이 비었어요. …그래도 스물두 집은 불을 켰네요.'],
+          ['@ME','고분에서 봅시다.'],['백설린','네. 이번엔 정파가 먼저 가 있을게요.']]}]},
+      {id:'cart',name:'마지막 수레',side:'구연',desc:'남쪽에서 올라오던 피난 행렬이 길 위에 멈췄다. 천하객잔까지 데려온다.',reward:'은자 25,000 · 대환단 · 환단 5 · 결전에 구연 무인',
+        result:g=>`${g.saved||0}명이 객잔에 닿았다 · 구연이 결전에 온다`,steps:[
+        {k:'go',at:'cartFrom',t:'길 위에 멈춘 피난 행렬을 찾는다.',cast:['e4'],lines:[
+          ['설화','바퀴는 고쳤어요. 문제는 다들 다리가 안 움직인다는 거예요. 무서워서.'],
+          ['@ME','무서운 게 앞에 있습니까, 뒤에 있습니까?'],
+          ['설화','양쪽이요. 그러니까 가운데로 같이 걸어 주세요.']]},
+        {k:'escort',from:'cartFrom',to:'cartTo',t:'피난 행렬을 천하객잔까지 데려간다.',cast:['e4'],people:6,speed:92,hp:2800,ambush:['ash:5','ash:5,basalt:1','ash:5,clay:1','+ash:1,ash:5','+clay:1,ash:4']},
+        {k:'hold',at:'cartTo',t:'사람들이 객잔으로 들어갈 때까지 길목을 지킨다.',cast:['e4'],troops:[['gu',4]],prop:'gate',name:'객잔 길목',hp:2500,secs:120,cap:8,pool:['ash','ash','clay'],surge:['ash:4,basalt:1','+ash:1,ash:4']}]},
+      {id:'pass',name:'빼앗긴 고갯길',side:'사파',desc:'흑풍채 고갯길에 균열 셋이 벌어졌다. 닫아야 사파가 움직인다.',reward:'은자 25,000 · 대환단 · 환단 5 · 결전에 사파 무사',
+        result:()=>'고갯길을 되찾았다 · 사파가 결전에 온다',steps:[
+        {k:'go',at:'pass',t:'흑풍채 북쪽 고갯길로 간다.',cast:['hyeolsu'],lines:[
+          ['적혈채주 백무진','산적이 산길을 뺏겼소. 어디 가서 말도 못 할 일이오.'],
+          ['@ME','누가 뺏어 갔는데요.'],
+          ['적혈채주 백무진','통행세도 안 내는 놈들이오. 저 틈에서 자꾸 기어 나오니 베어도 끝이 없소.']]},
+        {k:'kill',at:'pass',t:'고갯길 어귀를 막은 무리를 뚫는다.',cast:['hyeolsu'],troops:[['sp',4]],waves:['ash:7','ash:5,clay:2','ash:5,basalt:2']},
+        {k:'seal',at:'pass',t:'고갯길에 벌어진 균열 셋을 닫는다.',cast:['hyeolsu'],troops:[['sp',4]],n:3,sec:6,pack:['ash:4','ash:3,basalt:1','ash:3,clay:1'],pack2:'ash:3'},
+        {k:'kill',at:'pass',t:'고개를 깔고 앉은 거령을 몰아낸다.',cast:['hyeolsu'],troops:[['sp',4]],waves:['ash:6,clay:1','+clay:2,ash:4'],outro:[
+          ['적혈채주 백무진','되찾았군. 오늘 통행세는 받지 않겠소.'],['@ME','원래 저한테 받은 적 없잖아요.'],['적혈채주 백무진','그러니 앞으로도 안 받겠다는 말이오. 고분에는 내 부하들이 갈 거요.']]}]},
+      {id:'fire',name:'꺼진 봉화',side:'조정',desc:'황도로 이어지는 봉화 셋이 꺼졌다. 다시 피우고 불이 자리 잡을 때까지 지킨다.',reward:'은자 25,000 · 대환단 · 환단 5 · 결전에 금군',
+        result:()=>'봉화 셋이 다시 탄다 · 금군이 결전에 온다',steps:[
+        {k:'go',at:'fireA',t:'황도 남쪽의 첫 봉화대로 간다.',cast:['general'],lines:[
+          ['대장군','봉화병이 셋 다 자리에서 쓰러져 있었소. 싸운 흔적은 없소. 싸울 틈이 없었던 거요.'],
+          ['@ME','불부터 살립시다. 불이 있으면 놈들이 이리로 오겠죠.'],
+          ['대장군','그걸 알고 피우자는 말이오?'],['@ME','찾으러 다니는 것보단 낫잖아요.']]},
+        {k:'hold',at:'fireA',t:'첫 봉화를 지킨다.',cast:['general'],troops:[['royal',4]],prop:'beacon',name:'첫 봉화',hp:2000,secs:90,cap:7,pool:['ash','ash','basalt']},
+        {k:'hold',at:'fireB',t:'동쪽 봉화를 피우고 지킨다.',troops:[['royal',4]],prop:'beacon',name:'동쪽 봉화',hp:2100,secs:105,cap:8,pool:['ash','ash','clay'],surge:['ash:4']},
+        {k:'hold',at:'fireC',t:'서쪽 봉화를 피우고 지킨다.',cast:['general'],troops:[['royal',5]],prop:'beacon',name:'서쪽 봉화',hp:2300,secs:120,cap:9,pool:['ash','basalt','clay'],surge:['ash:4','+ash:1,ash:3']}]},
+      {id:'home',name:'담을 넘은 발자국',side:'흑사천',desc:'흑사천 뒷산에 낯선 발자국이 났다. 본진이 다시 당하기 전에 쫓는다.',reward:'은자 25,000 · 대환단 · 환단 5 · 결전에 황금단',
+        result:()=>'본진을 지켰다 · 황금단이 결전에 온다',steps:[
+        {k:'go',at:'trailA',t:'흑사천 동남쪽의 발자국을 살핀다.',cast:['heukyeong'],lines:[
+          ['강무영','천주님, 발자국이 담 앞까지 왔다가 돌아갔습니다. 세 번이나요.'],
+          ['@ME','길을 재고 있네. 다음엔 안 돌아가겠군.'],['강무영','…쫓겠습니다.'],['@ME','같이 가. 오늘은 잠이 안 와서.'],['강무영','천주님이요?']]},
+        {k:'kill',at:'trailA',t:'숨어 있던 척후를 찾아 벤다.',cast:['heukyeong'],waves:['ash:5','ash:6','+ash:1,ash:4']},
+        {k:'kill',at:'trailB',t:'달아난 척후가 모인 곳을 친다.',cast:['heukyeong'],troops:[['gold',3]],waves:['ash:6,basalt:1','ash:5,clay:1','+ash:2,ash:4']},
+        {k:'hold',at:'gate',t:'흑사천으로 몰려온 본대를 정문에서 막는다.',cast:['heukyeong'],troops:[['gold',5]],prop:'gate',name:'흑사천 바깥문',hp:2600,secs:150,cap:10,pool:['ash','ash','basalt','clay'],surge:['ash:5','+clay:1,ash:3']}]}
+    ],
+    front:s=>[['정파','snow',35],['구연','cart',45],['사파','pass',35],['조정','fire',40],['흑사천','home',50]].map(([name,id,base])=>{
+      const g=s.jobs[id];return [name,g?.done?Math.min(100,78+Math.min(22,(g.saved||3)*3)):base];}),
+    migrate(s){
+      /* 예전 8장을 하던 저장: 걸어온 만큼에서 이어진다 */
+      const phase=Q.riftStory?.phase||0;
+      s.m=phase>=6?this.steps.length:[0,1,5,8,13,19][phase]||0;
+    },
+    advanced(s){
+      if(s.m===8)estateDefenseAftermath(2);
+      if(s.m===19)estateDefenseAftermath(4);
+      syncPhase(s);
+      if(s.m>=this.steps.length)complete();
+    },
+    jobDone(job,g){
+      const got=Q.ch8Got||(Q.ch8Got={jobs:{}});
+      if(!got.jobs[job.id]){
+        got.jobs[job.id]=1;P.silver+=25000;P.potions+=5;P.bag.push('c_dh');giveMastery(200);
+        toast('은자 25,000 · 대환단 1 · 환단 5 · 무공 수련','#ffd860');
+      }else{P.silver+=6000;giveMastery(60);toast('은자 6,000 · 무공 수련','#ffd860');}
+      save();
+      showTitle('의뢰 완료 · '+job.name,job.result(g));
+    },
+    extraDone(job){
+      P.silver+=12000;P.potions+=3;giveMastery(120);save();
+      showTitle('토벌 완료 · '+job.name,'은자 12,000 · 환단 3 · 무공 수련');
+    }
+  });
+  /* 결전에 오는 병력: 도운 세력은 크게, 돕지 못한 세력은 적게 온다 */
+  const FROM={snow:'jp',cart:'gu',pass:'sp',fire:'royal',home:'gold'};
+  const nightTroops=s=>Object.entries(FROM).map(([id,kind])=>[kind,(s.jobs[id]?.done?4:1)+(id==='fire'&&s.pick.mate==='general'?3:0)]);
+  for(const st of C8.steps)if(st.phase===4){
+    st.party='night';st.troops=nightTroops;st.cast=s=>[s.pick.mate||'e4'];
+  }
+  {
+    /* 쇠말뚝을 박아 두면 균열을 닫는 시간이 준다 */
+    const seal=C8.steps.find(st=>st.k==='seal');
+    Object.defineProperty(seal,'sec',{get:()=>Q.ch8x?.pick?.ready==='stake'?3.6:6});
+  }
+
+  function syncPhase(s){
+    const phase=C8.steps[s.m]?.phase??6;
+    Q.riftStory={...(Q.riftStory||{}),phase,kills:[],aid:0};
+    if(phase>=6)rememberRiftWarClear(Q);
+  }
+  function complete(){
+    const got=Q.ch8Got||(Q.ch8Got={jobs:{}});
+    if(!got.end){
+      got.end=1;P.silver+=150000;P.potions+=10;for(let i=0;i<5;i++)P.bag.push('c_dh');giveMastery(600);
+      later(3.2,()=>say([
+        ['','제8장을 마쳤다. 은자 150,000 · 대환단 5 · 환단 10 · 무공 수련을 얻었다.'],
+        ['','새 던전 「회안진 폐허」가 열렸다. 이계군이 머물던 마을로, 세 계통의 적이 모두 나온다. (남쪽 고분 근처)'],
+        ['','검성의 장신구 제련과 이름 없는 노인의 결투가 열렸다. 이야기(J) 창에서 「이계 토벌 의뢰」를 되풀이할 수 있다.']]));
+    }
+    showTitle('제8장 · 이계전 완료','강호의 방어선이 버텼다');
+    save();
+  }
+
+  /* ---------- 새 던전: 회안진 폐허 (제8장 완료 보상) ----------
+     otherworldSites 배열에는 넣지 않는다. 그 배열은 환술 던전 여섯 곳을 만드는 데 쓰인다(98). 드랍·사냥 판정이 읽는 otherworldById 에만 넣는다. */
+  const RUIN='rift_ruin';
+  const ruinOpen=()=>TEST_MODE||!!Q.ch8Got?.end;
+  otherworldById.set(RUIN,[RUIN,'회안진 폐허','ash',9,425,735,1]);
+  GDUN[RUIN]=5;
+  DUNGEONS[RUIN]={name:'회안진 폐허',x:425,y:735,theme:1,floors:1,lay:'abyss',mobs:[['basalt',4],['clay',3],['ash',2]],
+    rec:'제8장 완료 · 세 계통의 이계군',
+    boss:{...DUNGEONS.ash_south.boss,name:'이계 부선봉장',desc:'회안진을 차지한 자'}};
+  {
+    const buildWorld=genWorld;
+    genWorld=function(...args){
+      const result=buildWorld(...args),d=DUNGEONS[RUIN];
+      const gate=c7Open(425,735,0,30,(x,y)=>!townAt(x,y,4)&&!Object.entries(DUNGEONS).some(([id,o])=>id!==RUIN&&Math.hypot(o.x*T-x,o.y*T-y)<14*T));
+      if(gate){d.x=Math.floor(gate[0]/T);d.y=Math.floor(gate[1]/T);}
+      clearDisk(d.x,d.y,2,TL.GROUND);tset(d.x,d.y,TL.ENTR);
+      return result;
+    };
+    const enter=enterDungeon;
+    enterDungeon=function(id,...args){
+      if(id===RUIN&&!ruinOpen()){P.enterDun=null;P.moveTo=null;P.farm=null;toast('회안진 폐허는 제8장 「이계전」을 마치면 열린다','#eab868');return false;}
+      return enter(id,...args);
+    };
+    /* 세 계통이 섞인 만큼 은자를 절반 더 준다 */
+    const kill=killEnemy;
+    killEnemy=function(e,...args){
+      if(M?.id===RUIN&&!e.dead&&e.otherworldType&&!e.ruinPaid){e.ruinPaid=true;e.silver=e.silver?.map(v=>Math.round(v*1.5));}
+      return kill(e,...args);
+    };
+    const guide=renderDrops2;
+    renderDrops2=function(...args){
+      const result=guide(...args),list=$('dropwlist');
+      if(!list)return result;
+      const row=document.createElement('section');row.className='it';
+      const b=document.createElement('b');b.textContent='회안진 폐허 (제8장 보상)';
+      const p=document.createElement('div');p.textContent=ruinOpen()?'현무암·적토·회백 세 계통이 모두 나온다. 드랍은 이계 사냥터와 같고 은자는 1.5배 ':'제8장 「이계전」을 마치면 열린다';
+      if(ruinOpen())p.append(estateButton('길 안내',()=>{$('dropw').hidden=true;const d=DUNGEONS[RUIN];routeTo2({x:(d.x+.5)*T,y:(d.y+.5)*T,dun:RUIN},d.name);},M!==WORLD||!!INT));
+      row.append(b,p);list.prepend(row);
+      return result;
+    };
+  }
+
+  /* ---------- 이야기(J) 창: 다시 하기 · 토벌 의뢰 ---------- */
+  const priorList=renderQL;
+  renderQL=function(...args){
+    priorList.apply(this,args);
+    const list=$('qlwlist');
+    if(!list||!Q||Q.step<59&&!TEST_MODE)return;
+    if(Q.step<59&&!Q.ch8Try){
+      const row=document.createElement('div');row.className='it';
+      row.innerHTML='<div class="l"><b style="color:#9fd0ff">제8장 · 이계전</b><div class="st">시험판 · 7장까지 마치지 않아도 바로 해 볼 수 있다</div></div><div class="r"></div>';
+      const b=document.createElement('button');b.className='ghost sm';b.textContent='8장 해 보기';b.onclick=()=>{tryNow();renderQL();};
+      row.querySelector('.r').append(b);list.append(row);
+      return;
+    }
+    const s=questEngine.state(C8),done=s.m>=C8.steps.length;
+    const row=document.createElement('div');row.className='it';
+    const l=document.createElement('div');l.className='l';
+    const b=document.createElement('b');b.textContent=C8.title;b.style.color='#9fd0ff';
+    const d=document.createElement('div');d.className='st';
+    d.textContent=done?'끝냈다 · 다시 하면 처음부터 이어진다 (무공·경지·재물·열린 던전은 그대로)':`진행 중 · ${s.m}/${C8.steps.length} · 의뢰 ${questEngine.doneJobs(C8)}/${C8.jobs.length}`;
+    l.append(b,d);
+    const r=document.createElement('div');r.className='r';
+    const add=(text,fn)=>{const x=document.createElement('button');x.className='ghost sm';x.textContent=text;x.onclick=fn;r.append(x);};
+    if(s.m>0)add('8장 다시 하기',()=>{
+      if(!confirm('제8장 이계전을 처음부터 다시 합니다. 무공·경지·재물은 그대로입니다. 진행할까요?'))return;
+      rememberRiftWarClear(Q);
+      const back=done||s.back;
+      Q.ch8x={m:0,job:null,jobs:{},w:0,pick:{},...(back?{back:1}:{})};
+      syncPhase(Q.ch8x);
+      P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;save();
+      toast('제8장 이계전을 처음부터 다시 시작한다','#9fd0ff');renderQL();
+    });
+    if(!done&&!s.back&&Q.step<59)add('시험 그만두기',()=>{delete Q.ch8Try;P.route=null;P.target=null;P.qa=null;save();renderQL();});
+    if(!done&&s.back)add('다시 하기 그만두기',()=>{
+      Q.ch8x={m:C8.steps.length,job:null,jobs:{},w:0,pick:{}};syncPhase(Q.ch8x);
+      P.route=null;P.target=null;P.qa=null;save();toast('원래 이야기로 돌아간다','#9fd0ff');renderQL();
+    });
+    if(done)add('이계 토벌 의뢰',()=>{$('qlw').hidden=true;questEngine.openBoard(C8);});
+    row.append(l,r);list.append(row);
+  };
+
+  function tryNow(){Q.ch8Try=1;Q.ch8x={m:0,job:null,jobs:{},w:0,pick:{}};P.qa=null;P.route=null;save();toast('제8장 이계전을 시작한다 · T로 진행','#9fd0ff');}
+  /* 메뉴의 「제8장 이계전」 */
+  openChapter8=function(){
+    if(!running)return;
+    if(Q.step<59&&TEST_MODE&&!Q.ch8Try)tryNow();
+    if(Q.step<59&&!TEST_MODE){toast('제7장을 마치면 제8장 이계전이 열립니다.');return;}
+    if(questEngine.chapter()!==C8){questEngine.openBoard(C8);return;}
+    goMain();
+  };
+  chapter8Start=openChapter8;
+  const button=$('bchapter8');
+  if(button){button.textContent='제8장 이계전';button.onclick=()=>openChapter8();}
+}
 
 /* ===== Claude: zx_geomma_alive ===== */
 /* 검마는 죽지 않았다 (사용자 2026-12-25 "검마가 죽은 뒤로 안 나오는 것 같은데 안 죽은 걸로 하고 나오게 하자")
@@ -19792,7 +20852,7 @@ if(!TOWNS.some(t=>t.id===SAPA_TOWN.id)){
     const realm=Math.floor(unit.realm||0);
     unit.sweep=realm>=7?'paljin':realm>=5?'osun':null;
     /* 사파련 총맹주 사공무는 칠존이 아니지만 칠존만큼 강하다: 금강불괴·심법도 같이 쓴다 */
-    const seven=SEVEN_NPC_IDS.includes(spec.npc?.id)||spec.npc?.id==='sapa_lord';
+    const seven=SEVEN_NPC_IDS.includes(spec.npc?.id)||spec.npc?.id==='sapa_lord'||spec.npc?.id==='old_cult_lord';
     unit.geumgang=seven;unit.simbeop=seven;
   }
   /* 천지휩쓸기: 둘레의 적 모두(닿는 거리 1.8배). 전방쇄진: 앞쪽 반원의 적 다섯 이상(1.4배). 주인공 31_melee와 같은 규칙 */
