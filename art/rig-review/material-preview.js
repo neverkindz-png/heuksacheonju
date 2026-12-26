@@ -35,6 +35,18 @@
       accessories[prefix+'_'+slot]={image:craftedJewelry,rect:craftedJewelryRects[tier][index],slots,label:label+' '+name};
     }
   }
+  const huntJewelry=asset('art/hunt-jewelry.png');
+  const huntJewelryRows=[
+    {prefix:'Spj_',name:'풍진',rects:[[106,12,251,342],[408,28,277,326],[748,65,285,264],[1096,63,287,265]]},
+    {prefix:'T_',name:'흑천',rects:[[106,366,246,340],[409,381,274,324],[747,416,289,264],[1095,413,293,267]]},
+    {prefix:'IR_',name:'이계',rects:[[104,716,253,352],[407,729,277,335],[746,775,291,262],[1094,773,294,263]]}
+  ];
+  const huntJewelrySlots=[['acc',['acc'],'옥패'],['neck',['neck'],'목걸이'],['ring',ringSlots,'반지 · 음'],['ring2',ringSlots,'반지 · 양']];
+  for(const {prefix,name,rects} of huntJewelryRows){
+    for(const [index,[part,slots,label]] of huntJewelrySlots.entries()){
+      accessories[prefix+part]={image:huntJewelry,rect:rects[index],slots,label:name+' '+label};
+    }
+  }
   const namedWeapons={
     starter:{fist:'철권갑',sword:'청강검',saber:'유엽도',spear:'백철창',axe:'개산부'},
     saint:{fist:'검성의 권갑 · 무형',sword:'검성의 검 · 무명',saber:'검성의 도 · 무한',spear:'검성의 창 · 무극',axe:'검성의 부 · 무애'}
