@@ -17,6 +17,8 @@ if(typeof RELEASE_TEST_BUILD!=='undefined'&&RELEASE_TEST_BUILD){
     if(id===gsetId(1,slot))return 'seokrin';
     if(id===gsetId(2,slot))return 'hanwol';
     if(id===gsetId(3,slot))return 'noejeong';
+    if(id===gsetId(4,slot))return 'jeokha';
+    if(id===gsetId(5,slot))return 'cheonwon';
     if(id==='R_'+slot)return 'saint';
     if(['C0_', 'C1_', 'C2_'].some(prefix=>id===prefix+slot))return 'starter';
     return null;

@@ -8,7 +8,8 @@
   const cloth=asset('art/pungjin-atlas.png'),heads=asset('art/heads-atlas.png');
   const turningCloth=asset('art/pungjin-turn-atlas.png'),turningHeads=asset('art/heads-turn-atlas.png');
   const hands=asset('art/hands-atlas.png');
-  const weaponSets={pungjin:'풍진',heukcheon:'흑천',rift:'이계',iron:'철혈',seokrin:'석린',starter:'무명',saint:'검성',hanwol:'한월',noejeong:'뇌정'};
+  const weaponSets={pungjin:'풍진',heukcheon:'흑천',rift:'이계',iron:'철혈',seokrin:'석린',starter:'무명',saint:'검성',
+    hanwol:'한월',noejeong:'뇌정',jeokha:'적하',cheonwon:'천원'};
   const sets={...weaponSets};
   const weaponNames={fist:'권갑',sword:'검',saber:'도',spear:'창',axe:'부'};
   const weapons={};
@@ -34,10 +35,12 @@
     starter:{sword:[[88,305],[359,14]],saber:[[99,308],[324,22]],spear:[[130,273],[361,18]],axe:[[117,281],[277,77]]},
     saint:{sword:[[88,308],[357,16]],saber:[[96,312],[323,17]],spear:[[131,275],[360,12]],axe:[[129,274],[274,74]]},
     hanwol:{sword:[[84,309],[366,20]],saber:[[98,309],[330,20]],spear:[[133,277],[378,15]],axe:[[112,279],[286,79]]},
-    noejeong:{sword:[[86,305],[361,13]],saber:[[90,314],[333,12]],spear:[[133,271],[378,10]],axe:[[128,276],[284,72]]}
+    noejeong:{sword:[[86,305],[361,13]],saber:[[90,314],[333,12]],spear:[[133,271],[378,10]],axe:[[128,276],[284,72]]},
+    jeokha:{sword:[[82,312],[372,17]],saber:[[88,314],[328,14]],spear:[[114,274],[384,11]],axe:[[113,280],[287,74]]},
+    cheonwon:{sword:[[80,316],[373,13]],saber:[[82,317],[331,10]],spear:[[117,270],[385,7]],axe:[[117,273],[287,77]]}
   };
   const gauntletRects={iron:[0,0,153,242],seokrin:[0,0,157,281],starter:[0,0,158,253],saint:[0,0,165,295],
-    hanwol:[0,0,174,261],noejeong:[0,0,163,303]};
+    hanwol:[0,0,174,261],noejeong:[0,0,163,303],jeokha:[0,0,181,270],cheonwon:[0,0,163,313]};
   for(const [set,label] of Object.entries(weaponSets))for(const [kind,name] of Object.entries(weaponNames)){
     const [origin,tip]=mounts[set][kind]||[null,null];
     weapons[set+'_'+kind]={label:namedWeapons[set]?.[kind]||label+' '+name,kind,image:asset('art/'+set+'-'+kind+'.png'),origin,tip,rect:gauntletRects[set],
@@ -55,6 +58,14 @@
   const sideCloth={vest:[138,35,245,391],tails:[966,31,281,408],hat:[47,543,354,240],forearm:[998,470,256,386]};
   const backCloth={vest:[523,30,306,392],tails:[1380,33,308,407],hat:[451,546,433,215],boot:[1445,484,187,344]};
   const costumeAtlases={
+    jeokha:{image:asset('art/jeokha-atlas.png'),vest:[[71,42,286,320],[476,40,174,321],[764,40,286,318]],
+      tails:[[49,384,318,338],[450,384,208,334],[754,383,310,337]],hat:[1091,109,333,174],
+      upperArm:[1174,388,154,333],forearm:[137,757,141,300],thigh:[437,744,226,321],shin:[826,759,158,305],
+      boot:[1148,791,240,248],tailHeight:52,hatWidth:43,hatHeight:19,hatOffset:-22},
+    cheonwon:{image:asset('art/cheonwon-atlas.png'),vest:[[80,43,257,333],[475,42,175,325],[772,41,264,318]],
+      tails:[[55,387,309,344],[439,387,219,338],[752,388,326,337]],hat:[1092,92,346,167],
+      upperArm:[1184,395,158,325],forearm:[140,761,135,296],thigh:[438,743,216,326],shin:[825,759,160,307],
+      boot:[1151,806,234,232],tailHeight:54,hatWidth:45,hatHeight:19,hatOffset:-22},
     hanwol:{image:asset('art/hanwol-atlas.png'),vest:[[72,24,281,358],[472,25,177,352],[766,24,284,327]],
       tails:[[64,383,289,336],[449,383,198,327],[762,383,294,336]],hat:[1137,58,240,241],
       upperArm:[1183,381,159,332],forearm:[132,755,135,303],thigh:[429,745,233,322],shin:[815,742,181,320],
@@ -183,7 +194,8 @@
       sprite(ctx,hatLook.hatImage,hatLook.hatViews[direction],head.x-width/2,head.y+hatLook.hatOffset,width,hatLook.hatHeights[direction]);
     }else if(hat){
       const width=hatLook?.hatWidth||52,height=hatLook?.hatHeight||19;
-      sprite(ctx,hatLook?.image||clothSheet,hatLook?.hat||fabric.hat,head.x-width/2,head.y-24-(height>24?13:4),width,height);
+      const offset=hatLook?.hatOffset??(height>24?-37:-28);
+      sprite(ctx,hatLook?.image||clothSheet,hatLook?.hat||fabric.hat,head.x-width/2,head.y+offset,width,height);
     }
     ctx.restore();
     return {x:mirror?-R.hand.x:R.hand.x,y:R.hand.y,angle:p.grip};
