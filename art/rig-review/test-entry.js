@@ -2,7 +2,7 @@
 if(typeof RELEASE_TEST_BUILD!=='undefined'&&RELEASE_TEST_BUILD){
   const textureRoot=new URL('.',document.currentScript.src);
   const drawLegacy=packHero;
-  const supported=['pungjin','heukcheon','rift'];
+  const textures=window.TexturedLayeredCharacter;
   const kinds=['fist','sword','saber','spear','axe'];
   const types={male:'남성',female:'여성',elder:'노년 남성',elderFemale:'노년 여성'};
   const mode={source:'off',body:'male',sample:{hat:'pungjin',armor:'pungjin',pants:'pungjin',shoes:'pungjin',weapon:'rift_sword'}};
@@ -12,6 +12,8 @@ if(typeof RELEASE_TEST_BUILD!=='undefined'&&RELEASE_TEST_BUILD){
     if(id===gsetId(0,slot))return 'pungjin';
     if(id==='T_'+slot)return 'heukcheon';
     if(id==='IR_'+slot)return 'rift';
+    if(id==='ER_'+slot)return 'iron';
+    if(id===gsetId(1,slot))return 'seokrin';
     return null;
   }
   function currentLook(){
@@ -46,7 +48,7 @@ if(typeof RELEASE_TEST_BUILD!=='undefined'&&RELEASE_TEST_BUILD){
     #b-layered-qa{font-size:11px;min-height:28px;color:#ead8bc;background:#372820;border:1px solid #a98b57;border-radius:5px;white-space:nowrap}`);
   document.head.append(css);
   const panel=make('dialog',null,'layered-qa-dialog');
-  const help=make('p','풍진·흑천·이계의 4개 복식 부위와 5계열 무기를 검수합니다. 견본은 장착 장비와 저장에 영향을 주지 않습니다.');
+  const help=make('p','복식과 무기를 부위별로 골라 검수합니다. 견본은 장착 장비와 저장에 영향을 주지 않습니다.');
   const status=make('p',null,'layered-qa-status');
   const footer=make('footer');
   function select(title,id,values,onchange){
@@ -65,14 +67,13 @@ if(typeof RELEASE_TEST_BUILD!=='undefined'&&RELEASE_TEST_BUILD){
   panel.append(make('h2','캐릭터 혼착 검수'),help,status);
   select('적용 방식','layered-qa-mode',[['off','기존 외형'],['equip','실제 착용 장비'],['sample','혼착 견본']],value=>mode.source=value);
   select('체형','layered-qa-body',Object.entries(types),value=>mode.body=value);
-  const names={pungjin:'풍진',heukcheon:'흑천',rift:'이계'};
+  const names=textures.sets;
   for(const [slot,label] of [['hat','삿갓'],['armor','갑의'],['pants','바지'],['shoes','신']]){
     const values=Object.entries(names);
     if(slot==='hat')values.push(['none','삿갓 벗기']);
     select(label,'layered-qa-'+slot,values,value=>{mode.sample[slot]=value;}).value=mode.sample[slot];
   }
-  const weaponNames={fist:'권갑',sword:'검',saber:'도',spear:'창',axe:'부'};
-  const weaponOptions=supported.flatMap(set=>kinds.map(kind=>[set+'_'+kind,names[set]+' '+weaponNames[kind]]));
+  const weaponOptions=Object.entries(textures.weapons).map(([id,weapon])=>[id,weapon.label]);
   weaponOptions.push(['none','맨손']);
   select('무기','layered-qa-weapon',weaponOptions,value=>mode.sample.weapon=value).value=mode.sample.weapon;
   const compare=make('a','네 체형 나란히 보기');compare.href=new URL('네_체형_풍진_검수.html',textureRoot).href;compare.target='_blank';compare.rel='noopener';

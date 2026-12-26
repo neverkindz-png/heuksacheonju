@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>검성전인 · 풍진 복식 검수</title>
+<title>검성전인 · 장비 혼착 검수</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#171613;color:#eee5d4;font:15px/1.55 system-ui,sans-serif}
 main{width:min(1220px,100% - 32px);margin:32px auto 56px}h1{margin:0;color:#f5dbad;font-size:26px;letter-spacing:-.03em}header p{color:#bdb29c;margin:6px 0 17px}
@@ -12,8 +12,8 @@ figure{margin:0;background:#251f19;border:1px solid #4d4334;border-radius:8px;ov
 .scrub{display:flex;gap:12px;align-items:center;color:#d5bea1}.scrub input{width:min(410px,67vw);accent-color:#bf955e}#load-status{color:#eea483}
 @media(max-width:720px){main{margin-top:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.group button{padding:4px 8px}}
 </style></head>
-<body><main><header><h1>풍진 복식 · 네 체형 검수</h1>
-<p>풍진·흑천·이계의 부위를 섞고, 같은 동작과 방향에서 손잡이와 옷의 겹침을 확인합니다.</p></header>
+<body><main><header><h1>장비 혼착 · 네 체형 검수</h1>
+<p>복식과 무기를 부위별로 골라 동작과 방향에 따른 장착 위치를 확인합니다.</p></header>
 <div class="bar">
   <div class="group" role="group" aria-label="방향">
     <button type="button" data-view="front" aria-pressed="true">정면</button><button type="button" data-view="side" aria-pressed="false">오른쪽</button><button type="button" data-view="back" aria-pressed="false">후면</button><button type="button" data-view="left" aria-pressed="false">왼쪽</button>
@@ -24,7 +24,7 @@ figure{margin:0;background:#251f19;border:1px solid #4d4334;border-radius:8px;ov
   <div class="group" role="group" aria-label="무기">
     <button type="button" data-weapon="rift_sword" aria-pressed="true">이계 검</button><button type="button" data-weapon="pungjin_sword" aria-pressed="false">풍진 검</button><button type="button" data-weapon="none" aria-pressed="false">맨손</button>
   </div>
-  <button type="button" id="hat" aria-pressed="false">풍진 삿갓</button><button type="button" id="game-size" aria-pressed="false">인게임 크기</button><button type="button" id="pause" aria-pressed="false">정지</button>
+  <button type="button" id="hat" aria-pressed="false">머리 장비</button><button type="button" id="game-size" aria-pressed="false">인게임 크기</button><button type="button" id="pause" aria-pressed="false">정지</button>
 </div>
 <div class="bar" aria-label="장착 부위">
   <label>삿갓 <select data-costume="hat"></select></label><label>갑의 <select data-costume="armor"></select></label><label>바지 <select data-costume="pants"></select></label><label>신 <select data-costume="shoes"></select></label><label>무기 <select id="weapon-select"></select></label>
