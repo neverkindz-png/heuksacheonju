@@ -1,0 +1,178 @@
+/* Front-direction art proof. The body and weapons do not share a texture or pose record. */
+(() => {
+  'use strict';
+  const assetBase=new URL('.',document.currentScript.src);
+  const asset=source=>{
+    const image=new Image();image.src=new URL(source,assetBase).href;return image;
+  };
+  const cloth=asset('art/pungjin-atlas.png'),heads=asset('art/heads-atlas.png');
+  const turningCloth=asset('art/pungjin-turn-atlas.png'),turningHeads=asset('art/heads-turn-atlas.png');
+  const sets={pungjin:'풍진',heukcheon:'흑천',rift:'이계'};
+  const weaponNames={fist:'권갑',sword:'검',saber:'도',spear:'창',axe:'부'};
+  const weapons={};
+  const mounts={
+    pungjin:{sword:[[99,25],[15,117]],saber:[[94,31],[15,112]],spear:[[60,69],[112,10]],axe:[[61,68],[107,24]]},
+    heukcheon:{sword:[[91,34],[18,116]],saber:[[92,34],[15,116]],spear:[[62,67],[113,10]],axe:[[60,67],[106,22]]},
+    rift:{sword:[[26,100],[116,8]],saber:[[23,102],[115,12]],spear:[[60,68],[116,10]],axe:[[60,67],[108,24]]}
+  };
+  for(const [set,label] of Object.entries(sets))for(const [kind,name] of Object.entries(weaponNames)){
+    const [origin,tip]=mounts[set][kind]||[null,null];
+    weapons[set+'_'+kind]={label:label+' '+name,kind,image:asset('art/'+set+'-'+kind+'.png'),origin,tip,
+      size:({sword:54,saber:57,spear:62,axe:54}[kind]||0)*(set==='rift'?1.12:1)};
+  }
+  const pieces={
+    vest:[409,73,252,297], tails:[767,68,243,311], hat:[1071,125,362,166],
+    upperArm:[112,421,151,319], forearm:[479,425,112,327],
+    thigh:[768,419,225,334], shin:[1156,419,192,329], boot:[62,805,259,225]
+  };
+  const faces={male:[150,20,385,580],female:[759,61,337,539],elder:[171,647,368,562],elderFemale:[745,700,365,503]};
+  const sideFaces={male:[73,4,348,420],female:[525,20,317,405],elder:[945,10,337,428],elderFemale:[1394,48,331,384]};
+  const backFaces={male:[101,447,289,409],female:[538,462,267,394],elder:[969,450,291,408],elderFemale:[1402,496,290,368]};
+  const sideCloth={vest:[138,35,245,391],tails:[966,31,281,408],hat:[47,543,354,240],forearm:[998,470,256,386]};
+  const backCloth={vest:[523,30,306,392],tails:[1380,33,308,407],hat:[451,546,433,215],boot:[1445,484,187,344]};
+  const costumeAtlases={
+    heukcheon:{image:asset('art/heukcheon-atlas.png'),vest:[[91,30,188,174],[471,31,157,172],[800,32,214,174]],
+      tails:[[72,397,219,302],[455,392,167,316],[796,394,226,309]],hat:[1110,102,316,157],
+      upperArm:[1187,388,153,316],forearm:[119,759,122,292],thigh:[447,742,185,310],shin:[831,742,141,311],boot:[1153,803,230,198],tailHeight:68},
+    rift:{image:asset('art/rift-atlas.png'),vest:[[142,6,154,169],[585,7,139,174],[983,7,155,170]],
+      tails:[[114,334,211,275],[569,328,148,287],[968,327,208,284]],hat:[1345,46,313,174],
+      upperArm:[1430,321,145,297],forearm:[147,623,143,293],thigh:[554,620,177,295],shin:[997,634,150,282],boot:[1387,674,235,207],tailHeight:49}
+  };
+  const builds={
+    male:{arm:14.1,fore:12.8,head:21.5,vest:45,leg:22,shin:17.5,boot:22},
+    female:{arm:11.5,fore:10.5,head:19.5,vest:36,leg:19,shin:15,boot:19},
+    elder:{arm:13,fore:11.8,head:21.5,vest:42,leg:20.5,shin:16.2,boot:21},
+    elderFemale:{arm:10.8,fore:10.2,head:19.7,vest:34.5,leg:18.4,shin:14.5,boot:18.2}
+  };
+  const vector=(from,to)=>[to.x-from.x,to.y-from.y];
+  const center=(p,q)=>({x:(p.x+q.x)/2,y:(p.y+q.y)/2});
+  function sprite(ctx,image,rect,x,y,w,h){ctx.drawImage(image,...rect,x,y,w,h);}
+  function span(ctx,key,a,b,width,lead=0,overlap=0,flip=false,sheet=cloth,rect=pieces[key]){
+    const [dx,dy]=vector(a,b);
+    ctx.save();ctx.translate(a.x,a.y);ctx.rotate(Math.atan2(dy,dx)-Math.PI/2);
+    if(flip)ctx.scale(-1,1);
+    sprite(ctx,sheet,rect,-width/2,-lead,width,Math.hypot(dx,dy)+lead+overlap);
+    ctx.restore();
+  }
+  function boot(ctx,p,width,flip,back,look){
+    ctx.save();ctx.translate(p.x,p.y);ctx.scale(flip?-1:1,1);
+    if(look)sprite(ctx,look.image,look.boot,back?-width*.32:-width*.35,-19,width*(back?.72:1),19);
+    else if(back)sprite(ctx,turningCloth,backCloth.boot,-width*.31,-19,width*.62,19);
+    else sprite(ctx,cloth,pieces.boot,-width*.35,-19,width,19);
+    ctx.restore();
+  }
+  function sword(ctx,weapon,hand,rotation,slashing){
+    const dx=weapon.tip[0]-weapon.origin[0],dy=weapon.tip[1]-weapon.origin[1];
+    const zoom=weapon.size/Math.hypot(dx,dy);
+    const projectedAngle=slashing?Math.atan2(Math.sin(rotation)*.20,Math.cos(rotation)):rotation;
+    const relativeLength=slashing?Math.max(.30,Math.abs(Math.cos(rotation))):1;
+    ctx.save();ctx.translate(hand.x,hand.y);ctx.rotate(projectedAngle);
+    ctx.scale(relativeLength,1);ctx.rotate(-Math.atan2(dy,dx));
+    ctx.scale(zoom,zoom);ctx.drawImage(weapon.image,-weapon.origin[0],-weapon.origin[1]);ctx.restore();
+  }
+  function gauntlet(ctx,weapon,joint){
+    const [dx,dy]=vector(joint.elbow,joint.hand);
+    ctx.save();ctx.translate(joint.hand.x,joint.hand.y);ctx.rotate(Math.atan2(dy,dx)-Math.PI/2);
+    sprite(ctx,weapon.image,[0,12,64,105],-6,-11,12,16);ctx.restore();
+  }
+  function shadow(ctx,lift){
+    ctx.beginPath();ctx.ellipse(0,0,lift?23:26,4,0,0,2*Math.PI);ctx.fillStyle='#20191280';ctx.fill();
+  }
+  function paintCharacter(ctx,x,y,scale,body,action,phase,weaponId,hat,view='front',mirror=false,alpha=1,slots={}){
+    const p=LayeredCharacter.poseFor({body,view,action,phase}),{L,R,head,chest,hip}=p.joints;
+    const spec=builds[body];
+    const back=view==='back',side=view==='side',far=back?R:L,near=back?L:R;
+    const direction=side?1:back?2:0;
+    const coat=costumeAtlases[slots.armor],trousers=costumeAtlases[slots.pants],shoes=costumeAtlases[slots.shoes],hatLook=costumeAtlases[slots.hat];
+    const weapon=weapons[weaponId];
+    const fabric=side?sideCloth:back?backCloth:pieces,clothSheet=side||back?turningCloth:cloth;
+    const vestWidth=spec.vest*(side?.75:1);
+    const arm=(joint,behind)=>{
+      span(ctx,'upperArm',joint.shoulder,joint.elbow,spec.arm*(coat?1.20:1),5,4,behind,coat?.image||cloth,coat?.upperArm||pieces.upperArm);
+      if(joint===R&&weapon&&weapon.kind!=='fist')sword(ctx,weapon,R.hand,p.grip,action==='slash');
+      span(ctx,'forearm',joint.elbow,joint.hand,spec.fore*(side?1.16:1),4,4,behind,
+        coat?.image||(side?turningCloth:cloth),coat?.forearm||(side?sideCloth.forearm:pieces.forearm));
+      if(weapon?.kind==='fist')gauntlet(ctx,weapon,joint);
+    };
+    ctx.save();ctx.translate(x,y);ctx.scale(mirror?-scale:scale,scale);ctx.globalAlpha*=alpha;shadow(ctx,p.air);
+    arm(far,true);
+    for(const [leg,reverse] of [[far,!back],[near,back]]){
+      span(ctx,'thigh',leg.pelvis,leg.knee,spec.leg,1,6,reverse,trousers?.image||cloth,trousers?.thigh||pieces.thigh);
+      span(ctx,'shin',leg.knee,leg.foot,spec.shin,5,0,reverse,trousers?.image||cloth,trousers?.shin||pieces.shin);
+      boot(ctx,leg.foot,spec.boot,side?false:reverse,back,shoes);
+    }
+    const belly=center(hip,chest);
+    ctx.save();ctx.translate(hip.x,hip.y);
+    ctx.rotate((hip.x-chest.x)*.011+(action==='walk'?Math.sin(phase*Math.PI*2)*.031:0));
+    sprite(ctx,coat?.image||clothSheet,coat?.tails[direction]||fabric.tails,-vestWidth*.5,-4,vestWidth,coat?.tailHeight||38);ctx.restore();
+    ctx.save();ctx.translate(belly.x,belly.y);
+    ctx.rotate((hip.x-chest.x)*-.015);
+    sprite(ctx,coat?.image||clothSheet,coat?.vest[direction]||fabric.vest,-vestWidth/2,chest.y-belly.y-8,vestWidth,hip.y-chest.y+10);ctx.restore();
+    arm(near,false);
+    const faceRect=(side?sideFaces:back?backFaces:faces)[body],headWidth=spec.head*(side?1.17:1);
+    sprite(ctx,side||back?turningHeads:heads,faceRect,head.x-headWidth/2,head.y-18,headWidth,32);
+    if(hat)sprite(ctx,hatLook?.image||clothSheet,hatLook?.hat||fabric.hat,head.x-26,head.y-28,52,19);
+    ctx.restore();
+    return {x:mirror?-R.hand.x:R.hand.x,y:R.hand.y,angle:p.grip};
+  }
+  const textures=[cloth,heads,turningCloth,turningHeads,...Object.values(costumeAtlases).map(c=>c.image),...Object.values(weapons).map(w=>w.image)];
+  const api={paintCharacter,loaded:false,weapons,sets};
+  api.ready=Promise.all(textures.map(image=>image.decode())).then(()=>{api.loaded=true;});
+  window.TexturedLayeredCharacter=api;
+  const $=id=>document.getElementById(id);
+  const panels=[...document.querySelectorAll('canvas[data-body]')].map(canvas=>({canvas,ctx:canvas.getContext('2d')}));
+  if(!panels.length)return;
+  let mode='stand',weaponId='rift_sword',hat=false,zoom='large',view='front',previous=performance.now(),elapsed=0,playing=true;
+  const slots={};
+  for(const select of document.querySelectorAll('[data-costume]')){
+    for(const [id,name] of Object.entries(sets))select.add(new Option(name,id));
+    slots[select.dataset.costume]=select.value;
+    select.onchange=()=>{slots[select.dataset.costume]=select.value;};
+  }
+  const weaponSelect=$('weapon-select');
+  weaponSelect.add(new Option('맨손','none'));
+  for(const [id,entry] of Object.entries(weapons))weaponSelect.add(new Option(entry.label,id));
+  weaponSelect.value=weaponId;
+  weaponSelect.onchange=()=>{weaponId=weaponSelect.value;pressed('[data-weapon]',weaponId);};
+  const durations={stand:2.6,walk:1.15,fly:1.6,slash:1.05};
+  function pressed(selector,key){
+    for(const button of document.querySelectorAll(selector))button.setAttribute('aria-pressed',String(Object.values(button.dataset)[0]===key));
+  }
+  const actions=document.querySelectorAll('[data-action]');
+  for(const button of actions)button.onclick=()=>{mode=button.dataset.action;elapsed=0;pressed('[data-action]',mode);};
+  for(const button of document.querySelectorAll('[data-weapon]'))button.onclick=()=>{
+    weaponId=button.dataset.weapon;weaponSelect.value=weaponId;pressed('[data-weapon]',weaponId);
+  };
+  for(const button of document.querySelectorAll('[data-view]'))button.onclick=()=>{
+    view=button.dataset.view;pressed('[data-view]',view);
+  };
+  $('hat').onclick=()=>{hat=!hat;$('hat').setAttribute('aria-pressed',String(hat));};
+  $('game-size').onclick=()=>{
+    zoom=zoom==='large'?'game':'large';$('game-size').setAttribute('aria-pressed',String(zoom==='game'));
+  };
+  $('pause').onclick=()=>{
+    playing=!playing;$('pause').textContent=playing?'정지':'재생';$('pause').setAttribute('aria-pressed',String(!playing));
+  };
+  $('phase').oninput=()=>{
+    if(playing)$('pause').click();elapsed=+$('phase').value/100*durations[mode];
+  };
+  function render(now){
+    if(playing)elapsed+=Math.min(.1,(now-previous)/1000);
+    previous=now;
+    const phase=elapsed/durations[mode]%1;
+    if(playing)$('phase').value=Math.round(phase*100);
+    const traces={};
+    for(const {canvas,ctx} of panels){
+      const {width,height,dataset}=canvas;
+      const bg=ctx.createRadialGradient(width/2,134,25,width/2,140,185);
+      bg.addColorStop(0,'#565043');bg.addColorStop(1,'#292720');ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
+      ctx.strokeStyle='#b9a88839';ctx.beginPath();ctx.moveTo(18,218);ctx.lineTo(width-18,218);ctx.stroke();
+      traces[dataset.body]=paintCharacter(ctx,width/2,218,zoom==='large'?1.12:.48,dataset.body,mode,phase,weaponId,hat,view==='left'?'side':view,view==='left',1,slots);
+    }
+    window.characterArtReview={traces,phase,mode,weaponId,hat,zoom,view,slots:{...slots},frames:(window.characterArtReview?.frames||0)+1};
+    requestAnimationFrame(render);
+  }
+  api.ready.then(()=>requestAnimationFrame(render)).catch(()=>{
+    $('load-status').hidden=false;
+  });
+})();

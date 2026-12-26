@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>검성전인 · 풍진 복식 검수</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171613;color:#eee5d4;font:15px/1.55 system-ui,sans-serif}
+main{width:min(1220px,100% - 32px);margin:32px auto 56px}h1{margin:0;color:#f5dbad;font-size:26px;letter-spacing:-.03em}header p{color:#bdb29c;margin:6px 0 17px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.group{display:inline-flex;flex-wrap:wrap;gap:4px}
+button,select{min-height:37px;padding:5px 12px;border:1px solid #564a37;border-radius:5px;background:#2a241c;color:#e9d9be;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#54402a;border-color:#c49a61;color:#fff0cb}button:focus-visible,input:focus-visible{outline:2px solid #e3b670;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:17px 0}
+figure{margin:0;background:#251f19;border:1px solid #4d4334;border-radius:8px;overflow:hidden;text-align:center}canvas{display:block;width:100%;height:auto}figcaption{padding:6px;color:#f1d9af}
+.scrub{display:flex;gap:12px;align-items:center;color:#d5bea1}.scrub input{width:min(410px,67vw);accent-color:#bf955e}#load-status{color:#eea483}
+@media(max-width:720px){main{margin-top:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.group button{padding:4px 8px}}
+</style></head>
+<body><main><header><h1>풍진 복식 · 네 체형 검수</h1>
+<p>풍진·흑천·이계의 부위를 섞고, 같은 동작과 방향에서 손잡이와 옷의 겹침을 확인합니다.</p></header>
+<div class="bar">
+  <div class="group" role="group" aria-label="방향">
+    <button type="button" data-view="front" aria-pressed="true">정면</button><button type="button" data-view="side" aria-pressed="false">오른쪽</button><button type="button" data-view="back" aria-pressed="false">후면</button><button type="button" data-view="left" aria-pressed="false">왼쪽</button>
+  </div>
+  <div class="group" role="group" aria-label="동작">
+    <button type="button" data-action="stand" aria-pressed="true">서기</button><button type="button" data-action="walk" aria-pressed="false">걷기</button><button type="button" data-action="fly" aria-pressed="false">경공</button><button type="button" data-action="slash" aria-pressed="false">가로베기</button>
+  </div>
+  <div class="group" role="group" aria-label="무기">
+    <button type="button" data-weapon="rift_sword" aria-pressed="true">이계 검</button><button type="button" data-weapon="pungjin_sword" aria-pressed="false">풍진 검</button><button type="button" data-weapon="none" aria-pressed="false">맨손</button>
+  </div>
+  <button type="button" id="hat" aria-pressed="false">풍진 삿갓</button><button type="button" id="game-size" aria-pressed="false">인게임 크기</button><button type="button" id="pause" aria-pressed="false">정지</button>
+</div>
+<div class="bar" aria-label="장착 부위">
+  <label>삿갓 <select data-costume="hat"></select></label><label>갑의 <select data-costume="armor"></select></label><label>바지 <select data-costume="pants"></select></label><label>신 <select data-costume="shoes"></select></label><label>무기 <select id="weapon-select"></select></label>
+</div>
+<section class="grid" aria-label="네 체형">
+  <figure><canvas width="278" height="246" data-body="male" aria-label="남성의 복식 검수"></canvas><figcaption>남성</figcaption></figure>
+  <figure><canvas width="278" height="246" data-body="female" aria-label="여성의 복식 검수"></canvas><figcaption>여성</figcaption></figure>
+  <figure><canvas width="278" height="246" data-body="elder" aria-label="노년 남성의 복식 검수"></canvas><figcaption>노년 남성</figcaption></figure>
+  <figure><canvas width="278" height="246" data-body="elderFemale" aria-label="노년 여성의 복식 검수"></canvas><figcaption>노년 여성</figcaption></figure>
+</section>
+<label class="scrub">프레임 위치 <input id="phase" type="range" min="0" max="99" value="0"></label>
+<p id="load-status" hidden>검수용 그림을 불러오지 못했습니다.</p>
+</main><script src="character-rig.js"></script><script src="material-preview.js"></script></body></html>
