@@ -8,8 +8,9 @@
   const cloth=asset('art/pungjin-atlas.png'),heads=asset('art/heads-atlas.png');
   const turningCloth=asset('art/pungjin-turn-atlas.png'),turningHeads=asset('art/heads-turn-atlas.png');
   const hands=asset('art/hands-atlas.png');
+  const craftedHeadgear=asset('art/crafted-headgear.png');
   const weaponSets={pungjin:'풍진',heukcheon:'흑천',rift:'이계',iron:'철혈',seokrin:'석린',starter:'무명',saint:'검성',
-    hanwol:'한월',noejeong:'뇌정',jeokha:'적하',cheonwon:'천원'};
+    hanwol:'한월',noejeong:'뇌정',jeokha:'적하',cheonwon:'천원',taeheo:'태허',geongon:'건곤',muryang:'무량'};
   const sets={...weaponSets};
   const weaponNames={fist:'권갑',sword:'검',saber:'도',spear:'창',axe:'부'};
   const weapons={};
@@ -22,6 +23,18 @@
     R_ring:{image:relicJewelry,rect:[1138,160,443,391],slots:ringSlots,label:'검성의 반지 · 음'},
     R_ring2:{image:relicJewelry,rect:[1674,151,458,402],slots:ringSlots,label:'검성의 반지 · 양'}
   };
+  const craftedJewelry=asset('art/crafted-jewelry.png');
+  const craftedJewelryRects=[
+    [[79,10,273,393],[452,8,336,407],[856,63,333,299]],
+    [[79,429,273,397],[452,426,336,403],[856,484,333,299]],
+    [[83,850,272,394],[452,847,336,405],[856,905,333,298]]
+  ];
+  for(const [tier,prefix] of ['L','U','Z'].entries()){
+    const label=['태허','건곤','무량'][tier];
+    for(const [index,[slot,slots,name]] of [['acc',['acc'],'옥패'],['neck',['neck'],'목걸이'],['ring',ringSlots,'반지']].entries()){
+      accessories[prefix+'_'+slot]={image:craftedJewelry,rect:craftedJewelryRects[tier][index],slots,label:label+' '+name};
+    }
+  }
   const namedWeapons={
     starter:{fist:'철권갑',sword:'청강검',saber:'유엽도',spear:'백철창',axe:'개산부'},
     saint:{fist:'검성의 권갑 · 무형',sword:'검성의 검 · 무명',saber:'검성의 도 · 무한',spear:'검성의 창 · 무극',axe:'검성의 부 · 무애'}
@@ -37,10 +50,14 @@
     hanwol:{sword:[[84,309],[366,20]],saber:[[98,309],[330,20]],spear:[[133,277],[378,15]],axe:[[112,279],[286,79]]},
     noejeong:{sword:[[86,305],[361,13]],saber:[[90,314],[333,12]],spear:[[133,271],[378,10]],axe:[[128,276],[284,72]]},
     jeokha:{sword:[[82,312],[372,17]],saber:[[88,314],[328,14]],spear:[[114,274],[384,11]],axe:[[113,280],[287,74]]},
-    cheonwon:{sword:[[80,316],[373,13]],saber:[[82,317],[331,10]],spear:[[117,270],[385,7]],axe:[[117,273],[287,77]]}
+    cheonwon:{sword:[[80,316],[373,13]],saber:[[82,317],[331,10]],spear:[[117,270],[385,7]],axe:[[117,273],[287,77]]},
+    taeheo:{sword:[[68,254],[310,13]],saber:[[79,251],[263,12]],spear:[[101,234],[307,10]],axe:[[103,236],[221,61]]},
+    geongon:{sword:[[68,251],[310,13]],saber:[[80,250],[266,11]],spear:[[102,231],[308,11]],axe:[[102,235],[221,60]]},
+    muryang:{sword:[[67,250],[310,12]],saber:[[79,250],[266,11]],spear:[[103,232],[309,11]],axe:[[102,234],[223,61]]}
   };
   const gauntletRects={iron:[0,0,153,242],seokrin:[0,0,157,281],starter:[0,0,158,253],saint:[0,0,165,295],
-    hanwol:[0,0,174,261],noejeong:[0,0,163,303],jeokha:[0,0,181,270],cheonwon:[0,0,163,313]};
+    hanwol:[0,0,174,261],noejeong:[0,0,163,303],jeokha:[0,0,181,270],cheonwon:[0,0,163,313],
+    taeheo:[0,0,150,256],geongon:[0,0,150,256],muryang:[0,0,150,256]};
   for(const [set,label] of Object.entries(weaponSets))for(const [kind,name] of Object.entries(weaponNames)){
     const [origin,tip]=mounts[set][kind]||[null,null];
     weapons[set+'_'+kind]={label:namedWeapons[set]?.[kind]||label+' '+name,kind,image:asset('art/'+set+'-'+kind+'.png'),origin,tip,rect:gauntletRects[set],
@@ -58,6 +75,27 @@
   const sideCloth={vest:[138,35,245,391],tails:[966,31,281,408],hat:[47,543,354,240],forearm:[998,470,256,386]};
   const backCloth={vest:[523,30,306,392],tails:[1380,33,308,407],hat:[451,546,433,215],boot:[1445,484,187,344]};
   const costumeAtlases={
+    taeheo:{image:asset('art/taeheo-atlas.png'),vest:[[74,46,277,320],[472,48,174,327],[769,48,271,317]],
+      tails:[[71,399,277,311],[450,400,207,310],[768,397,268,311]],
+      hatImage:craftedHeadgear,hatViews:[[109,19,259,359],[526,22,189,352],[921,18,264,359]],
+      hatWidths:[1.17,.94,1.17],hatHeights:[30,31,30],hatOffset:-32,
+      flipSideHat:true,faceWindows:[[0,0,.53,12],[.11,0,.55,12]],
+      upperArm:[1186,395,155,320],forearm:[135,770,136,282],thigh:[448,747,197,315],shin:[833,765,150,298],
+      boot:[1157,813,215,229],tailHeight:59},
+    geongon:{image:asset('art/geongon-atlas.png'),vest:[[54,36,316,322],[480,37,173,324],[748,38,314,317]],
+      tails:[[57,388,310,332],[437,385,224,334],[750,387,305,331]],
+      hatImage:craftedHeadgear,hatViews:[[98,392,279,375],[490,393,293,380],[911,392,282,378]],
+      hatWidths:[1.2,1.22,1.2],hatHeights:[37,37,37],hatOffset:-28,
+      flipSideHat:true,faceWindows:[[0,4,.36,11],[.33,4,.32,11]],
+      upperArm:[1166,380,176,339],forearm:[136,757,138,290],thigh:[445,745,210,318],shin:[821,759,150,301],
+      boot:[1152,801,223,235],tailHeight:54},
+    muryang:{image:asset('art/muryang-atlas.png'),vest:[[76,37,276,314],[472,35,168,318],[757,32,284,315]],
+      tails:[[48,363,335,357],[442,365,229,357],[747,365,314,356]],
+      hatImage:craftedHeadgear,hatViews:[[106,789,271,386],[483,791,304,382],[910,790,287,383]],
+      hatWidths:[1.2,1.17,1.2],hatHeights:[39,39,39],hatOffset:-23,
+      flipSideHat:true,faceWindows:[[0,-1,.34,10],[.27,-2,.23,9]],
+      upperArm:[1170,368,169,340],forearm:[134,753,136,295],thigh:[442,740,216,324],shin:[830,756,154,304],
+      boot:[1143,801,248,233],tailHeight:57},
     jeokha:{image:asset('art/jeokha-atlas.png'),vest:[[71,42,286,320],[476,40,174,321],[764,40,286,318]],
       tails:[[49,384,318,338],[450,384,208,334],[754,383,310,337]],hat:[1091,109,333,174],
       upperArm:[1174,388,154,333],forearm:[137,757,141,300],thigh:[437,744,226,321],shin:[826,759,158,305],
@@ -188,10 +226,22 @@
     }
     arm(near,false);
     const faceRect=(side?sideFaces:back?backFaces:faces)[body],headWidth=spec.head*(side?1.17:1);
-    sprite(ctx,side||back?turningHeads:heads,faceRect,head.x-headWidth/2,head.y-18,headWidth,32);
-    if(hat&&hatLook?.hatViews){
+    const drawFace=()=>sprite(ctx,side||back?turningHeads:heads,faceRect,head.x-headWidth/2,head.y-18,headWidth,32);
+    const wearsDirectionalHat=hat&&hatLook?.hatViews;
+    drawFace();
+    if(wearsDirectionalHat){
       const width=headWidth*hatLook.hatWidths[direction];
-      sprite(ctx,hatLook.hatImage,hatLook.hatViews[direction],head.x-width/2,head.y+hatLook.hatOffset,width,hatLook.hatHeights[direction]);
+      ctx.save();ctx.translate(head.x,head.y);
+      if(side&&hatLook.flipSideHat)ctx.scale(-1,1);
+      sprite(ctx,hatLook.hatImage,hatLook.hatViews[direction],-width/2,hatLook.hatOffset,width,hatLook.hatHeights[direction]);
+      ctx.restore();
+      const faceWindow=hatLook.faceWindows?.[direction];
+      if(faceWindow){
+        const [xOffset,yOffset,widthRatio,height]=faceWindow;
+        ctx.save();ctx.beginPath();
+        ctx.ellipse(head.x+headWidth*xOffset,head.y+yOffset,headWidth*widthRatio,height,0,0,2*Math.PI);
+        ctx.clip();drawFace();ctx.restore();
+      }
     }else if(hat){
       const width=hatLook?.hatWidth||52,height=hatLook?.hatHeight||19;
       const offset=hatLook?.hatOffset??(height>24?-37:-28);

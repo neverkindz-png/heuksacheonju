@@ -5,6 +5,7 @@ if(typeof RELEASE_TEST_BUILD!=='undefined'&&RELEASE_TEST_BUILD){
   const textures=window.TexturedLayeredCharacter;
   const kinds=['fist','sword','saber','spear','axe'];
   const starterWeapons={w_cgg:'fist',w_cg:'sword',w_yy:'saber',w_bcc:'spear',w_gsb:'axe'};
+  const craftedSets={L_:'taeheo',U_:'geongon',Z_:'muryang'};
   const types={male:'남성',female:'여성',elder:'노년 남성',elderFemale:'노년 여성'};
   const mode={source:'off',body:'male',sample:{hat:'pungjin',armor:'pungjin',pants:'pungjin',shoes:'pungjin',weapon:'rift_sword'}};
   const storeSlots=()=>Object.fromEntries(['hat','armor','pants','shoes'].map(slot=>[slot,slotSet(P.equip[slot],slot)]));
@@ -20,6 +21,8 @@ if(typeof RELEASE_TEST_BUILD!=='undefined'&&RELEASE_TEST_BUILD){
     if(id===gsetId(4,slot))return 'jeokha';
     if(id===gsetId(5,slot))return 'cheonwon';
     if(id==='R_'+slot)return 'saint';
+    const prefix=id.slice(0,2);
+    if(craftedSets[prefix]&&id===prefix+slot)return craftedSets[prefix];
     if(['C0_', 'C1_', 'C2_'].some(prefix=>id===prefix+slot))return 'starter';
     return null;
   }
