@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 21:36:26 bb5d563 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 22:02:32 454c03d · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3382,7 +3382,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 21:36:26 bb5d563 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-26 22:02:32 454c03d · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -8722,8 +8722,8 @@ const patchArtUrl=file=>new URL(file,patchArtBase).href;
     const r=old(...a);
     const box=$('cprog');if(!box)return r;
     const all=Object.values(MG);
-    const PR=[[1,'일반무공 극','#d8c8a0'],[2,'상승무공 극','#b48cff'],[3,'절세무공 극','#ffb347'],[4,'태초무공 극','#ff8a6a']].map(([t,n,c])=>{
-      const list=all.filter(g=>t===4?g.taecho:g.tier===t&&!g.taecho);   /* 태초무공은 절세와 따로 센다 (사용자 2026-12-16) */
+    const PR=[[1,'일반무공 극','#d8c8a0'],[2,'상승무공 극','#b48cff'],[3,'절세무공 극','#ffb347'],[4,'태초무공 극','#7adccc'],[5,'이계무공 극','#d59bff']].map(([t,n,c])=>{
+      const list=all.filter(g=>t===5?g.outerArt:t===4?g.taecho&&!g.outerArt:g.tier===t&&!g.taecho);   /* 태초무공은 절세와, 이계무공은 태초무공과 따로 센다 (사용자 2026-12-16 · 12-26) */
       const v=list.filter(g=>(t===1||(P.learned||[]).includes(g.id))&&(P.mast[g.id]||0)>=99.99).length;
       return [n,v,list.length,c];
     });
@@ -13126,6 +13126,8 @@ const WARDROBE_SETS=[
 ].map((set,level)=>({...set,hp:300+100*level,atk:16+Math.floor(1.5*level)}))
  .filter(set=>set.key==='pj'||set.key==='T_');
 WARDROBE_SETS.push({key:'IR_',name:'이계',items:GSET_PARTS.map(part=>'IR_'+part),hp:1200,atk:29});
+/* 천외 세트 (사용자 2026-12-26). 강화 단계는 같은 Q.tEnh 를 쓴다. 장비는 뒤에 오는 zw_outer_set.js 에서 만든다 */
+WARDROBE_SETS.push({key:'OW_',name:'천외',items:GSET_PARTS.map(part=>'OW_'+part),hp:1500,atk:36});
 /* 장신구 전용 반납(사용자 2026-12-20): 옥패·목걸이·반지 음·반지 양을 모두 4강으로 만들어 반납하면 한 벌 보너스의 3분의 1(4강이면 3배)을 받는다. */
 for(const base of [...WARDROBE_SETS]){
   const items=['acc','neck','ring','ring2'].map(part=>base.key==='pj'?gsetId(0,part):base.key+part);
@@ -13176,7 +13178,7 @@ function wardrobeItems(set){
     $('itabs').appendChild(tab);
     if(invTab!=='wardrobe'){pending=null;return;}
     const panel=$('bag');
-    panel.innerHTML='<p>풍진·흑천·이계의 옷 4부위와 무기 5종을 4강으로 올려 가방이나 보관함에서 영구 반납하면 세트마다 한 번씩 능력치가 크게 오릅니다(4강 반납만 가능). 옥패·목걸이·반지 둘은 장신구 4종만 따로 반납합니다.</p>';
+    panel.innerHTML='<p data-wardrobe-rule style="margin:0 0 8px;padding:9px 11px;border:1px solid #d6aa4f;border-radius:4px;background:#3a2716;color:#ffe0a0;line-height:1.55"><b style="font-size:15px">4강 장비만 반납할 수 있습니다</b><br>한 벌의 모든 부위가 4강이어야 합니다. 0강에서 3강까지는 반납되지 않습니다.</p><p>풍진·흑천·이계·천외의 옷 4부위와 무기 5종을 모아 가방이나 보관함에서 영구 반납하면 세트마다 한 번씩 능력치가 크게 오릅니다. 옥패·목걸이·반지 둘은 장신구 4종만 따로 반납합니다.</p>';
     const summary=document.createElement('p');
     summary.textContent=`누적 효과 · 체력 +${wardrobeBonus('hp').toLocaleString()} · 공격력 +${wardrobeBonus('atk')}`;
     panel.appendChild(summary);
@@ -13197,6 +13199,14 @@ function wardrobeItems(set){
       const gain=done?(Q.wardrobeGain?.[set.key]>0?WARDROBE_4_GAIN:0):WARDROBE_4_GAIN;
       label.textContent=`${set.name} · 체력 +${Math.round(set.hp*(1+gain)).toLocaleString()} · 공격력 +${Math.round(set.atk*(1+gain))} · ${upgrade?`반납 완료 · 4강 추가 반납 ${items.length-unavailable.length}/${items.length}`:done?'반납 완료':`${items.length-unavailable.length}/${items.length}`}`;
       row.appendChild(label);
+      if(!done||upgrade){
+        const max=wardrobeMaxCount(set),need=document.createElement('b');
+        need.dataset.wardrobeMax=set.key;
+        need.style.cssText='display:block;margin-top:3px';
+        need.style.color=max===set.items.length?'#a8e08a':'#ffd36a';
+        need.textContent='4강 '+max+'/'+set.items.length+' · 4강만 반납 가능';
+        label.appendChild(need);
+      }
       const icons=document.createElement('div');
       icons.className='wardrobe-item-icons';
       for(const id of set.items)icons.appendChild(equipmentItemIcon(ITEMS[id]));
@@ -13216,7 +13226,7 @@ function wardrobeItems(set){
         row.appendChild(detail);
         const button=document.createElement('button');
         button.className='sm';
-        button.textContent=pending===set.key?'영구 반납 확정':'반납 확인';
+        button.textContent=pending===set.key?'영구 반납 확정':wardrobeAllMax(set)?'반납 확인':'4강 필요';
         button.disabled=unavailable.length>0||!wardrobeAllMax(set);
         button.onclick=()=>{
           const current=wardrobeItems(set);
@@ -13228,6 +13238,8 @@ function wardrobeItems(set){
           if(pending!==set.key){pending=set.key;renderInv();return;}
           window.recordFullSetLooks();
           for(const {id,source} of current)P[source].splice(P[source].indexOf(id),1);
+          /* 천외 장비는 남은 것이 없으면 강화 단계도 지운다. 두면 다음에 주운 새것이 바로 4강이 된다 */
+          if(set.key.startsWith('OW_'))for(const id of set.items)if(!window.outerGearOwned?.(id)&&Q.tEnh)Q.tEnh[id]=0;
           (Q.wardrobeGain??={})[set.key]=WARDROBE_4_GAIN;
           (Q.wardrobeSets??={})[set.key]=true;
           pending=null;
@@ -13373,7 +13385,8 @@ const PRIMARY_MARTIALS=new Set();
   }
 }
 function martialPrimaryLabel(g){
-  if(g.taecho)return '<span class="mg-taecho-label">'+(g.outerArt?'이계':'태초')+' · </span>';
+  if(g.outerArt)return '<span class="mg-outer-label">이계 · </span>';
+  if(g.taecho)return '<span class="mg-taecho-label">태초 · </span>';
   return PRIMARY_MARTIALS.has(g.id)
     ? '<span class="mg-primary-label" style="color:#ffd179;font-size:.88em">주력 · </span>'
     : '';
@@ -13384,6 +13397,10 @@ function martialPrimaryLabel(g){
     #mglist .mg-taecho-label{color:#7adccc;font-size:.88em}
     #mglist .mgi:has(.mg-taecho-label)>small{color:#9ce8db!important}
     #mglist .mgi:has(.mg-taecho-label) .mb>i{background:#55ac9e}
+    #mglist .mg-outer-label{color:#d59bff;font-size:.88em}
+    #mglist .mgi:has(.mg-outer-label)>small{color:#e3bcff!important}
+    #mglist .mgi:has(.mg-outer-label) .mb>i{background:#a45be0}
+    #mglist .mg-kind{grid-column:1/-1;flex-basis:100%;margin:8px 0 0;padding:4px 8px;border-left:3px solid;background:#0004;font-size:13px;font-weight:700}
   `;
   document.head.append(style);
 }
@@ -22393,6 +22410,36 @@ const OUTER_BOOKS=[];
     const image=canvas.toDataURL();icons.set(key,image);return image;
   };
 
+  /* ---------- 무공 창: 태초무공과 이계무공을 따로 묶는다 (사용자 2026-12-26 「엄연히 다르지 않나」) ---------- */
+  const KIND=[['일반 · 상승 · 절세무공','#ffd08a'],['태초무공','#7adccc'],['이계무공','#d59bff']];
+  const relabel=root=>{for(const span of root?.querySelectorAll('span')||[])if(span.textContent.includes('태초')&&!span.children.length)span.textContent=span.textContent.replace('태초','이계');};
+  const isOuter=root=>{const name=root?.querySelector('b')?.textContent;return Object.values(OUTER_ARTS).some(art=>art.name===name);};
+  const menu0=renderMG;
+  renderMG=function(...args){
+    const result=menu0(...args),grid=document.querySelector('#mglist .mgrid');
+    if(!grid||!LINES[mgTab])return result;
+    const groups=[[],[],[]];
+    for(const cell of [...grid.querySelectorAll(':scope>.mgi')])groups[cell.querySelector('.mg-outer-label')?2:cell.querySelector('.mg-taecho-label')?1:0].push(cell);
+    if(groups[1].length||groups[2].length){
+      const nodes=[];
+      groups.forEach((cells,i)=>{
+        if(!cells.length)return;
+        const head=document.createElement('div');head.className='mg-kind';head.textContent=KIND[i][0];head.style.color=head.style.borderColor=KIND[i][1];
+        nodes.push(head,...cells);
+      });
+      grid.replaceChildren(...nodes);
+    }
+    const detail=document.querySelector('#mglist .idet');
+    if(isOuter(detail))relabel(detail);
+    return result;
+  };
+  const char0=renderChar;
+  renderChar=function(...args){
+    const result=char0(...args);
+    for(const name of document.querySelectorAll('#cmrow b'))if(Object.values(OUTER_ARTS).some(art=>art.name===name.textContent))relabel(name.parentElement);
+    return result;
+  };
+
   /* ---------- 무형검 ---------- */
   const FORM_SPEED=1.2;
   /* 계열별 위력 보정: 500초씩 재니 보정 없이도 모두 1.18~1.23배였다. 휘두르는 속도에 상한이 있는 권(1초 6번)은 못 빨라진 몫이 한 대의 위력으로 바뀐다 (측정값은 클로드패치\이계의층_인수인계.md) */
@@ -22687,12 +22734,14 @@ const OUTER_FLOORS=[
       내공 한도 60,000 → 100,000 (99_inner_power) · 단련 한도 +25 (33_training) · 연공 한도 확장 (71_yeongong)
    2) 15장을 마치면 다른 무림인도 한 경지씩 자란다. 무혼을 다음 경지의 같은 자리로 옮기므로 서로의 순서(교주 > 2인자)는 바뀌지 않는다.
       전대 마교주는 무혼이 멈춘 사람이라 그대로다. 사공무(사파 1인자)는 생사경에 머물고 백무진은 그 아래다. */
-const OUTER_REALM=Object.freeze({name:'천외경 초입',threshold:4300,color:'#c79bff'});
-const OUTER_PEAK=Object.freeze({name:'천외경 절정',threshold:4710,color:'#ff9fb4'});
+const OUTER_REALM=Object.freeze({name:'천외경 초입',threshold:4300,color:'#2bffa8'});
+const OUTER_PEAK=Object.freeze({name:'천외경 절정',threshold:4710,color:'#ff9d1f'});
 /* 이계의 열 사람(왕을 모시는 열)의 경지. 주인공은 아직 닿을 길이 없다: 지금의 끝은 4,710이다.
    훗날 무혼이 여기에 닿으면 15장의 참월·진악도 쓰러뜨릴 수 있다 (zw_quest_engine.js 의 duel, 사용자 2026-12-26).
    닿을 길이 생기기 전에는 경지 사다리에 적지 않는다 */
-const OUTER_SUPREME=Object.freeze({name:'천외경 초절정',threshold:5200,color:'#ff6f7d'});
+const OUTER_SUPREME=Object.freeze({name:'천외경 초절정',threshold:5200,color:'#f05bff'});
+/* 빨간 경지 색은 쓰지 않는다 (사용자 2026-12-26). 공허경 붉은색 → 연한 남보라, 붉은 기가 돌던 현경 → 분홍, 천외경은 또렷한 색 */
+const REALM_RECOLOR=Object.freeze({'현경':'#ff8fe0','공허경':'#a393ff'});
 window.outerRealm=()=>!!P&&(P.realmCap||0)>=14&&(P.wongi||0)>=OUTER_REALM.threshold;
 /* 15장을 한 번이라도 마쳤는가. 「다시 하기」로 진행이 잠시 지워져도 유지한다 */
 window.outerEra=()=>!!Q&&(!!Q.outerEra||!!Q.storyGot?.[15]||storyPhase(15)>=1);
@@ -22701,13 +22750,14 @@ window.outerEra=()=>!!Q&&(!!Q.outerEra||!!Q.storyGot?.[15]||storyPhase(15)>=1);
   const name0=visibleRealmName;
   visibleRealmName=function(rank,wongi=P.wongi){return outerOf(rank,wongi)?.name||name0(rank,wongi);};
   const color0=realmColor;
-  realmColor=function(level,wongi=0){return outerOf(Math.floor(canonicalRealm(level)),wongi)?.color||color0(level,wongi);};
+  realmColor=function(level,wongi=0){return outerOf(Math.floor(canonicalRealm(level)),wongi)?.color||REALM_RECOLOR[visibleRealmName(Math.floor(canonicalRealm(level)),wongi)]||color0(level,wongi);};
   const rows0=realmLadderRows;
   realmLadderRows=function(){return [...rows0(),...[OUTER_REALM,OUTER_PEAK].map(r=>({name:r.name,threshold:r.threshold,key:r.name}))];};
   const ladder0=drawCharacterLadder;
   drawCharacterLadder=function(...args){
     const result=ladder0(...args);
     [...document.querySelectorAll('#char-realm-ladder li')].slice(-2).forEach((li,i)=>{const s=li.querySelector('span');if(s)s.style.color=[OUTER_REALM,OUTER_PEAK][i].color;});
+    for(const s of document.querySelectorAll('#char-realm-ladder li>span')){const color=REALM_RECOLOR[s.firstChild?.textContent];if(color)s.style.color=color;}
     return result;
   };
   /* 천외경 초입은 두 단계, 절정은 세 단계만큼 공격과 치명타가 더해진다 */
@@ -24461,7 +24511,7 @@ body.sa-in #quest{display:none}
     lobby.append(kind);
     if(duel){
       lobby.append(node('p',`무혼 순위표 위에서부터 ${DUEL_LIMIT}명이 한 사람씩 나서 1:1로 맞붙는 토너먼트입니다. 문파와 상관없이 오직 개인의 무위로 겨룹니다. 흑사천주가 나서면 그 한 자리를 차지합니다.`));
-      lobby.append(node('p','싸움은 필드와 똑같은 무공·공속·피해·경지로 진행됩니다. 태초무공·비전무공·필살기는 쓸 수 없습니다(문파대전과 같은 규칙).','dim'));
+      lobby.append(node('p','싸움은 필드와 똑같은 무공·공속·피해·경지로 진행됩니다. 태초무공·이계무공·비전무공·필살기는 쓸 수 없습니다(문파대전과 같은 규칙).','dim'));
     }else{
       lobby.append(node('p','출전자는 무혼 순위표에 오른 실제 인물뿐입니다. 문파·소속·경지·무혼 모두 순위표 그대로이고, 문파마다 순위가 높은 사람부터 정한 인원까지 나섭니다. 순위에 오른 사람이 적은 문파는 적은 대로 싸웁니다.','dim'));
       lobby.append(node('p','강호의 문파가 두 곳씩 맞붙는 토너먼트입니다. 3명전은 문파마다 순위가 가장 높은 셋이 나서는 3:3입니다. 경기장 안의 싸움은 필드와 똑같은 무공·공속·피해·경지로 진행됩니다.'));
