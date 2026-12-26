@@ -11,17 +11,23 @@
   const craftedHeadgear=asset('art/crafted-headgear.png');
   const weaponSets={pungjin:'풍진',heukcheon:'흑천',rift:'이계',iron:'철혈',seokrin:'석린',starter:'무명',saint:'검성',
     hanwol:'한월',noejeong:'뇌정',jeokha:'적하',cheonwon:'천원',taeheo:'태허',geongon:'건곤',muryang:'무량'};
-  const sets={...weaponSets};
+  const sets={...weaponSets,golden:'황금단 도포'};
   const weaponNames={fist:'권갑',sword:'검',saber:'도',spear:'창',axe:'부'};
   const weapons={};
   // Accessories use the clothing rig's joints and do not affect its pose.
   const relicJewelry=asset('art/saint-jewelry.png');
   const ringSlots=['ring','ring2'];
+  const rareJewelry=asset('art/rare-jewelry.png');
+  const goldenSymbol=asset('art/golden-symbol.png');
   const accessories={
     R_acc:{image:relicJewelry,rect:[94,40,409,612],slots:['acc'],label:'검성의 옥패'},
     R_neck:{image:relicJewelry,rect:[550,34,520,621],slots:['neck'],label:'청심'},
     R_ring:{image:relicJewelry,rect:[1138,160,443,391],slots:ringSlots,label:'검성의 반지 · 음'},
-    R_ring2:{image:relicJewelry,rect:[1674,151,458,402],slots:ringSlots,label:'검성의 반지 · 양'}
+    R_ring2:{image:relicJewelry,rect:[1674,151,458,402],slots:ringSlots,label:'검성의 반지 · 양'},
+    J_valley:{image:rareJewelry,rect:[114,131,561,494],slots:ringSlots,label:'청류반지'},
+    J_adept:{image:rareJewelry,rect:[810,27,551,665],slots:['neck'],label:'현철목걸이'},
+    J_ash:{image:rareJewelry,rect:[1503,78,603,574],slots:ringSlots,label:'이계의 심환'},
+    golden_corps_symbol:{image:goldenSymbol,rect:[0,0,128,128],slots:['goldenSymbol'],label:'황금단 상징'}
   };
   const craftedJewelry=asset('art/crafted-jewelry.png');
   const craftedJewelryRects=[
@@ -87,6 +93,12 @@
   const sideCloth={vest:[138,35,245,391],tails:[966,31,281,408],hat:[47,543,354,240],forearm:[998,470,256,386]};
   const backCloth={vest:[523,30,306,392],tails:[1380,33,308,407],hat:[451,546,433,215],boot:[1445,484,187,344]};
   const costumeAtlases={
+    golden:{image:asset('art/golden-atlas.png'),vest:[[104,24,211,344],[480,21,167,342],[801,24,207,336]],
+      tails:[[58,371,299,350],[449,371,210,349],[769,372,286,348]],
+      hatImage:asset('art/golden-hood.png'),hatViews:[[0,0,32,38],[32,0,32,38],[64,0,32,38]],
+      hatWidths:[1.2,1.17,1.2],hatHeights:[36,36,36],hatOffset:-23,
+      upperArm:[1160,381,180,325],forearm:[123,756,150,303],thigh:[422,745,234,328],shin:[813,755,162,313],
+      boot:[1139,787,253,259],tailHeight:70},
     taeheo:{image:asset('art/taeheo-atlas.png'),vest:[[74,46,277,320],[472,48,174,327],[769,48,271,317]],
       tails:[[71,399,277,311],[450,400,207,310],[768,397,268,311]],
       hatImage:craftedHeadgear,hatViews:[[109,19,259,359],[526,22,189,352],[921,18,264,359]],
@@ -227,7 +239,7 @@
     ctx.save();ctx.translate(belly.x,belly.y);
     ctx.rotate((hip.x-chest.x)*-.015);
     sprite(ctx,coat?.image||clothSheet,coat?.vest[direction]||fabric.vest,-vestWidth/2,chest.y-belly.y-8,vestWidth,hip.y-chest.y+10);ctx.restore();
-    const necklace=accessories[slots.neck],tablet=accessories[slots.acc];
+    const necklace=accessories[slots.neck],tablet=accessories[slots.acc],symbol=accessories[slots.goldenSymbol];
     if(necklace&&!back){
       const width=vestWidth*(side?.22:.30);
       sprite(ctx,necklace.image,necklace.rect,chest.x-(side?width*.14:width/2),chest.y-3,width,width*.93);
@@ -235,6 +247,10 @@
     if(tablet&&!back){
       const width=vestWidth*.16;
       sprite(ctx,tablet.image,tablet.rect,hip.x-vestWidth*.27,hip.y-5,width,width*2.25);
+    }
+    if(symbol&&!back){
+      const size=vestWidth*.14;
+      sprite(ctx,symbol.image,symbol.rect,chest.x+vestWidth*(side?.05:.22)-size/2,chest.y+1,size,size);
     }
     arm(near,false);
     const faceRect=(side?sideFaces:back?backFaces:faces)[body],headWidth=spec.head*(side?1.17:1);
