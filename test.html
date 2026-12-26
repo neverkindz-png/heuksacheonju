@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 00:19:02 d1fbe9b · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 00:27:00 3d91290 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3382,7 +3382,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 00:19:02 d1fbe9b · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 00:27:00 3d91290 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -22961,7 +22961,6 @@ GCOL[OUTER_GRADE]='#35f2d0';
   start=function(...args){const result=start0.apply(this,args);if(running)rename();return result;};
 
   /* ---------- 강화 ---------- */
-  let useCore=false;
   const chanceOf=(id,core)=>Math.min(1,OUTER_ENH.chance[level(id)]+(core?OUTER_ENH.coreBonus:0));
   const man=v=>Math.round(v/10000).toLocaleString('ko-KR')+'만';
   /* roll 은 측정용이다. 게임에서는 넘기지 않는다 */
@@ -22977,49 +22976,17 @@ GCOL[OUTER_GRADE]='#35f2d0';
     rename();onGear();save();
     return won;
   }
-  window.OUTER_ENHANCE={attempt,level,mats,chanceOf};
-  window.outerEnhanceSection=(body,refresh)=>{
-    const have=OUTER_GEAR.filter(owned),bag=mats();
-    if(!have.length&&!bag.stone&&!bag.core&&!window.outerFloorsOpen?.())return;
+  window.OUTER_ENHANCE={attempt,level,mats,chanceOf,owned,bonus,man,names:BASE};
+  /* 강화 화면은 따로 띄우는 「천외 제단」(zw_outer_forge)이다. 예전 강화 창에는 들어가는 단추만 둔다 (사용자 2026-12-27) */
+  window.outerEnhanceSection=body=>{
+    const bag=mats();
+    if(!OUTER_GEAR.some(owned)&&!bag.stone&&!bag.core&&!window.outerFloorsOpen?.())return;
     const section=document.createElement('section');section.dataset.outerEnhance='1';
-    const head=document.createElement('p');head.className='tr-funds';
-    head.innerHTML='<b>천외 세트 · 재료 강화</b><br>이계의층 3층에서 모은 천외석으로 강화합니다. 성공률은 1강 80% · 2강 60% · 3강 40% · 4강 20%이고, 시도할 때마다 은자가 1,000만 · 1,100만 · 1,200만 · 1,300만 냥 듭니다. <b>실패하면 쓴 재료와 은자가 모두 사라집니다</b>(장비와 강화 단계는 그대로). 세트 효과는 다섯 부위를 갖추면 0강부터 모두 켜집니다.';
-    const funds=document.createElement('p');funds.className='tr-funds';
-    funds.textContent=`천외석 ${bag.stone.toLocaleString('ko-KR')}개 · 천외정수 ${bag.core.toLocaleString('ko-KR')}개 · 은자 ${Math.floor(P.silver).toLocaleString('ko-KR')}냥 `;
-    const label=document.createElement('label'),box=document.createElement('input');
-    box.type='checkbox';box.checked=useCore&&bag.core>0;box.disabled=bag.core<1;box.dataset.outerCore='1';
-    box.onchange=()=>{useCore=box.checked;refresh();};
-    label.append(box,' 천외정수를 함께 쓴다 (성공률 +30%)');funds.append(label);
-    if(TEST_MODE){
-      const add=document.createElement('button');add.type='button';add.className='sm';add.textContent='시험판 · 재료와 은자 채우기';
-      add.onclick=()=>{bag.stone+=2000;bag.core+=30;P.silver+=1000000000;save();refresh();};funds.append(' ',add);
-    }
-    const grid=document.createElement('div');grid.className='tr-grid';
-    for(const id of OUTER_GEAR){
-      const n=level(id),mine=owned(id),core=useCore&&bag.core>0,cost=OUTER_ENH.cost[n],fee=OUTER_ENH.silver[n];
-      const card=document.createElement('div');card.className='tr-card';
-      const row=document.createElement('div');row.className='gear-card-heading';
-      const name=document.createElement('b');name.className='tr-name';name.textContent=BASE[id]+' '+'★'.repeat(n)+'☆'.repeat(OUTER_ENH.max-n);
-      row.append(equipmentItemIcon(ITEMS[id]),name);
-      const state=document.createElement('small');
-      state.textContent=!mine?'아직 없음 · 이계의층 '+(['acc','neck','ring','ring2'].includes(id.slice(3))?'2층':'1층'):n>=OUTER_ENH.max?'4강 완료':`천외석 ${cost}개 · 은자 ${man(fee)} 냥 · 성공률 ${Math.round(chanceOf(id,core)*100)}%`;
-      const effect=document.createElement('small');
-      effect.textContent=[['atk','공격'],['def','방어'],['hp','체력']].filter(([k])=>ITEMS[id][k]).map(([k,t])=>`${t} +${bonus(id,k,n)}`+(n<OUTER_ENH.max?` → +${bonus(id,k,n+1)}`:'')).join(' · ');
-      const button=document.createElement('button');button.type='button';button.className='sm';button.dataset.outerEh=id;
-      button.textContent=n>=OUTER_ENH.max?'4강 완료':!mine?'장비 필요':bag.stone<cost?`천외석 ${cost-bag.stone}개 부족`:P.silver<fee?`은자 ${man(Math.max(10000,fee-P.silver))} 냥 부족`:`${n+1}강 시도`;
-      button.disabled=!mine||n>=OUTER_ENH.max||bag.stone<cost||P.silver<fee;
-      button.onclick=()=>{
-        const pct=Math.round(chanceOf(id,core)*100);
-        if(!confirm(`${BASE[id]} ${n+1}강 · 성공률 ${pct}%\n천외석 ${cost}개${core?', 천외정수 1개':''}와 은자 ${man(fee)} 냥을 씁니다. 실패하면 재료와 은자는 돌아오지 않습니다. 시도할까요?`))return;
-        const won=attempt(id,core);
-        if(won===null)return;
-        showTitle(won?`${BASE[id]} +${n+1}`:'강화 실패',won?'강화 성공':`천외석 ${cost}개와 은자 ${man(fee)} 냥이 사라졌다 · ${BASE[id]}은(는) 그대로다`);
-        refresh();
-      };
-      card.append(row,state,effect,button);grid.append(card);
-    }
-    section.append(head,funds,grid);
-    body.prepend(section);
+    const line=document.createElement('p');line.className='tr-funds';
+    line.textContent=`천외 장비는 따로 마련된 「천외 제단」에서 강화합니다. 천외석 ${bag.stone.toLocaleString('ko-KR')}개 · 천외정수 ${bag.core.toLocaleString('ko-KR')}개 `;
+    const open=document.createElement('button');open.type='button';open.className='sm';open.dataset.outerForge='1';open.textContent='천외 제단 열기';
+    open.onclick=()=>window.openOuterForge();
+    line.append(open);section.append(line);body.prepend(section);
   };
 
   /* ---------- 아이콘 ---------- */
@@ -23331,6 +23298,240 @@ GCOL[OUTER_GRADE]='#35f2d0';
         line.textContent='강화 · '+need(id);detail.append(line);
       }
     }
+    return result;
+  };
+}
+/* ===== Claude: zw_outer_forge ===== */
+/* 천외 제단: 이계의층 장비(천외 세트)만 쓰는 새 강화 화면 (사용자 2026-12-27)
+   장비를 고르고 → N강 단추를 누르면 → 기운을 모으는 연출 뒤에 성공 · 실패가 크게 찍힌다.
+   확률 · 재료 · 은자 규칙은 zw_outer_set 의 attempt 하나만 쓴다. 결과는 누른 순간에 정해지고 저장된다(연출 중에 닫아도 그대로다). */
+{
+  const E=window.OUTER_ENHANCE,GEAR=OUTER_GEAR,MAX=OUTER_ENH.max;
+  const LABEL=[['atk','공격'],['def','방어'],['hp','체력']];
+  const num=v=>Math.floor(v||0).toLocaleString('ko-KR');
+  const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
+  const style=document.createElement('style');
+  style.textContent=`
+    #of-panel{box-sizing:border-box;width:min(980px,calc(100vw - 20px));height:min(680px,calc(100vh - 20px));padding:0;overflow:hidden;color:#e6efe9;border:1px solid #2f7f74;border-radius:8px;background:#070b0d;box-shadow:0 24px 80px #000e}
+    #of-panel::backdrop{background:#020506d9}
+    #of-panel .of-all{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
+    #of-panel header{display:flex;align-items:center;gap:14px;padding:9px 14px;border-bottom:1px solid #1f4f4a;background:#0d1a1c}
+    #of-panel h2{margin:0;font-size:20px;letter-spacing:4px;color:#9ff3e2}
+    #of-panel .of-mats{flex:1;font-size:13px;color:#a9c4be}#of-panel .of-mats b{color:#ffe0a0;font-size:15px}
+    #of-panel button{font-family:inherit;cursor:pointer;color:#dff5ef;background:#12282a;border:1px solid #2f7f74;border-radius:4px;padding:7px 12px}
+    #of-panel button:disabled{cursor:default;color:#718884;border-color:#29403d;background:#0d1617}
+    #of-panel button:focus-visible{outline:2px solid #ffe0a0}
+    #of-panel .of-body{display:grid;grid-template-columns:188px minmax(0,1fr) 250px;min-height:0}
+    #of-panel .of-list{overflow:auto;padding:8px;border-right:1px solid #1a3836;display:grid;gap:5px;align-content:start}
+    #of-panel .of-item{position:relative;display:flex;align-items:center;gap:8px;text-align:left;padding:4px 6px;font-size:12.5px;background:#0c1517;border-color:#1f3d3a}
+    #of-panel .of-item img{width:36px;height:36px;object-fit:contain}
+    #of-panel .of-item span{flex:1;min-width:0}#of-panel .of-item em{font-style:normal;font-weight:800;font-size:13px}
+    #of-panel .of-item.on{border-color:#ffe0a0;background:#1c2a26}#of-panel .of-item.none{opacity:.42}
+    #of-panel .of-stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#05090b}
+    #of-panel canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+    #of-panel .of-side{padding:14px 12px;border-left:1px solid #1a3836;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.55}
+    #of-panel .of-name{font-size:17px;font-weight:800;color:#9ff3e2;word-break:keep-all}
+    #of-panel .of-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+    #of-panel .of-steps div{text-align:center;border:1px solid #29403d;border-radius:4px;padding:4px 0;color:#7f9691;font-size:12px}
+    #of-panel .of-steps b{display:block;font-size:14px}
+    #of-panel .of-steps .done{border-color:#c99a3a;color:#ffd77a;background:#2a2112}#of-panel .of-steps .next{border-color:#35f2d0;color:#dffff8;background:#0f2f2c}
+    #of-panel .of-chance{font-size:30px;font-weight:900;color:#ffe0a0;line-height:1.1}
+    #of-panel .short{color:#ff9c86}
+    #of-panel .of-go{font-size:20px;font-weight:900;padding:13px 0;letter-spacing:2px;border-color:#ffce6b;background:#5a3a12;color:#fff1cf}
+    #of-panel .of-go:not(:disabled):hover{background:#7a5019}
+    #of-panel .of-log{display:flex;flex-wrap:wrap;gap:3px}
+    #of-panel .of-log span{font-size:11px;font-weight:700;padding:2px 5px;border-radius:3px}
+    #of-panel .of-log .hit{background:#8b641c;color:#fff3d0}#of-panel .of-log .miss{background:#2b3437;color:#9fb0b2}
+    #bag .of-open{margin:6px 0 0}
+    @media(max-width:760px){#of-panel .of-body{grid-template-columns:1fr;grid-template-rows:auto minmax(180px,1fr) auto}#of-panel .of-list{display:flex;overflow-x:auto;border-right:0}#of-panel .of-item{flex:none}#of-panel .of-side{border-left:0;max-height:260px}#of-panel h2{font-size:16px;letter-spacing:1px}}`;
+  document.head.append(style);
+
+  const panel=el('dialog');panel.id='of-panel';panel.setAttribute('aria-labelledby','of-title');
+  const all=el('div','of-all'),head=el('header'),title=el('h2','','천외 제단');title.id='of-title';
+  const funds=el('div','of-mats'),close=el('button','','닫기 (Esc)');close.type='button';close.onclick=()=>panel.close();
+  head.append(title,funds,close);
+  const body=el('div','of-body'),list=el('div','of-list'),stage=el('div','of-stage'),side=el('div','of-side');
+  const canvas=el('canvas');stage.append(canvas);
+  const live=el('div');live.setAttribute('aria-live','assertive');live.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';stage.append(live);
+  body.append(list,stage,side);all.append(head,body);panel.append(all);document.body.append(panel);
+
+  let pick=null,core=false,log=[],scene={mode:'idle',at:0},frame=0,lastFx=[];
+  const now=()=>performance.now()/1000,CHARGE=2.1;
+  const busy=()=>scene.mode==='charge';
+  const image=new Map();
+  const icon=id=>{let im=image.get(id);if(!im){im=new Image();im.src=drawIcon(ITEMS[id],96);image.set(id,im);}return im;};
+
+  function renderList(){
+    list.replaceChildren(...GEAR.map(id=>{
+      const mine=E.owned(id),n=shownLevel(id),row=el('button','of-item'+(id===pick?' on':'')+(mine?'':' none'));
+      row.type='button';row.dataset.forge=id;row.disabled=busy();
+      const im=el('img');im.src=drawIcon(ITEMS[id],52);im.alt='';
+      const mark=el('em','',mine?(n?n+'강':'0강'):'없음');mark.style.color=['#a9c4be','#e9e2d2','#7fd0ff','#c79bff','#ffc94a'][mine?n:0];
+      row.append(im,el('span','',E.names[id].replace('천외 ','')),mark);
+      row.onclick=()=>{pick=id;scene={mode:'idle',at:now()};render();};
+      return row;
+    }));
+  }
+  /* 연출이 끝나기 전에는 결과를 미리 보여 주지 않는다 */
+  const shownLevel=id=>busy()&&id===scene.id?scene.from:E.level(id);
+  function renderFunds(){
+    const bag=E.mats();
+    funds.innerHTML=`천외석 <b>${num(bag.stone)}</b>개 · 천외정수 <b>${num(bag.core)}</b>개 · 은자 <b>${num(P.silver/10000)}</b>만 냥`;
+  }
+  function renderSide(){
+    side.replaceChildren();
+    if(!pick){side.append(el('div','','이계의층에서 얻은 천외 장비를 왼쪽에서 고르세요.'));return;}
+    const id=pick,mine=E.owned(id),n=shownLevel(id),bag=E.mats(),item=ITEMS[id];
+    side.append(el('div','of-name',E.names[id]+(n?` +${n}`:'')));
+    const steps=el('div','of-steps');
+    for(let i=1;i<=MAX;i++){const step=el('div',i<=n?'done':i===n+1?'next':'');step.append(el('b','',i+'강'),i<=n?'완료':Math.round(OUTER_ENH.chance[i-1]*100)+'%');steps.append(step);}
+    side.append(steps);
+    const stat=el('div');
+    stat.innerHTML=LABEL.filter(([k])=>item[k]).map(([k,t])=>`${t} ${num(item[k]+E.bonus(id,k,n))}`+(n<MAX?` → <b style="color:#9ff3e2">${num(item[k]+E.bonus(id,k,n+1))}</b>`:'')).join('<br>');
+    side.append(stat);
+    if(!mine){side.append(el('div','short','아직 얻지 못한 장비입니다. 이계의층 '+(['acc','neck','ring','ring2'].includes(id.slice(3))?'2층':'1층')+'에서 나옵니다.'));}
+    else if(n>=MAX)side.append(el('div','of-chance','4강 완료'));
+    else{
+      const cost=OUTER_ENH.cost[n],fee=OUTER_ENH.silver[n],useCore=core&&bag.core>0;
+      const rate=el('div','','성공 확률');rate.append(el('div','of-chance',Math.round(Math.min(1,OUTER_ENH.chance[n]+(useCore?OUTER_ENH.coreBonus:0))*100)+'%'));
+      const needs=el('div');
+      needs.append(el('div',bag.stone<cost?'short':'',`천외석 ${cost}개 (가진 것 ${num(bag.stone)}개)`),el('div',P.silver<fee?'short':'',`은자 ${E.man(fee)} 냥`));
+      const label=el('label'),box=el('input');box.type='checkbox';box.checked=useCore;box.disabled=bag.core<1||busy();box.dataset.forgeCore='1';
+      box.onchange=()=>{core=box.checked;renderSide();};label.append(box,' 천외정수 1개 더하기 (확률 +30%)');
+      const go=el('button','of-go',busy()?'강화 중…':bag.stone<cost?`천외석 ${cost-bag.stone}개 부족`:P.silver<fee?'은자 부족':`${n+1}강 강화`);
+      go.type='button';go.dataset.forgeGo='1';go.disabled=busy()||bag.stone<cost||P.silver<fee;
+      if(go.disabled&&!busy())go.style.fontSize='15px';
+      go.onclick=()=>begin(id);
+      side.append(rate,needs,label,go,el('small','','실패하면 재료와 은자만 사라집니다. 장비와 단계는 그대로입니다.'));
+    }
+    if(log.length){
+      const wins=log.filter(x=>x.won).length,wrap=el('div');wrap.append(el('small','',`이번 기록 · 성공 ${wins} · 실패 ${log.length-wins}`));
+      const marks=el('div','of-log');for(const x of log.slice(-16))marks.append(el('span',x.won?'hit':'miss',`${x.to}강 ${x.won?'성공':'실패'}`));
+      wrap.append(marks);side.append(wrap);
+    }
+    if(TEST_MODE){
+      const test=el('div'),fill=el('button','sm','시험판 · 재료 채우기'),gear=el('button','sm','시험판 · 한 벌 받기 · 0강으로');
+      fill.type=gear.type='button';fill.disabled=gear.disabled=busy();
+      fill.onclick=()=>{bag.stone+=2000;bag.core+=30;P.silver+=1000000000;save();render();};
+      gear.onclick=()=>{for(const x of GEAR){if(!E.owned(x))P.bag.push(x);(Q.tEnh??={})[x]=0;}onGear();render();};
+      test.style.cssText='display:grid;gap:5px;margin-top:auto';test.append(fill,gear);side.append(test);
+    }
+  }
+  function render(){renderFunds();renderList();renderSide();}
+
+  function begin(id){
+    if(busy())return;
+    const from=E.level(id),bag=E.mats(),useCore=core&&bag.core>0,cost=OUTER_ENH.cost[from];
+    const won=E.attempt(id,useCore);
+    if(won===null)return;
+    scene={mode:'charge',at:now(),id,from,won,cost,core:useCore,stones:Array.from({length:Math.min(24,cost)},(_,i)=>({a:i/Math.min(24,cost)*Math.PI*2+Math.random()*.3,r:150+Math.random()*70,d:Math.random()*.9,s:5+Math.random()*5}))};
+    live.textContent='';render();
+    const mine=scene;setTimeout(()=>{if(scene===mine)reveal();},CHARGE*1000+80);   /* 화면이 가려져 그리기가 멈춰도 결과는 나온다 */
+  }
+  function reveal(){
+    const {id,from,won}=scene;
+    log.push({id,to:from+1,won});if(log.length>60)log.shift();
+    scene={mode:won?'win':'lose',at:now(),id,from,cost:scene.cost};
+    lastFx=Array.from({length:won?26:16},()=>({a:Math.random()*Math.PI*2,v:won?120+Math.random()*190:30+Math.random()*70,s:3+Math.random()*7,r:Math.random()*6}));
+    live.textContent=`${E.names[id]} ${from+1}강 ${won?'성공':'실패'}`;
+    render();side.querySelector('[data-forge-go]')?.focus();
+  }
+
+  /* ---------- 제단 그림 ---------- */
+  function altar(g,w,h,t,heat){
+    const cx=w/2,cy=h*.5;
+    const sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#0a1518');sky.addColorStop(.62,'#0b1113');sky.addColorStop(1,'#030506');g.fillStyle=sky;g.fillRect(0,0,w,h);
+    /* 뒤쪽 돌기둥 */
+    for(const side of [-1,1])for(let i=0;i<2;i++){
+      const x=cx+side*(w*(.31+i*.13)),top=h*(.1+i*.09),wide=w*(.055-i*.012);
+      g.fillStyle=i?'#0f1b1e':'#152528';g.beginPath();g.moveTo(x-wide*.8,top+14);g.lineTo(x-wide*.2,top);g.lineTo(x+wide*.8,top+20);g.lineTo(x+wide,h*.8);g.lineTo(x-wide,h*.8);g.closePath();g.fill();
+      g.strokeStyle=`rgba(53,242,208,${.12+heat*.45})`;g.lineWidth=2;g.beginPath();g.moveTo(x-wide*.1,top+34);g.lineTo(x+wide*.25,top+74);g.lineTo(x-wide*.2,top+118);g.lineTo(x+wide*.1,h*.66);g.stroke();
+    }
+    /* 제단 */
+    g.fillStyle='#0c1416';g.beginPath();g.ellipse(cx,h*.83,w*.42,h*.105,0,0,7);g.fill();
+    g.fillStyle='#1a2c2f';g.beginPath();g.ellipse(cx,h*.79,w*.33,h*.08,0,0,7);g.fill();
+    g.fillStyle='#24393c';g.beginPath();g.ellipse(cx,h*.765,w*.25,h*.058,0,0,7);g.fill();
+    g.save();g.translate(cx,h*.765);g.scale(1,.23);g.rotate(t*(.12+heat*1.6));
+    g.strokeStyle=`rgba(53,242,208,${.3+heat*.6})`;g.lineWidth=3;
+    g.beginPath();g.arc(0,0,w*.2,0,7);g.stroke();g.beginPath();g.arc(0,0,w*.15,0,7);g.stroke();
+    for(let i=0;i<8;i++){const a=i*Math.PI/4;g.beginPath();g.moveTo(Math.cos(a)*w*.15,Math.sin(a)*w*.15);g.lineTo(Math.cos(a+.22)*w*.2,Math.sin(a+.22)*w*.2);g.stroke();}
+    g.restore();
+    return [cx,cy];
+  }
+  function pips(g,cx,y,n,flash){
+    for(let i=0;i<MAX;i++){
+      const x=cx+(i-1.5)*34,on=i<n;
+      g.save();g.translate(x,y);g.rotate(Math.PI/4);const s=on&&flash&&i===n-1?10+flash*8:10;
+      g.fillStyle=on?'#ffc94a':'#101a1c';g.strokeStyle=on?'#fff0c0':'#3b5653';g.lineWidth=2;g.fillRect(-s,-s,s*2,s*2);g.strokeRect(-s,-s,s*2,s*2);g.restore();
+    }
+  }
+  function drawItem(g,id,cx,cy,size,opt={}){
+    const im=icon(id);if(!im.complete||!im.naturalWidth)return;
+    const k=size/Math.max(im.naturalWidth,im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;
+    g.save();g.translate(cx+(opt.x||0),cy+(opt.y||0));if(opt.gray)g.filter=`grayscale(${opt.gray}) brightness(${1-opt.gray*.45})`;
+    if(opt.glow){g.shadowColor=opt.color||'#35f2d0';g.shadowBlur=opt.glow;}
+    g.drawImage(im,-w/2,-h/2,w,h);g.restore();
+  }
+  function stamp(g,cx,cy,text,sub,won,t){
+    const k=Math.min(1,t/.16),s=1+(1-k)*1.5;
+    g.save();g.translate(cx,cy);g.rotate(won?-.05:.05);g.scale(s,s);g.globalAlpha=k;
+    g.textAlign='center';g.textBaseline='middle';g.font='900 74px "Noto Serif KR","Batang",serif';g.lineJoin='round';
+    g.lineWidth=14;g.strokeStyle=won?'#3a2200':'#05080a';g.strokeText(text,0,0);g.fillStyle=won?'#ffd15c':'#9fb0b5';g.fillText(text,0,0);
+    if(!won){g.strokeStyle='#05080a';g.lineWidth=5;g.beginPath();g.moveTo(-84,-14);g.lineTo(-30,4);g.lineTo(6,-10);g.lineTo(88,16);g.stroke();}
+    g.restore();
+    if(t>.2){g.save();g.globalAlpha=Math.min(1,(t-.2)/.2);g.textAlign='center';g.font='700 18px "Noto Sans KR",sans-serif';g.lineWidth=5;g.strokeStyle='#05080a';g.strokeText(sub,cx,cy+62);g.fillStyle=won?'#fff0c8':'#c6d2d4';g.fillText(sub,cx,cy+62);g.restore();}
+  }
+  function draw(){
+    frame=0;if(!panel.open)return;
+    const box=stage.getBoundingClientRect(),ratio=Math.min(2,devicePixelRatio||1),W=Math.round(box.width*ratio),H=Math.round(box.height*ratio);
+    if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}
+    const g=canvas.getContext('2d'),w=box.width,h=box.height,t=now(),dt=t-scene.at;g.setTransform(ratio,0,0,ratio,0,0);
+    if(scene.mode==='charge'&&dt>=CHARGE){reveal();frame=requestAnimationFrame(draw);return;}
+    const charge=scene.mode==='charge'?dt/CHARGE:0,after=scene.mode==='win'||scene.mode==='lose';
+    const shake=charge?charge*charge*5:after&&dt<.28?(1-dt/.28)*(scene.mode==='win'?11:6):0;
+    g.save();g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+    const heat=charge||(scene.mode==='win'?Math.max(0,1-dt/1.6):0),[cx,cy]=altar(g,w,h,t,heat),size=Math.min(170,w*.4,h*.34);
+    if(pick){
+      const mine=E.owned(pick),rise=charge?-charge*26:0,bob=charge?0:Math.sin(t*1.5)*4;
+      if(charge){
+        /* 천외석이 차례로 빨려 들어가고, 바깥 고리가 확률만큼이 아니라 시간만큼 찬다 */
+        for(const s of scene.stones){const k=Math.max(0,Math.min(1,(dt-s.d)/.95));if(k>=1)continue;const r=s.r*(1-k*k),a=s.a+k*2.4;
+          g.save();g.translate(cx+Math.cos(a)*r,cy+rise+Math.sin(a)*r*.75);g.rotate(a*3);g.globalAlpha=Math.min(1,dt*4);g.fillStyle='#6d4a58';g.strokeStyle='#ff7a68';g.lineWidth=1.5;g.beginPath();g.moveTo(0,-s.s*1.5);g.lineTo(s.s,0);g.lineTo(0,s.s*1.5);g.lineTo(-s.s,0);g.closePath();g.fill();g.stroke();g.restore();}
+        g.strokeStyle='#17302e';g.lineWidth=7;g.beginPath();g.arc(cx,cy+rise,size*.72,0,7);g.stroke();
+        g.strokeStyle=scene.core?'#c79bff':'#35f2d0';g.beginPath();g.arc(cx,cy+rise,size*.72,-Math.PI/2,-Math.PI/2+Math.PI*2*charge);g.stroke();
+        /* 마지막에 숨을 멈추듯 조여든다 */
+        if(charge>.72){const k=(charge-.72)/.28;g.strokeStyle=`rgba(255,224,160,${k})`;g.lineWidth=3;g.beginPath();g.arc(cx,cy+rise,size*(1.35-k*.6),0,7);g.stroke();}
+      }
+      if(scene.mode==='win'&&dt<.9){const k=dt/.9;g.strokeStyle=`rgba(255,209,92,${1-k})`;g.lineWidth=12*(1-k)+1;g.beginPath();g.arc(cx,cy,size*(.5+k*1.6),0,7);g.stroke();
+        for(const p of lastFx){const r=size*.4+p.v*k;g.save();g.translate(cx+Math.cos(p.a)*r,cy+Math.sin(p.a)*r);g.rotate(p.a);g.globalAlpha=1-k;g.fillStyle='#ffd15c';g.fillRect(0,-1.5,p.s*3,3);g.restore();}}
+      if(scene.mode==='lose'&&dt<1.3){const k=dt/1.3;for(const p of lastFx){g.save();g.translate(cx+Math.cos(p.a)*(20+p.v*k),cy+Math.sin(p.a)*20+k*k*150);g.rotate(p.r+k*4);g.globalAlpha=1-k;g.fillStyle='#5b4650';g.fillRect(-p.s/2,-p.s/2,p.s,p.s);g.restore();}}
+      drawItem(g,pick,cx,cy+rise+bob,size*(scene.mode==='win'&&dt<.35?1.18-dt*.5:1),{gray:!mine?1:scene.mode==='lose'?Math.max(0,1-dt/2.2):0,glow:charge?12+charge*34:scene.mode==='win'?Math.max(10,40-dt*20):10,color:scene.mode==='win'?'#ffc94a':'#35f2d0'});
+      if(charge){g.textAlign='center';g.font='700 17px "Noto Sans KR",sans-serif';g.fillStyle='#dff5ef';g.fillText(charge<.4?'천외석을 녹이는 중':charge<.75?'기운을 새기는 중':'…',cx,h*.9);}
+      else pips(g,cx,h*.9,shownLevel(pick),scene.mode==='win'?Math.max(0,1-dt/.6):0);
+      if(after)stamp(g,cx,h*.2,scene.mode==='win'?'성공':'실패',scene.mode==='win'?`${E.names[scene.id]} ${scene.from}강 → ${scene.from+1}강`:`천외석 ${scene.cost}개 소모 · ${scene.from}강 유지`,scene.mode==='win',dt);
+    }else{g.textAlign='center';g.font='700 17px "Noto Sans KR",sans-serif';g.fillStyle='#a9c4be';g.fillText('강화할 장비를 고르세요',cx,cy);}
+    g.restore();
+    frame=requestAnimationFrame(draw);
+  }
+
+  window.openOuterForge=id=>{
+    if(!running||DLG||panel.open)return;
+    pick=GEAR.includes(id)&&E.owned(id)?id:GEAR.find(x=>E.owned(x)&&E.level(x)<MAX)||GEAR.find(E.owned)||null;
+    scene={mode:'idle',at:now()};document.getElementById('eh-panel')?.close();render();panel.showModal();
+    if(!frame)frame=requestAnimationFrame(draw);
+  };
+  window.outerForge={panel,state:()=>({mode:scene.mode,pick,log:[...log]})};
+  panel.addEventListener('close',()=>{if(busy())reveal();if(frame)cancelAnimationFrame(frame);frame=0;scene={mode:'idle',at:0};if(ui.inv)renderInv();});
+  panel.addEventListener('keydown',e=>e.stopPropagation());
+  panel.addEventListener('keyup',e=>{keys[e.code]=false;e.stopPropagation();});
+  const pause0=hardPause;hardPause=function(...args){return panel.open||pause0.apply(this,args);};
+
+  /* 소지품에서 천외 장비를 고르면 바로 제단으로 갈 수 있다 */
+  const inventory0=renderInv;
+  renderInv=function(...args){
+    const result=inventory0.apply(this,args),detail=document.querySelector('#bag .idet');
+    const id=invSel&&(invSel.from==='eq'?P.equip[invSel.k]:invSel.from==='bag'?P.bag[invSel.i]:invSel.from==='store'?P.store[invSel.i]:null);
+    if(detail&&GEAR.includes(id)){const open=el('button','sm of-open','천외 제단에서 강화');open.type='button';open.dataset.forgeOpen=id;open.onclick=()=>window.openOuterForge(id);detail.append(open);}
     return result;
   };
 }
