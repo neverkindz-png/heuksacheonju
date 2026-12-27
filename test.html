@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 12:10:03 2f33d68 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 12:32:28 14549c4 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -1630,7 +1630,7 @@ function setupNpcs(){
  addNpc({id:'smith',name:'석백로',title:'흑사천 병기고',town:'hsc',dx:5,dy:-2,realm:1,shop:['potion','w_hc','w_gd','w_gkg','w_jps','w_shb','a_yh','a_cyg','h_yug','s_by','j_hy'],look:{robe:'#5a4030',trim:'#2a1a10',weapon:null,band:'#3a2a1a',beard:true,hair:'#888888',kind:'musa'}});
  addNpc({id:'e1',name:'진묵하',title:'흑사천 1장로 · 총관',town:'hsc',dx:-2,dy:-3,realm:3,look:Object.assign({},ELD,{beard:true,hair:'#9a9a9a',weapon:null,kind:'jangsam'}),talk:SAY('진묵하',['흑사천 살림은 제가 챙기고 있습니다. 강호 곳곳의 주루와 객잔, 점포 임대에서 올라오는 돈이 흑사천의 젖줄이지요.','…요즘 정파·사파 다툼에 마교 소문까지 겹쳐 수입이 셋에 하나는 줄었습니다.'])});
  addNpc({id:'e2',name:'곽하림',title:'흑사천 2장로 · 첩보',town:'hrg',dx:2,dy:2,realm:3,look:Object.assign({},ELD,{robe:'#24202a',weapon:'saber',blade:'#4a4a4a',hood:true}),talk:SAY('곽하림',['단혼협 결계가 밤마다 운다는 보고가 계속 올라옵니다.','마교 서남 변경에 강시가 들끓는답니다. 누가 일부러 풀어 놓은 것 같다는 말도 있고요.'])});
- addNpc({id:'e3',name:'도진호',title:'흑사천 3장로 · 병기',town:'ggj',dx:2,dy:2,realm:3,look:Object.assign({},ELD,{robe:'#3a2a20',weapon:'axe',blade:'#9a9088',band:'#7a1e18',kind:'gap'}),talk:SAY('도진호',['권·검·도·창·부, 무기마다 무공의 결이 다릅니다. 권은 빠르고 부는 무겁지요.','던전 깊은 곳 요왕들은 신품을 지니고 있다 합니다. 만독동, 천년고분, 빙옥동, 혈마굴… 다 소문만 무성하지요.'])});
+ addNpc({id:'e3',name:'도진호',title:'흑사천 3장로 · 병기',town:'ggj',dx:2,dy:2,realm:3,look:Object.assign({},ELD,{robe:'#3a2a20',weapon:'axe',blade:'#9a9088',band:'#7a1e18',kind:'gap'}),talk:SAY('도진호',['권·검·도·창·부, 무기마다 무공의 결이 다릅니다. 권은 빠르고 부는 무겁지요.','던전 깊은 곳 요왕들은 귀한 비급을 지니고 있다 합니다. 만독동, 천년고분, 빙옥동, 혈마굴… 다 소문만 무성하지요.'])});
  addNpc({id:'e4',name:'설화',title:'흑사천 4장로 · 천하객잔 주루',town:'inn',dx:2,dy:-2,realm:4,look:{robe:'#2a1a2a',trim:'#c03050',weapon:'sword',blade:'#e8e0f0',glow:'#ff6080',female:true,longhair:true,hair:'#120c10',kind:'jangsam'},talk:SAY('설화',['어머, 천주. 여기까지 웬일이에요?','천하객잔 주루는 제 가게예요. 정파 놈이든 사파 놈이든 술값은 똑같이 받죠.','요즘 마교 소문 때문에 손님이 반으로 줄었어요. …이러다 정말 전쟁 나서 내 가게까지 건드리면, 나 화날 거예요.','황금단? 구연맹에서 몇 번이나 찾아왔죠. 거절했어요. 칼 들고 결계나 지키는 것보다 강호에서 장사하는 게 제 체질이거든요.'])});
  addNpc({id:'e11',name:'정유현',title:'흑사천 11장로 · 도박장',town:'gjj',dx:2,dy:2,realm:3,look:Object.assign({},ELD,{weapon:'sword',blade:'#c8ccd0',kind:'musa'}),talk:SAY('정유현',['귀검장 앞 도박장은 제 담당입니다. 사파 놈들 돈이 잘 굴러들어 오지요.','단혼협 끝이 바로 이 근처입니다. 결계가 깨지면 여기가 제일 먼저 피바다가 될 겁니다.'])});
  addNpc({id:'e12',name:'백우겸',title:'흑사천 12장로 · 문서',town:'hsc',dx:3,dy:3,realm:2,look:Object.assign({},ELD,{robe:'#2a2a24',weapon:null,gat:true,kind:'jangsam'}),talk:SAY('백우겸',['흑사천의 문서와 장부는 제가 지킵니다.','열두 장로가 다 모인 지도 오래되었습니다. 다들 강호 곳곳에 흩어져 장사하느라 바쁘지요.'])});
@@ -3382,7 +3382,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 12:10:03 2f33d68 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 12:32:28 14549c4 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -3867,7 +3867,7 @@ c4Add('general',{22:()=>say([['대장군','청연가 벽을 넘었다는 소식�
 c4Add('yeonju',{23:()=>say([['연주','오셨소, 천주? 문주들이 밤새 다투었소.'],[ME,'연주님, 무탈하십니까?'],['연주','강호에서 장사하던 문파들이 큰 손실을 입었다. 참전하자는 쪽과 중립을 지키자는 쪽이 반반이다.'],['연주','그리고 다들 천주를 보고 있소. 마교주가 그대의 벗이라는 걸 모르는 이가 없으니.'],[ME,'…벗과 칼을 맞대고 싶지 않습니다.'],['연주','그 마음을 탓할 사람은 없소. 다만 후회가 남지 않도록, 한 번 더 만나 보고 오시오.']],c4Go(24,'구연의 고민','마교 총단으로')),
  30:()=>say([[ME,'흑월궁가 결계를 깨고 나왔습니다. 단혼협에서 12대표 뇌정과 싸웠습니다.'],['연주','들었소. 서청운을 살렸다지.'],['연주','구연은 중립이었다. 흑월궁만은 결코 내보내지 않는다는 약속이 우리의 중립이었지.'],['연주','그 약속이 깨졌다. 서른 문파에 알려라. 강호를 지키기 위해, 구연 전체가 참전한다.'],[ME,'흑사천과 황금단이 앞장서겠습니다.'],['','(구연의 북이 울렸다. 그리고 흑사천주는 벗이 있는 서남쪽 하늘을 오래 바라보았다.)']],()=>{Q.step=31;save();setTimeout(()=>showEnd(4),400);})});
 c4Add('magyoju',{24:()=>say([['악호','또 왔군, 친구. 이번엔 무엇을 막으러 왔나.'],[ME,'전쟁을 멈출 수는 없나.'],['악호','이미 강을 건넜다. 어릴 적 산에서, 스승 다른 두 놈이 해 지는 줄도 모르고 뛰놀던 날로는 돌아가지 못해.'],['악호','흑월궁와 손잡은 건 나도 탐탁지 않다. 하지만 강호를 갈아엎으려면 무엇이든 쓴다.'],[ME,'흑월궁가 결계를 넘으면, 나는 막아야 한다.'],['악호','알고 있다. 그러니 부탁 하나만 하지. 그날 내 앞에는 서지 마라.'],['흑련호법','교주님, 때가 됐습니다.']],c4Go(25,'벗','천하객잔에서 급보가 왔다'))});
-c4Add('e4',{25:()=>say([['','객잔 앞마당에 그을린 간판이 쓰러져 있었다.'],['설화','천주. 장로들이 저더러 본교로 피신하래요. 싸움은 싸움꾼이나 하라고요.'],['설화','그래서 짐을 쌌어요. 손님도, 일하던 아이들도 다 먼저 보냈고요.'],['설화','그런데 어젯밤, 결계 틈으로 넘어온 흑월궁 놈들이 이 객잔에 불을 질렀어요. 마교가 길을 열어 줬고요. 십 년을 닦은 마루인데.'],['','설화의 소매 속에서 가는 검이 울었다. 늘 웃던 눈이 웃지 않았다.'],[ME,'(…황금단도 마다한 사람이. 오늘은 말릴 수 없겠군.)'],['설화','이 길목은 제가 맡을게요. 천주는 단혼협으로 가세요. 결계가 운답니다.']],c4Go(26,'설화','단혼협 결계로'))});
+c4Add('e4',{25:()=>say([['','객잔 앞마당에 그을린 간판이 쓰러져 있었다.'],['설화','천주. 장로들이 저더러 본교로 피신하래요. 싸움은 싸움꾼이나 하라고요.'],['설화','그래서 짐을 쌌어요. 손님도, 일하던 아이들도 다 먼저 보냈고요.'],['설화','그런데 어젯밤, 결계 틈으로 넘어온 흑월궁 놈들이 이 객잔에 불을 질렀어요. 마교가 길을 열어 줬고요. 십 년을 닦은 마루인데.'],['','설화의 소매 속에서 가는 도가 울었다. 늘 웃던 눈이 웃지 않았다.'],[ME,'(…황금단도 마다한 사람이. 오늘은 말릴 수 없겠군.)'],['설화','이 길목은 제가 맡을게요. 천주는 단혼협으로 가세요. 결계가 운답니다.']],c4Go(26,'설화','단혼협 결계로'))});
 c4Add('guard',{26:()=>say([['결계 수호무사','천주님! 결계가… 결계가 버티지 못합니다!'],['','푸른 막이 길게 갈라졌다. 그 틈으로 보랏빛 검기가 쏟아져 나왔다.'],['결계 수호무사','흑월궁입니다! 선봉이 협곡으로 들어갔습니다. 강호까지 한 길입니다!'],[ME,'협곡에서 막는다. 구연맹에 전령을 보내라.']],()=>{Q.step=27;Q.k2=0;c4Vanguard();save();showTitle('결계 붕괴','단혼협의 흑월궁 선봉을 막아라');})});
 c4Add('yeoncheong',{29:()=>say([['서청운','사형… 또 사형에게 짐이 됐습니다.'],[ME,'열두 대표 하나를 홀로 붙들고 있었다. 짐이라니.'],['서청운','사형의 검을 보고서야 알았습니다. 저는 스승님의 초식만 외우고 있었어요.'],[ME,'검은 손끝이 아니라 마음으로 벤다. 스승께서 늘 하시던 말씀이다.'],['서청운','…저도 이 싸움에 서겠습니다. 이번에는 제 검으로요.'],[ME,'연주님께 알려야 한다. 흑월궁가 나왔다고.']],()=>{Q.step=30;save();showTitle('검성의 두 제자','구연맹으로');c4Place();})});
 /* 흑월궁 선봉: 저장을 불러와도 남은 수만큼 다시 나온다 */
@@ -4105,7 +4105,7 @@ function c6Spot(st){if(c6Cache[st])return c6Cache[st];const town=townById('ogr')
 
 c4Add('heukyeong',{40:()=>say([['강무영','천주님, 이상한 첩보입니다. 마교의 군은 멈췄는데, 정파의 초소 셋이 하룻밤에 무너졌습니다.'],[ME,'마교주는 군을 물리겠다고 했다.'],['강무영','군이 아닙니다. 한 사람입니다. 백발에 칼집 없는 낡은 검을 들었다고 합니다.'],['강무영','죽은 자는 없습니다. 다들 검만 부러졌습니다. 그런데 부러진 자리가… 천주님의 흑사검결과 닮았습니다.'],[ME,'…백설린님께 가 보겠다.']],c4Go(41,'제6장','돌아온 스승'))});
 c4Add('bingju',{41:()=>say([['','백설린의 왼쪽 소매가 길게 베여 있었다. 살에는 상처 하나 없었다.'],['백설린','내 얼음을 종이처럼 가르더군요. 그러고는 나를 베지 않고 지나갔어요.'],[ME,'얼굴을 보셨습니까.'],['백설린','보았어요. 그런데 말할 수가 없군요. 내가 아는 사람은 오래전에 세상을 떠났으니까.'],['백설린','청죽문로 향했어요. 청연 대협이 홀로 막아섰을 겁니다.']],c4Go(42,'무너진 방어선','청죽문로'))});
-c4Add('chunggae',{42:()=>say([['청연','왔소. 부끄럽지만 세 수를 버텼소. 세 수째에 이 지팡이가 부러졌지.'],[ME,'청연 대협이 세 수라니.'],['청연','눈에 아무것도 없었소. 사람을 보는 눈이 아니었어. 그런데 손은… 손은 너무나 맑은 검을 쥐고 있더군.'],['청연','천주, 나는 그 검을 본 적이 있소. 그대가 쓰는 걸.'],[ME,'(…그럴 리 없다.)'],['청연','저 들판에 아직 서 있소. 마치 누군가를 기다리는 사람처럼.']],c4Go(43,'세 수','청죽문 들판으로'))});
+c4Add('chunggae',{42:()=>say([['청연','왔소. 부끄럽지만 세 수를 버텼소. 세 수째에 이 창대가 부러졌지.'],[ME,'청연 대협이 세 수라니.'],['청연','눈에 아무것도 없었소. 사람을 보는 눈이 아니었어. 그런데 손은… 손은 너무나 맑은 검을 쥐고 있더군.'],['청연','천주, 나는 그 검을 본 적이 있소. 그대가 쓰는 걸.'],[ME,'(…그럴 리 없다.)'],['청연','저 들판에 아직 서 있소. 마치 누군가를 기다리는 사람처럼.']],c4Go(43,'세 수','청죽문 들판으로'))});
 c4Add('yeoncheong',{44:()=>say([[ME,'서청운. 네게 먼저 말해야 할 것 같았다.'],['서청운','…소문을 들었어요. 거짓말이죠? 스승님은 우리 손으로 묻어 드렸잖아요.'],[ME,'손을 보았다. 검지에 난 흉터까지. 어린 내게 검 쥐는 법을 가르치다 생긴 그 흉터다.'],['','서청운은 오래 울었고, 울음을 그친 뒤에는 검을 들었다.'],['서청운','되살린 자들을 용서하지 않을 거예요. 하지만 먼저 스승님을 쉬게 해 드려야 해요.'],['서청운','스승님을 아는 사람이 있을까요? 우리보다 더 오래, 더 깊이 아는 사람.'],[ME,'"내 검과 옷은 오랜 벗에게 맡긴다." …오랜 벗. 패산군 남궁혁, 그 어르신이다.']],c4Go(45,'오랜 벗','남쪽 깊은 산으로')),
  49:()=>say([['','서청운은 이가 빠진 낡은 검을 두 손으로 받았다.'],['서청운','마지막에… 무슨 말씀을 하셨어요?'],[ME,'손이 컸다고 하셨다. 서청운은 잘 있느냐고 물으셨고.'],['서청운','…다행이에요. 우리를 알아보셨군요.'],['','두 제자는 스승의 무덤을 다시 다졌다. 패산군 남궁혁이 술 한 병을 놓고 먼저 산을 내려갔다.'],['서청운','사형. 이 일을 벌인 자들은 아직 총단에 있어요. 그리고 사형의 벗도.'],[ME,'안다. 하지만 나는 총단으로 가지 않는다. 약속이니까. 내가 갈 곳은 흑월궁다.']],()=>{Q.step=50;save();setTimeout(()=>showEnd(6),400);})});
 c4Add('hermit',{45:()=>say([...(hermitKnown()?[['남궁혁','못난 제자한테 맞은 자리가 아직 쑤시는구나. …무슨 일이냐. 얼굴이 심상치 않다.'],[ME,'스승님이 돌아오셨습니다. 되살아나서, 아무도 알아보지 못한 채로.'],['','남궁혁의 손에서 도끼가 떨어졌다. 산의 바람이 멎었다.'],['남궁혁','…그 녀석이 나를 찾아온 게 아니라 다행이라 해야 하나.']]:[['나무꾼 노인','…이번엔 길을 잃은 얼굴이 아니구려.'],[ME,'스승님이 돌아오셨습니다. 되살아나서, 아무도 알아보지 못한 채로.'],['','노인의 손에서 도끼가 떨어졌다. 산의 바람이 멎었다.'],['나무꾼 노인','…그 녀석이 나를 찾아온 게 아니라 다행이라 해야 하나.'],['나무꾼 노인','나무꾼 노릇은 여기까지다. 내 이름은 남궁혁. 사파 놈들은 패산군이라 부르지.'],[ME,'(기척이 없던 것이 아니라… 산 전체가 이 노인의 기척이었나.)']]),['남궁혁','나와 그 녀석은 같은 해에 강호에 나왔다. 평생 겨루었고, 평생 벗이었지.'],['남궁혁','되살아난 몸은 실로 묶인 인형이다. 소매 안쪽에 붉은 실이 있을 게다. 그 실의 뿌리를 끊어야 몸이 무너진다.'],['남궁혁','뿌리가 어디 있는지는 묶은 놈들이 알겠지. 악호 그 녀석에게 물어라. 내 제자였고 네 벗이니, 거짓말은 못 할 게다. 나도 채비를 하마.']],()=>{Q.step=46;save();revealHermit();showTitle('패산군 남궁혁','검성의 오랜 벗');})});
@@ -4441,7 +4441,7 @@ const WAREV=[
 {id:'gm1',step:57,name:'검마 · 낮',title:'검마',goal:'흑월궁성 앞으로 간다',spot:()=>warSpot7('gm'),
  battle:{goal:'검마 · 첫째 날의 검',need:0,cap:0,foe:'sj'},onBegin(w){gmBoss(w,0);},done(){P.potions+=5;toast('숨을 고른다 · 환단 +5','#ffd36a');},
  *intro(o){const m=meA(o,-330,0),g=hero('geomma',o,180,0,{side:1,aura:'150,100,255'}),h=hero('sj_dae0',o,300,60,{side:1}),L=army('sj',1,24,o,380,0,6);for(const a of L)a.still=true;ck.tint('rgba(30,10,60,.22)');CS.black=1;ck.black(1);ck.cam(150,0,1.15);yield .3;ck.black(0);yield ck.pic('csGeomma',3);yield ck.say('검마','모두 물러나라. 이 손님은 내가 맞는다.',g);yield ck.say('혁월','하오나 검마님, 옆구리의 상처가…',h);yield ck.say('검마','그래서 더 좋다. 오랜만에 살아 있는 것 같거든.',g);ck.all(L,320,0,240);ck.go(h,700,60,260);yield ck.cam(-60,0,1.2,1.4);ck.go(m,-120,0,110);yield 1.2;
-  yield ck.say('검마','모두가 마교로 갈 때 너는 이리로 왔더군. 벗과의 약속 때문에.',g);yield ck.say(ME,'약속을 지키는 데 이유가 하나 더 필요한가.',m);yield ck.say('검마','아니. 마음에 들어서 하는 말이다.',g);yield ck.say(ME,'연주님이 새긴 검을 마저 긋겠다.',m);m.aura='130,80,255';ck.boom(m.x,m.y,220,'150,100,255');ck.boom(g.x,g.y,260,'180,120,255');ck.flash(1);yield ck.title('흑사천주 대 검마','黑 蛇 天 主 對 劍 魔');yield* clash(m,g,6,{ca:'190,150,255',cb:'255,120,160'});}},
+  yield ck.say('검마','모두가 마교로 갈 때 너는 이리로 왔더군. 벗과의 약속 때문에.',g);yield ck.say(ME,'약속을 지키는 데 이유가 하나 더 필요한가.',m);yield ck.say('검마','아니. 마음에 들어서 하는 말이다.',g);yield ck.say(ME,'연주님이 낸 상처를 마저 긋겠다.',m);m.aura='130,80,255';ck.boom(m.x,m.y,220,'150,100,255');ck.boom(g.x,g.y,260,'180,120,255');ck.flash(1);yield ck.title('흑사천주 대 검마','黑 蛇 天 主 對 劍 魔');yield* clash(m,g,6,{ca:'190,150,255',cb:'255,120,160'});}},
 {id:'gm2',step:57,name:'검마 · 밤',title:'끝나지 않는 검',goal:'검마와 계속 싸운다',spot:()=>warSpot7('gm'),
  battle:{goal:'검마 · 밤의 검',need:0,cap:0,foe:'sj'},onBegin(w){gmBoss(w,1);},done(){P.potions+=5;toast('숨을 고른다 · 환단 +5','#ffd36a');},
  *intro(o){const m=meA(o,-100,0,1),g=hero('geomma',o,100,0,{side:1,aura:'150,100,255',wound:1});ck.tint('rgba(80,30,0,.32)');ck.cam(0,0,1.15);yield* clash(m,g,6,{blood:.3,ca:'190,150,255',cb:'255,120,160'});yield ck.say('','해가 졌다.');ck.tint('rgba(4,4,56,.52)');yield* clash(m,g,6,{blood:.4,ca:'190,150,255',cb:'255,120,160',z:1.3});yield ck.say('검마','대개는 여기서 제 검을 잊지. 팔이 먼저 움직이고, 마음이 따라오지 못해.',g);yield ck.say(ME,'…아직, 기억한다.',m);yield ck.say('검마','그렇다면 이제부터 내 검을 보여 주마.',g);g.aura='220,60,255';ck.boom(g.x,g.y,320,'220,90,255');ck.flash(1);yield ck.title('밤의 검','끝나지 않는 싸움');}},
@@ -4652,12 +4652,12 @@ QTALK.hyeolsu[13]=()=>say([['','피난민이 다리 앞에 늘어서 있었다. 
 QTALK.general[14]=()=>say([['대장군','정파가 군을 빌려 달라 하더군.'],['대장군','그런데 그 전에 폐하께서 먼저 이르셨소. 요즘 밖이 시끄럽다니 가볍게 살펴보고 오라고.'],[ME,'가볍게.'],['대장군','가볍게. 하하, 나라의 군대를 끌고 말이오.'],['대장군','천주는 어찌할 셈이오?'],[ME,'시끄러우면 나가고, 조용하면 자고.'],['대장군','부럽구려.']],()=>{Q.step=15;save();setTimeout(()=>showEnd(3),400);});
 QTALK.e4[20]=()=>say([['설화','어머, 천주. 굴마다 요왕을 재우셨다면서요?'],[ME,'시끄러워서.'],['설화','청죽문에 마교 깃발이 떴대요. 거기 청연라는 분, 문도 안 열어 준다던데요.']],go2(21,'막간의 끝','청죽문로'));
 /* 제4장 */
-QTALK.chunggae[21]=()=>say([['','마교의 검은 깃발이 청죽문를 덮었다. 청연는 문 앞에 앉아 눈을 감고 있었다.'],['마교 선봉장','길을 열어라, 거지.'],['청연','…시끄럽다.'],['','봉이 한 번 움직였다. 깃발이 있던 길 하나가 사라졌다.',null,'chunggaeAwake_face'],['','아무 소리도 나지 않았다. 청연는 다시 앉았다.'],[ME,'현경이네.'],['청연','…낮잠을 깨웠을 뿐이다.'],[ME,'고맙다는 말 들으러 사람들이 올 텐데.'],['청연','문 닫는다. 가라.']],()=>{Q.step=22;restoreChunggaeAwakening();save();showTitle('현경','청연');});
+QTALK.chunggae[21]=()=>say([['','마교의 검은 깃발이 청죽문를 덮었다. 청연는 문 앞에 앉아 눈을 감고 있었다.'],['마교 선봉장','길을 열어라, 거지.'],['청연','…시끄럽다.'],['','창이 한 번 움직였다. 깃발이 있던 길 하나가 사라졌다.',null,'chunggaeAwake_face'],['','아무 소리도 나지 않았다. 청연는 다시 앉았다.'],[ME,'현경이네.'],['청연','…낮잠을 깨웠을 뿐이다.'],[ME,'고맙다는 말 들으러 사람들이 올 텐데.'],['청연','문 닫는다. 가라.']],()=>{Q.step=22;restoreChunggaeAwakening();save();showTitle('현경','청연');});
 c4Add('general',{22:()=>say([['대장군','마교가 사람을 앞세워 걷게 하고, 쓰러지면 강시로 일으킨다 하오.'],['대장군','가볍게 살필 일이 아니게 되었소. 금군이 나가오.'],[ME,'다녀오세요.'],['대장군','천주는 남 일처럼 말하는구려.'],[ME,'아직은 남 일이라서요. 연주님이 부르신다던데.']],go2(23,'금군','구연맹으로')),
 36:()=>say([['대장군','가볍게 살펴보라 하셨으니, 가볍게 쓸어 보았소.'],[ME,'피곤해 보이시는데요.'],['대장군','가볍게 피곤하오. 서쪽은 무너졌소. 흑련호법이라는 자가 사람을 먹이처럼 다루더군. 청연가 문을 열고 나갔다 하오.'],[ME,'청연가 문을 열어?'],['대장군','시끄러웠던 모양이오.']],go2(37,'황도의 방패','서쪽 전선으로'))});
 c4Add('magyoju',{24:()=>say([[OC,'또 왔네. 두 번이나 오다니, 내가 그렇게 보고 싶었나.'],[ME,'마지막이야.'],[OC,'…그래. 부탁 하나만 하자. 그날 내 앞에는 서지 마라. 질까 봐가 아니라, 재미가 없을까 봐.'],[ME,'네가 내 마당에 안 들어오면.'],[OC,'검마를 조심해라. 그건 사람이 아니야. 나 같은 놈이 하는 말이니 믿어도 된다.'],[ME,'너도 청연는 건드리지 마라.'],[OC,'내가 질 것 같은가?'],[ME,'오래전에 검을 맞댄 적이 있다. 그놈은 우리보다 셀 수도 있어.'],['','악호는 웃지 않았다. 두 사람은 더 말하지 않고 잔을 비웠다.']],go2(25,'마지막 잔','천하객잔에서 급보가 왔다'))});
 delete QTALK.magyoju[39];delete QTALK.magyoju[46];
-c4Add('e4',{25:()=>say([['','객잔의 문에 못이 박혀 있었다. 안에서 밖으로 나오지 못하게. 그리고 다 타 버렸다.'],['설화','손님이 열아홉 분 계셨어요.'],['설화','흑월궁 놈들이 지나가다가요. 심심해서 그랬대요.'],['','설화는 여전히 웃는 얼굴이었다. 소매 속에서 검이 울었다.'],[ME,'설화.'],['설화','괜찮아요. 아직은요. 천주는 단혼협으로 가세요. 결계가 운대요.']],go2(26,'불탄 문','단혼협 결계로'))});
+c4Add('e4',{25:()=>say([['','객잔의 문에 못이 박혀 있었다. 안에서 밖으로 나오지 못하게. 그리고 다 타 버렸다.'],['설화','손님이 열아홉 분 계셨어요.'],['설화','흑월궁 놈들이 지나가다가요. 심심해서 그랬대요.'],['','설화는 여전히 웃는 얼굴이었다. 소매 속에서 도가 울었다.'],[ME,'설화.'],['설화','괜찮아요. 아직은요. 천주는 단혼협으로 가세요. 결계가 운대요.']],go2(26,'불탄 문','단혼협 결계로'))});
 c4Add('yeoncheong',{29:()=>say([['서청운','한 번이었어요?'],[ME,'한 번이면 되는데 왜 두 번을 해.'],['서청운','막았는데요. 뇌정은 분명히 막았는데.'],[ME,'응. 막은 건 창이고, 벤 건 사람이니까.'],['서청운','…그게 검성의 검식이에요?'],[ME,'스승은 좀 더 착하게 했지. 연주님께 가자. 자리 좀 빌려서 자게.']],()=>{Q.step=30;save();showTitle('검성의 검식','구연맹으로');c4Place();}),
 44:()=>say([['서청운','스승님이라고요? 그럴 리가…'],[ME,'울지 마. 스승은 이미 잘 돌아가셨다.'],[ME,'저건 남이 입은 옷이야. 옷 벗기러 가자.'],['서청운','…사형, 지금 화나셨죠.'],[ME,'응.'],['서청운','처음 봐요.'],[ME,'나도 오랜만이야. 혁 어르신한테 먼저 들르자.']],go2(45,'남이 입은 옷','남쪽 깊은 산으로')),
 49:()=>say([['서청운','마지막에 뭐라고 하셨어요?'],[ME,'손이 컸다고.'],['서청운','그게 다예요?'],[ME,'너 잘 있느냐고도. 스승님 검은 아직 찾지 못했어.'],['서청운','사형은요?'],[ME,'나는 이미 배웠잖아. …흑월궁 쪽이 또 시끄럽네.']],()=>{Q.step=50;save();setTimeout(()=>showEnd(6),400);}),
@@ -4670,7 +4670,7 @@ c4Add('heukyeong',{31:()=>say([[HY,'장로들과 황금단이 모두 모였습�
 50:()=>say([[HY,'천주님. 연주님이 홀로 결계를 넘으셨습니다.'],['','"천주, 이번 일은 내 손으로 해 보겠소."'],[ME,'…무릎도 안 좋으신 분이.'],[HY,'정사 연합은 이 틈에 마교 총단을 치자고 합니다.'],[ME,'안 가. 악호랑 약속했어.']],go2(51,'제7장','검마'))});
 c4Add('bingju',{32:()=>say([['백설린','구경 잘 하셨나요?'],[ME,'저 삼천 명은.'],['백설린','봄이 오면 녹겠지요. 녹고 나서도 칼을 들고 있으면 그때는 부숴야겠지만요.'],[ME,'정파 쪽은 걱정 안 해도 되겠네.'],['백설린','천주께서 그리 말씀해 주시니 아이들이 좋아하겠어요. 흑월궁는 단혼협 어귀에 모인답니다.']],()=>{Q.step=33;Q.k2=0;c5Wave();save();showTitle('겨울','단혼협 어귀로');}),
 41:()=>say([['백설린','제 얼음을 종이처럼 가르고 지나갔어요. 소매만 베이고요.'],[ME,'일부러 안 벤 거네.'],['백설린','아니요. 못 벤 것 같았어요. 몸이 주인 말을 안 듣는 것처럼.'],[ME,'…청죽문로 갔죠?']],go2(42,'베지 못한 검','청죽문로'))});
-c4Add('chunggae',{42:()=>say([['청연','세 수.'],[ME,'네가?'],['청연','지팡이가 부러졌다.'],[ME,'누군지 알겠어?'],['청연','네 검이었다. 빈껍데기지만.'],['청연','…들판에 있다. 치워라. 잠을 못 잔다.']],go2(43,'세 수','청죽문 들판으로')),
+c4Add('chunggae',{42:()=>say([['청연','세 수.'],[ME,'네가?'],['청연','창대가 부러졌다.'],[ME,'누군지 알겠어?'],['청연','네 검이었다. 빈껍데기지만.'],['청연','…들판에 있다. 치워라. 잠을 못 잔다.']],go2(43,'세 수','청죽문 들판으로')),
 51:()=>say([['청연','다들 총단을 치자고 한다.'],[ME,'너는.'],['청연','귀찮다.'],[ME,'나도. 흑월궁로 갈 건데, 저 사람들 좀 붙들어 줄래.'],['청연','…문 앞에 앉아 있겠다. 지나가는 놈은 없을 거다.']],go2(52,'약속','천하객잔으로'))});
 c4Add('e4',{52:()=>say([['설화','어젯밤에 붕대 감은 사내가 타다 남은 마루에 앉아 있었어요. 술을 두 잔 따라 놓고요.'],[ME,'한 잔은 비어 있었겠네.'],['설화','아뇨. 두 잔 다 그대로였어요. 올 사람이랑 같이 마시겠대요.'],[ME,'…바보같이.'],['설화','저, 이제 조금 웃을 수 있어요. 문 하나를 지웠거든요. 이상하죠.'],[ME,'안 이상해. 단운혁은?'],['설화','구연맹에서 기다려요.']],go2(53,'두 잔','구연맹으로'))});
 c4Add('gd_0',{53:()=>say([['단운혁','단장. 연주님은 살아 계시오. 아직은.'],['단운혁','검마가 포로들 이름을 하나하나 부르며 지우고 있었소. 다정하게. …나는 그런 건 처음 봤소.'],[ME,'보고서는 안 써도 돼.'],['단운혁','내가 모셔 오겠소. 단장은 결계에서 뒤를 막아 주시오.'],[ME,'죽지 마.'],['단운혁','단장한테 지는 날까지는 안 죽소.']],go2(54,'혈풍도','무너진 결계로'))});
@@ -4727,7 +4727,7 @@ WAREV.push({id:'jin1',step:38,name:'첫 번째 진심',title:'진심',goal:'혁�
 /* 7장: 연주와 검마 · 세 번의 싸움 말 */
 const J54=EVBY('yeon');J54.intro=function*(o){const y=hero('yeonju',o,-420,40,{side:0,spd:420}),gs=[[-150,-90],[60,90],[230,-60]].map(([h,v])=>{const p=at(o,h,v),a=soldier('sj',1,p[0],p[1]);a.still=true;return a;});ck.tint('rgba(4,4,50,.52)');CS.black=1;ck.black(1);ck.cam(-330,20,1.25);yield .3;ck.black(0);yield ck.title('흑월궁 잠입','연주 홀로');ck.go(y,-190,-60,520);yield ck.cam(-150,-40,1.3,.9);ck.slash(y,80,'200,220,255');knock(gs[0]);yield .5;ck.go(y,20,60,620);yield .5;knock(gs[1]);ck.go(y,200,-40,700);yield .5;knock(gs[2]);yield .4;yield ck.say('연주','셋. …예전 같았으면 숨도 차지 않았을 텐데.',y);ck.black(1);yield .9;
  WA=[];const a=hero('yeonju',o,-260,0,{side:0}),g=hero('geomma',o,120,0,{side:1,aura:'150,100,255'}),pr=army('plain',1,5,o,200,60,3,50);for(const p of pr)p.still=true;ck.tint('rgba(20,4,60,.46)');ck.cam(60,0,1.35);ck.black(0);yield ck.pic('csYeonju',3.2);yield ck.say('검마','막내 이름은 순이랬지. 예쁜 이름이야. 이제 안 쓰겠지만.',g);knock(pr[0]);yield ck.say('검마','아, 손님이 왔구나. 결계를 친 손이 늙었네. 예쁜 손이었는데. 이리 다오, 두고두고 보게.',g);ck.go(a,-100,0,120);yield ck.cam(0,0,1.3,1.2);yield ck.say('연주','너는… 사람이 아니구나.',a);yield ck.say('검마','그래서 다정할 수 있지. 미워할 이유가 없거든.',g);a.aura='140,230,190';ck.boom(a.x,a.y,220,'140,230,190');ck.boom(g.x,g.y,220,'160,110,255');ck.flash(.8);yield ck.title('연주 대 검마','九 淵 對 神 地');yield* clash(a,g,10,{ca:'150,235,195',cb:'165,115,255'});yield ck.say('검마','막상막하구나. 기쁘다. 삼십 년 만이야.',g);ck.slash(a,220,'150,240,200');ck.boom(g.x,g.y,260,'150,240,200');g.wound=1;g.goal=[g.x+90,g.y-90,800];yield .5;yield* clash(a,g,8,{blood:.35,ca:'150,235,195',cb:'165,115,255',z:1.25});yield* clash(a,g,6,{blood:.5,ca:'150,235,195',cb:'165,115,255',z:1.35});a.goal=[a.x-110,a.y+110,800];a.wound=3;ck.boom(a.x,a.y,220,'170,110,255');yield .6;yield ck.on(a,1.65,.7);yield ck.say('연주','헉… 헉… 저는 이제 늙었군요.',a);yield ck.say('검마','울지 마라. 손만 가져갈게.',g);g.goal=[a.x+60,a.y-60,260];yield .9;const j=hero('gd_0',o,-620,-120,{side:0,aura:'255,60,40',spd:900});j.vz=560;j.goal=[a.x+34,a.y-34,1500];yield .42;ck.slash(j,220,'255,60,40');ck.boom(g.x,g.y,280,'255,70,50');ck.flash(1);g.goal=[g.x+120,g.y-120,800];yield .5;yield ck.say('단운혁','이쯤에서 그만하지.',j);yield ck.say('검마','어머. 손님이 또 있었네. 이름이 뭐니?',g);yield ck.say('단운혁','알려 주면 부를 거잖소. 사양하지.',j);a.aura=null;a.goal=[a.x-500,a.y+500,620];j.goal=[j.x-500,j.y+500,620];const ss=army('sj',1,14,o,420,0,4);ck.all(ss,-420,0,300);yield ck.cam(-160,0,1,1);yield ck.pic('csEscape',2.8);yield ck.say('검마','얘들아, 손님 배웅해 드려라. 이름은 나중에 물어보게 입은 남기고.',g);yield ck.say('단운혁','단장! 지금이오!',j);};
-J54.outro=function*(o){const y=hero('yeonju',o,-120,0,{side:0,wound:3}),j=hero('gd_0',o,-60,60,{side:0,wound:1}),m=meA(o,60,0);ck.tint('rgba(20,10,50,.34)');ck.cam(-30,20,1.4);yield ck.say('연주','민망한 꼴을 보였구려, 천주.',y);yield ck.say(ME,'연주님, 무릎은 괜찮으십니까?',m);yield ck.say('연주','검마의 왼쪽 옆구리에 검을 한 번 먹였소. 그게 내가 한 전부요.',y);yield ck.say(ME,'그거면 돼요. 나머지는 제가 치울게요.',m);yield ck.say('','천주는 총단이 있는 서남쪽이 아니라, 흑월궁가 있는 동남쪽을 바라보았다.');};
+J54.outro=function*(o){const y=hero('yeonju',o,-120,0,{side:0,wound:3}),j=hero('gd_0',o,-60,60,{side:0,wound:1}),m=meA(o,60,0);ck.tint('rgba(20,10,50,.34)');ck.cam(-30,20,1.4);yield ck.say('연주','민망한 꼴을 보였구려, 천주.',y);yield ck.say(ME,'연주님, 무릎은 괜찮으십니까?',m);yield ck.say('연주','검마의 왼쪽 옆구리에 창을 한 번 먹였소. 그게 내가 한 전부요.',y);yield ck.say(ME,'그거면 돼요. 나머지는 제가 치울게요.',m);yield ck.say('','천주는 총단이 있는 서남쪽이 아니라, 흑월궁가 있는 동남쪽을 바라보았다.');};
 EVBY('gm1').intro=function*(o){const m=meA(o,-330,0),g=hero('geomma',o,180,0,{side:1,aura:'150,100,255'}),L=army('sj',1,24,o,380,0,6);for(const a of L)a.still=true;ck.tint('rgba(30,10,60,.22)');CS.black=1;ck.black(1);ck.cam(150,0,1.15);yield .3;ck.black(0);yield ck.pic('csGeomma',3);yield ck.say('검마','왜 왔느냐.',g);ck.go(m,-120,0,110);yield ck.cam(-40,0,1.25,1.2);yield ck.say(ME,'시끄러워서.',m);yield ck.say('검마','너도 나와 같다. 사람이 재미없지 않으냐.',g);yield ck.say(ME,'응. 그런데 나는 그걸 남한테 풀지는 않아. 귀찮잖아.',m);yield ck.say('검마','얘들아, 물러나라. 처음으로 이름이 궁금한 사람이 왔구나.',g);m.aura='130,80,255';ck.tint('rgba(6,0,40,.5)');ck.boom(m.x,m.y,260,'150,100,255');ck.boom(g.x,g.y,260,'180,120,255');ck.flash(1);yield ck.title('두 번째 진심','黑 蛇 天 主 對 劍 魔');yield* clash(m,g,6,{ca:'190,150,255',cb:'255,120,160'});};
 EVBY('gm2').intro=function*(o){const m=meA(o,-100,0,1),g=hero('geomma',o,100,0,{side:1,aura:'150,100,255',wound:1});ck.tint('rgba(80,30,0,.32)');ck.cam(0,0,1.15);yield* clash(m,g,6,{blood:.3,ca:'190,150,255',cb:'255,120,160'});yield ck.say('','해가 졌다.');ck.tint('rgba(4,4,56,.52)');yield* clash(m,g,6,{blood:.4,ca:'190,150,255',cb:'255,120,160',z:1.3});yield ck.say('검마','나는 하루가 지나야 깨어난단다. 이제 일어났구나.',g);yield ck.say(ME,'나는 하루가 지나면 졸린데.',m);g.aura='220,60,255';ck.boom(g.x,g.y,320,'220,90,255');ck.flash(1);yield ck.title('밤의 검','끝나지 않는 싸움');};
 EVBY('gm3').intro=function*(o){const m=meA(o,-100,0,2),g=hero('geomma',o,100,0,{side:1,aura:'220,60,255',wound:2});ck.tint('rgba(4,4,56,.5)');ck.cam(0,0,1.2);yield* clash(m,g,9,{blood:.6,ca:'190,150,255',cb:'255,120,160',z:1.3});yield ck.say('','둘째 날의 해가 뜨고, 다시 졌다.');m.wound=3;g.wound=3;yield ck.on(m,1.6,.6);yield ck.say(ME,'(마지막 봉인이 뭐였더라. …아, 이거였지.)',m);ck.tint('rgba(255,190,120,.14)');m.aura='255,230,170';ck.boom(m.x,m.y,320,'255,235,180');ck.flash(1);yield ck.say('','열다섯 살, 스승이 더 가르칠 것이 없다고 말한 날에 걸어 둔 봉인이었다.');yield ck.say('검마','…그 눈. 너, 사람이 맞느냐?',g);yield ck.say(ME,'그건 내가 물어야지.',m);yield ck.title('새벽','마지막 봉인');};
@@ -5225,7 +5225,7 @@ const TNS={
  final:[['연주','이제 두 사람이 남았소.'],['나','이번엔 잠이 달아났습니다.']],
  end:[['연주','내려가서 한 수 보여 주는 건 어떻소?'],['나','오늘 주인공은 저 사람이지요. 저는 연주님 곁에서 더 보겠습니다.']]};
 /* 특별한 대진의 한마디 */
-const TNP={'chunggae|magyoju':[['청연','…'],['악호','말이 없는 건 여전하군. 좋다, 봉으로 듣지.']],'bingju|chunggae':[['백설린','오늘은 봐주지 않아도 돼요.'],['청연','봐준 적 없다.']],'heukyeom|magyoju':[['흑련호법','교주님, 물러나겠습니다.'],['악호','비무대 위에는 교주가 없다. 와라.']],'e4|heukyeong':[['설화','부단주님, 얼굴 좀 보이고 싸워요.'],['강무영','…복면은 안 벗습니다.']],'e4|gd_0':[['단운혁','설화 누님, 살살 부탁합니다.'],['설화','살살이 뭔데?']],'general|magyoju':[['대장군','전장이 아닌 데서 만나니 어색하군.'],['악호','사람이 안 죽는 쪽이 낫지 않나.']]};
+const TNP={'chunggae|magyoju':[['청연','…'],['악호','말이 없는 건 여전하군. 좋다, 창으로 듣지.']],'bingju|chunggae':[['백설린','오늘은 봐주지 않아도 돼요.'],['청연','봐준 적 없다.']],'heukyeom|magyoju':[['흑련호법','교주님, 물러나겠습니다.'],['악호','비무대 위에는 교주가 없다. 와라.']],'e4|heukyeong':[['설화','부단주님, 얼굴 좀 보이고 싸워요.'],['강무영','…복면은 안 벗습니다.']],'e4|gd_0':[['단운혁','설화 누님, 살살 부탁합니다.'],['설화','살살이 뭔데?']],'general|magyoju':[['대장군','전장이 아닌 데서 만나니 어색하군.'],['악호','사람이 안 죽는 쪽이 낫지 않나.']]};
 let TN=null,tnRaf=0;
 const tnName=id=>{const n=npcs.find(n=>n.id===id);return n?n.name:id;};
 const tnArt=ks=>{for(const k of (ks||'').split('|'))if(ART[k])return ART[k];return null;};
@@ -9417,7 +9417,7 @@ window.GPT_SET_IMG={
   /* 정파 고수: 청연이 가장 자주, 백설린 · 윤지헌도 온다 */
   const RIVAL={
     chunggae:{w:3,hp:120000,atk:240,def:26,spd:230,realm:7,
-      hi:[['청연','어, 흑사천주? 여기가 네 사냥터였나. 요즘 지팡이가 근질거려서 말이야.'],['청연','짐승들, 내가 좀 쓸어 가도 되겠지? 싫으면… 말 말고 손으로 해.']],
+      hi:[['청연','어, 흑사천주? 여기가 네 사냥터였나. 요즘 창끝이 근질거려서 말이야.'],['청연','짐승들, 내가 좀 쓸어 가도 되겠지? 싫으면… 말 말고 손으로 해.']],
       yield:'하하, 통 크네. 반 시진만 빌릴게. 짐승 가죽은 청죽문 겨울옷이 되겠지.',back:'아직 내 차례야. 조금만 기다려.',bye:'잘 썼어, 흑사천주. 다음엔 네가 내 산에 와.',
       win:'…역시 너야. 사냥터는 네 거다. 다음엔 내가 이긴다.'},
     bingju:{w:1,hp:72000,atk:205,def:22,spd:220,realm:5.5,
@@ -22675,6 +22675,7 @@ const OUTER_BOOKS=[];
    - 들판의 문은 하나다(1층 자리). 걸어 들어가면 층을 고르고, 드랍 창에서는 층을 바로 고른다.
    - 1층: 천외 무기·방어구 / 2층: 천외 장신구 / 1·2층: 이계무공서 5권 + 기공진·무형검 비급 / 3층: 천외석, 우두머리는 천외정수
    - 처치 한 번에 품목마다 확률 한 번. 이미 가진 것은 나오지 않는다. 우두머리는 45초 뒤 다시 나타난다.
+     그 층의 장비를 다 모은 뒤에는 장비 당첨이 천외석 10개로 바뀐다 (사용자 2026-12-27 「풀템 맞춘 뒤로 템이 드랍하지 않는 것 같다」: 전에는 말없이 사라졌다).
    적의 세기 (사용자 2026-12-26 "환술던전보다 세야 한다, 층마다 더 어려워야 한다"): 환술 던전(체력 663,000 · 방어 911)보다 단단하고 아프다.
      1층은 이계 4강, 2층은 천외 무기·방어구와 이계무공을 얻은 몸, 3층은 장신구까지 갖춘 몸을 기준으로 잡았다.
      hit = 한 대의 최소 피해(최대 체력 비율). 환술 분신은 체력에 비례해 때리므로, 이것이 없으면 장비가 좋아질수록 환술보다 쉬워진다.
@@ -22691,7 +22692,7 @@ const OUTER_FLOORS=[
     silver:[26000,30000],bossSilver:[74000,86000],drop:'천외석(강화 재료) · 우두머리는 천외정수',arts:['rift_soldier','rift_brute','rift_patrol']}
 ];
 {
-  const RATE={gear:.003,gearBoss:.03,book:.0015,bookBoss:.05,stone:.50,stoneBoss:3,core:.20,daehwan:5};
+  const RATE={gear:.003,gearBoss:.03,book:.0015,bookBoss:.05,stone:.50,stoneBoss:3,core:.20,daehwan:5,spare:10};
   window.OUTER_RATE=RATE;
   const byId=new Map(OUTER_FLOORS.map(f=>[f.id,f]));
   const open=()=>TEST_MODE||window.outerEra();
@@ -22806,7 +22807,11 @@ const OUTER_FLOORS=[
     if(!n||was||!e.dead||!e.outerSet)return result;
     const boss=!!e.boss;
     if(n<3){
-      if(Math.random()<(boss?RATE.gearBoss:RATE.gear)){const left=gearOf(n);if(left.length){const id=pick(left);lay(e,id);toast('천외 장비 발견 · '+ITEMS[id].name,'#ffb0a0');}}
+      if(Math.random()<(boss?RATE.gearBoss:RATE.gear)){
+        const left=gearOf(n);
+        if(left.length){const id=pick(left);lay(e,id);toast('천외 장비 발견 · '+ITEMS[id].name,'#ffb0a0');}
+        else{for(let i=0;i<RATE.spare;i++)lay(e,'m_outer');toast('이 층의 천외 장비를 다 모아 천외석 '+RATE.spare+'개로 나왔다','#ffb0a0');}
+      }
       if(Math.random()<(boss?RATE.bookBoss:RATE.book)){const left=OUTER_BOOKS.filter(id=>!bookHeld(id));if(left.length){const id=pick(left);lay(e,id);toast('비급 발견 · '+ITEMS[id].name,'#ffb0a0');}}
     }else{
       if(boss){for(let i=0;i<RATE.stoneBoss;i++)lay(e,'m_outer');if(Math.random()<RATE.core){lay(e,'m_outercore');toast('천외정수가 떨어졌다','#d9b4ff');}}
@@ -22827,7 +22832,7 @@ const OUTER_FLOORS=[
     const section=document.createElement('section');section.className='it';section.style.display='block';section.dataset.outerFloors='1';
     const title=document.createElement('b');title.textContent='이계의층';
     const note=document.createElement('p');
-    note.textContent=open()?'층마다 우두머리가 45초 뒤 다시 나타납니다. 1층은 천외 무기·방어구, 2층은 천외 장신구(일반 0.3% · 우두머리 3%), 1·2층은 이계무공서와 기공진·무형검 비급(일반 0.15% · 우두머리 5%), 3층은 천외석(일반 50% · 우두머리 3개)과 천외정수(우두머리 20%)가 나옵니다.'
+    note.textContent=open()?'층마다 우두머리가 45초 뒤 다시 나타납니다. 1층은 천외 무기·방어구, 2층은 천외 장신구(일반 0.3% · 우두머리 3%), 1·2층은 이계무공서와 기공진·무형검 비급(일반 0.15% · 우두머리 5%), 3층은 천외석(일반 50% · 우두머리 3개)과 천외정수(우두머리 20%)가 나옵니다. 이미 가진 장비와 비급은 다시 나오지 않고, 그 층의 장비를 다 모으면 장비 대신 천외석 10개가 나옵니다.'
       :'제15장 「닫히는 문」을 마치면 열립니다.';
     section.append(title,note);
     const inside=!!M?.outerFloor;
@@ -22835,7 +22840,7 @@ const OUTER_FLOORS=[
       const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0';
       const label=document.createElement('span');label.style.flex='1 1 220px';
       const left=f.n<3?gearOf(f.n).length:0;
-      label.textContent=f.n+'층 · '+f.name.slice(7)+(open()&&f.n<3?` · 못 얻은 장비 ${left}`:'');
+      label.textContent=f.n+'층 · '+f.name.slice(7)+(open()&&f.n<3?left?` · 못 얻은 장비 ${left}`:' · 장비를 다 모았다 (천외석으로 나온다)':'');
       const button=(text,fn,off)=>{const b=document.createElement('button');b.type='button';b.className='sm';b.textContent=text;b.disabled=off;b.onclick=fn;row.append(b);return b;};
       row.append(label);
       const blocked=!open()||!P.alive||!!INT||!(M===WORLD||inside);
@@ -23400,15 +23405,122 @@ GCOL[OUTER_GRADE]='#35f2d0';
     g.drawImage(image,f.act>0&&!fallen?560:0,200,280,200,-140*k,-190*k,280*k,200*k);
     g.restore();
   };
-  /* 서막의 대화창에는 교주가 아니라 아이 얼굴이 나와야 한다 */
+  /* 대화창과 연출의 얼굴 (사용자 2026-12-27 「모든 장과 퀘스트에 수정된 인물들이 적절히 반영되는지」)
+     들판에서는 새 옷인데 대화창에는 상인 그림이나 예전 얼굴이 나왔다. 전신 그림의 머리와 가슴을 잘라 쓴다.
+     [머리 꼭대기, 머리 가운데] 는 앞을 보고 선 첫 칸에서 잰 점이다. 파일로 바로 열면 그림의 점을 읽을 수 없어 미리 재어 적었다 */
+  const HEAD_AT={
+    yeonju:[43,129],old_cult_lord:[33,139],geomma:[40,138],mukhyeon_master:[40,136],e1:[30,152],amcheon_master:[39,140],heukyeom:[43,133],
+    chunggae:[45,130],magyoju:[54,138],e4:[38,137],e3:[33,128],jyb_m:[45,134],yeonhwa_master:[42,140],songhak_master:[40,140],
+    cloudgate_master:[35,140],yugok_master:[29,135],heuksae_master:[55,140],gwiwol_master:[28,136],jinyeom_master:[52,136],
+    heukyeomgwan_master:[56,139],mawol_master:[34,139],cheonroe_master:[38,138],saryu_master:[29,140],ma_s1_master:[37,134],
+    ma_s2_master:[42,139],ma_s3_master:[46,141],sj_s1_master:[32,141],sj_s2_master:[39,135],sj_s3_master:[38,140],
+    tp_heukyeon_master:[44,139],tp_unhae_master:[40,140],ma_el0:[53,140],ma_el2:[43,134],ma_el3:[44,137],ma_el5:[44,140],ma_el6:[34,127],
+    ma_el7:[42,138],ma_el9:[45,137],ma_el11:[42,138],wpb_m:[38,140],goldriver_master:[42,141],ma_el4:[50,140],tp_gowol_master:[25,140],
+    ma_el8:[45,141],ma_el1:[56,137],ma_el10:[48,134],e2:[41,138],e6:[33,145],e10:[31,140],e9:[35,151],e7:[33,144],e12:[29,154],
+    e5:[30,152],e8:[37,132],e11:[33,140],
+    'hanwol-fist':[48,137],'hanwol-sword':[52,138],'hanwol-saber':[47,140],'hanwol-axe':[46,137],
+    'jeokha-fist':[41,134],'jeokha-sword':[42,134],'jeokha-saber':[49,136],'jeokha-spear':[45,133],'jeokha-axe':[44,134],
+    'geongon-saber':[40,128],'geongon-axe':[41,136],
+    'muryang-sword':[44,139],'muryang-fist':[37,139],'muryang-saber':[39,140],'muryang-spear':[42,138],'muryang-axe':[41,140],
+    'magyo-female-fist':[49,140],'magyo-female-sword':[52,140],'magyo-female-saber':[50,139],'magyo-female-spear':[47,129],'magyo-female-axe':[50,140],
+    'magyo-male-fist':[54,140],'magyo-male-sword':[58,141],'magyo-male-saber':[56,140],'magyo-male-spear':[47,133],'magyo-male-axe':[52,140],
+    'union-female-fist':[41,137],'union-female-sword':[44,138],'union-female-saber':[41,138],'union-female-spear':[42,137],'union-female-axe':[41,138],
+    'union-male-fist':[53,139],'union-male-sword':[55,139],'union-male-saber':[53,139],'union-male-spear':[53,139],'union-male-axe':[52,140]
+  };
+  /* 게임에 있던 세트 그림: idle 권·검·도·창·부 */
+  const OLD_HEAD={
+    hanwol:[[30,100],[44,86],[22,99],[41,96],[18,110]],cheonwon:[[16,99],[16,99],[17,112],[20,99],[16,100]],
+    taeheo:[[16,96],[16,96],[16,94],[32,96],[16,99]],pungjin:[[45,115],[25,91],[21,95],[31,98],[25,100]],
+    seokrin:[[14,110],[14,98],[14,106],[15,94],[14,97]],noejeong:[[24,99],[23,99],[22,100],[23,99],[22,100]],
+    geongon:[[16,98],[16,97],[16,96],[29,103],[16,97]],muryang:[[29,98],[27,98],[27,97],[33,92],[27,98]]
+  };
+  const LINE_AT=['fist','sword','saber','spear','axe'];
+  /* 이름 대신 자리로 적힌 말하는 사람 */
+  const CALLED={'남궁혁':'hermit','대장군':'general','진무진':'jin10','연주':'yeonju','마교주':'magyoju','교주':'magyoju','전대 교주':'old_cult_lord','전대 마교주':'old_cult_lord'};
+  const leaderNames=new Map();
+  function speakerId(who){
+    if(!who||who===ME)return null;
+    if(CALLED[who])return CALLED[who];
+    if(!leaderNames.size)for(const n of npcs)if(LEADERS[n.id])leaderNames.set(n.name,n.id);
+    if(leaderNames.has(who))return leaderNames.get(who);
+    const npc=npcs.find(n=>n.name===who);
+    if(npc)return npc.id;
+    const last=who.split(' ').at(-1);
+    return last!==who?CALLED[last]||leaderNames.get(last)||null:null;
+  }
+  /* 얼굴로 쓸 그림과 자를 자리. 옷을 갈아입지 않은 사람은 null (예전 얼굴을 쓴다) */
+  function portraitOf(id){
+    if(!id)return null;
+    if(id==='okc_y'||id==='magyoju'&&pqOn())return {image:imageFor('npc-outfits/young-akho-face.png?rev=1')};
+    if(id==='jin10')return {image:imageFor('jinmujin/stand.png'),at:[47,97],span:76};
+    const costume=LEADER_LOOK.get(id)||costumeOf(id);
+    if(!costume)return null;
+    if(!costume.leader&&!costume.fresh){
+      const at=OLD_HEAD[costume.folder]?.[LINE_AT.indexOf(costume.line)];
+      return at?{image:oldSheet(costume.folder,'idle_'+costume.line),at,span:82}:null;
+    }
+    const key=costume.leader?id:costume.folder+'-'+costume.line,at=HEAD_AT[key];
+    return at?{image:newSheet(costume.sheet||key),at,span:72}:null;
+  }
+  function paintFace(g,face,size){
+    const {image,at,span}=face;
+    if(!at){g.drawImage(image,0,0,size,size);return;}
+    g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+    /* 앞줄 첫 칸만 쓴다. 머리 위로 5점을 남긴다 */
+    const top=Math.max(0,at[0]-5);
+    g.drawImage(image,at[1]-span/2,top,span,Math.min(span,200-top),0,0,size,size*Math.min(span,200-top)/span);
+  }
+  /* 그림이 아직 오지 않았으면 예전 얼굴을 먼저 보이고, 오는 대로 바꾼다 */
+  const whenReady=(image,again)=>{if(!image.complete)image.addEventListener('load',again,{once:true});};
   const priorFace=drawFace;
   drawFace=function(look,who){
-    const image=who==='악호'&&pqOn()?imageFor('npc-outfits/young-akho-face.png?rev=1'):null;
-    if(!image?.naturalWidth)return priorFace(look,who);
-    const c=dface,g=c.getContext('2d');
-    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,192,192);c.hidden=false;g.drawImage(image,0,0,192,192);
+    const said=DLG&&DLG.lines[DLG.i]?.[3];
+    /* 줄에 예전 얼굴 그림이 적혀 있어도 그 사람의 새 얼굴로 */
+    const marked=said&&(said==='chunggaeAwake_face'?'chunggae':npcs.find(n=>LEADERS[n.id]&&n.faceArt===said)?.id);
+    const face=said&&ART[said]&&!marked?null:portraitOf(marked||speakerId(who));
+    if(!face)return who==='대장군'?priorFace(LOOKBY['강태겸']||look,'강태겸'):priorFace(look,who);
+    if(!face.image.naturalWidth){
+      const page=DLG,line=DLG?.i;
+      whenReady(face.image,()=>{if(DLG===page&&DLG?.i===line)drawFace(look,who);});
+      return priorFace(look,who);
+    }
+    const c=$('dface'),g=c.getContext('2d');
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,192,192);c.hidden=false;
+    if(face.at){g.fillStyle='#241c17';g.fillRect(0,0,192,192);}
+    paintFace(g,face,192);
   };
-  window.npcOutfits={draw,choose,costumeOf};   /* zz_sect_arena.js 가 문파대전에서 먼저 쓴다 */
+  /* 문도의 이름은 저절로 지어진다. 이야기의 큰 인물과 같은 이름이 걸리면 다른 이름을 준다.
+     패산군 남궁혁과 이계의 진악이 말할 때 이름이 같은 하급 문도의 얼굴이 나왔다. 이름:[쓸 수 있는 사람, 대신 쓸 이름들] */
+  const TAKEN={'남궁혁':['hermit',['남궁현','남궁결','남궁서','남궁윤']],'진악':['',['진학','진확','진엽']],'참월':['',['참운']],'진무진':['jin10',['진무현','진무결']]};
+  const priorAdd=addNpc;
+  addNpc=function(o,...rest){
+    const rule=Object.hasOwn(TAKEN,o?.name||'')&&TAKEN[o.name];
+    const name=rule&&o.id!==rule[0]&&rule[1].find(w=>!npcs.some(n=>n.name===w));
+    return priorAdd(name?{...o,name}:o,...rest);
+  };
+  /* 자주 함께 다니는 사람들의 그림은 미리 불러 둔다. 처음 나타날 때 예전 모습이 잠깐 비쳤다 */
+  const priorStart=start;
+  start=function(...args){
+    const result=priorStart.apply(this,args);
+    setTimeout(()=>{for(const id of ['chunggae','magyoju','e4','yeonju','heukyeom','geomma','e1']){const look=LEADER_LOOK.get(id);newSheet(look.sheet);if(look.walk)newSheet(look.walk);}},1500);
+    return result;
+  };
+  const priorSceneFace=csFace;
+  csFace=function(name,actor){
+    /* 회상처럼 그림을 따로 지정한 배우는 예전대로 둔다 */
+    const own=typeof actor?.npc==='string'?actor.npc:null;
+    const face=name===ME||actor?.dset?null:portraitOf(own||speakerId(name));
+    if(!face)return priorSceneFace(name,actor);
+    if(!face.image.naturalWidth){
+      whenReady(face.image,()=>{if(CS&&$('cswho').textContent===name)csFace(name,actor);});
+      return priorSceneFace(name,actor);
+    }
+    const c=$('csface'),g=c.getContext('2d');
+    g.fillStyle='#1a120d';g.fillRect(0,0,148,148);
+    paintFace(g,face,148);
+    c.hidden=false;c.style.display='';
+  };
+  window.npcOutfits={draw,choose,costumeOf,portraitOf,speakerId};   /* zz_sect_arena.js 가 문파대전에서 먼저 쓴다 */
 }
 
 /* ===== Claude: zw_enhance_view ===== */
@@ -23773,6 +23885,177 @@ GCOL[OUTER_GRADE]='#35f2d0';
   };
   window.rivalDuel={TIER,tierOf};
 }
+/* ===== Claude: zw_z_drop_guide ===== */
+/* 도감을 실제 드랍에 맞춘다 (사용자 2026-12-27 「도감 등 실제 이제 안나오는 템들이 계속 보이는지도 확인하고 싱크 다 맞춰줘」)
+   석린·한월·뇌정·적하·천원, 태허·건곤·무량, 범품·상품·명품·신품 장비는 더 나오지 않는데 도감과 「얻는 곳」에는 남아 있었다.
+   - 여기 적은 확률은 던전마다 몹을 1,500마리, 우두머리를 200번 잡아 보고 맞춘 값이다. 드랍은 바꾸지 않는다.
+   - 드랍을 바꾸는 사람은 이 파일의 글도 함께 고친다. 확률이 정해지는 곳:
+     철혈 99z_early_gear · 풍진/흑천/이계 79_enhance(DROP_CHANCE) · 천외 zw_outer_dungeon(RATE) · 장신구 셋 41_equipment_rewards
+     비전 37_secret_martial · 태초무공서 99_illusion_drop · 비급/환단/은자 dropFrom·bossDrops(원본) · 상승비급 시작 16_progress(sangOpen)
+   - 풍진은 천원심연 말고도 비무 첫 승리(무기)와 보물 상자에서 나온다. */
+{
+  const GONE='이전 판에서 얻은 장비 · 새로 획득할 수 없습니다';
+  const GONE_SETS='석린 · 한월 · 뇌정 · 적하 · 천원 · 태허 · 건곤 · 무량';
+  const EARLY=['mandok','gobun','bingok','hyeolma','seokrin','hanwol','noejeong','jeokha'];
+  const live=/^(OW|IR|T|Spj|ER|J|R|C\d)_/;
+  const isGear=it=>!!it&&EQS2.includes(it.slot);
+  const START_CLOTHES=['a_hm','p_mm','s_mh'];
+  const goneItem=it=>isGear(it)&&(retiredSetItem(it.id)||!live.test(it.id)&&!basicMerchantWeapons.includes(it.id)&&!START_CLOTHES.includes(it.id)&&it.id!=='golden_corps_symbol');
+  window.goneEquipment=id=>goneItem(ITEMS[id]);
+
+  /* 우두머리가 떨구지 않는 고유 장비를 표에서 지운다 (dropItem 이 이미 막고 있던 것) */
+  const clearDrop=boss=>{if(boss?.drop&&(retiredSetItem(boss.drop)||setHuntEquipment(boss.drop)))boss.drop=null;};
+  BOSSES.forEach(clearDrop);
+  for(const d of Object.values(DUNGEONS))clearDrop(d.boss);
+
+  /* 옛 장비의 설명에 남은 「나온다 · 합치면」 */
+  for(const it of Object.values(ITEMS)){
+    if(!it?.id||!goneItem(it))continue;
+    if(it.gset>0)it.desc=GSETS[it.gset].n+' 세트 장비. 지금은 나오지 않는다.';
+    else if(it.gacc)it.desc='옛 장신구. 지금은 나오지 않는다.';
+  }
+
+  /* ---------- 장비 이름 아래의 「얻는 곳」 ---------- */
+  const priorSource=sourceOf2;
+  sourceOf2=function(it,...args){
+    if(!it)return priorSource(it,...args);
+    const id=it.id||'',tier=it.slot==='book'?MG[it.learn]?.tier:0;
+    if(goneItem(it))return [GONE];
+    if(START_CLOTHES.includes(id)||/^C[0-2]_/.test(id))return ['처음부터 입고 있던 옷'];
+    if(id==='c_dh')return ['우두머리 처치 (확정 1개) · 환술 던전과 이계의층 우두머리는 5개','장 보상 · 의뢰 · 대장간 4단계부터 석백로가 판다'];
+    if(id==='potion')return ['일반 몹 4% (던전 6.4%) · 정예 60% · 약방과 상점'];
+    if(id==='golden_corps_symbol')return ['서막에서 황금단을 세우면 받는다'];
+    if(basicMerchantWeapons.includes(id))return ['대장간 · 무기 상인','잃어버리면 일반 몹에게서 6%로 다시 나온다'];
+    if(/^Spj_/.test(id)){
+      const main=['천원심연 · 한 마리당 1% (부족한 부위부터)'];
+      if(it.slot==='weapon')main.push('무림인과 비무해 처음 이겼을 때 (다섯 무기 중 하나)');
+      main.push('보물 상자 35% (풍진 한 부위)');
+      return main;
+    }
+    if(/^T_/.test(id))return ['이계 사냥터와 장 보상 던전 · 한 마리당 1% (부족한 부위부터)'];
+    if(it.secret&&!secretArts[it.secret]?.outer)return ['회백계 이계 던전 · 일반 0.02% · 우두머리 0.1%'];
+    if(it.taecho&&!it.illusionBook)return ['제10장 「원무의 무덤」 (다섯 권)'];
+    if(tier===2)return ['제4장부터 · 그 계열 일반 무공을 모두 극으로 올린 뒤','들판 0.5% · 던전 1.2% · 정예 3배 · 우두머리 60%','속공 → 균형 → 강공 순서로 획득'];
+    if(tier===3&&!it.outerBook)return ['본편의 장을 끝낼 때마다 한 권','그 계열 상승 무공을 모두 극으로 올린 뒤 던전에서 · 일반 0.6% · 정예 1.8% · 우두머리 50%'];
+    return priorSource(it,...args);
+  };
+
+  /* ---------- 도감 ---------- */
+  const row=(list,html,x,y)=>{
+    const d=document.createElement('div');d.className='it';
+    d.innerHTML=`<div class="l">${html}</div><div class="r"></div>`;
+    if(x!=null){
+      const b=document.createElement('button');b.className='sm';b.textContent='▶ 가기';
+      b.onclick=()=>{$('dropw').hidden=true;mapGo(x,y);};
+      d.querySelector('.r').append(b);
+    }
+    list.append(d);
+  };
+  const note=(list,text)=>{const d=document.createElement('div');d.className='st';d.style.marginBottom='6px';d.innerHTML=text;list.append(d);};
+  const small=text=>`<div class="st">${text}</div>`;
+  const TABS={
+    area(list){
+      note(list,'들판의 몹은 <b>철혈 장비</b>를 떨군다. 정예는 더 자주 떨군다. 풍진부터는 던전에서만 모을 수 있다 (「세트」 칸).<br>'+
+        '함께 나오는 것 · 전방쇄진 0.4% (절정부터) · 천지휩쓸기 0.15% (화경부터) · 상승비급 0.5% (제4장부터, 그 계열 일반 무공을 모두 극으로 올린 뒤). 정예는 모두 3배.');
+      for(const h of HUNTS){
+        const kinds=h.mobs.map(m=>ET[m[0]]),elite=kinds.some(k=>k.elite);
+        row(list,`<b style="color:#d6aa4f">${h.name}</b> <span class="st">사냥터 · ${elite?'정예':'일반'}</span>`+
+          small(kinds.map(k=>k.name).join(', '))+
+          small(elite?'철혈 장비 4% · 환단 60%':'철혈 장비 0.9% · 환단 4%')+
+          (kinds.some(k=>k.realm<=2)?small('청류반지 0.5% (일류 이하인 몹)'):''),(h.x+.5)*T,(h.y+.5)*T);
+      }
+      for(const r in SPAWN){
+        const kinds=SPAWN[r].map(s=>s[0]).filter(t=>!ET[t].human||ET[t].tm==='h');
+        row(list,`<b style="color:#d6aa4f">${RNAME[r]}</b> <span class="st">들판</span>`+small(kinds.map(t=>ET[t].name+(ET[t].elite?'(정예)':'')).join(', ')));
+      }
+    },
+    boss(list){
+      note(list,'모든 우두머리 · <b>대환단 1개</b> 확정 · 환단 3개 · 은자 1만 안팎 (이계 던전은 2만 이상)<br>'+
+        '상승비급 60% (제4장부터) · 전방쇄진 35% (절정부터) · 천지휩쓸기 12% (화경부터)<br>'+
+        '던전 우두머리는 절세비급 50% (그 계열 상승 무공을 모두 극으로 올린 뒤). 45초 뒤 다시 나타난다.');
+      const neck=b=>b.realm>=5?small('<span class="g4">현철목걸이</span> 4%'):'';
+      for(const b of BOSSES)row(list,`<b style="color:#ff9a8a">${b.name}</b> <span class="st">들판 · 체력 ${b.hp.toLocaleString()}</span>${small(b.desc)}${neck(b)}`,(b.x+.5)*T,(b.y+.5)*T);
+      for(const id in DUNGEONS){
+        const d=DUNGEONS[id];
+        if(/^outer_/.test(id)||!d.boss)continue;
+        let get='';
+        if(MATS[id])get=small(`${MATS[id].n} 20개 · 요왕의 핵 1개 (일반 몹도 ${MATS[id].n} 38%)`)+small(`<span class="g7">${ITEMS[MATS[id].R].name}</span> 4% (제8장 뒤 · 초절정부터)`);
+        if(EARLY.includes(id))get+=small('일반 몹 · 철혈 장비 1.35% (정예 6%)');
+        else if(id==='cheonwon')get+=small('<b class="g3">풍진 장비</b> · 일반 몹과 우두머리 모두 1%');
+        else if(otherworldById.has(id))get+=small('<b class="g8">흑천 장비</b> · 일반 몹과 우두머리 모두 1%')+small('이계의 심환 · 일반 0.02% · 우두머리 0.1%');
+        if(!otherworldById.has(id))get+=neck(d.boss);
+        row(list,`<b style="color:#ff9a8a">${d.boss.name}</b> <span class="st">${d.name} ${d.floors}층</span>${small(d.rec||'')}${get}`,(d.x+.5)*T,(d.y+1.2)*T);
+      }
+      const door=DUNGEONS.outer_1;
+      if(door)row(list,`<b style="color:#ff9a8a">이계의층 우두머리</b> <span class="st">세 층</span>${small('1층 천외 무기·방어구 3% · 2층 천외 장신구 3% · 1·2층 이계무공서와 기공진·무형검 5% · 3층 천외석 3개와 천외정수 20%')}`,(door.x+.5)*T,(door.y+1.2)*T);
+      if(hermitKnown()||Q.step>=5){
+        const h=townById('hermit');
+        row(list,`<b style="color:#fff4b0">${hermitKnown()?'「패산군」 남궁혁':'이름 없는 노인'}</b> <span class="st">전투(R) · 이길수록 강해진다</span>`+
+          small('이길 때마다 은자 5,000 × 이긴 횟수')+
+          small('제8장을 마치고 생사경에 오르면 곁의 이름 없는 노인이 <span class="g7">검성의 무기 다섯</span>을 걸고 겨룬다'),(h.x+.5)*T,(h.y+2)*T);
+      }else row(list,'<b style="color:#fff4b0">???</b>'+small('본편을 진행하면 알게 된다.'));
+    },
+    rule(list){
+      const line=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+      const table=document.createElement('table');table.className='dtab';
+      table.innerHTML=[
+        ['<b>기본 무기</b>','대장간 · 무기 상인. 잃어버리면 일반 몹 6%'],
+        ['<b>철혈</b>','들판과 천원심연 이전 던전 · 일반 0.9% · 정예 4% · 던전 1.5배'],
+        ['<b class="g3">풍진</b>','천원심연 1% · 비무 첫 승리(무기) · 보물 상자 35%'],
+        ['<b class="g8">흑천</b>','이계 사냥터와 장 보상 던전 1%'],
+        ['<b class="g4">이계 장비</b>','환술 던전 0.6%'],
+        ['<b class="g9">천외</b>','이계의층 1층 무기·방어구, 2층 장신구 · 일반 0.3% · 우두머리 3%'],
+        ['<b class="g7">검성의 유품</b>','제8장 뒤 · 무기 다섯은 이름 없는 노인과 결투 · 장신구 넷은 요왕 4% 또는 제련 · 옷은 형상변환'],
+        ['<b>그 밖의 장신구</b>','청류반지 · 일류 이하인 들판과 던전의 몹 0.5%<br>현철목걸이 · 화경 이상 우두머리 4%<br>이계의 심환 · 이계 던전 0.02%, 우두머리 0.1%'],
+        ['<b>상승비급</b>','성장 이야기와 본편 보상 · 제4장부터 들판 0.5% · 던전 1.2% · 우두머리 60%'],
+        ['<b>절세비급</b>','본편 장 보상 · 던전 일반 0.6% · 던전 우두머리 50%'],
+        ['<b>태초무공서</b>','제10장 원무의 무덤 다섯 권 · 환술 던전 분신 0.3%, 보스 확정'],
+        ['<b>이계무공서</b>','이계의층 1·2층 · 일반 0.15% · 우두머리 5%'],
+        ['<b>비전 비급</b>','회백계 던전 0.02%, 우두머리 0.1% · 기공진과 무형검은 이계의층'],
+        ['<b>전방쇄진 · 천지휩쓸기</b>','전방쇄진: 절정부터 몹 0.4% · 던전 1% · 우두머리 35%<br>천지휩쓸기: 화경부터 몹 0.15% · 던전 0.4% · 우두머리 12%'],
+        ['<b>대환단</b>','모든 우두머리 확정 · 장 보상 · 대장간 4단계'],
+        ['<b>은자</b>','모든 몹 · 의뢰 · 비무 · 우두머리']
+      ].map(r=>line(...r)).join('');
+      list.append(table);
+      note(list,`<br>${GONE_SETS} 세트와 명품·신품 장비는 이제 나오지 않는다. 가지고 있던 것은 그대로 쓰고 팔 수 있다.<br>장비 이름 아래에 그 장비를 어디서 얻는지 나온다.`);
+    },
+    set(list){
+      const at=id=>[(DUNGEONS[id].x+.5)*T,(DUNGEONS[id].y+1.2)*T];
+      note(list,'아래로 갈수록 세다. 부족한 부위부터 나오고, 하나도 없던 장비는 0강으로 나온다. 같은 장비를 더 모아 4강까지 올린다 (천외는 천외석).');
+      row(list,'<b>철혈</b> <span class="st">시작</span>'+small('들판과 천원심연 이전 던전 · 일반 0.9% · 정예 4%')+small('무기 다섯 · 갑의 · 삿갓 · 바지 · 신'));
+      row(list,'<b class="g3">풍진</b> <span class="st">천원심연</span>'+small('한 마리당 1% · 비무 첫 승리(무기) · 보물 상자')+small('무기 다섯 · 옷 네 부위 · 옥패 · 목걸이 · 음양 반지'),...at('cheonwon'));
+      row(list,'<b class="g8">흑천</b> <span class="st">이계 던전</span>'+small('한 마리당 1% · 현무암계(화경부터) · 적토계 · 회백계(현경부터) · 장 보상 던전')+small('무기 다섯 · 옷 네 부위 · 장신구 넷'),...at('basalt_north'));
+      row(list,'<b class="g4">이계</b> <span class="st">환술 던전</span>'+small('분신과 보스 0.6% · 제11장 「열리는 문」 뒤 자연경 · 무혼 2,465부터')+small('무기 다섯 · 옷 네 부위 · 장신구 넷'));
+      row(list,'<b class="g9">천외</b> <span class="st">이계의층</span>'+small('1층 무기·방어구, 2층 장신구 · 일반 0.3% · 우두머리 3% · 제15장 「닫히는 문」 뒤')+small('강화는 3층의 천외석과 천외정수 · 가진 장비는 다시 나오지 않고, 그 층을 다 모으면 천외석 10개로 바뀐다'));
+      row(list,'<b class="g7">검성의 유품</b>'+small('제8장 뒤 · 무기 다섯은 이름 없는 노인과 결투(생사경부터) · 장신구 넷은 요왕 4% 또는 제련'));
+      note(list,`${GONE_SETS}은 이제 나오지 않는다.`);
+    }
+  };
+  const priorGuide=renderDrops2;
+  renderDrops2=function(...args){
+    const result=priorGuide(...args),list=$('dropwlist'),fill=TABS[dropTab2];
+    if(!list||!fill)return result;
+    /* 던전 들어가기·길 안내 묶음(section)은 「사냥터별」에만 둔다. 다른 칸에서는 내용이 한참 아래로 밀렸다 */
+    for(const node of [...list.children]){
+      if(node.tagName==='BUTTON'||node.tagName==='SECTION'&&dropTab2==='area')continue;
+      node.remove();
+    }
+    for(const node of list.querySelectorAll('section>b'))if(node.textContent==='비전 무공 · 회백계')node.textContent='비전 무공 · 회백계 던전 (일반 0.02% · 우두머리 0.1%)';
+    fill(list);
+    return result;
+  };
+
+  /* ---------- 옛 등급이 남은 다른 안내 ---------- */
+  /* 이야기 창의 「던전 수련 · 절세전설 이상 무기」: 지금 그 조건을 채우는 장비 이름으로 */
+  const priorSide=sideHTML;
+  sideHTML=function(...args){
+    const html=priorSide(...args);
+    return typeof html==='string'?html.replace(/던전 수련 · (신품|전설|상승전설|절세전설) 이상 무기/,(all,grade)=>'던전 수련 · '+(/^(신품|전설)$/.test(grade)?'이계·':'')+'흑천·검성·천외 무기'):html;
+  };
+  const forge=BLD2.find(b=>b.id==='forge');
+  if(forge)forge.eff=l=>l<=0?'짓지 않음 (석백로는 기본 물건만 판다)':'석백로가 기본 무기와 환단을 판다 · '+(l>=4?'대환단 판매':'4단계부터 대환단 판매');
+}
+
 /* ===== Claude: zx_geomma_alive ===== */
 /* 검마는 죽지 않았다 (사용자 2026-12-25 "검마가 죽은 뒤로 안 나오는 것 같은데 안 죽은 걸로 하고 나오게 하자")
    원본 7장(c7After)은 Q.step>=58이면 검마를 away·gone7로 숨겼다(순위표·문파대전·살아 있는 강호에서 빠졌다).
