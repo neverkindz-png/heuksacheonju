@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 15:49:16 5dfb489 · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 15:56:14 d6c5a7d · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3381,7 +3381,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 15:49:16 5dfb489 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 15:56:14 d6c5a7d · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -16759,7 +16759,7 @@ const GEAR_RATE=Object.freeze({
   drawHud=function(...args){const r=prevHud(...args);if(--t<=0){t=30;place();if(running)rename();}return r;};
 
   /* ---------- 세트 효과와 연출 (사용자 2026-12-16). 반짝임 없이 검은 기운과 궤적만 ---------- */
-  const SETFX=['휘두른 자리에 검보라 궤적 · 치명타 피해 +10%','발밑의 검은 안개 · 이동 속도 +8%','몸 윤곽을 감도는 검은 기운 · 공격 속도 +6%'];
+  const SETFX=['휘두른 자리에 검보라 궤적 · 치명타 피해 +10%','발밑의 검은 안개 · 이동 속도 +8%','몸 윤곽을 감도는 검은 기운 · 공격 속도 +6%','장비 수치 +75%'];   /* 넷째는 GAIN[4] 그 자체다. 따로 더하지 않는다 */
   function setLv(parts){
     if(typeof Q==='undefined'||!Q?.tEnh||!P.equip)return 0;
     let level=MAX;
@@ -16777,7 +16777,7 @@ const GEAR_RATE=Object.freeze({
   const prevAs=aspdMul;aspdMul=function(g){return prevAs(g)*(activeSetLv()>=3?1.06:1);};
   window.enhanceAspdMul=()=>activeSetLv()>=3?1.06:1;   /* 99_inner_power: 이 몫은 초당 피해를 올리게 둔다 */
 
-  /* 세트 효과는 3강까지. 4강은 장비의 기초 수치만 오른다 (사용자 2026-12-17) */
+  /* 4강 세트 효과는 「장비 수치 +75%」다 (사용자 2026-12-27). 수치는 부위마다 GAIN 으로 오르므로 여기서 더 얹지 않는다 */
   let trail=null;
   const prevHit=hitEnemy;
   hitEnemy=function(e,mult,kb){
@@ -23661,24 +23661,80 @@ GCOL[OUTER_GRADE]='#35f2d0';
   const num=v=>Math.floor(v||0).toLocaleString('ko-KR');
   const style=document.createElement('style');
   style.textContent=`
-    #bag .enh-mats{margin:0 0 8px;padding:6px 10px;border:1px solid #2f7f74;border-radius:4px;background:#0d1a1c;color:#c4dad5;font-size:13px;line-height:1.5}
-    #bag .enh-mats b{color:#ffe0a0;font-size:15px}`;
+    #enh-mats{margin:10px 0 0;padding:6px 10px;border:1px solid #2f7f74;border-radius:4px;background:#0d1a1c;color:#c4dad5;font-size:13px;line-height:1.5}
+    #enh-mats .rows{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#enh-mats .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+    body:has(#inv:not([hidden])) #autoarts{display:none!important}
+    #enh-mats b{color:#ffe0a0;font-size:15px}`;
   document.head.append(style);
   const render0=renderInv;
   renderInv=function(...args){
     window.renameEnhancedGear();window.renameOuterGear();   /* 이름의 +N 을 먼저 맞춘다 */
     const result=render0.apply(this,args);
+    $('enh-mats')?.remove();
     if(!document.querySelector('#bag .igrid'))return result;
     const rows=Object.entries(GEAR_ENH).map(([key,g])=>({key,...g,...GEAR_ENHANCE[key].mats(),mine:GEAR_ENHANCE[key].parts.some(GEAR_ENHANCE[key].owned)}));
     rows.push({key:'outer',stoneName:'천외석',coreName:'천외정수',...OUTER_ENHANCE.mats(),mine:window.outerForgeShown()});
     const list=rows.filter(r=>r.stone||r.core||r.mine);
     if(list.length){
-      const box=document.createElement('div');box.className='enh-mats';
-      box.innerHTML='강화 재료<br>'+list.map(r=>`${r.stoneName} <b data-mat="${r.key}">${num(r.stone)}</b>개 · ${r.coreName} <b data-mat="${r.key}core">${num(r.core)}</b>개`).join('<br>');
-      $('bag').prepend(box);
+      const box=document.createElement('div');box.id='enh-mats';
+      box.innerHTML='<div class="top"><span>강화 재료</span></div><div class="rows">'+list.map(r=>`<div>${r.stoneName} <b data-mat="${r.key}">${num(r.stone)}</b>개 · ${r.coreName} <b data-mat="${r.key}core">${num(r.core)}</b>개</div>`).join('')+'</div>';
+      const open=document.createElement('button');open.type='button';open.className='sm';open.textContent='세트 강화 효과';open.dataset.setEffects='1';open.onclick=()=>window.openSetEffects();
+      box.firstChild.append(open);
+      $('bag').after(box);   /* 가방 목록 아래 빈자리. 목록을 내리지 않아도 보인다 (사용자 2026-12-27) */
     }
     return result;
   };
+
+  /* ---------- 세트 강화 효과 (사용자 2026-12-27 「1강 2강 3강 4강 세트효과를 볼 수 있는 곳이 없어」)
+     한 벌을 같은 단계로 맞췄을 때와 무기 하나만 4강일 때를 나란히 적는다. 숫자는 실제 장비 수치와 강화 상승폭에서 바로 셈한다 */
+  style.textContent+=`
+    #se-panel{box-sizing:border-box;width:min(860px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;padding:14px 16px;color:#e6efe9;border:1px solid #2f7f74;border-radius:8px;background:#0a1113;font-size:14px;line-height:1.55}
+    #se-panel::backdrop{background:#020506c9}
+    #se-panel header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#se-panel h2{margin:0 auto 0 0;font-size:19px;color:#ffe0a0}
+    #se-panel button{font-family:inherit;cursor:pointer;color:#dff5ef;background:#12282a;border:1px solid #2f7f74;border-radius:4px;padding:6px 12px}
+    #se-panel button.on{background:#ffe0a0;color:#16201f;font-weight:700}#se-panel button:focus-visible{outline:2px solid #ffe0a0}
+    #se-panel table{width:100%;border-collapse:collapse;margin:10px 0}#se-panel th,#se-panel td{border:1px solid #29403d;padding:7px 8px;text-align:center;vertical-align:top;word-break:keep-all}
+    #se-panel th{background:#12282a;color:#cfe6e0}#se-panel .now{background:#33290f}#se-panel th.now{color:#ffd77a}#se-panel .off{color:#7f9691}
+    #se-panel p{margin:6px 0}`;
+  const EFFECTS=[['치명타 피해','+10%'],['이동 속도','+8%'],['공격 속도','+6%'],['장비 수치','+75%']],GAINS=['기본','+10%','+20%','+32%','+75%'];
+  const SETS=()=>[...Object.entries(GEAR_ENH).map(([key,g])=>({key,label:g.label,...GEAR_ENHANCE[key]})),
+    {key:'outer',label:'천외',parts:OUTER_GEAR,level:OUTER_ENHANCE.level,bonus:OUTER_ENHANCE.bonus}].filter(s=>s.key!=='outer'||window.outerForgeShown());
+  const panel=document.createElement('dialog');panel.id='se-panel';panel.setAttribute('aria-labelledby','se-title');document.body.append(panel);
+  const cell=(row,tag,html,cls)=>{const c=document.createElement(tag);c.innerHTML=html;if(cls)c.className=cls;row.append(c);};
+  /* 다섯 무기 가운데 지금 쓰는 갈래 하나와 나머지 부위 */
+  function oneSet(set){
+    const line=ITEMS[P.equip.weapon]?.weapon||'sword',weapons=set.parts.filter(id=>ITEMS[id].slot==='weapon');
+    const weapon=weapons.find(id=>ITEMS[id].weapon===line)||weapons[0];
+    return {weapon,parts:[weapon,...set.parts.filter(id=>ITEMS[id].slot!=='weapon')]};
+  }
+  function show(key){
+    const sets=SETS(),worn=Object.values(P.equip);
+    const set=sets.find(s=>s.key===key)||sets.find(s=>s.parts.includes(P.equip.armor))||sets.at(-1),{weapon,parts}=oneSet(set);
+    const total=(stat,level)=>parts.reduce((sum,id)=>sum+(ITEMS[id][stat]||0)+set.bonus(id,stat,level(id)),0);
+    /* 켜진 세트 효과의 자리. 4강의 효과가 「장비 수치 +75%」다 */
+    const on=n=>EFFECTS.filter((_,i)=>i===3?n>=4:set.key==='outer'||set.key!=='wind'&&n>i);
+    const main=['weapon','hat','armor','pants','shoes'].map(slot=>P.equip[slot]),wearing=main.every(id=>set.parts.includes(id)),now=wearing?Math.min(...main.map(set.level)):-1;
+    const columns=[0,1,2,3,4].map(n=>({name:n?`전체 ${n}강`:'강화 없음',level:()=>n,fx:on(n),gain:GAINS[n],now:n===now}));
+    columns.push({name:'무기만 4강',level:id=>id===weapon?4:0,fx:on(0),gain:'무기만 +75%'});
+    const table=document.createElement('table'),head=table.createTHead().insertRow(),body=table.createTBody();
+    cell(head,'th','');for(const c of columns)cell(head,'th',c.name+(c.now?'<br>지금 단계':''),c.now?'now':'');
+    const line=(name,write)=>{const row=body.insertRow();cell(row,'th',name);for(const c of columns)cell(row,'td',write(c),c.now?'now':'');};
+    line('장비 수치',c=>c.gain);
+    line('세트 효과',c=>c.fx.length?c.fx.map(([t,v])=>`${t} ${v}`).join('<br>'):'<span class="off">없음</span>');
+    for(const [stat,name] of [['atk','공격'],['def','방어'],['hp','체력']])line('한 벌 '+name,c=>num(total(stat,c.level)));
+    const header=document.createElement('header'),title=document.createElement('h2');title.id='se-title';title.textContent='세트 강화 효과';header.append(title);
+    for(const s of sets){const b=document.createElement('button');b.type='button';b.textContent=s.label;b.className=s===set?'on':'';b.onclick=()=>show(s.key);header.append(b);}
+    const close=document.createElement('button');close.type='button';close.textContent='닫기 (Esc)';close.onclick=()=>panel.close();header.append(close);
+    const note=text=>{const p=document.createElement('p');p.textContent=text;return p;};
+    const rule=set.key==='wind'?'풍진은 1~3강 세트 효과가 없고, 전체 4강이면 장비 수치 +75%가 켜집니다.':set.key==='outer'?'천외는 무기와 방어구 네 부위를 모두 입으면 강화하지 않아도 앞의 세 효과가 켜지고, 전체 4강이면 장비 수치 +75%까지 켜집니다.':'세트 효과는 무기 · 관 · 갑의 · 하의 · 신발을 모두 입었을 때, 그중 가장 낮은 단계까지 켜집니다. 앞 단계 효과는 그대로 남고, 4강 세트 효과는 장비 수치 +75%입니다.';
+    const low=wearing?main.filter(id=>set.level(id)===now).map(id=>ITEMS[id].name):[];
+    panel.replaceChildren(header,table,note(rule),note(wearing?`지금은 전체 ${now}강입니다.`+(now<4?` 가장 낮은 장비: ${low.join(', ')}`:''):`지금은 ${set.label} 다섯 부위(무기 · 관 · 갑의 · 하의 · 신발)를 모두 입고 있지 않습니다.`),note('한 벌은 무기 하나와 방어구 · 장신구 전부를 더한 값입니다.'));
+    if(!panel.open)panel.showModal();
+  }
+  window.openSetEffects=key=>{if(running)show(key);};
+  panel.addEventListener('keydown',e=>e.stopPropagation());
+  panel.addEventListener('keyup',e=>{keys[e.code]=false;e.stopPropagation();});
+  const pause0=hardPause;hardPause=function(...args){return panel.open||pause0.apply(this,args);};
 }
 /* ===== Claude: zw_outer_forge ===== */
 /* 강화 제단: 풍진 · 흑천 · 이계 · 천외 네 세트가 함께 쓰는 강화 화면 (사용자 2026-12-27. 처음에는 천외만 쓰던 제단이었다)
@@ -23738,7 +23794,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
   const panel=el('dialog');panel.id='of-panel';panel.setAttribute('aria-labelledby','of-title');
   const all=el('div','of-all'),head=el('header'),title=el('h2','','강화 제단');title.id='of-title';
   const funds=el('div','of-mats'),close=el('button','','닫기 (Esc)');close.type='button';close.onclick=()=>panel.close();
-  const tabs=el('div','of-tabs');head.append(title,tabs,funds,close);
+  const tabs=el('div','of-tabs');const effects=el('button','','세트 효과 보기');effects.type='button';effects.onclick=()=>window.openSetEffects(E.key);head.append(title,tabs,funds,effects,close);
   const body=el('div','of-body'),list=el('div','of-list'),stage=el('div','of-stage'),side=el('div','of-side');
   const canvas=el('canvas');stage.append(canvas);
   const live=el('div');live.setAttribute('aria-live','assertive');live.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';stage.append(live);
@@ -23815,9 +23871,9 @@ GCOL[OUTER_GRADE]='#35f2d0';
     sideTail(bag);
   }
   function sideTail(bag){
-    if(E.key!=='wind'){   /* 풍진은 세트 효과가 없다 */
+    {   /* 풍진은 4강 효과(장비 수치 +75%)만 있다 */
     const level=window.gearSetLevel(E.parts),fx=el('div');
-    fx.innerHTML=`<b>${E.label} 세트 효과</b> · ${level?'현재 '+Math.min(3,level)+'단계':'꺼짐'}<br>`+window.gearSetEffects().map((t,i)=>`<span style="opacity:${level>i?1:.5}">${level>i?'●':'○'} ${E.key==='outer'?'0강부터':(i+1)+'강'} · ${t}</span>`).join('<br>');
+    fx.innerHTML=`<b>${E.label} 세트 효과</b> · ${level?'현재 '+level+'단계':'꺼짐'}<br>`+window.gearSetEffects().map((t,i)=>E.key==='wind'&&i<3?'':`<span style="opacity:${level>i?1:.5}">${level>i?'●':'○'} ${E.key==='outer'&&i<3?'0강부터':(i+1)+'강'} · ${t}</span>`).filter(Boolean).join('<br>');
     fx.append(el('small','','같은 세트의 무기와 방어구 네 부위를 모두 입었을 때, 가장 낮은 강화 단계까지 켜집니다.'));fx.style.fontSize='12px';side.append(fx);
     }
     if(log.length){
@@ -24979,14 +25035,14 @@ const SPIRE_KEYS=[
     const id=row.n.id,hours=(Q.livingWorld?.seconds||0)/3600,luck=chance(id+'탑');
     const age=1-Math.exp(-(hours*(.7+luck*.6)+Math.min(8,(Q.step||0)/8))/9);
     const best=Math.max(1,Math.min(SPIRE_GATE-1,Math.floor(reach(row.w)*(.94+luck*.08)*(.78+.22*age))));
-    let secs=0;
-    for(let i=1;i<=best;i++)secs+=limitOf(i)*Math.max(.2,Math.min(.97,.26+.6*(i/best)**2.4+(chance(id+i)-.5)*.14-.05*age));
-    return {top:best,secs:Math.round(secs)};
+    /* 기록은 가장 높이 깬 층 하나를 몇 초에 깼는지다. 1층부터의 합이 아니다 (사용자 2026-12-27) */
+    const secs=limitOf(best)*Math.max(.55,Math.min(.98,.88+(chance(id+best)-.5)*.24-.05*age));
+    return {top:best,secs:Math.round(secs*10)/10};
   }
   function spireRows(){
     const rows=rankList(),me=rows.find(r=>r.me),s=Q.spire||{top:0,t:{}};
     const out=rows.filter(r=>!r.me&&r.n&&!r.n.res&&!r.n.soldier&&!r.n.gone7).map(r=>({...npcRecord(r),row:r,hid:rankRealmHidden(r,me)}));
-    if(s.top)out.push({top:s.top,secs:Math.round(Object.values(s.t||{}).reduce((a,b)=>a+b,0)),row:me,me:true});
+    if(s.top)out.push({top:s.top,secs:s.t?.[s.top]??limitOf(s.top),row:me,me:true});
     out.sort((a,b)=>b.top-a.top||a.secs-b.secs);out.forEach((r,i)=>r.rk=i+1);
     return out;
   }
@@ -24996,16 +25052,16 @@ const SPIRE_KEYS=[
     const rows=spireRows(),mine=rows.find(r=>r.me),shown=rows.slice(0,200);
     if(mine&&!shown.includes(mine))shown.push(mine);
     const table=node('table'),head=table.createTHead().insertRow(),tbody=table.createTBody();
-    for(const [text,num] of [['순위',1],['소속'],['이름'],['경지'],['깬 층',1],['걸린 시간',1]]){const th=node('th',text,num?'num':'');th.scope='col';head.append(th);}
+    for(const [text,num] of [['순위',1],['소속'],['이름'],['경지'],['깬 층',1],['그 층을 깬 시간',1]]){const th=node('th',text,num?'num':'');th.scope='col';head.append(th);}
     for(const r of shown){
       const tr=tbody.insertRow(),x=r.row;if(r.me)tr.className='me';
       const put=(text,cls,color)=>{const td=tr.insertCell();td.textContent=text;if(cls)td.className=cls;if(color)td.style.color=color;};
       put(r.rk,'num');put([x.fac,x.sect].filter(Boolean).join(' · '));put(x.name);
       put(r.hid?'??':r.me?currentRealmName():npcRealmLabel(x.r),'',r.hid?'#c7bfcf':realmColor(x.r,x.w));
-      put(r.top+'층','num');put(`${won(r.secs)}초`,'num');
+      put(r.top+'층','num');put(`${r.secs.toFixed(1)}초`,'num');
     }
-    const text=mine?`흑사천주 ${mine.rk}위 · ${mine.top}층까지 ${won(mine.secs)}초`:'흑사천주는 아직 이름을 올리지 않았습니다. 첨탑의 첫 층을 넘으면 오릅니다.';
-    ranks.body.replaceChildren(node('p',text+` · 이름을 올린 사람 ${won(rows.length)}명`),node('p','높이 오른 사람이 위에 섭니다. 같은 층이면 1층부터 그 층까지 싸운 시간을 모두 더해 빠른 사람이 앞섭니다. 세월이 지나 무혼이 오르면 다른 무림인의 기록도 오릅니다.'),table);
+    const text=mine?`흑사천주 ${mine.rk}위 · ${mine.top}층을 ${mine.secs.toFixed(1)}초에 넘었다`:'흑사천주는 아직 이름을 올리지 않았습니다. 첨탑의 첫 층을 넘으면 오릅니다.';
+    ranks.body.replaceChildren(node('p',text+` · 이름을 올린 사람 ${won(rows.length)}명`),node('p','높이 오른 사람이 위에 섭니다. 같은 층이면 그 층을 더 빨리 깬 사람이 앞섭니다. 세월이 지나 무혼이 오르면 다른 무림인의 기록도 오릅니다.'),table);
     if(!ranks.panel.open)ranks.panel.showModal();
   }
   window.openSpireRanks=openRanks;
