@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 18:10:46 679da1c · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 18:14:21 7b86032 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3382,7 +3382,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 18:10:46 679da1c · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 18:14:21 7b86032 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -24981,6 +24981,7 @@ const SPIRE_SILVER=[[1,2000],[10,15000],[30,100000],[50,400000],[70,1200000],[90
     if(inSpire())exitDungeon();
   }
   function tick(dt){
+    if(!tick.paid&&!run&&P.alive&&!DLG&&!CS){tick.paid=true;payLate();}
     if(!run){if(inSpire()&&!DLG&&!tick.out){tick.out=true;later(.2,()=>{tick.out=false;if(!run&&inSpire())exitDungeon();});}return;}
     if(!inSpire()){if(run.state!=='enter'){sweep();run=null;hud.hidden=true;}else if((run.t+=dt)>6)run=null;return;}
     if(run.state==='enter'){place();setFloor(run.n);return;}
@@ -25015,7 +25016,7 @@ const SPIRE_SILVER=[[1,2000],[10,15000],[30,100000],[50,400000],[70,1200000],[90
       return result;
     };
     const start0=start;
-    start=function(...args){run=null;hud.hidden=true;return start0.apply(this,args);};
+    start=function(...args){run=null;tick.paid=false;hud.hidden=true;return start0.apply(this,args);};
   }
 
   /* ================= 화면 ================= */
@@ -25122,9 +25123,15 @@ const SPIRE_SILVER=[[1,2000],[10,15000],[30,100000],[50,400000],[70,1200000],[90
   }
 
   /* ================= 신청 ================= */
-  /* 은자를 주기 전에 넘은 층의 몫. 약하던 열 사람을 넘은 층은 다시 이겨야 준다 */
-  const paidTo=()=>oldTen()?SPIRE_GATE-1:top();
-  const unpaid=()=>{const s=book();let sum=0;for(let i=1;i<=paidTo();i++)if(!s.pay[i])sum+=silverOf(i);return sum;};
+  /* 은자를 주기 전에 넘은 층의 몫: 100층 위까지 모두, 게임을 켤 때 한 번 준다 (사용자 2026-12-27 「이미 깬 사람들 소급적용」) */
+  function payLate(){
+    if(!top())return;
+    const s=book();let sum=0;
+    for(let i=1;i<=s.top;i++)if(!s.pay[i]){s.pay[i]=1;sum+=silverOf(i);}
+    if(!sum)return;
+    P.silver+=sum;save();
+    showTitle('이계의첨탑의 상',`이미 넘은 ${s.top}층까지의 은자 ${sum.toLocaleString('ko-KR')}을 받았다`);
+  }
   /* 열 사람이 약하던 때에 넘은 기록 */
   const oldTen=()=>top()>=SPIRE_GATE&&book().rule!==2;
   function openGate(){
@@ -25139,15 +25146,13 @@ const SPIRE_SILVER=[[1,2000],[10,15000],[30,100000],[50,400000],[70,1200000],[90
         [ME,'꼭대기에는 무엇이 있지?'],
         ['첨탑지기','백십 층에 옥좌가 하나 있다 하오. 거기까지 오른 사람이 없으니 나도 들은 말이오.']);
     }
-    const late=unpaid();
-    if(late){for(let i=1;i<=paidTo();i++)s.pay[i]=1;P.silver+=late;save();lines.push(['첨탑지기',`이미 넘은 층의 상이 밀려 있었소. 은자 ${late.toLocaleString('ko-KR')}이오.`]);}
     const next=n>SPIRE_TOP?null:n>=SPIRE_GATE&&!heaven()?0:n;
     lines.push(next===null?['첨탑지기','백십 층에 그대의 이름이 있소. 더 오를 층이 없구려.']:next===0?['첨탑지기','그 위의 문은 아직 잠겨 있소. 큰 문의 일이 끝난 뒤에 다시 오시오. (제15장을 마치면 열린다)']:
       ['첨탑지기',s.top?`${s.top}층까지 넘었구려. 넘은 층은 다시 오르지 않소. ${n}층부터요.`:'첫 층부터요. 환단은 문 앞에 두고 가시오.']);
     const choices=[];
     if(next)choices.push({label:`${next}층에 도전한다 · ${isLord(next)?(LORDS[next].name||LORDS[next].from().name)+' · 3분':zoneOf(next).name+' · 2분'}`,fn:()=>climb(next)});
     if(oldTen())choices.push({label:'강해진 열 사람과 100층부터 다시 겨룬다',fn:()=>later(.05,()=>say(
-      [['첨탑지기','100층부터의 기록과 100층·110층의 문장을 지우고 새로 적겠소. 99층까지의 기록과 문장은 그대로 두오. 넘은 층마다 은자도 새로 드리리다.']],null,
+      [['첨탑지기','100층부터의 기록과 100층·110층의 문장을 지우고 새로 적겠소. 99층까지의 기록과 문장은 그대로 두오. 이미 받은 은자는 다시 드리지 않소.']],null,
       [{label:'다시 적는다',fn:()=>{
         for(let i=SPIRE_GATE;i<=SPIRE_TOP;i++)delete s.t[i];
         delete s.s[10];delete s.s[11];s.top=SPIRE_GATE-1;s.rule=2;save();later(.05,openGate);
@@ -25171,7 +25176,7 @@ const SPIRE_SILVER=[[1,2000],[10,15000],[30,100000],[50,400000],[70,1200000],[90
   const nextFloor=()=>{const n=top()+1;return n>SPIRE_TOP||n>=SPIRE_GATE&&!heaven()?0:n;};
   function enterGate(){
     if(!nearGate()||!opened()||run||paused())return;
-    if(!Q.spire?.met||!nextFloor()||unpaid()||oldTen()&&!oldTen.told){oldTen.told=oldTen();openGate();}else climb(nextFloor());
+    if(!Q.spire?.met||!nextFloor()||oldTen()&&!oldTen.told){oldTen.told=oldTen();openGate();}else climb(nextFloor());
   }
   document.head.append(node('style',`
 #sp-gate{position:fixed;left:50%;bottom:27%;transform:translateX(-50%);z-index:41;display:flex;gap:8px;align-items:stretch}
