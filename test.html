@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 12:43:39 f9d4e89 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 12:58:19 8ecf15b · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3382,7 +3382,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 12:43:39 f9d4e89 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 12:58:19 8ecf15b · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -16381,12 +16381,27 @@ function martialPowerLabel(g,stats){
 
 
 /* ===== Claude: 79_enhance ===== */
-/* 풍진·흑천·이계 장비 강화. 같은 장비를 하나 더 가지면 그것을 써서 +1, 최대 +4.
+/* 풍진·흑천·이계 장비와 확률 강화. 천외와 같은 규칙이다 (사용자 2026-12-27 「강화시스템 천외랑 동일하게 하자」).
+   1층 무기·방어구, 2층 장신구, 3층 강화석과 정수(층은 zw_gear_floors.js). 성공 80 · 60 · 40 · 20%, 실패하면 재료와 은자만 사라진다. 정수를 쓰면 +30%.
    같은 장비도 한 점씩 강화 단계가 따로다 (사용자 2026-12-27 「0단으로 드랍해야 된다」「풍진·흑천·이계도 그렇게 바꿔」).
-     T_sword = 대표(입는 자리에는 늘 이 번호만 온다) · T_sword~2 … ~9 = 따로 강화한 것 · T_sword~0 = 강화하지 않은 새것(한 칸에 쌓이고 재료가 된다).
+     T_sword = 대표(입는 자리에는 늘 이 번호만 온다) · T_sword~2 … ~9 = 따로 강화한 것 · T_sword~0 = 강화하지 않은 새것(한 칸에 쌓인다. 남으면 강화석으로 녹인다).
      떨어지는 것은 늘 ~0 이다. 번호 정리는 settle 하나가 한다. 천외는 재료가 달라 zw_outer_set 의 규칙을 쓴다.
    강화 단계는 Q.tEnh[번호]. 그 장비의 공격 · 방어 · 체력: 1강 +10% · 2강 +20% · 3강 +32% · 4강 +75%.
    다섯 부위를 모두 입고 있으면 가장 낮은 단계로 세트 효과와 연출이 켜진다 (80_ 이 아니라 이 파일 아래쪽) */
+/* 시도 가격은 그 던전에서 버는 은자에 맞췄다: 한 마리 은자가 풍진 약 190 · 흑천 1,100~2,100 · 이계 16,000~24,000 (천외는 1,000만부터).
+   melt = 0강 새것 하나를 녹이면 나오는 강화석, gift = 예전 규칙(여벌 하나로 확실히 +1)에서 모은 여벌 하나마다 한 번 더 얹어 주는 강화석 */
+const GEAR_ENH=Object.freeze({
+  wind:{label:'풍진',stoneName:'풍진석',coreName:'풍진정수',cost:[5,10,15,20],silver:[10000,11000,12000,13000],melt:20,gift:30,color:'#d6be84',rgb:'214,190,132'},
+  black:{label:'흑천',stoneName:'흑천석',coreName:'흑천정수',cost:[7,14,21,28],silver:[50000,55000,60000,65000],melt:20,gift:30,color:'#b078e6',rgb:'176,120,230'},
+  rift:{label:'이계',stoneName:'이계석',coreName:'이계정수',cost:[8,16,24,32],silver:[1000000,1100000,1200000,1300000],melt:30,gift:50,color:'#6eaaff',rgb:'110,170,255'}
+});
+for(const g of Object.values(GEAR_ENH))Object.assign(g,{chance:[.8,.6,.4,.2],coreBonus:.3});
+/* 한 마리마다: gear 1·2층 장비, stone 3층 강화석(우두머리는 stoneBoss 개), core 3층 우두머리의 정수 */
+const GEAR_RATE=Object.freeze({
+  wind:{gear:.01,gearBoss:.05,stone:.5,stoneBoss:3,core:.2},
+  black:{gear:.01,gearBoss:.05,stone:.5,stoneBoss:3,core:.2},
+  rift:{gear:.006,gearBoss:.03,stone:.5,stoneBoss:3,core:.2}
+});
 {
   const MAX=4,GAIN=[0,.10,.20,.32,.75],STATS=[['atk','공격'],['def','방어'],['hp','체력']];
   const EFFECT_SLOTS=['weapon','hat','armor','pants','shoes'];
@@ -16413,8 +16428,9 @@ function martialPowerLabel(g,stats){
       delete wind[stat];
       if(sage[stat])wind[stat]=enhancementStats.has(stat)?Math.round(sage[stat]/(1+GAIN[MAX])):sage[stat];
     }
-    wind.desc='천원심연에서 부족한 부위부터 얻는다. 같은 장비로 4강까지 강화한다.';
-    ITEMS['T_'+part].desc='이계 던전에서 부족한 부위부터 얻는다. 같은 장비로 4강까지 강화한다.';
+    const at=JEWEL_PARTS.includes(part)?'2층':'1층';
+    wind.desc=`천원심연 ${at}에서 부족한 부위부터 0강으로 얻는다 (일반 1% · 우두머리 5%). 3층의 풍진석으로 4강까지 강화한다.`;
+    ITEMS['T_'+part].desc=`이계 던전 ${at}에서 부족한 부위부터 0강으로 얻는다 (일반 1% · 우두머리 5%). 3층의 흑천석으로 4강까지 강화한다.`;
     if(JEWEL_PARTS.includes(part))ITEMS['T_'+part].uniq=0;
   }
   const riftJewels={acc:['옥패','plaque'],neck:['목걸이','necklace'],
@@ -16427,7 +16443,7 @@ function martialPowerLabel(g,stats){
     base.icon=patchArtUrl('heukcheon-equipment/'+icon+'.png');
     const item={id,name:'이계 '+label,slot:base.slot,g:4,price:0,
       icon:patchArtUrl('rift-equipment/'+icon+'.png'),
-      desc:'환술 던전 분신·보스 처치 시 0.6%. 같은 장비로 4강까지 강화한다.'};
+      desc:'환술 던전 '+(JEWEL_PARTS.includes(part)?'2층':'1층')+'에서 부족한 부위부터 0강으로 얻는다 (분신 0.6% · 보스 3%). 3층의 이계석으로 4강까지 강화한다.'};
     if(base.weapon)item.weapon=base.weapon;
     for(const stat of riftStats){
       if(base[stat])item[stat]=Math.round(base[stat]*1.3);
@@ -16448,6 +16464,11 @@ function martialPowerLabel(g,stats){
     delete icon.dataset.item;
     return icon.outerHTML+result;
   };
+  for(const [key,g] of Object.entries(GEAR_ENH)){
+    const where={wind:'천원심연',black:'이계 던전',rift:'환술 던전'}[key];
+    ITEMS['m_'+key]={id:'m_'+key,name:g.stoneName,slot:'mat',g:2,price:0,gearMat:key,matKind:'stone',desc:`${g.label} 장비를 강화하는 돌. ${where} 3층에서 나온다.`};
+    ITEMS['m_'+key+'core']={id:'m_'+key+'core',name:g.coreName,slot:'mat',g:3,price:0,gearMat:key,matKind:'core',desc:`${g.label} 장비 강화의 성공률을 30% 올린다. ${where} 3층 우두머리가 낮은 확률로 떨어뜨린다.`};
+  }
   const BASE=Object.fromEntries(PARTS.map(id=>[id,ITEMS[id].name]));
   /* 여벌은 본래 장비를 물려받는다. 뒤 파일이 본래 장비의 수치나 등급을 고쳐도 그대로 따라온다. 목록을 훑는 화면에는 숨긴다 */
   const numbers=id=>[id,...[2,3,4,5,6,7,8,9].map(n=>id+'~'+n)],fresh=id=>id+'~0',baseOf=id=>typeof id==='string'?id.split('~')[0]:id;
@@ -16462,8 +16483,6 @@ function martialPowerLabel(g,stats){
   const count=(L,id)=>(L||[]).filter(x=>x===id).length;
   const worn=id=>Object.values(P.equip||{}).includes(id);
   const have=id=>count(P.bag,id)+count(P.store,id);
-  /* id 를 강화할 때 쓸 수 있는 새것의 수. 새것끼리 강화하면 하나는 본체로 남는다 */
-  const spare=id=>Math.max(0,have(fresh(baseOf(id)))-(id===fresh(baseOf(id))?1:0));
   const setLevel=(id,n)=>{(Q.tEnh??={})[id]=n;};
   /* 모든 파일이 읽힌 뒤 한 번, 물려받은 수치를 여벌에 옮겨 적는다. 비교 창(99zz_rift_ring_tune)이 본래 장비에 강화 몫을 잠깐 더할 때 새것까지 세 보이지 않게 한다 */
   let solid=false;
@@ -16508,6 +16527,16 @@ function martialPowerLabel(g,stats){
       for(const copy of numbers(id).slice(1))if(!lv(copy))while(change(copy,fresh(id)));
     }
     Q.gearCopies=1;
+    if(!Q.gearForge){
+      /* 예전에는 여벌 하나가 확실한 +1 이었다. 모아 둔 여벌이 값을 잃지 않게 강화석을 한 번 얹어 준다 (여벌은 그대로 두고, 녹이면 더 나온다) */
+      Q.gearForge=1;
+      const given=[];
+      for(const [key,g] of Object.entries(GEAR_ENH)){
+        const n=huntParts[key].reduce((sum,id)=>sum+have(fresh(id)),0);
+        if(n){mats(key).stone+=n*g.gift;given.push(`${g.stoneName} ${n*g.gift}개`);}
+      }
+      if(given.length)later(4,()=>toast('강화 방식이 바뀌어 여벌 장비 몫으로 받았다 · '+given.join(' · '),'#ffe0a0'));
+    }
     rename();
   }
   const owned=id=>worn(id)||count(P.bag,id)+count(P.store,id)>0;
@@ -16523,6 +16552,11 @@ function martialPowerLabel(g,stats){
   const oldUpdate=update;let bagSize=-1;
   update=function(dt){
     const result=oldUpdate(dt);
+    /* 주운 강화석과 정수는 가방 칸을 쓰지 않고 숫자로 모은다 */
+    if(running&&P?.bag&&P.bag.some(id=>ITEMS[id]?.gearMat)){
+      for(const id of P.bag){const it=ITEMS[id];if(it?.gearMat)mats(it.gearMat)[it.matKind]++;}
+      P.bag=P.bag.filter(id=>!ITEMS[id]?.gearMat);save();
+    }
     if(running&&P?.bag&&P.bag.length!==bagSize){settle();bagSize=P.bag.length;}
     return result;
   };
@@ -16562,7 +16596,7 @@ function martialPowerLabel(g,stats){
   };
   const oldSource=sourceOf2;
   sourceOf2=function(item){
-    if(Object.hasOwn(BASE,item?.id))return [item.desc];
+    if(Object.hasOwn(BASE,item?.id)||item?.gearMat)return [item.desc];
     return oldSource(item);
   };
   const oldRecipe=upgradeRecipe;
@@ -16588,16 +16622,11 @@ function martialPowerLabel(g,stats){
     if(!huntReward&&(killZone||M===WORLD)&&setEquipmentId(id)&&!RWPN.includes(id))return;
     return oldDrop(x,y,id,...args);
   };
-  // Stock balancing typically fills one wearable set in 64 drops. Intervals
-  // account for time between entry and the first kill, recovery, and pickup.
-  /* 시간 적립 방식 폐지 → 몹 한 마리당 확률(사용자 2026-12-20). 풍진 1%(분당 약 14마리 잡으면 평균 7분), 흑천 1%(1.5%에서 낮춤, 사용자 2026-12-26), 이계 장비(환술 던전) 0.6%(1.5%에서 낮춤, 사용자 2026-12-26 「너무 높아 보인다」). 다른 드랍률보다 낮게: 조합 강화가 없어져 모으기가 쉬워졌기 때문. */
-  const DROP_CHANCE={wind:.01,black:.01,rift:.006};
   let lastKill=null;
   function chooseHuntDrop(ids){
     const stock=[...P.bag,...(P.store||[]),...Object.values(P.equip),...loot.filter(drop=>!drop.got).map(drop=>drop.id)];
-    /* 지금까지 그 부위에 들어간 장비 수(강화에 쓴 재료까지). 적은 부위부터 고르게 나온다.
-       4강을 가졌어도 계속 나오고, 떨어지는 것은 늘 0강 새것이다 (사용자 2026-12-27) */
-    const units=id=>stock.reduce((sum,x)=>sum+(baseOf(x)===id?1+lv(x):0),0);
+    /* 가장 적게 가진 부위부터 나온다. 4강을 가졌어도 계속 나오고, 떨어지는 것은 늘 0강 새것이다 (사용자 2026-12-27) */
+    const units=id=>stock.reduce((sum,x)=>sum+(baseOf(x)===id?1:0),0);
     const least=Math.min(...ids.map(units));
     return fresh(pick(ids.filter(id=>units(id)===least)));
   }
@@ -16622,8 +16651,18 @@ function martialPowerLabel(g,stats){
     if(!eligible||!enemy.dead)return result;
     lastKill={zone,at:time};
     if(zone==='outer')return result;   /* 이계의층 드랍은 zw_outer_dungeon.js */
-    if(Math.random()>=DROP_CHANCE[zone])return result;
-    const id=chooseHuntDrop(huntParts[zone]);
+    const rate=GEAR_RATE[zone],floor=M.gearFloor||1,pull=P.farm===M.id||!!P.auto;
+    if(floor===3){
+      const lay=id=>loot.push({x:enemy.x+(Math.random()-.5)*60,y:enemy.y+(Math.random()-.5)*60,id,t:0,pull});
+      if(!enemy.boss){if(Math.random()<rate.stone)lay('m_'+zone);}
+      else{
+        for(let i=0;i<rate.stoneBoss;i++)lay('m_'+zone);
+        if(Math.random()<rate.core){lay('m_'+zone+'core');toast(GEAR_ENH[zone].coreName+'가 떨어졌다','#d9b4ff');}
+      }
+      return result;
+    }
+    if(Math.random()>=(enemy.boss?rate.gearBoss:rate.gear))return result;
+    const id=chooseHuntDrop(huntParts[zone].filter(part=>/^ring2?$|^acc$|^neck$/.test(ITEMS[part].slot)===(floor===2)));
     huntReward=true;
     activeSetHuntDropId=id;
     try{
@@ -16631,7 +16670,7 @@ function martialPowerLabel(g,stats){
       dropItem(enemy.x,enemy.y,id);
       const reward=loot[dropIndex];
       if(reward?.id!==id)return result;
-      if(P.farm===M.id||P.auto)reward.pull=true;
+      if(pull)reward.pull=true;
       save();
     }finally{huntReward=false;activeSetHuntDropId=null;}
     return result;
@@ -16648,108 +16687,64 @@ function martialPowerLabel(g,stats){
 
   const style=document.createElement('style');
   style.textContent=`
-    #eh-panel{box-sizing:border-box;width:min(795px,calc(100vw - 26px));max-height:calc(100vh - 24px);overflow:auto;padding:0;color:#ece6f0;
-      background:linear-gradient(160deg,#241a30,#0e0b14 72%);border:1px solid #8d6fb4;border-radius:7px;box-shadow:0 20px 70px #000d,inset 0 0 0 3px #18111f}
-    #eh-panel::backdrop{background:#09060cba}
-    #eh-panel .tr-heading{background:linear-gradient(#3c2a55,#221733);border-bottom:1px solid #8d6fb4}
-    #eh-panel .tr-heading h2{color:#e8dafa}
-    #eh-panel .tr-funds{color:#cdbbe4}
-    #eh-panel .tr-card{border-color:#57437a;background:linear-gradient(145deg,#2c2040,#140f1e 65%)}
-    #eh-panel .tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:0 12px 14px}
-    #eh-panel .tr-card{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:left;padding:10px;min-width:0}
-    #eh-panel .tr-funds{padding:0 14px}
-    #eh-panel .tr-name{color:#f0e6ff}
-    #eh-panel .gear-card-heading{display:flex;align-items:center;gap:8px}
     .gear-inline-icon{display:block;object-fit:contain;flex:none}
     .gear-tooltip-icon{float:right;margin:0 0 4px 8px}
-    .wardrobe-item-icons{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}
-    #eh-panel .tr-card small{color:#bfb2d2}
-    #eh-panel .tr-card>button,#eh-panel .tr-heading button{color:#efe6fb;border-color:#9a7cc4;background:#2a1e3c}
-  `;
+    .wardrobe-item-icons{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}`;
   document.head.append(style);
-  const panel=document.createElement('dialog');panel.id='eh-panel';panel.setAttribute('aria-labelledby','eh-title');
-  const head=document.createElement('header');head.className='tr-heading';
-  const title=document.createElement('h2');title.id='eh-title';title.textContent='강화 · 풍진·흑천·이계·천외';
-  const closeBtn=document.createElement('button');closeBtn.type='button';closeBtn.textContent='닫기 (Esc)';closeBtn.onclick=()=>panel.close();
-  head.append(title,closeBtn);
-  const body=document.createElement('div');body.className='tr-body';
-  panel.append(head,body);document.body.append(panel);
-  panel.addEventListener('keydown',e=>e.stopPropagation());
-  panel.addEventListener('keyup',e=>{keys[e.code]=false;e.stopPropagation();});
 
-  function ehDo(id){
-    const n=lv(id);
-    if(n>=MAX||!spare(id))return;
-    const base=baseOf(id),stock=fresh(base),target=id===stock?numbers(base).find(x=>!owned(x)):id;
-    if(!target)return;
-    if(!confirm(`${BASE[id]} 새것 하나를 써서 +${n+1}강으로 만듭니다. 쓴 장비는 사라집니다. 진행할까요?`))return;
-    const take=()=>{const L=P.bag.includes(stock)?P.bag:P.store;L.splice(L.lastIndexOf(stock),1);};
-    take();
-    if(id===stock){take();P.bag.push(target);}
-    setLevel(target,n+1);
+  /* ---------- 확률 강화. 화면은 zw_outer_forge 의 「강화 제단」이 네 세트를 함께 보여 준다 ---------- */
+  const mats=key=>((Q.gearMat??={})[key]??={stone:0,core:0});
+  const newOnes=id=>have(fresh(baseOf(id)));
+  /* roll 은 측정용이다. 게임에서는 넘기지 않는다. 새것(~0)이 성공하면 빈 번호를 받아 한 점이 된다 */
+  function attempt(key,id,core=false,roll=Math.random()){
+    const g=GEAR_ENH[key],n=lv(id),bag=mats(key),stock=fresh(baseOf(id));
+    if(!huntParts[key].includes(baseOf(id))||n>=MAX||!owned(id))return null;
+    const target=id===stock?numbers(baseOf(id)).find(x=>!owned(x)):id;
+    if(!target||bag.stone<g.cost[n]||P.silver<g.silver[n]||core&&bag.core<1)return null;
+    bag.stone-=g.cost[n];P.silver-=g.silver[n];if(core)bag.core--;
+    const won=roll<Math.min(1,g.chance[n]+(core?g.coreBonus:0));
+    if(won){
+      if(id===stock){const list=P.bag.includes(id)?P.bag:P.store;list[list.indexOf(id)]=target;}
+      setLevel(target,n+1);
+    }
     rename();onGear();save();
-    showTitle(`+${n+1} ${BASE[id]}`,'강화 성공');
-    ehRender();
+    return {won,id:won?target:id};
   }
-  function ehRender(){
-    const info=document.createElement('p');info.className='tr-funds';
-    info.textContent='0강 새것을 재료로 써서 같은 풍진·흑천·이계 장비를 강화합니다. 같은 장비도 한 점씩 단계가 따로라서, 4강을 가진 채 새것으로 한 벌을 더 만들 수 있습니다. 공격 · 방어 · 체력은 1강 +10%, 2강 +20%, 3강 +32%, 4강 +75% 오릅니다.';
-    const requirements=document.createElement('p');requirements.className='tr-funds';
-    requirements.textContent='세트 효과 · 같은 세트의 무기 1개와 방어구 4부위를 착용하면 가장 낮은 강화 단계까지 효과가 켜집니다. 장신구는 자유롭게 장착할 수 있습니다.';
-    const effects=effectSets.map(([label,parts])=>{
-      const card=document.createElement('p');card.className='tr-funds';
-      const now=setLv(parts);
-      card.innerHTML=`<b>${label} 세트 효과</b> · ${now?'현재 '+now+'강':'비활성'}<br>`+
-        SETFX.map((effect,i)=>`<span style="opacity:${now>i?1:.5}">${now>i?'●':'○'} ${i+1}강 · ${effect}</span>`).join('<br>');
-      return card;
-    });
-    const grid=document.createElement('div');grid.className='tr-grid';
-    settle();
-    /* 강화한 것은 한 점씩, 0강 새것은 한 줄로. 대표가 아직 0강이면 새것 줄은 재료로만 보인다 */
-    const rows=PARTS.flatMap(id=>[id,...numbers(id).slice(1).filter(owned),...(have(fresh(id))&&lv(id)?[fresh(id)]:[])]);
-    for(const id of rows){
-      const n=lv(id),mine=owned(id),extra=spare(id),stock=have(fresh(baseOf(id))),isFresh=id===fresh(baseOf(id));
-      const card=document.createElement('div');card.className='tr-card';
-      const nm=document.createElement('b');nm.className='tr-name';nm.textContent=`${BASE[id]} ${'★'.repeat(n)}${'☆'.repeat(MAX-n)}`;
-      const st=document.createElement('small');st.textContent=!mine?'아직 없음':isFresh?`0강 새것 ${stock}개`:`${n}강${worn(id)?' · 착용':''} · 재료로 쓸 새것 ${stock}개`;
-      const eff=document.createElement('small');
-      eff.textContent=STATS.filter(([k])=>ITEMS[id][k]).map(([k,t])=>`${t} +${bonus(id,k,n)}`+(n<MAX?` → +${bonus(id,k,n+1)}`:'')).join(' · ');
-      const btn=document.createElement('button');btn.type='button';btn.className='sm';btn.dataset.eh=id;
-      btn.textContent=n>=MAX?'4강 완료':!mine?'장비 필요':extra?`${n+1}강 하기`:isFresh?'새것 2개 필요':'새것 필요';
-      btn.disabled=n>=MAX||!extra;btn.onclick=()=>ehDo(id);
-      const heading=document.createElement('div');
-      heading.className='gear-card-heading';
-      heading.append(equipmentItemIcon(ITEMS[id]),nm);
-      card.append(heading,st,eff,btn);grid.append(card);
+  /* 남는 0강 새것은 강화석으로 녹인다 */
+  function melt(key,id){
+    const stock=fresh(baseOf(id)),n=have(stock);
+    if(!n)return 0;
+    P.bag=P.bag.filter(x=>x!==stock);P.store=(P.store||[]).filter(x=>x!==stock);
+    mats(key).stone+=n*GEAR_ENH[key].melt;
+    onGear();save();
+    return n*GEAR_ENH[key].melt;
+  }
+  window.GEAR_ENHANCE=Object.fromEntries(Object.keys(GEAR_ENH).map(key=>[key,{
+    parts:huntParts[key],level:lv,owned,bonus,names:BASE,mats:()=>mats(key),
+    has:id=>huntParts[key].includes(baseOf(id)),
+    /* 강화한 것은 한 점씩, 0강 새것은 한 줄로. 대표가 아직 0강이면 새것 줄은 따로 두지 않는다 */
+    rows:id=>[id,...numbers(id).slice(1).filter(owned),...(have(fresh(id))&&lv(id)?[fresh(id)]:[])],
+    pile:id=>id===fresh(baseOf(id))?have(id):0,
+    newOnes,attempt:(id,core,roll)=>attempt(key,id,core,roll),melt:id=>melt(key,id)
+  }]));
+  window.gearSetLevel=parts=>setLv(parts===undefined?blackParts:parts[0].startsWith('OW_')?outerParts:parts);
+  window.gearSetEffects=()=>SETFX;
+  /* 올극 시험판: 한 벌을 바로 입고 원하는 강화 단계로 바꿔 본다 (본편에는 없다) */
+  window.gearTestWear=(ids,n)=>{
+    for(const id of ids.filter(id=>ITEMS[id].slot!=='weapon'||ITEMS[id].weapon==='sword')){
+      const slot=eqSlot(ITEMS[id]),old=P.equip[slot];
+      if(old&&old!==id&&!P.bag.includes(old))P.bag.push(old);
+      P.equip[slot]=id;
     }
-    body.replaceChildren(info,requirements,...effects,grid);
-    window.outerEnhanceSection?.(body,()=>{rename();ehRender();});
-    if(TEST_MODE)for(const [label,ids] of effectSets)body.insertBefore(testRow(label,ids),info);
-  }
-  /* 올극 시험판: 흑천이나 이계 한 벌을 바로 입고 원하는 강화 단계로 바꿔 본다 (본편에는 없다) */
-  function testRow(label,ids){
-    const row=document.createElement('p');row.className='tr-funds';row.append('시험판 · '+label+' 한 벌 입기: ');
-    for(let n=0;n<=MAX;n++){
-      const b=document.createElement('button');b.type='button';b.className='sm';b.dataset.ehTest=n;b.dataset.ehSet=label;b.textContent=n+'강';
-      b.onclick=()=>{
-        for(const id of ids.filter(id=>ITEMS[id].slot!=='weapon'||ITEMS[id].weapon==='sword')){
-          const slot=eqSlot(ITEMS[id]),old=P.equip[slot];
-          if(old&&old!==id&&!P.bag.includes(old))P.bag.push(old);
-          P.equip[slot]=id;
-        }
-        Q.tEnh={...Q.tEnh,...Object.fromEntries(ids.map(id=>[id,n]))};
-        rename();onGear();save();ehRender();showTitle(label+' 한 벌 · '+n+'강','시험판');
-      };
-      row.append(b,' ');
-    }
-    return row;
-  }
+    Q.tEnh={...Q.tEnh,...Object.fromEntries(ids.map(id=>[id,n]))};
+    rename();onGear();save();
+  };
   function ehOpen(){
-    if(!running||hardPause()||panel.open)return;
-    closeOthers();rename();ehRender();panel.showModal();
+    if(!running||hardPause())return;
+    closeOthers();window.openGearForge();
   }
   const button=document.createElement('button');
-  button.type='button';button.id='benhance';button.textContent='강화';button.dataset.menuMark='强';button.onclick=ehOpen;
+  button.type='button';button.id='benhance';button.textContent='강화';button.dataset.menuMark='강';button.onclick=ehOpen;
   const show=()=>!!(running&&Q&&(Q.step>=59||PARTS.some(owned)));
   const place=()=>{
     button.hidden=!show();
@@ -18145,20 +18140,22 @@ function grantProgressEquipmentReward(id){
      보스가 「은발 이계 사자의 영」이므로, 그 사자를 처음 만나 막아 내는 제11장을 마친 뒤로 잡았다. 자연경 조건은 그대로 둔다. */
   const illusionStoryDone=()=>!!Q.illusionOpen||(Q.ch11?.phase||0)>=5||(Q.ch12?.phase||0)>0||(Q.ch13?.phase||0)>0;
   function illusionEntryAvailable(){return TEST_MODE||illusionStoryDone()&&P.realmCap>=13;}
+  window.illusionOpenNow=illusionEntryAvailable;
   function prepareIllusionCombatActor(actor){
     if(!M.illusionRun||!actor||!(actor.illusionSkill||actor.illusionShadow))return;
     if(!actor.illusionCalibrated){
       actor.illusionCalibrated=true;
+      const floor=window.gearFloorScale?.()||{hp:1,atk:1};   /* 2·3층은 조금씩 더 세다 (zw_gear_floors) */
       if(actor.illusionShadow)actor.atk*=trialStats.envoyAttack;
       else{
-        actor.atk=pAtk();actor.crit=pCrit();actor.acc=gear('acc');actor.eva=gear('eva');
+        actor.atk=pAtk()*floor.atk;actor.crit=pCrit();actor.acc=gear('acc');actor.eva=gear('eva');
         actor.reflectionMaxMp=actor.reflectionMp=pMaxMp();
         const moveMul=Math.min(1.3,pSpdMul())*mvMul();
         actor.reflectionWalk=P.spd*moveMul;
         actor.reflectionGong=P.gongSpd*moveMul*((P.mast.bobeop||0)>=99.99?1.25:1);
       }
       actor.def=trialStats.defense;
-      actor.hp=actor.maxHp=actor.illusionShadow?trialStats.envoyHp:trialStats.reflectionHp;
+      actor.hp=actor.maxHp=Math.round((actor.illusionShadow?trialStats.envoyHp:trialStats.reflectionHp)*floor.hp);
     }
     actor.realm=actor.illusionShadow?P.realmCap:P.realm;
   }
@@ -18252,7 +18249,7 @@ function grantProgressEquipmentReward(id){
     actor.state='wind';actor.st=interval*.26;
     const power=stats.power/(Math.max(1,pAtk())*hits);
     // The player should be able to tank one fully connected reflection for at least a minute.
-    const hitLimit=pMaxHp()*interval/(60*hits);
+    const hitLimit=pMaxHp()*interval/(60*hits)*(window.gearFloorScale?.().atk||1);
     protectMartialAction(actor,action,skill,interval);
     for(let hit=0;hit<hits;hit++)later(interval*(.26+.30*hit),()=>{
       if(M!==map||!P.alive||actor.dead||actor.martialAction!==action||isStaggered(actor))return;
@@ -18348,7 +18345,7 @@ function grantProgressEquipmentReward(id){
     title.textContent='환술 던전';
     const detail=document.createElement('p');
     const unlocked=illusionEntryAvailable();
-    detail.textContent=unlocked?'분신·보스 처치 시 이계 장비 0.6%. 금강불괴·태식심법 비급은 분신 0.3%, 보스 10%. 보스는 45초 뒤 다시 나타나며, 격파 시 미보유 태초무공서와 대환단 5개를 떨어뜨립니다.':
+    detail.textContent=unlocked?'1층 이계 무기·방어구, 2층 이계 장신구(분신 0.6% · 보스 3%), 3층 이계석(분신 50% · 보스 3개)과 이계정수(보스 20%). 금강불괴·태식심법 비급은 분신 0.3%, 보스 10%. 보스는 45초 뒤 다시 나타나며, 격파 시 미보유 태초무공서와 대환단 5개를 떨어뜨립니다.':
       '입장 조건 · 제11장 「열리는 문」 완료'+(illusionStoryDone()?' (달성)':'')+' · 자연경에서 무혼 2,465 달성'+(P.realmCap>=13?' (달성)':'');
     section.append(title,detail);
     for(const id of aliases.keys()){
@@ -20540,6 +20537,7 @@ const questEngine={};
       return result;
     };
     const enter=enterDungeon;
+    window.ruinIsOpen=id=>id!==RUIN||ruinOpen();   /* 층 고르기(zw_gear_floors)가 묻기 전에 본다 */
     enterDungeon=function(id,...args){
       if(id===RUIN&&!ruinOpen()){P.enterDun=null;P.moveTo=null;P.farm=null;toast('회안진 폐허는 제8장 「이계전」을 마치면 열린다','#eab868');return false;}
       return enter(id,...args);
@@ -23212,17 +23210,8 @@ GCOL[OUTER_GRADE]='#35f2d0';
     return won;
   }
   window.OUTER_ENHANCE={attempt,level,mats,chanceOf,owned,bonus,man,names:BASE};
-  /* 강화 화면은 따로 띄우는 「천외 제단」(zw_outer_forge)이다. 예전 강화 창에는 들어가는 단추만 둔다 (사용자 2026-12-27) */
-  window.outerEnhanceSection=body=>{
-    const bag=mats();
-    if(!Object.keys(BASE).some(owned)&&!bag.stone&&!bag.core&&!window.outerFloorsOpen?.())return;
-    const section=document.createElement('section');section.dataset.outerEnhance='1';
-    const line=document.createElement('p');line.className='tr-funds';
-    line.textContent=`천외 장비는 따로 마련된 「천외 제단」에서 강화합니다. 천외석 ${bag.stone.toLocaleString('ko-KR')}개 · 천외정수 ${bag.core.toLocaleString('ko-KR')}개 `;
-    const open=document.createElement('button');open.type='button';open.className='sm';open.dataset.outerForge='1';open.textContent='천외 제단 열기';
-    open.onclick=()=>window.openOuterForge();
-    line.append(open);section.append(line);body.prepend(section);
-  };
+  /* 강화 화면은 zw_outer_forge 의 「강화 제단」이다. 천외 칸은 이계의층이 열렸거나 천외 장비·재료가 있을 때 보인다 */
+  window.outerForgeShown=()=>Object.keys(BASE).some(owned)||!!mats().stone||!!mats().core||!!window.outerFloorsOpen?.();
 
   /* ---------- 아이콘 ---------- */
   const BONE='#d8c9ae',BONE_D='#8d7a62',GLOW='#ff5a4a';
@@ -23663,7 +23652,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
 
 /* ===== Claude: zw_enhance_view ===== */
 /* 소지품의 강화 재료 수량 (사용자 2026-12-27)
-   - 천외석 · 천외정수만 숫자로 적는다. 여벌 장비는 적지 않는다.
+   - 네 세트의 강화석과 정수만 숫자로 적는다. 여벌 장비는 적지 않는다.
    - 강화 단계는 그림을 가리지 않게 이름 앞에 붙인다: 「+2 천외 장혈검」 (79_enhance · zw_outer_set 의 rename). */
 {
   const num=v=>Math.floor(v||0).toLocaleString('ko-KR');
@@ -23677,21 +23666,32 @@ GCOL[OUTER_GRADE]='#35f2d0';
     window.renameEnhancedGear();window.renameOuterGear();   /* 이름의 +N 을 먼저 맞춘다 */
     const result=render0.apply(this,args);
     if(!document.querySelector('#bag .igrid'))return result;
-    const mats=OUTER_ENHANCE.mats();
-    if(mats.stone||mats.core||OUTER_GEAR.some(outerGearOwned)||window.outerFloorsOpen?.()){
+    const rows=Object.entries(GEAR_ENH).map(([key,g])=>({key,...g,...GEAR_ENHANCE[key].mats(),mine:GEAR_ENHANCE[key].parts.some(GEAR_ENHANCE[key].owned)}));
+    rows.push({key:'outer',stoneName:'천외석',coreName:'천외정수',...OUTER_ENHANCE.mats(),mine:window.outerForgeShown()});
+    const list=rows.filter(r=>r.stone||r.core||r.mine);
+    if(list.length){
       const box=document.createElement('div');box.className='enh-mats';
-      box.innerHTML=`강화 재료 · 천외석 <b data-mat="stone">${num(mats.stone)}</b>개 · 천외정수 <b data-mat="core">${num(mats.core)}</b>개`;
+      box.innerHTML='강화 재료<br>'+list.map(r=>`${r.stoneName} <b data-mat="${r.key}">${num(r.stone)}</b>개 · ${r.coreName} <b data-mat="${r.key}core">${num(r.core)}</b>개`).join('<br>');
       $('bag').prepend(box);
     }
     return result;
   };
 }
 /* ===== Claude: zw_outer_forge ===== */
-/* 천외 제단: 이계의층 장비(천외 세트)만 쓰는 새 강화 화면 (사용자 2026-12-27)
+/* 강화 제단: 풍진 · 흑천 · 이계 · 천외 네 세트가 함께 쓰는 강화 화면 (사용자 2026-12-27. 처음에는 천외만 쓰던 제단이었다)
    장비를 고르고 → N강 단추를 누르면 → 기운을 모으는 연출 뒤에 성공 · 실패가 크게 찍힌다.
-   확률 · 재료 · 은자 규칙은 zw_outer_set 의 attempt 하나만 쓴다. 결과는 누른 순간에 정해지고 저장된다(연출 중에 닫아도 그대로다). */
+   확률 · 재료 · 은자 규칙은 79_enhance(풍진·흑천·이계)와 zw_outer_set(천외)의 attempt 만 쓴다. 결과는 누른 순간에 정해지고 저장된다(연출 중에 닫아도 그대로다). */
 {
-  const E=window.OUTER_ENHANCE,GEAR=OUTER_GEAR,MAX=OUTER_ENH.max;
+  const OUT=window.OUTER_ENHANCE,MAX=OUTER_ENH.max;
+  const jewel=id=>/_(acc|neck|ring2?)$/.test(id.split('~')[0]);
+  const KINDS=[...Object.entries(GEAR_ENH).map(([key,g])=>({key,...g,...window.GEAR_ENHANCE[key],melt:g.melt,melt_:window.GEAR_ENHANCE[key].melt,place:{wind:'천원심연',black:'이계 던전',rift:'환술 던전'}[key]})),
+    {key:'outer',label:'천외',stoneName:'천외석',coreName:'천외정수',color:'#35f2d0',rgb:'53,242,208',place:'이계의층',
+      ...OUT,cost:OUTER_ENH.cost,silver:OUTER_ENH.silver,chance:OUTER_ENH.chance,coreBonus:OUTER_ENH.coreBonus,parts:OUTER_GEAR,has:id=>!!OUT.names[id],
+      rows:id=>{const mine=OUTER_COPIES(id).filter(OUT.owned);return mine.length?mine:[id];},pile:()=>0,newOnes:()=>0,
+      attempt:(id,core,roll)=>{const won=OUT.attempt(id,core,roll);return won===null?null:{won,id};}}];
+  const shown=()=>KINDS.filter(k=>k.key!=='outer'||window.outerForgeShown());
+  let E=KINDS[0];
+  const money=v=>v%10000?num(v):OUT.man(v);
   const LABEL=[['atk','공격'],['def','방어'],['hp','체력']];
   const num=v=>Math.floor(v||0).toLocaleString('ko-KR');
   const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
@@ -23700,8 +23700,9 @@ GCOL[OUTER_GRADE]='#35f2d0';
     #of-panel{box-sizing:border-box;width:min(980px,calc(100vw - 20px));height:min(680px,calc(100vh - 20px));padding:0;overflow:hidden;color:#e6efe9;border:1px solid #2f7f74;border-radius:8px;background:#070b0d;box-shadow:0 24px 80px #000e}
     #of-panel::backdrop{background:#020506d9}
     #of-panel .of-all{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
-    #of-panel header{display:flex;align-items:center;gap:14px;padding:9px 14px;border-bottom:1px solid #1f4f4a;background:#0d1a1c}
-    #of-panel h2{margin:0;font-size:20px;letter-spacing:4px;color:#9ff3e2}
+    #of-panel header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid #1f4f4a;background:#0d1a1c}
+    #of-panel h2{margin:0;font-size:20px;letter-spacing:4px;color:var(--of)}
+    #of-panel .of-tabs{display:flex;gap:5px}#of-panel .of-tabs button{padding:6px 13px;font-weight:700}#of-panel .of-tabs .on{color:#101416;background:var(--of);border-color:var(--of)}
     #of-panel .of-mats{flex:1;font-size:13px;color:#a9c4be}#of-panel .of-mats b{color:#ffe0a0;font-size:15px}
     #of-panel button{font-family:inherit;cursor:pointer;color:#dff5ef;background:#12282a;border:1px solid #2f7f74;border-radius:4px;padding:7px 12px}
     #of-panel button:disabled{cursor:default;color:#718884;border-color:#29403d;background:#0d1617}
@@ -23715,11 +23716,11 @@ GCOL[OUTER_GRADE]='#35f2d0';
     #of-panel .of-stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#05090b}
     #of-panel canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     #of-panel .of-side{padding:14px 12px;border-left:1px solid #1a3836;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.55}
-    #of-panel .of-name{font-size:17px;font-weight:800;color:#9ff3e2;word-break:keep-all}
+    #of-panel .of-name{font-size:17px;font-weight:800;color:var(--of);word-break:keep-all}
     #of-panel .of-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
     #of-panel .of-steps div{text-align:center;border:1px solid #29403d;border-radius:4px;padding:4px 0;color:#7f9691;font-size:12px}
     #of-panel .of-steps b{display:block;font-size:14px}
-    #of-panel .of-steps .done{border-color:#c99a3a;color:#ffd77a;background:#2a2112}#of-panel .of-steps .next{border-color:#35f2d0;color:#dffff8;background:#0f2f2c}
+    #of-panel .of-steps .done{border-color:#c99a3a;color:#ffd77a;background:#2a2112}#of-panel .of-steps .next{border-color:var(--of);color:#f4fbf9;background:#14262a}
     #of-panel .of-chance{font-size:30px;font-weight:900;color:#ffe0a0;line-height:1.1}
     #of-panel .short{color:#ff9c86}
     #of-panel .of-go{font-size:20px;font-weight:900;padding:13px 0;letter-spacing:2px;border-color:#ffce6b;background:#5a3a12;color:#fff1cf}
@@ -23732,9 +23733,9 @@ GCOL[OUTER_GRADE]='#35f2d0';
   document.head.append(style);
 
   const panel=el('dialog');panel.id='of-panel';panel.setAttribute('aria-labelledby','of-title');
-  const all=el('div','of-all'),head=el('header'),title=el('h2','','천외 제단');title.id='of-title';
+  const all=el('div','of-all'),head=el('header'),title=el('h2','','강화 제단');title.id='of-title';
   const funds=el('div','of-mats'),close=el('button','','닫기 (Esc)');close.type='button';close.onclick=()=>panel.close();
-  head.append(title,funds,close);
+  const tabs=el('div','of-tabs');head.append(title,tabs,funds,close);
   const body=el('div','of-body'),list=el('div','of-list'),stage=el('div','of-stage'),side=el('div','of-side');
   const canvas=el('canvas');stage.append(canvas);
   const live=el('div');live.setAttribute('aria-live','assertive');live.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';stage.append(live);
@@ -23746,15 +23747,26 @@ GCOL[OUTER_GRADE]='#35f2d0';
   const image=new Map();
   const icon=id=>{let im=image.get(id);if(!im){im=new Image();im.src=drawIcon(ITEMS[id],96);image.set(id,im);}return im;};
 
+  function renderTabs(){
+    panel.style.setProperty('--of',E.color);
+    tabs.replaceChildren(...shown().map(k=>{
+      const b=el('button',k===E?'on':'',k.label);b.type='button';b.dataset.forgeKind=k.key;b.disabled=busy();
+      b.onclick=()=>{E=k;pick=firstPick();scene={mode:'idle',at:now()};render();};
+      return b;
+    }));
+  }
+  const firstPick=()=>{const mine=E.parts.flatMap(E.rows).filter(E.owned);return mine.find(x=>E.level(x)<MAX)||mine[0]||null;};
   function renderList(){
+    /* 연출 중에는 목록을 그대로 둔다. 새것이 한 점으로 바뀌는 것이 보이면 결과를 미리 알게 된다 */
+    if(busy()){for(const b of list.children)b.disabled=true;return;}
     /* 같은 장비를 여러 점 가졌으면 한 점씩 따로 줄을 세운다 */
-    const rows=GEAR.flatMap(id=>{const mine=OUTER_COPIES(id).filter(E.owned);return mine.length?mine:[id];});
+    const rows=E.parts.flatMap(E.rows);
     list.replaceChildren(...rows.map(id=>{
       const mine=E.owned(id),n=shownLevel(id),row=el('button','of-item'+(id===pick?' on':'')+(mine?'':' none'));
-      row.type='button';row.dataset.forge=id;row.disabled=busy();
+      row.type='button';row.dataset.forge=id;
       const im=el('img');im.src=drawIcon(ITEMS[id],52);im.alt='';
       const mark=el('em','',mine?(n?n+'강':'0강'):'없음');mark.style.color=['#a9c4be','#e9e2d2','#7fd0ff','#c79bff','#ffc94a'][mine?n:0];
-      row.append(im,el('span','',E.names[id].replace('천외 ','')+(Object.values(P.equip).includes(id)?' · 착용':'')),mark);
+      row.append(im,el('span','',E.names[id].replace(E.label,'').trim()+(Object.values(P.equip).includes(id)?' · 착용':E.pile(id)>1?` · ${E.pile(id)}개`:'')),mark);
       row.onclick=()=>{pick=id;scene={mode:'idle',at:now()};render();};
       return row;
     }));
@@ -23763,33 +23775,47 @@ GCOL[OUTER_GRADE]='#35f2d0';
   const shownLevel=id=>busy()&&id===scene.id?scene.from:E.level(id);
   function renderFunds(){
     const bag=E.mats();
-    funds.innerHTML=`천외석 <b>${num(bag.stone)}</b>개 · 천외정수 <b>${num(bag.core)}</b>개 · 은자 <b>${num(P.silver/10000)}</b>만 냥`;
+    funds.innerHTML=`${E.stoneName} <b>${num(bag.stone)}</b>개 · ${E.coreName} <b>${num(bag.core)}</b>개 · 은자 <b>${P.silver<1000000?num(P.silver):num(P.silver/10000)+'만'}</b> 냥`;
   }
   function renderSide(){
     side.replaceChildren();
-    if(!pick){side.append(el('div','','이계의층에서 얻은 천외 장비를 왼쪽에서 고르세요.'));return;}
-    const id=pick,mine=E.owned(id),n=shownLevel(id),bag=E.mats(),item=ITEMS[id];
+    if(!pick){side.append(el('div','',`${E.place} 1층에서 무기와 방어구, 2층에서 장신구, 3층에서 ${E.stoneName}이 나옵니다. 얻은 장비를 왼쪽에서 고르세요.`));sideTail(E.mats());return;}
+    const id=pick,mine=busy()||E.owned(id),n=shownLevel(id),bag=E.mats(),item=ITEMS[id];
     side.append(el('div','of-name',(n?`+${n} `:'')+E.names[id]));
     const steps=el('div','of-steps');
-    for(let i=1;i<=MAX;i++){const step=el('div',i<=n?'done':i===n+1?'next':'');step.append(el('b','',i+'강'),i<=n?'완료':Math.round(OUTER_ENH.chance[i-1]*100)+'%');steps.append(step);}
+    for(let i=1;i<=MAX;i++){const step=el('div',i<=n?'done':i===n+1?'next':'');step.append(el('b','',i+'강'),i<=n?'완료':Math.round(E.chance[i-1]*100)+'%');steps.append(step);}
     side.append(steps);
     const stat=el('div');
-    stat.innerHTML=LABEL.filter(([k])=>item[k]).map(([k,t])=>`${t} ${num(item[k]+E.bonus(id,k,n))}`+(n<MAX?` → <b style="color:#9ff3e2">${num(item[k]+E.bonus(id,k,n+1))}</b>`:'')).join('<br>');
+    stat.innerHTML=LABEL.filter(([k])=>item[k]).map(([k,t])=>`${t} ${num(item[k]+E.bonus(id,k,n))}`+(n<MAX?` → <b style="color:var(--of)">${num(item[k]+E.bonus(id,k,n+1))}</b>`:'')).join('<br>');
     side.append(stat);
-    if(!mine){side.append(el('div','short','아직 얻지 못한 장비입니다. 이계의층 '+(['acc','neck','ring','ring2'].includes(id.slice(3))?'2층':'1층')+'에서 나옵니다.'));}
+    if(!mine){side.append(el('div','short',`아직 얻지 못한 장비입니다. ${E.place} ${jewel(id)?'2층':'1층'}에서 나옵니다.`));}
     else if(n>=MAX)side.append(el('div','of-chance','4강 완료'));
     else{
-      const cost=OUTER_ENH.cost[n],fee=OUTER_ENH.silver[n],useCore=core&&bag.core>0;
-      const rate=el('div','','성공 확률');rate.append(el('div','of-chance',Math.round(Math.min(1,OUTER_ENH.chance[n]+(useCore?OUTER_ENH.coreBonus:0))*100)+'%'));
+      const cost=E.cost[n],fee=E.silver[n],useCore=core&&bag.core>0;
+      const rate=el('div','','성공 확률');rate.append(el('div','of-chance',Math.round(Math.min(1,E.chance[n]+(useCore?E.coreBonus:0))*100)+'%'));
       const needs=el('div');
-      needs.append(el('div',bag.stone<cost?'short':'',`천외석 ${cost}개 (가진 것 ${num(bag.stone)}개)`),el('div',P.silver<fee?'short':'',`은자 ${E.man(fee)} 냥`));
+      needs.append(el('div',bag.stone<cost?'short':'',`${E.stoneName} ${cost}개 (가진 것 ${num(bag.stone)}개)`),el('div',P.silver<fee?'short':'',`은자 ${money(fee)} 냥`));
       const label=el('label'),box=el('input');box.type='checkbox';box.checked=useCore;box.disabled=bag.core<1||busy();box.dataset.forgeCore='1';
-      box.onchange=()=>{core=box.checked;renderSide();};label.append(box,' 천외정수 1개 더하기 (확률 +30%)');
-      const go=el('button','of-go',busy()?'강화 중…':bag.stone<cost?`천외석 ${cost-bag.stone}개 부족`:P.silver<fee?'은자 부족':`${n+1}강 강화`);
+      box.onchange=()=>{core=box.checked;renderSide();};label.append(box,` ${E.coreName} 1개 더하기 (확률 +30%)`);
+      const go=el('button','of-go',busy()?'강화 중…':bag.stone<cost?`${E.stoneName} ${cost-bag.stone}개 부족`:P.silver<fee?'은자 부족':`${n+1}강 강화`);
       go.type='button';go.dataset.forgeGo='1';go.disabled=busy()||bag.stone<cost||P.silver<fee;
       if(go.disabled&&!busy())go.style.fontSize='15px';
       go.onclick=()=>begin(id);
       side.append(rate,needs,label,go,el('small','','실패하면 재료와 은자만 사라집니다. 장비와 단계는 그대로입니다.'));
+    }
+    const extra=busy()?0:E.newOnes(id);
+    if(extra){
+      const get=extra*E.melt,b=el('button','',`남은 0강 새것 ${extra}개 녹이기 → ${E.stoneName} ${get}개`);b.type='button';b.dataset.forgeMelt='1';
+      b.onclick=()=>{if(!confirm(`${E.names[id]} 0강 새것 ${extra}개를 녹여 ${E.stoneName} ${get}개를 얻습니다. 녹인 장비는 사라집니다. 진행할까요?`))return;E.melt_(id);if(!E.owned(pick))pick=firstPick();render();};
+      side.append(b);
+    }
+    sideTail(bag);
+  }
+  function sideTail(bag){
+    if(E.key!=='wind'){   /* 풍진은 세트 효과가 없다 */
+    const level=window.gearSetLevel(E.parts),fx=el('div');
+    fx.innerHTML=`<b>${E.label} 세트 효과</b> · ${level?'현재 '+Math.min(3,level)+'단계':'꺼짐'}<br>`+window.gearSetEffects().map((t,i)=>`<span style="opacity:${level>i?1:.5}">${level>i?'●':'○'} ${E.key==='outer'?'0강부터':(i+1)+'강'} · ${t}</span>`).join('<br>');
+    fx.append(el('small','','같은 세트의 무기와 방어구 네 부위를 모두 입었을 때, 가장 낮은 강화 단계까지 켜집니다.'));fx.style.fontSize='12px';side.append(fx);
     }
     if(log.length){
       const wins=log.filter(x=>x.won).length,wrap=el('div');wrap.append(el('small','',`이번 기록 · 성공 ${wins} · 실패 ${log.length-wins}`));
@@ -23800,23 +23826,27 @@ GCOL[OUTER_GRADE]='#35f2d0';
       const test=el('div'),fill=el('button','sm','시험판 · 재료 채우기'),gear=el('button','sm','시험판 · 한 벌 받기 · 0강으로');
       fill.type=gear.type='button';fill.disabled=gear.disabled=busy();
       fill.onclick=()=>{bag.stone+=2000;bag.core+=30;P.silver+=1000000000;save();render();};
-      gear.onclick=()=>{for(const x of GEAR){if(!E.owned(x))P.bag.push(x);(Q.tEnh??={})[x]=0;}onGear();render();};
-      test.style.cssText='display:grid;gap:5px;margin-top:auto';test.append(fill,gear);side.append(test);
+      gear.onclick=()=>{for(const x of E.parts){if(!E.owned(x))P.bag.push(x);(Q.tEnh??={})[x]=0;}onGear();pick=firstPick();render();};
+      const wear=el('div','','시험판 · 한 벌 입기 ');
+      for(let n=0;n<=MAX;n++){const b=el('button','sm',n+'강');b.type='button';b.style.padding='3px 6px';b.disabled=busy();b.dataset.ehTest=n;b.onclick=()=>{window.gearTestWear(E.parts,n);window.renameOuterGear();pick=pick||firstPick();render();};wear.append(b,' ');}
+      test.style.cssText='display:grid;gap:5px;margin-top:auto';test.append(fill,gear,wear);side.append(test);
     }
   }
-  function render(){renderFunds();renderList();renderSide();}
+  function render(){renderTabs();renderFunds();renderList();renderSide();}
 
   function begin(id){
     if(busy())return;
-    const from=E.level(id),bag=E.mats(),useCore=core&&bag.core>0,cost=OUTER_ENH.cost[from];
-    const won=E.attempt(id,useCore);
-    if(won===null)return;
-    scene={mode:'charge',at:now(),id,from,won,cost,core:useCore,stones:Array.from({length:Math.min(24,cost)},(_,i)=>({a:i/Math.min(24,cost)*Math.PI*2+Math.random()*.3,r:150+Math.random()*70,d:Math.random()*.9,s:5+Math.random()*5}))};
+    const from=E.level(id),bag=E.mats(),useCore=core&&bag.core>0,cost=E.cost[from];
+    const done=E.attempt(id,useCore);
+    if(!done){toast('지금은 이 장비를 강화할 수 없습니다');return;}
+    const won=done.won;
+    scene={mode:'charge',at:now(),id,next:done.id,from,won,cost,core:useCore,stones:Array.from({length:Math.min(24,cost)},(_,i)=>({a:i/Math.min(24,cost)*Math.PI*2+Math.random()*.3,r:150+Math.random()*70,d:Math.random()*.9,s:5+Math.random()*5}))};
     live.textContent='';render();
     const mine=scene;setTimeout(()=>{if(scene===mine)reveal();},CHARGE*1000+80);   /* 화면이 가려져 그리기가 멈춰도 결과는 나온다 */
   }
   function reveal(){
     const {id,from,won}=scene;
+    pick=scene.next;
     log.push({id,to:from+1,won});if(log.length>60)log.shift();
     scene={mode:won?'win':'lose',at:now(),id,from,cost:scene.cost};
     lastFx=Array.from({length:won?26:16},()=>({a:Math.random()*Math.PI*2,v:won?120+Math.random()*190:30+Math.random()*70,s:3+Math.random()*7,r:Math.random()*6}));
@@ -23832,14 +23862,14 @@ GCOL[OUTER_GRADE]='#35f2d0';
     for(const side of [-1,1])for(let i=0;i<2;i++){
       const x=cx+side*(w*(.31+i*.13)),top=h*(.1+i*.09),wide=w*(.055-i*.012);
       g.fillStyle=i?'#0f1b1e':'#152528';g.beginPath();g.moveTo(x-wide*.8,top+14);g.lineTo(x-wide*.2,top);g.lineTo(x+wide*.8,top+20);g.lineTo(x+wide,h*.8);g.lineTo(x-wide,h*.8);g.closePath();g.fill();
-      g.strokeStyle=`rgba(53,242,208,${.12+heat*.45})`;g.lineWidth=2;g.beginPath();g.moveTo(x-wide*.1,top+34);g.lineTo(x+wide*.25,top+74);g.lineTo(x-wide*.2,top+118);g.lineTo(x+wide*.1,h*.66);g.stroke();
+      g.strokeStyle=`rgba(${E.rgb},${.12+heat*.45})`;g.lineWidth=2;g.beginPath();g.moveTo(x-wide*.1,top+34);g.lineTo(x+wide*.25,top+74);g.lineTo(x-wide*.2,top+118);g.lineTo(x+wide*.1,h*.66);g.stroke();
     }
     /* 제단 */
     g.fillStyle='#0c1416';g.beginPath();g.ellipse(cx,h*.83,w*.42,h*.105,0,0,7);g.fill();
     g.fillStyle='#1a2c2f';g.beginPath();g.ellipse(cx,h*.79,w*.33,h*.08,0,0,7);g.fill();
     g.fillStyle='#24393c';g.beginPath();g.ellipse(cx,h*.765,w*.25,h*.058,0,0,7);g.fill();
     g.save();g.translate(cx,h*.765);g.scale(1,.23);g.rotate(t*(.12+heat*1.6));
-    g.strokeStyle=`rgba(53,242,208,${.3+heat*.6})`;g.lineWidth=3;
+    g.strokeStyle=`rgba(${E.rgb},${.3+heat*.6})`;g.lineWidth=3;
     g.beginPath();g.arc(0,0,w*.2,0,7);g.stroke();g.beginPath();g.arc(0,0,w*.15,0,7);g.stroke();
     for(let i=0;i<8;i++){const a=i*Math.PI/4;g.beginPath();g.moveTo(Math.cos(a)*w*.15,Math.sin(a)*w*.15);g.lineTo(Math.cos(a+.22)*w*.2,Math.sin(a+.22)*w*.2);g.stroke();}
     g.restore();
@@ -23856,7 +23886,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
     const im=icon(id);if(!im.complete||!im.naturalWidth)return;
     const k=size/Math.max(im.naturalWidth,im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;
     g.save();g.translate(cx+(opt.x||0),cy+(opt.y||0));if(opt.gray)g.filter=`grayscale(${opt.gray}) brightness(${1-opt.gray*.45})`;
-    if(opt.glow){g.shadowColor=opt.color||'#35f2d0';g.shadowBlur=opt.glow;}
+    if(opt.glow){g.shadowColor=opt.color||E.color;g.shadowBlur=opt.glow;}
     g.drawImage(im,-w/2,-h/2,w,h);g.restore();
   }
   function stamp(g,cx,cy,text,sub,won,t){
@@ -23879,33 +23909,36 @@ GCOL[OUTER_GRADE]='#35f2d0';
     g.save();g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
     const heat=charge||(scene.mode==='win'?Math.max(0,1-dt/1.6):0),[cx,cy]=altar(g,w,h,t,heat),size=Math.min(170,w*.4,h*.34);
     if(pick){
-      const mine=E.owned(pick),rise=charge?-charge*26:0,bob=charge?0:Math.sin(t*1.5)*4;
+      const mine=busy()||E.owned(pick),rise=charge?-charge*26:0,bob=charge?0:Math.sin(t*1.5)*4;
       if(charge){
         /* 천외석이 차례로 빨려 들어가고, 바깥 고리가 확률만큼이 아니라 시간만큼 찬다 */
         for(const s of scene.stones){const k=Math.max(0,Math.min(1,(dt-s.d)/.95));if(k>=1)continue;const r=s.r*(1-k*k),a=s.a+k*2.4;
-          g.save();g.translate(cx+Math.cos(a)*r,cy+rise+Math.sin(a)*r*.75);g.rotate(a*3);g.globalAlpha=Math.min(1,dt*4);g.fillStyle='#6d4a58';g.strokeStyle='#ff7a68';g.lineWidth=1.5;g.beginPath();g.moveTo(0,-s.s*1.5);g.lineTo(s.s,0);g.lineTo(0,s.s*1.5);g.lineTo(-s.s,0);g.closePath();g.fill();g.stroke();g.restore();}
+          g.save();g.translate(cx+Math.cos(a)*r,cy+rise+Math.sin(a)*r*.75);g.rotate(a*3);g.globalAlpha=Math.min(1,dt*4);g.fillStyle='#6d4a58';g.strokeStyle=E.color;g.lineWidth=1.5;g.beginPath();g.moveTo(0,-s.s*1.5);g.lineTo(s.s,0);g.lineTo(0,s.s*1.5);g.lineTo(-s.s,0);g.closePath();g.fill();g.stroke();g.restore();}
         g.strokeStyle='#17302e';g.lineWidth=7;g.beginPath();g.arc(cx,cy+rise,size*.72,0,7);g.stroke();
-        g.strokeStyle=scene.core?'#c79bff':'#35f2d0';g.beginPath();g.arc(cx,cy+rise,size*.72,-Math.PI/2,-Math.PI/2+Math.PI*2*charge);g.stroke();
+        g.strokeStyle=scene.core?'#fff0c8':E.color;g.beginPath();g.arc(cx,cy+rise,size*.72,-Math.PI/2,-Math.PI/2+Math.PI*2*charge);g.stroke();
         /* 마지막에 숨을 멈추듯 조여든다 */
         if(charge>.72){const k=(charge-.72)/.28;g.strokeStyle=`rgba(255,224,160,${k})`;g.lineWidth=3;g.beginPath();g.arc(cx,cy+rise,size*(1.35-k*.6),0,7);g.stroke();}
       }
       if(scene.mode==='win'&&dt<.9){const k=dt/.9;g.strokeStyle=`rgba(255,209,92,${1-k})`;g.lineWidth=12*(1-k)+1;g.beginPath();g.arc(cx,cy,size*(.5+k*1.6),0,7);g.stroke();
         for(const p of lastFx){const r=size*.4+p.v*k;g.save();g.translate(cx+Math.cos(p.a)*r,cy+Math.sin(p.a)*r);g.rotate(p.a);g.globalAlpha=1-k;g.fillStyle='#ffd15c';g.fillRect(0,-1.5,p.s*3,3);g.restore();}}
       if(scene.mode==='lose'&&dt<1.3){const k=dt/1.3;for(const p of lastFx){g.save();g.translate(cx+Math.cos(p.a)*(20+p.v*k),cy+Math.sin(p.a)*20+k*k*150);g.rotate(p.r+k*4);g.globalAlpha=1-k;g.fillStyle='#5b4650';g.fillRect(-p.s/2,-p.s/2,p.s,p.s);g.restore();}}
-      drawItem(g,pick,cx,cy+rise+bob,size*(scene.mode==='win'&&dt<.35?1.18-dt*.5:1),{gray:!mine?1:scene.mode==='lose'?Math.max(0,1-dt/2.2):0,glow:charge?12+charge*34:scene.mode==='win'?Math.max(10,40-dt*20):10,color:scene.mode==='win'?'#ffc94a':'#35f2d0'});
-      if(charge){g.textAlign='center';g.font='700 17px "Noto Sans KR",sans-serif';g.fillStyle='#dff5ef';g.fillText(charge<.4?'천외석을 녹이는 중':charge<.75?'기운을 새기는 중':'…',cx,h*.9);}
+      drawItem(g,pick,cx,cy+rise+bob,size*(scene.mode==='win'&&dt<.35?1.18-dt*.5:1),{gray:!mine?1:scene.mode==='lose'?Math.max(0,1-dt/2.2):0,glow:charge?12+charge*34:scene.mode==='win'?Math.max(10,40-dt*20):10,color:scene.mode==='win'?'#ffc94a':E.color});
+      if(charge){g.textAlign='center';g.font='700 17px "Noto Sans KR",sans-serif';g.fillStyle='#dff5ef';g.fillText(charge<.4?E.stoneName+'을 녹이는 중':charge<.75?'기운을 새기는 중':'…',cx,h*.9);}
       else pips(g,cx,h*.9,shownLevel(pick),scene.mode==='win'?Math.max(0,1-dt/.6):0);
-      if(after)stamp(g,cx,h*.2,scene.mode==='win'?'성공':'실패',scene.mode==='win'?`${E.names[scene.id]} ${scene.from}강 → ${scene.from+1}강`:`천외석 ${scene.cost}개 소모 · ${scene.from}강 유지`,scene.mode==='win',dt);
+      if(after)stamp(g,cx,h*.2,scene.mode==='win'?'성공':'실패',scene.mode==='win'?`${E.names[scene.id]} ${scene.from}강 → ${scene.from+1}강`:`${E.stoneName} ${scene.cost}개 소모 · ${scene.from}강 유지`,scene.mode==='win',dt);
     }else{g.textAlign='center';g.font='700 17px "Noto Sans KR",sans-serif';g.fillStyle='#a9c4be';g.fillText('강화할 장비를 고르세요',cx,cy);}
     g.restore();
     frame=requestAnimationFrame(draw);
   }
 
-  window.openOuterForge=id=>{
+  window.openGearForge=id=>{
     if(!running||DLG||panel.open)return;
-    const mine=GEAR.flatMap(OUTER_COPIES).filter(E.owned);
-    pick=mine.includes(id)?id:mine.find(x=>E.level(x)<MAX)||mine[0]||null;
-    scene={mode:'idle',at:now()};document.getElementById('eh-panel')?.close();render();panel.showModal();
+    onGear();   /* 번호 정리를 먼저 끝낸다 */
+    /* 고른 장비의 세트 → 입고 있는 무기·갑의의 세트 → 가진 것이 있는 가장 높은 세트 */
+    const tabs=shown(),worn=[P.equip.weapon,P.equip.armor];
+    E=tabs.find(k=>id&&k.has(id))||tabs.find(k=>worn.some(x=>x&&k.has(x)))||[...tabs].reverse().find(k=>k.parts.some(k.owned))||E;
+    pick=id&&E.owned(id)&&E.has(id)?id:firstPick();
+    scene={mode:'idle',at:now()};render();panel.showModal();
     if(!frame)frame=requestAnimationFrame(draw);
   };
   window.outerForge={panel,state:()=>({mode:scene.mode,pick,log:[...log]})};
@@ -23914,12 +23947,12 @@ GCOL[OUTER_GRADE]='#35f2d0';
   panel.addEventListener('keyup',e=>{keys[e.code]=false;e.stopPropagation();});
   const pause0=hardPause;hardPause=function(...args){return panel.open||pause0.apply(this,args);};
 
-  /* 소지품에서 천외 장비를 고르면 바로 제단으로 갈 수 있다 */
+  /* 소지품에서 풍진·흑천·이계·천외 장비를 고르면 바로 제단으로 갈 수 있다 */
   const inventory0=renderInv;
   renderInv=function(...args){
     const result=inventory0.apply(this,args),detail=document.querySelector('#bag .idet');
     const id=invSel&&(invSel.from==='eq'?P.equip[invSel.k]:invSel.from==='bag'?P.bag[invSel.i]:invSel.from==='store'?P.store[invSel.i]:null);
-    if(detail&&E.names[id]){const open=el('button','sm of-open','천외 제단에서 강화');open.type='button';open.dataset.forgeOpen=id;open.onclick=()=>window.openOuterForge(id);detail.append(open);}
+    if(detail&&KINDS.some(k=>k.has(id||''))){const open=el('button','sm of-open','강화 제단에서 강화');open.type='button';open.dataset.forgeOpen=id;open.onclick=()=>window.openGearForge(id);detail.append(open);}
     return result;
   };
 }
@@ -24031,7 +24064,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
    석린·한월·뇌정·적하·천원, 태허·건곤·무량, 범품·상품·명품·신품 장비는 더 나오지 않는데 도감과 「얻는 곳」에는 남아 있었다.
    - 여기 적은 확률은 던전마다 몹을 1,500마리, 우두머리를 200번 잡아 보고 맞춘 값이다. 드랍은 바꾸지 않는다.
    - 드랍을 바꾸는 사람은 이 파일의 글도 함께 고친다. 확률이 정해지는 곳:
-     철혈 99z_early_gear · 풍진/흑천/이계 79_enhance(DROP_CHANCE) · 천외 zw_outer_dungeon(RATE) · 장신구 셋 41_equipment_rewards
+     철혈 99z_early_gear · 풍진/흑천/이계 79_enhance(GEAR_RATE)와 zw_gear_floors(층) · 천외 zw_outer_dungeon(RATE) · 장신구 셋 41_equipment_rewards
      비전 37_secret_martial · 태초무공서 99_illusion_drop · 비급/환단/은자 dropFrom·bossDrops(원본) · 상승비급 시작 16_progress(sangOpen)
    - 풍진은 천원심연 말고도 비무 첫 승리(무기)와 보물 상자에서 나온다. */
 {
@@ -24068,12 +24101,12 @@ GCOL[OUTER_GRADE]='#35f2d0';
     if(id==='golden_corps_symbol')return ['서막에서 황금단을 세우면 받는다'];
     if(basicMerchantWeapons.includes(id))return ['대장간 · 무기 상인','잃어버리면 일반 몹에게서 6%로 다시 나온다'];
     if(/^Spj_/.test(id)){
-      const main=['천원심연 · 한 마리당 1% (부족한 부위부터)'];
+      const main=[`천원심연 ${/_(acc|neck|ring2?)(~|$)/.test(id)?2:1}층 · 일반 1% · 우두머리 5% (부족한 부위부터)`];
       if(it.slot==='weapon')main.push('무림인과 비무해 처음 이겼을 때 (다섯 무기 중 하나)');
       main.push('보물 상자 35% (풍진 한 부위)');
       return main;
     }
-    if(/^T_/.test(id))return ['이계 사냥터와 장 보상 던전 · 한 마리당 1% (부족한 부위부터)'];
+    if(/^T_/.test(id))return [`이계 던전과 장 보상 던전 ${/_(acc|neck|ring2?)(~|$)/.test(id)?2:1}층 · 일반 1% · 우두머리 5% (부족한 부위부터)`];
     if(it.secret&&!secretArts[it.secret]?.outer)return ['회백계 이계 던전 · 일반 0.02% · 우두머리 0.1%'];
     if(it.taecho&&!it.illusionBook)return ['제10장 「원무의 무덤」 (다섯 권)'];
     if(tier===2)return ['제4장부터 · 그 계열 일반 무공을 모두 극으로 올린 뒤','들판 0.5% · 던전 1.2% · 정예 3배 · 우두머리 60%','속공 → 균형 → 강공 순서로 획득'];
@@ -24122,10 +24155,10 @@ GCOL[OUTER_GRADE]='#35f2d0';
         let get='';
         if(MATS[id])get=small(`${MATS[id].n} 20개 · 요왕의 핵 1개 (일반 몹도 ${MATS[id].n} 38%)`)+small(`<span class="g7">${ITEMS[MATS[id].R].name}</span> 4% (제8장 뒤 · 초절정부터)`);
         if(EARLY.includes(id))get+=small('일반 몹 · 철혈 장비 1.35% (정예 6%)');
-        else if(id==='cheonwon')get+=small('<b class="g3">풍진 장비</b> · 일반 몹과 우두머리 모두 1%');
-        else if(otherworldById.has(id))get+=small('<b class="g8">흑천 장비</b> · 일반 몹과 우두머리 모두 1%')+small('이계의 심환 · 일반 0.02% · 우두머리 0.1%');
+        else if(id==='cheonwon')get+=small('<b class="g3">풍진 장비</b> · 1층 무기·방어구, 2층 장신구 · 일반 1%, 우두머리 5%<br>3층 풍진석 · 일반 50%, 우두머리 3개와 풍진정수 20%');
+        else if(otherworldById.has(id))get+=small('<b class="g8">흑천 장비</b> · 1층 무기·방어구, 2층 장신구 · 일반 1%, 우두머리 5%<br>3층 흑천석 · 일반 50%, 우두머리 3개와 흑천정수 20%')+small('이계의 심환 · 일반 0.02% · 우두머리 0.1%');
         if(!otherworldById.has(id))get+=neck(d.boss);
-        row(list,`<b style="color:#ff9a8a">${d.boss.name}</b> <span class="st">${d.name} ${d.floors}층</span>${small(d.rec||'')}${get}`,(d.x+.5)*T,(d.y+1.2)*T);
+        row(list,`<b style="color:#ff9a8a">${d.boss.name}</b> <span class="st">${d.name} ${window.gearZoneOf(id)?'세 층':d.floors+'층'}</span>${small(d.rec||'')}${get}`,(d.x+.5)*T,(d.y+1.2)*T);
       }
       const door=DUNGEONS.outer_1;
       if(door)row(list,`<b style="color:#ff9a8a">이계의층 우두머리</b> <span class="st">세 층</span>${small('1층 천외 무기·방어구 3% · 2층 천외 장신구 3% · 1·2층 이계무공서와 기공진·무형검 5% · 3층 천외석 3개와 천외정수 20%')}`,(door.x+.5)*T,(door.y+1.2)*T);
@@ -24142,10 +24175,11 @@ GCOL[OUTER_GRADE]='#35f2d0';
       table.innerHTML=[
         ['<b>기본 무기</b>','대장간 · 무기 상인. 잃어버리면 일반 몹 6%'],
         ['<b>철혈</b>','들판과 천원심연 이전 던전 · 일반 0.9% · 정예 4% · 던전 1.5배'],
-        ['<b class="g3">풍진</b>','천원심연 1% · 비무 첫 승리(무기) · 보물 상자 35%'],
-        ['<b class="g8">흑천</b>','이계 사냥터와 장 보상 던전 1%'],
-        ['<b class="g4">이계 장비</b>','환술 던전 0.6%'],
+        ['<b class="g3">풍진</b>','천원심연 1층 무기·방어구, 2층 장신구 · 일반 1% · 우두머리 5%<br>비무 첫 승리(무기) · 보물 상자 35%'],
+        ['<b class="g8">흑천</b>','이계 던전과 장 보상 던전 1층 무기·방어구, 2층 장신구 · 일반 1% · 우두머리 5%'],
+        ['<b class="g4">이계 장비</b>','환술 던전 1층 무기·방어구, 2층 장신구 · 분신 0.6% · 보스 3%'],
         ['<b class="g9">천외</b>','이계의층 1층 무기·방어구, 2층 장신구 · 일반 0.3% · 우두머리 3%'],
+        ['<b>강화석 · 정수</b>','각 던전의 3층 · 강화석은 일반 50%, 우두머리 3개 · 정수는 우두머리 20%'],
         ['<b class="g7">검성의 유품</b>','제8장 뒤 · 무기 다섯은 이름 없는 노인과 결투 · 장신구 넷은 요왕 4% 또는 제련 · 옷은 형상변환'],
         ['<b>그 밖의 장신구</b>','청류반지 · 일류 이하인 들판과 던전의 몹 0.5%<br>현철목걸이 · 화경 이상 우두머리 4%<br>이계의 심환 · 이계 던전 0.02%, 우두머리 0.1%'],
         ['<b>상승비급</b>','성장 이야기와 본편 보상 · 제4장부터 들판 0.5% · 던전 1.2% · 우두머리 60%'],
@@ -24162,12 +24196,12 @@ GCOL[OUTER_GRADE]='#35f2d0';
     },
     set(list){
       const at=id=>[(DUNGEONS[id].x+.5)*T,(DUNGEONS[id].y+1.2)*T];
-      note(list,'아래로 갈수록 세다. 부족한 부위부터 나오고, 4강을 가졌어도 0강 새것이 계속 나온다. 새것을 재료로 4강까지 올리고 (천외는 천외석), 같은 장비도 한 점씩 따로 강화해 옷장에 넣을 수 있다.');
+      note(list,'아래로 갈수록 세다. 부족한 부위부터 나오고, 4강을 가졌어도 0강 새것이 계속 나온다. 네 세트 모두 1층 무기·방어구, 2층 장신구, 3층 강화석이다. 강화 제단에서 4강까지 올린다 (성공 80 · 60 · 40 · 20%, 정수를 쓰면 +30%, 실패해도 단계는 그대로). 남는 새것은 강화석으로 녹일 수 있다.');
       row(list,'<b>철혈</b> <span class="st">시작</span>'+small('들판과 천원심연 이전 던전 · 일반 0.9% · 정예 4%')+small('무기 다섯 · 갑의 · 삿갓 · 바지 · 신'));
-      row(list,'<b class="g3">풍진</b> <span class="st">천원심연</span>'+small('한 마리당 1% · 비무 첫 승리(무기) · 보물 상자')+small('무기 다섯 · 옷 네 부위 · 옥패 · 목걸이 · 음양 반지'),...at('cheonwon'));
-      row(list,'<b class="g8">흑천</b> <span class="st">이계 던전</span>'+small('한 마리당 1% · 현무암계(화경부터) · 적토계 · 회백계(현경부터) · 장 보상 던전')+small('무기 다섯 · 옷 네 부위 · 장신구 넷'),...at('basalt_north'));
-      row(list,'<b class="g4">이계</b> <span class="st">환술 던전</span>'+small('분신과 보스 0.6% · 제11장 「열리는 문」 뒤 자연경 · 무혼 2,465부터')+small('무기 다섯 · 옷 네 부위 · 장신구 넷'));
-      row(list,'<b class="g9">천외</b> <span class="st">이계의층</span>'+small('1층 무기·방어구, 2층 장신구 · 일반 0.3% · 우두머리 3% · 제15장 「닫히는 문」 뒤')+small('강화는 3층의 천외석과 천외정수 · 없는 부위가 먼저 나오고, 가진 장비도 0강 새것으로 다시 나온다. 한 점씩 따로 강화해 옷장에 넣을 수 있다'));
+      row(list,'<b class="g3">풍진</b> <span class="st">천원심연</span>'+small('일반 1% · 우두머리 5% · 비무 첫 승리(무기) · 보물 상자 · 강화 한 번에 풍진석 5~20개, 은자 1만부터')+small('무기 다섯 · 옷 네 부위 · 옥패 · 목걸이 · 음양 반지'),...at('cheonwon'));
+      row(list,'<b class="g8">흑천</b> <span class="st">이계 던전</span>'+small('일반 1% · 우두머리 5% · 강화 한 번에 흑천석 7~28개, 은자 5만부터 · 현무암계(화경부터) · 적토계 · 회백계(현경부터) · 장 보상 던전')+small('무기 다섯 · 옷 네 부위 · 장신구 넷'),...at('basalt_north'));
+      row(list,'<b class="g4">이계</b> <span class="st">환술 던전</span>'+small('분신 0.6% · 보스 3% · 강화 한 번에 이계석 8~32개, 은자 100만부터 · 제11장 「열리는 문」 뒤 자연경 · 무혼 2,465부터')+small('무기 다섯 · 옷 네 부위 · 장신구 넷'));
+      row(list,'<b class="g9">천외</b> <span class="st">이계의층</span>'+small('1층 무기·방어구, 2층 장신구 · 일반 0.3% · 우두머리 3% · 제15장 「닫히는 문」 뒤')+small('강화 한 번에 천외석 10~40개, 은자 1,000만부터 · 없는 부위가 먼저 나오고, 가진 장비도 0강 새것으로 다시 나온다. 한 점씩 따로 강화해 옷장에 넣을 수 있다'));
       row(list,'<b class="g7">검성의 유품</b>'+small('제8장 뒤 · 무기 다섯은 이름 없는 노인과 결투(생사경부터) · 장신구 넷은 요왕 4% 또는 제련'));
       note(list,`${GONE_SETS}은 이제 나오지 않는다.`);
     }
@@ -24195,6 +24229,182 @@ GCOL[OUTER_GRADE]='#35f2d0';
   };
   const forge=BLD2.find(b=>b.id==='forge');
   if(forge)forge.eff=l=>l<=0?'짓지 않음 (석백로는 기본 물건만 판다)':'석백로가 기본 무기와 환단을 판다 · '+(l>=4?'대환단 판매':'4단계부터 대환단 판매');
+}
+
+/* ===== Claude: zw_gear_floors ===== */
+/* 풍진·흑천·이계 던전의 세 층 (사용자 2026-12-27 「각 던전을 1층 2층 3층으로 나누는거야. 1층 갑옷 무기, 2층 장신구, 3층 재료」)
+   - 천원심연 / 이계 던전 여섯 곳과 장 보상 던전 / 환술 던전 여섯 곳. 드랍은 79_enhance(GEAR_RATE)가 M.gearFloor 를 보고 정한다.
+   - 엔진의 층(M.fl)은 1 그대로 둔다. 그래야 층마다 우두머리가 있고 자동 반복 사냥이 그대로 돈다(이계의층과 같은 방식).
+   - 걸어 들어가면 층을 고른다. 자동 반복 사냥·본편 안내로 들어갈 때는 묻지 않고 마지막에 고른 층으로 간다(Q.gearFloor[id]).
+     본편의 수련 안내(Q.dunQ)는 무기·방어구가 덜 모였으면 1층으로 간다.
+   - 아래층일수록 조금 더 세고 은자도 조금 더 준다. 환술 3층(체력 663,000 × 1.08)은 이계의층 1층(750,000)보다 약해야 한다. */
+{
+  const SCALE={
+    wind:{hp:[1,1.15,1.3],atk:[1,1.08,1.16],silver:[1,1.15,1.3]},
+    black:{hp:[1,1.15,1.3],atk:[1,1.08,1.16],silver:[1,1.15,1.3]},
+    rift:{hp:[1,1.04,1.08],atk:[1,1.04,1.08],silver:[1,1.1,1.2]}
+  };
+  const zoneOf=id=>id==='cheonwon'?'wind':/^illusion_/.test(id||'')&&DUNGEONS[id]?'rift':otherworldById.has(id)?'black':null;
+  window.gearZoneOf=zoneOf;
+  const what=(zone,n)=>GEAR_ENH[zone].label+[' 무기·방어구',' 장신구',''][n-1]+(n===3?`석 · 우두머리는 ${GEAR_ENH[zone].coreName}`:'');
+  const floorOf=id=>{
+    const zone=zoneOf(id);
+    if(Q.dunQ===id&&P.farm===id){
+      const E=GEAR_ENHANCE[zone];
+      if(E.parts.some(x=>!/^ring2?$|^acc$|^neck$/.test(ITEMS[x].slot)&&!E.owned(x)))return 1;
+    }
+    return Math.max(1,Math.min(3,Q.gearFloor?.[id]|0||1));
+  };
+  const setFloor=(id,n)=>{(Q.gearFloor??={})[id]=n;};
+  window.gearFloorScale=()=>{
+    const zone=M?.gearFloor&&zoneOf(M.id);
+    if(!zone)return {hp:1,atk:1,silver:1};
+    const s=SCALE[zone],i=M.gearFloor-1;
+    return {hp:s.hp[i],atk:s.atk[i],silver:s.silver[i]};
+  };
+
+  /* ---------- 지도. 층마다 바닥 빛깔을 바꾼다 ---------- */
+  const map0=genDungeon;
+  genDungeon=function(id,...args){
+    if(!zoneOf(id))return map0(id,...args);
+    const n=floorOf(id),source=DUNGEONS[id.replace(/^illusion_/,'')],theme=source.theme;
+    if(n>1)source.theme=[1,6,4].filter(t=>t!==theme)[n-2];
+    let map;
+    try{map=map0(id,...args);}finally{source.theme=theme;}
+    map.gearFloor=n;
+    return map;
+  };
+  const grow=e=>{
+    if(!e||e.floorGrown||!(M?.gearFloor>1))return e;
+    e.floorGrown=true;
+    const s=window.gearFloorScale();
+    e.hp=e.maxHp=Math.round(e.maxHp*s.hp);e.atk=Math.round(e.atk*s.atk);
+    if(Array.isArray(e.silver))e.silver=e.silver.map(v=>Math.round(v*s.silver));
+    return e;
+  };
+  const mob0=makeMob;
+  makeMob=function(type,...args){
+    const e=mob0(type,...args);
+    return M?.gearFloor>1&&DUNGEONS[M.id]?.mobs.some(m=>m[0]===type)?grow(e):e;
+  };
+  const boss0=makeBoss;
+  makeBoss=function(...args){return grow(boss0(...args));};
+
+  /* ---------- 드나들기 ---------- */
+  function canEnter(id){
+    if(TEST_MODE&&zoneOf(id)==='rift')return true;
+    const site=otherworldById.get(id),cap=P.realmCap||0;
+    if(site&&cap<site[3]||DUNGEONS[id].minRealm&&cap<DUNGEONS[id].minRealm)return false;
+    const story=STORY_DUNGEONS.find(d=>d.id===id);
+    if(story&&!story.open()||!window.ruinIsOpen(id))return false;
+    return zoneOf(id)!=='rift'||window.illusionOpenNow();
+  }
+  let picked=false;
+  const go=(id,n)=>{setFloor(id,n);picked=true;try{return enterDungeon(id,1);}finally{picked=false;}};
+  const enter0=enterDungeon;
+  enterDungeon=function(id,...args){
+    const zone=zoneOf(id);
+    if(zone&&!picked&&M===WORLD&&!P.farm&&!P.qa&&canEnter(id)){
+      P.enterDun=null;P.moveTo=null;
+      if(!DLG)say([['',`${DUNGEONS[id].name}. 아래로 두 층이 더 이어진다. 어느 층으로 내려갈까.`]],null,
+        [...[1,2,3].map(n=>({label:`${n}층 · ${what(zone,n)}`,fn:()=>go(id,n)})),{label:'물러난다 (Esc)',fn:()=>{}}]);
+      return false;
+    }
+    return enter0(id,...args);
+  };
+
+  /* ---------- 보이는 층 이름 ---------- */
+  const floorText=()=>M?.gearFloor?`${M.gearFloor}층 · ${what(zoneOf(M.id),M.gearFloor)}`:M?.outerFloor?`${M.outerFloor}층 · ${DUNGEONS[M.id].name.replace(/^이계의층 · /,'')}`:'';
+  const title0=showTitle;
+  showTitle=function(a,b,...rest){
+    if(typeof b==='string'&&/^1층 \/ 1층/.test(b)&&floorText())b=floorText();
+    return title0.call(this,a,b,...rest);
+  };
+  const prompt0=showPrompt;
+  showPrompt=function(x,y,text){
+    if(nearEnt&&(zoneOf(nearEnt)||/^outer_/.test(nearEnt)))text=text.replace('(1층)','(세 층)');
+    return prompt0(x,y,text);
+  };
+  const hud0=drawHud;
+  drawHud=function(...args){
+    const result=hud0(...args);
+    if(M?.gearFloor){const text=DUNGEONS[M.id].name+' '+M.gearFloor+'층';if(rgname.textContent!==text)rgname.textContent=text;}
+    return result;
+  };
+  const worldMap0=drawWorldMap;
+  drawWorldMap=function(...args){
+    if(!M?.gearFloor)return worldMap0(...args);
+    const real=M.fl;M.fl=M.gearFloor;
+    try{return worldMap0(...args);}finally{M.fl=real;}
+  };
+
+  /* ---------- 드랍 창: 던전 안에서 층을 옮기고, 들판에서는 던전마다 자동 사냥할 층을 고른다 ---------- */
+  const guide0=renderDrops2;
+  renderDrops2=function(...args){
+    const result=guide0(...args),list=$('dropwlist');
+    if(!list||typeof dropTab2!=='undefined'&&dropTab2!=='area')return result;
+    const inside=M!==WORLD&&zoneOf(M?.id)?M.id:null;
+    if(!inside&&M!==WORLD)return result;
+    const section=document.createElement('section');section.className='it';section.style.display='block';section.dataset.gearFloors='1';
+    const title=document.createElement('b');title.textContent=inside?DUNGEONS[inside].name+' · 층 옮기기':'풍진 · 흑천 · 이계 던전의 자동 사냥';
+    const note=document.createElement('p');
+    note.textContent='1층은 무기와 방어구, 2층은 장신구, 3층은 강화석(일반 50% · 우두머리 3개)과 정수(우두머리 20%)가 나옵니다. 아래층일수록 조금 더 세고 은자도 더 줍니다.';
+    section.append(title,note);
+    /* 들판에서는 던전이 스무 곳이 넘으므로 접어 둔다 */
+    const folded=document.createElement('details'),more=document.createElement('summary');more.textContent='던전과 층 고르기';more.style.cursor='pointer';folded.append(more);
+    if(!inside)section.append(folded);
+    const button=(row,text,fn,off)=>{const b=document.createElement('button');b.type='button';b.className='sm';b.textContent=text;b.disabled=!!off;b.onclick=fn;row.append(b);return b;};
+    const farm=(id,n)=>{
+      if(DLG||CS||WAR)return;
+      $('dropw').hidden=true;
+      const same=P.farm===id&&floorOf(id)===n;
+      if(P.farm)farmToggle(P.farm);
+      if(same)return;
+      P.route=null;P.qa=null;setFloor(id,n);
+      if(M?.id===id){if(M.gearFloor!==n)go(id,n);P.farm=id;P.auto=false;toast(`${DUNGEONS[id].name} ${n}층 자동 사냥을 시작한다 (이동키를 누르면 멈춤)`,'#ffe0a0');}
+      else if(zoneOf(id)==='rift'){go(id,n);P.farm=id;P.auto=false;}
+      else farmToggle(id);
+    };
+    for(const id of inside?[inside]:['cheonwon',...otherworldById.keys(),...otherworldSites.map(s=>'illusion_'+s[0])]){
+      if(!DUNGEONS[id]||!canEnter(id))continue;
+      const zone=zoneOf(id);
+      if(inside){
+        for(const n of [1,2,3]){
+          const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0';
+          const label=document.createElement('span');label.style.flex='1 1 220px';label.textContent=`${n}층 · ${what(zone,n)}`;row.append(label);
+          button(row,M.gearFloor===n?'지금 있는 층':'옮기기',()=>{if(DLG||CS||WAR)return;$('dropw').hidden=true;P.farm=null;P.auto=false;go(id,n);},M.gearFloor===n||!P.alive).dataset.gearFloor=n;
+          button(row,P.farm===id&&M.gearFloor===n?'자동 사냥 멈추기':'자동 사냥',()=>farm(id,n),!P.alive).dataset.gearFarm=n;
+          section.append(row);
+        }
+      }else{
+        const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0';
+        const label=document.createElement('span');label.style.flex='1 1 220px';label.textContent=`${DUNGEONS[id].name} · ${GEAR_ENH[zone].label}`;row.append(label);
+        for(const n of [1,2,3])button(row,P.farm===id&&floorOf(id)===n?'멈추기':n+'층',()=>farm(id,n),!P.alive||!!INT).dataset.gearFarm=id+':'+n;
+        folded.append(row);
+      }
+    }
+    if(inside||folded.children.length>1)list.prepend(section);   /* 아직 갈 수 있는 던전이 없으면 보이지 않는다 */
+    return result;
+  };
+
+  /* ---------- 강화석과 정수의 그림 ---------- */
+  const TONE={wind:['#8a7446','#d6be84','#4d3f24'],black:['#2b1d3a','#8f55c8','#140c1d'],rift:['#23405f','#6eaaff','#10203a']};
+  const cache=new Map(),icon0=drawIcon;
+  drawIcon=function(item,size=52){
+    if(!item?.gearMat)return icon0(item,size);
+    if(cache.has(item.id))return cache.get(item.id);
+    const c=mkCanvas(96,96),g=c.getContext('2d'),[mid,light,dark]=TONE[item.gearMat];
+    const poly=(points,fill)=>{g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill();};
+    g.lineJoin='round';
+    if(item.matKind==='stone'){
+      poly([[46,6],[74,28],[82,60],[56,90],[24,82],[14,48],[24,22]],mid);poly([[46,6],[52,44],[82,60],[74,28]],light);poly([[24,22],[52,44],[24,82],[14,48]],dark);
+      g.strokeStyle='#0c0a0c';g.lineWidth=3;g.beginPath();g.moveTo(46,6);g.lineTo(74,28);g.lineTo(82,60);g.lineTo(56,90);g.lineTo(24,82);g.lineTo(14,48);g.lineTo(24,22);g.closePath();g.stroke();
+    }else{
+      g.fillStyle=dark;g.beginPath();g.arc(48,48,38,0,7);g.fill();g.strokeStyle=light;g.lineWidth=4;g.stroke();
+      g.fillStyle=mid;g.beginPath();g.arc(48,48,25,0,7);g.fill();g.fillStyle=light;g.beginPath();g.ellipse(48,48,9,20,0,0,7);g.fill();
+    }
+    const url=c.toDataURL();cache.set(item.id,url);return url;
+  };
 }
 
 /* ===== Claude: zx_geomma_alive ===== */
