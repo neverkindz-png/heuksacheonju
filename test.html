@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 11:41:19 ab1a47c · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 11:55:52 6015f11 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3382,7 +3382,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 11:41:19 ab1a47c · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 11:55:52 6015f11 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -10027,12 +10027,12 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     const lv=visualSetLv();
     if(lv>0&&setFolders.has(lv))return levelSheets(lv);
     if(lv===0)return IM;
-    if(window.formUnlocked&&!window.formUnlocked())return null;
+    if(window.formUnlocked&&!window.formUnlocked())return ragReady()?ragSheets:null;
     if(Q&&Q.pjLook)return IM;                // 옷 고르기에서 「풍진 세트」를 골랐다
     if(lv==null&&!heroLookKey())return IM;
     return null;
   }
-  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha'],[5,'cheonwon'],[6,'taeheo'],[7,'geongon'],[8,'muryang'],[9,'heukcheon'],[10,'golden-corps'],[11,'rift-equipment'],[12,'outer-equipment']]);
+  const setFolders=new Map([[1,'seokrin'],[2,'hanwol'],[3,'noejeong'],[4,'jeokha'],[5,'cheonwon'],[6,'taeheo'],[7,'geongon'],[8,'muryang'],[9,'heukcheon'],[10,'golden-corps'],[11,'rift-equipment'],[12,'outer-equipment'],[13,'hero-rags']]);
   const variants=new Map([[4,'jeokhaHatOff'],[5,'cheonwonHatOff'],[6,'taeheoHatOff'],[7,'geongonHatOff'],[8,'muryangHoodOff'],[9,'heukcheonSatgatOff'],[10,'goldenCorpsHoodOff']]);
   const geongonHead={"walk":[[97,50],[101,51],[97,50],[101,50],[91,50],[101,51],[98,49],[101,49],[102,46],[101,46],[105,46],[107,46]],"fist":[[101,40],[101,40],[101,41],[101,40],[94,40],[99,40],[98,41],[98,40],[101,40],[101,40],[101,40],[101,40]],"sword":[[102,45],[101,45],[98,60],[92,45],[100,47],[96,47],[98,60],[89,47],[100,46],[97,47],[80,61],[89,47]],"saber":[[105,62],[102,66],[104,80],[99,66],[102,62],[100,67],[109,81],[102,67],[99,57],[99,65],[100,80],[100,65]],"spear":[[96,50],[94,50],[85,70],[83,50],[89,48],[91,53],[80,71],[75,50],[96,52],[95,52],[76,69],[78,52]],"axe":[[105,72],[105,70],[100,87],[99,70],[104,72],[103,75],[105,89],[99,72],[106,68],[100,78],[100,90],[98,73]],"kick":[[101,44],[102,46],[87,46],[100,44],[90,45],[92,46],[79,45],[96,45],[94,42],[98,45],[82,47],[101,44]],"hurt":[[98,41],[98,42],[95,46],[98,41],[94,39],[93,41],[85,43],[95,40],[100,42],[96,42],[86,45],[100,42]],"idle_fist":[[100,43],[100,43],[100,43],[100,43],[93,43],[93,43],[93,43],[93,43],[101,43],[101,43],[101,43],[101,43]],"idle_sword":[[98,43],[98,43],[98,43],[98,43],[95,40],[95,40],[95,40],[95,40],[99,43],[99,43],[99,43],[99,43]],"idle_saber":[[90,40],[90,40],[90,40],[90,40],[91,39],[91,39],[91,39],[91,39],[104,41],[104,41],[104,41],[104,41]],"idle_spear":[[101,51],[101,51],[101,51],[101,51],[91,49],[91,49],[91,49],[91,49],[99,52],[99,52],[99,52],[99,52]],"idle_axe":[[100,44],[100,44],[100,44],[100,44],[97,45],[97,45],[97,45],[97,45],[101,43],[101,43],[101,43],[101,43]],"idle_unarmed":[[100,43],[100,43],[100,43],[100,43],[93,43],[93,43],[93,43],[93,43],[101,43],[101,43],[101,43],[101,43]]};
   const geongonAnchorIndex=new Map([['fist',1],['sword',2],['saber',3],['spear',4],['axe',5]]);
@@ -10068,7 +10068,34 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   window.toggleSetHat=lv=>{if(variants.has(lv))Q[variants.get(lv)]=!window.setHatIsOff(lv);};
   const displayed=new Map(),repaintOnLoad=new Map();
   let riftSheets,outerSheets,scytheSheets;
-  const wide=set=>!!set&&(set===riftSheets||set===outerSheets||set===scytheSheets);
+  const wide=set=>!!set&&(set===riftSheets||set===outerSheets||set===scytheSheets||set===ragSheets);
+  /* 풍진 이전의 누더기 (사용자 2026-12-27 「풍진세트로 가기 전 상태가 최악이야 … 가장 누더기스러운애로」)
+     Codex 의 구연 남자 무림인(union-male) 여섯 장을 때 묻은 삼베색으로 바래고 옷단을 뜯은 그림이다.
+     280px 칸, 공격 시트의 첫 칸이 무기 든 서기. RAG_TALL 은 그림마다 다른 키를 풍진과 같게 맞추는 값 */
+  let ragSheets;
+  const RAG_TALL={walk:147,sword:131,fist:137,saber:136,spear:137,axe:138};
+  function loadRagSheets(){
+    if(ragSheets)return ragSheets;
+    ragSheets={};
+    const repaint=()=>{if(running&&spriteSet(0)===ragSheets){drawPortrait();if(ui.inv)renderInv();if(ui.char)renderChar();}};
+    for(const key in RAG_TALL){
+      const image=new Image();image.spriteKey=key;image.src=patchArtUrl('npc-outfits/hero-rags-'+key+'.png?rev=1');ragSheets[key]=image;
+      image.addEventListener('load',repaint,{once:true});
+    }
+    ragSheets.stand=ragSheets.fist;
+    return ragSheets;
+  }
+  loadRagSheets();
+  const ragReady=()=>ok(ragSheets[PL.weapon])&&ok(ragSheets.walk);
+  /* 쓰러진 모습: 같은 누더기를 옆으로 눕힌다 */
+  function drawRagFallen(sx,sy){
+    const k=HERO_H/SPR_H*168/RAG_TALL[PL.weapon]*(pqPlain()?pqAge():1);
+    ctx.save();ctx.translate(sx,sy);
+    ctx.fillStyle='rgba(70,8,6,.42)';ctx.beginPath();ctx.ellipse(0,0,34,12,0,0,7);ctx.fill();
+    ctx.scale(1,.78);ctx.rotate(-1.42);
+    ctx.drawImage(ragSheets[PL.weapon],0,0,280,CELL,-140*k,-110*k,280*k,CELL*k);
+    ctx.restore();
+  }
   /* 천외 세트의 몸 그림은 모두 Codex 전신 그림이다. 창(낫)은 scythe-*, 권·검·도·부는 아래 loadOuterSheets */
   function loadScytheSheets(){
     if(scytheSheets)return scytheSheets;
@@ -10112,6 +10139,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(lv===0)return IM;
     if(lv===11)return loadRiftSheets();
     if(lv===12)return PL.weapon==="spear"?loadScytheSheets():loadOuterSheets();
+    if(lv===13)return loadRagSheets();
     const folder=setFolders.get(lv);
     if(!folder)return null;
     if(lv===6){
@@ -10171,6 +10199,10 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
   }
   packHero=function(sx,sy,ghost,gface){
     if(![10,11,12].includes(visualSetLv())&&window.formUnlocked&&!window.formUnlocked()){
+      if(ragReady()){
+        if(!P.alive&&!ghost){drawRagFallen(sx,sy);return true;}
+        if(draw(ragSheets,sx,sy,ghost,gface))return true;
+      }
       if(drawTraining(sx,sy,ghost,gface))return true;
       const pose=playerSt();
       if(ghost)Object.assign(pose,{face:gface??pose.face,alpha:Math.min(.6,ghost),anim:null});
@@ -10206,8 +10238,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     }else if(fly){
       /* 서 있는 모습 그대로 떠 간다 (사용자 2026-12-10): 무기 든 서기(숨쉬기) → 없으면 거두기 칸 → 맨손 서기 */
       /* 권·창의 서기는 다리를 벌린 싸움 자세라, 날 때는 다리 모은 그림을 쓴다 (사용자 2026-12-10) */
-      const iw=rift||PL.weapon==='fist'?set.stand:PL.weapon==='spear'?set.idle_spear:set['idle_'+PL.weapon];
-      if(ok(iw)){sheet=iw;col=Math.floor(time*2)%4;}
+      const iw=set===ragSheets?set[PL.weapon]:rift||PL.weapon==='fist'?set.stand:PL.weapon==='spear'?set.idle_spear:set['idle_'+PL.weapon];
+      if(ok(iw)){sheet=iw;col=set===ragSheets?0:Math.floor(time*2)%4;}
       else if(ok(set[PL.weapon])){sheet=set[PL.weapon];col=3;}
       else{sheet=set.stand;col=0;}
       lift=(rift?22:16)+Math.sin(time*3)*2;
@@ -10216,6 +10248,8 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
       /* 걷기는 맨손 걷기 그대로: 상체·하체 합성은 이어진 자리가 보여서 뺐다 (사용자 2026-12-10). walkSheet()는 쓰지 않음 */
       sheet=set.walk;col=Math.floor(P.walk*1.6)%4;
       if(P.gong)lean=.07*(mirror?-1:dir===1?1:0);
+    }else if(set===ragSheets){
+      sheet=set[PL.weapon];col=0;
     }else if(set===outerSheets&&!ghost&&ok(set['idle_'+PL.weapon])){
       sheet=set['idle_'+PL.weapon];col=0;
     }else if(rift){
@@ -10242,11 +10276,11 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     if(!ok(sheet))return false;
     if(!ghost)previousFrames.set(row,{sheet,col});
     const age=pqPlain()?pqAge():1;
-    const k=(INT?94/80:1)*HERO_H/SPR_H*age,fl=floatH();
+    const k=(INT?94/80:1)*HERO_H/SPR_H*age*(set===ragSheets?168/RAG_TALL[sheet.spriteKey]:1),fl=floatH();
     const width=wide(set)?280:CELL,center=width/2;
     const steady=!!(set.guan||set.golden||set.satgat||set===outerSheets)&&sheet.spriteKey?.startsWith('idle_');
     if(steady)col=0;
-    const breathing=steady&&!ghost&&!fly?Math.sin(time*3)*.7:0;
+    const breathing=(steady||set===ragSheets&&!atk&&!P.moving)&&!ghost&&!fly?Math.sin(time*3)*.7:0;
     const y=sy-fl-(fly?lift*(INT?94/80:1):(P.gong&&P.moving?6:0)+lift)+breathing;
     ctx.save();
     if(ghost){ctx.globalAlpha=Math.min(.6,ghost);ctx.filter='brightness(.4)';}
@@ -10312,7 +10346,7 @@ window.PJ_SPR3={idle_spear:patchArtUrl('pungjin3/idle_spear.png')};
     const idle=set['idle_'+weapon], attack=set[weapon];
     const sheet=ok(idle)?idle:ok(attack)?attack:set.stand;
     if(!ok(sheet))return null;
-    const col=sheet===attack?3:0;
+    const col=sheet===attack&&set!==ragSheets?3:0;
     const covered=headwearOn(set);
     const cache=covered?coveredFronts:fronts;
     if(cache.has(sheet))return cache.get(sheet);
@@ -10828,6 +10862,9 @@ const sageOutfitStats=Object.fromEntries(['armor','hat','pants','shoes'].map(par
   ready.add('rift-equipment');
   spriteLevels.set('outer-equipment',12);
   ready.add('outer-equipment');
+  /* 풍진 이전의 누더기. 시험판에서만 고를 수 있다 (본편은 첫 풀세트 전까지 저절로 이 모습) */
+  names.set('hero-rags','누더기');
+  spriteLevels.set('hero-rags',13);
   names.set('golden-corps','황금단 도포');
   spriteLevels.set('golden-corps',10);
   ready.add('golden-corps');
@@ -10874,6 +10911,7 @@ const sageOutfitStats=Object.fromEntries(['armor','hat','pants','shoes'].map(par
   const testLooks=()=>RELEASE_TEST_BUILD&&TEST_MODE;
   function canUse(key){
     if(key==='golden-corps')return hasGoldenCorpsSymbol();
+    if(key==='hero-rags')return testLooks();
     if(testLooks())return key==='auto'||ready.has(key);
     if(!window.formUnlocked?.())return false;
     return key==='auto'||ready.has(key)&&(key==='sage'?Q.gsWon||Q.sageLookOwned:Q.ownedFullLooks?.includes(key));
@@ -10981,7 +11019,7 @@ const sageOutfitStats=Object.fromEntries(['armor','hat','pants','shoes'].map(par
     heading.textContent='형상변환 · '+(testLooks()?'시험판':!window.formUnlocked?.()&&!hasGoldenCorpsSymbol()?'잠김':selectedName||'자동');
     const grid=document.createElement('div');
     grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;margin:8px 0 12px';
-    const options=[['sage','검성'],['auto','자동'],...[...names].slice(1)];
+    const options=[['sage','검성'],['auto','자동'],...[...names].slice(1)].filter(([key])=>key!=='hero-rags'||testLooks());
     for(const [key,name] of options){
       const button=document.createElement('button');
       button.className='sm';
@@ -10999,7 +11037,7 @@ const sageOutfitStats=Object.fromEntries(['armor','hat','pants','shoes'].map(par
           status+=' ('+(progress.get(key)?.size||0)+'/4)';
         button.append(document.createElement('br'),status);
       }
-      if(ready.has(key)){
+      if(ready.has(key)||key==='hero-rags'){
         let preview;
         try{preview=key==='sage'?sagePreview():window.setSpritePreview?.(spriteLevels.get(key),PL.weapon);}
         catch(error){console.warn('형상변환 미리보기',key,error);}
@@ -23211,6 +23249,9 @@ GCOL[OUTER_GRADE]='#35f2d0';
     const file='leader-'+id+'-';
     return [id,{leader:true,folder:'leader-'+id,line,sheet:file+line,size:leaderFit(female,tall),walk:walk?file+'walk':null,walkSize:walk?leaderFit(female,walk):1}];
   }));
+  /* 서막의 어린 악호. 그림이 정해지지 않아 상인 그림으로 나왔다 (사용자 2026-12-27).
+     마교의 검은 도포를 입히고 어른의 .88 크기로 그린다. 전용 그림이 오면 sheet·walk 만 바꾼다 */
+  LEADER_LOOK.set('okc_y',{leader:true,folder:'magyo-male',line:'sword',sheet:'magyo-male-sword',size:MAN*.88/143,walk:'magyo-male-walk',walkSize:MAN*.88/152});
   function choose(row){
     const npc=row?.n;
     if(npc&&!row.me&&LEADER_LOOK.has(npc.id))return LEADER_LOOK.get(npc.id);
@@ -23246,9 +23287,14 @@ GCOL[OUTER_GRADE]='#35f2d0';
     const step=Math.floor(Math.max(0,actor.walk||0)*1.6)%4;
     const strike=hit?Math.min(3,Math.floor(progress*4)):wind?1:2;
     const staggered=isStaggered(actor);
+    if(actor.seated){
+      if(costume.leader||costume.fresh){const name=costume.sheet||costume.folder+'-'+costume.line;return {image:newSheet(name),size:costume.size||fitNew(name),width:280,col:0};}
+      return {image:oldSheet(costume.folder,'idle_'+costume.line),size:fitOld(costume.folder,'idle_'+costume.line),width:200,col:0};
+    }
     if(costume.leader){
       const walking=moving&&!attacking&&!staggered,sheet=(name,size,col)=>({image:newSheet(name),size,width:280,col,still:!attacking&&!walking,staggered});
-      if(costume.line==='civilian')return sheet(costume.sheet,costume.size,walking?[1,2,3,2][step]:0);
+      /* 무기 그림이 없는 장로도 대회·싸움에서 같은 옷이다. 칠 때는 한 발 내디디며 몸을 던진다 */
+      if(costume.line==='civilian')return {...sheet(costume.sheet,costume.size,attacking?strike===1?1:2:walking?[1,2,3,2][step]:0),lunge:attacking?strike===1?-.5:1:0};
       if(walking&&costume.walk)return sheet(costume.walk,costume.walkSize,step);
       return sheet(costume.sheet,costume.size,attacking?(actor.act>.17?1:strike):walking?[0,1,3,1][step]:0);
     }
@@ -23266,26 +23312,33 @@ GCOL[OUTER_GRADE]='#35f2d0';
   }
 
   /* 본편 전투의 동료와 연출 속 인물(hero())은 번호를 npc 에 글자로 들고 있다.
-     회상처럼 그림을 따로 지정한 장면과 크게 다친 그림은 그대로 둔다 */
+     회상처럼 그림을 따로 지정한 장면은 그대로 둔다. 크게 다치면(wound) 새 옷 그대로 몸을 숙인다 */
   function sceneLeader(actor){
     const id=actor.npc;
     if(typeof id!=='string'||!LEADER_LOOK.has(id))return null;
     if(actor.dset)return null;
-    if(actor.artA&&actor.art===actor.artA)return id;
+    if(actor.artA&&actor.art===actor.artA||actor.artH&&actor.art===actor.artH)return id;
     const npc=npcs.find(n=>n.id===id);
     return npc&&actor.art===(ARTOF(npc.art,paintedKey(npc))||npc.art)?id:null;
   }
+  /* 덩치는 예전 그림과 같은 셈법: 따로 정한 키(tall)가 있으면 그 배, 없으면 .96~1.04. 건물 안에서는 모두 1.22배 */
+  const statureOf=(id,scale)=>{
+    const npc=LEADER_LOOK.has(id)&&npcs.find(n=>n.id===id);
+    return (npc&&npc.tall||Math.min(1.04,Math.max(.96,scale)))*(INT?1.22:1);
+  };
+  /* 전쟁 장면의 우두머리(검마·흑련호법·악호)는 원래 인물을 src7 에 적어 둔다 */
+  const bossOf=actor=>actor.warBoss&&LEADER_LOOK.has(actor.src7)?actor.src7:null;
   function draw(actor,x,y,scale=1){
-    if(!running||!actor||actor===P||actor.dead||actor.beast||actor.illusionSkill||actor.illusionShadow||actor.seated)return false;
-    const id=typeof actor.npc==='string'?sceneLeader(actor):actor.living?.id??actor.duelNpc?.id??actor.npc?.id??actor.id;
+    if(!running||!actor||actor===P||actor.dead||actor.beast||actor.illusionSkill||actor.illusionShadow)return false;
+    const id=typeof actor.npc==='string'?sceneLeader(actor):bossOf(actor)??actor.living?.id??actor.duelNpc?.id??actor.npc?.id??actor.id;
     if(!id)return false;
     const costume=LEADER_LOOK.get(id)||costumeOf(id);
     if(!costume)return false;
     const line=actor.living?.line||livingWeapons[id]||actor.look?.weapon;
-    /* 싸우지 않는 장로는 무기를 들거나 싸우는 장면에서만 원래 모습으로 */
-    if(costume.line==='civilian'?line||actor.state==='act'||actor.state==='wind':line!==costume.line)return false;
+    if(costume.line!=='civilian'&&line!==costume.line)return false;
+    scale=statureOf(id,scale);
     const [,direction]=faceDir(actor.face||0),row=direction===3?1:direction,mirror=direction===3;
-    const {image,width,size,col,still,staggered}=frameOf(actor,costume);
+    const {image,width,size,col,still,staggered,lunge}=frameOf(actor,costume);
     if(!image.complete||image.naturalWidth!==width*4||image.naturalHeight!==600)return false;
     const k=86/183*scale*size;
     ctx.save();
@@ -23294,10 +23347,17 @@ GCOL[OUTER_GRADE]='#35f2d0';
     ctx.translate(x,y);
     if(staggered){const waist=-85*k;ctx.translate(0,waist);ctx.rotate(mirror?.18:-.18);ctx.translate(0,-waist);}
     if(mirror)ctx.scale(-1,1);
+    if(lunge){if(row===1){ctx.translate(9*lunge*scale,0);ctx.rotate(.15*lunge);}else ctx.translate(0,(row===0?5:-5)*lunge*scale);}
     /* 서 있는 그림이 한 장뿐이라 발을 붙인 채 숨만 쉰다 */
     if(still&&!staggered)ctx.scale(1,1+.008*Math.sin(time*2.2+(actor.x||0)*.05));
+    if(typeof actor.npc==='string'&&actor.wound>1&&actor.state!=='act'&&actor.state!=='chase')ctx.rotate(.13+.012*Math.sin(time*1.7));
     if(actor.hitT>0)ctx.filter='brightness(1.45)';
-    ctx.drawImage(image,width*col,200*row,width,200,-width*k/2,-190*k,width*k,200*k);
+    if(actor.seated){
+      /* 앉은 그림이 따로 없어 허리 아래를 접는다. 예전 그림도 같은 방법을 썼다 */
+      const waist=120,fold=.62,low=(190-waist)*fold;
+      ctx.drawImage(image,width*col,200*row+waist,width,200-waist,-width*k/2,-low*k,width*k,(200-waist)*fold*k);
+      ctx.drawImage(image,width*col,200*row,width,waist,-width*k/2,-(low+waist)*k,width*k,waist*k);
+    }else ctx.drawImage(image,width*col,200*row,width,200,-width*k/2,-190*k,width*k,200*k);
     ctx.restore();
     return true;
   }
@@ -23308,16 +23368,45 @@ GCOL[OUTER_GRADE]='#35f2d0';
   /* 본편 전투에서 쓰러진 모습도 같은 옷으로 */
   const priorScene=drawWarActor;
   drawWarActor=function(a){
-    const id=a.down&&!a.prop?sceneLeader(a):null,look=id&&LEADER_LOOK.get(id),image=look&&newSheet(look.sheet);
+    const id=(a.down||a.sit)&&!a.prop?sceneLeader(a):null,look=id&&LEADER_LOOK.get(id),image=look&&newSheet(look.sheet);
     if(!image?.naturalWidth)return priorScene(a);
     const [x,y]=toS(a.x,a.y);
     if(x<-120||x>VW+120||y<-60||y>VH+180)return;
-    const k=86/183*look.size;
+    if(a.sit&&!a.down){
+      /* 회의 탁자 앞에 앉은 모습: 허리 위만 보인다 */
+      const [,direction]=faceDir(a.face||0),k=92/168*look.size,cut=137;
+      ctx.save();ctx.translate(x,y-3);if(direction===3)ctx.scale(-1,1);if(a.act>0)ctx.rotate(.05);
+      ctx.drawImage(image,0,200*(direction===3?1:direction),280,cut,-140*k,-(cut-22)*k,280*k,cut*k);
+      ctx.restore();return;
+    }
+    const k=86/183*look.size*statureOf(id,1);
     ctx.save();ctx.translate(x,y);
     ctx.fillStyle='rgba(70,8,6,.42)';ctx.beginPath();ctx.ellipse(0,0,34*a.down,12*a.down,0,0,7);ctx.fill();
     ctx.scale(a.dx||1,.78);ctx.rotate(-1.42*a.down);
     ctx.drawImage(image,0,0,280,200,-140*k,(-190+80*a.down)*k,280*k,200*k);
     ctx.restore();
+  };
+  /* 천하제일 무술대회(관전)의 출전자도 같은 옷으로 */
+  const priorFigure=tnFig;
+  tnFig=function(g,f,other,zoom){
+    const look=LEADER_LOOK.get(f.id),image=look&&newSheet(look.sheet);
+    if(!image?.naturalWidth)return priorFigure(g,f,other,zoom);
+    const fallen=f.hp<=0,k=150*(zoom||1)/168*look.size,side=f.x<other.x?1:-1;
+    g.save();
+    g.fillStyle='rgba(20,16,10,.35)';g.beginPath();g.ellipse(f.x,f.y,44,13,0,0,7);g.fill();
+    g.translate(f.x,f.y+(fallen?4:TN.phase==='pick'||TN.phase==='fight'?Math.sin(TN.t*3+f.i*2)*1.5:0));
+    g.scale(side,1);g.rotate(fallen?-1.25:f.hit>0?-.16:0);
+    if(f.hit>.26)g.globalAlpha=.75;
+    g.drawImage(image,f.act>0&&!fallen?560:0,200,280,200,-140*k,-190*k,280*k,200*k);
+    g.restore();
+  };
+  /* 서막의 대화창에는 교주가 아니라 아이 얼굴이 나와야 한다 */
+  const priorFace=drawFace;
+  drawFace=function(look,who){
+    const image=who==='악호'&&pqOn()?imageFor('npc-outfits/young-akho-face.png?rev=1'):null;
+    if(!image?.naturalWidth)return priorFace(look,who);
+    const c=dface,g=c.getContext('2d');
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,192,192);c.hidden=false;g.drawImage(image,0,0,192,192);
   };
   window.npcOutfits={draw,choose,costumeOf};   /* zz_sect_arena.js 가 문파대전에서 먼저 쓴다 */
 }
