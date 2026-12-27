@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 19:18:32 4276c6e · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 22:32:35 2175716 · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3381,7 +3381,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 19:18:32 4276c6e · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 22:32:35 2175716 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -12111,8 +12111,21 @@ let resetTestSecret=null;
   const remaining=id=>live().reduce((most,a)=>id&&a.id!==id?most:Math.max(most,a.until-time),0);
   const current=()=>live()[0]?.id||null;
   const cooldownDuration=()=>yeongongCooldownSeconds(secretBaseCooldown);
+  /* 첨탑에서 싸우는 동안에는 쉬는 시간이 싸움의 시간으로만 간다. 창을 열어 멈춰 두거나 다른 탭에 다녀오거나 화면이 느려도
+     비전이 먼저 차지 않는다: 그렇게 비전을 다시 채워 100층을 넘을 수 있었다 (사용자 2026-12-27 「아직도 100층이 깨진다」) */
+  let beat=0,behind=0;
+  const inTrial=()=>window.spireState?.()?.state==='fight';
+  const stalled=()=>beat&&inTrial()?Math.max(0,behind+Date.now()-beat):0;
+  function keepPace(dt){
+    const now=Date.now();
+    if(beat&&inTrial()){
+      behind=Math.max(-100,behind+now-beat-dt*1000);
+      if(behind>50){for(const id in Q.secretCooldowns||{})if(Q.secretCooldowns[id]>beat)Q.secretCooldowns[id]+=behind;behind=0;}
+    }else behind=0;
+    beat=now;
+  }
   const cooldown=(id=selected())=>enabled(id)?0:
-    Math.min(secretBaseCooldown,Math.max(0,((Q.secretCooldowns?.[id]||0)-Date.now())/1000));
+    Math.min(secretBaseCooldown,Math.max(0,((Q.secretCooldowns?.[id]||0)-Date.now()+stalled())/1000));
   function select(id){
     if(!learned().includes(id)||remaining()>0)return;
     Q.secretSelected=id;save();
@@ -12212,6 +12225,7 @@ let resetTestSecret=null;
   let options='';
   const previousUpdate=update;
   update=function(...args){
+    keepPace(args[0]||0);
     const result=previousUpdate(...args);
     const gale=running1('gale');
     if(gale&&time>=gale.pulse){
@@ -24556,7 +24570,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
    - 난이도: 천외경 절정은 다 갖추고 문장을 어디에 몰아 새겨도 100층에서 진다. 천외경 초절정(5,200)에 닿으면 넘는다.
      값은 99층까지 SPIRE_KEYS 와 SPIRE_BLAST, 100층부터 SPIRE_TEN 으로 정한다. 바꾸면 클로드패치\첨탑_인수인계.md 의 방법으로 다시 잰다.
    - 순위표의 이름은 모두 무혼 순위의 실존 인물이다(가짜 인물을 만들지 않는다).
-   저장: Q.spire={top:깬 층, t:{층:초}, s:{칸(1~11):'atk'|'eva'|'def'|'hp'}, met, pay:{은자를 받은 층:1}, rule:2(강해진 열 사람을 넘은 기록)} */
+   저장: Q.spire={top:깬 층, t:{층:초}, s:{칸(1~11):'atk'|'eva'|'def'|'hp'}, met, pay:{은자를 받은 층:1}, rule:3(지금 세기의 열 사람을 넘은 기록)} */
 const SPIRE_ID='spire',SPIRE_TOP=110,SPIRE_GATE=100;
 /* 층마다의 세기. 사이 층은 이어서 셈한다(체력·공격은 비율로, 나머지는 곧게).
    [층, 잡졸 체력, 잡졸 공격, 방어, 적중, 회피, 보스 체력, 보스 공격] */
@@ -24821,7 +24835,7 @@ const SPIRE_SILVER=[[1,2000],[10,15000],[30,100000],[50,400000],[70,1200000],[90
     e.realmTitle=n>=SPIRE_GATE?OUTER_SUPREME:{name:n+'층의주인',color:'#a9d4ff'};   /* 빈칸이 있으면 이름표 바꾸기가 어긋난다 */
     if(n>=SPIRE_GATE){
       const v=k=>curve(SPIRE_TEN,n,k,k>2),[line,spd,secret]=ARTS[n];
-      e.hp=e.maxHp=Math.round(v(1));e.def=v(3);e.acc=v(4);e.eva=v(5);e.crit=.5;e.spd=330;e.cool=1;
+      e.hp=e.maxHp=Math.round(v(1));e.def=v(3);e.acc=v(4);e.eva=v(5);e.crit=.5;e.spd=460;e.cool=1;
       e.ten={line,spd,secret,rng:Math.max(120,LINES[line].rng),beat:0,secretAt:4,dashAt:0};e.atk=v(2)*spd;
       e.spireGift=n===105||n===110?['leech']:[];
     }
@@ -24829,7 +24843,7 @@ const SPIRE_SILVER=[[1,2000],[10,15000],[30,100000],[50,400000],[70,1200000],[90
   }
   /* 천외경 초절정에 이르지 못한 몸은 100층부터의 그림자를 끝까지 베지 못한다 */
   const beyond=()=>(P.wongi||0)>=OUTER_SUPREME.threshold;
-  const heavenly=()=>beyond()?Math.min(4,3+(P.wongi-OUTER_SUPREME.threshold)/2500):1;
+  const heavenly=()=>beyond()?Math.min(4,3+(P.wongi-OUTER_SUPREME.threshold)/2500):.6;
   {
     const calc0=calc;
     calc=function(a,d,...rest){
@@ -24891,9 +24905,9 @@ const SPIRE_SILVER=[[1,2000],[10,15000],[30,100000],[50,400000],[70,1200000],[90
     b.hitT-=dt;b.cool-=dt;t.secretAt-=dt;t.dashAt-=dt;engagedBoss=b;b.wm=false;
     if(!P.alive)return;
     b.face=Math.atan2(P.y-b.y,P.x-b.x);
-    if(t.dash>0||d>330&&t.dashAt<=0){
+    if(t.dash>0||d>200&&t.dashAt<=0){
       /* 멀어지면 경공으로 따라붙는다 */
-      if(!(t.dash>0)){t.dash=.45;t.dashAt=2.5;}
+      if(!(t.dash>0)){t.dash=.45;t.dashAt=.9;}
       t.dash-=dt;b.state='act';b.charging=true;b.st=.3;
       moveEnt(b,Math.cos(b.face)*1050*dt,Math.sin(b.face)*1050*dt,false);
       if(Math.hypot(P.x-b.x,P.y-b.y)<reach*.7)t.dash=0;
@@ -24973,7 +24987,7 @@ const SPIRE_SILVER=[[1,2000],[10,15000],[30,100000],[50,400000],[70,1200000],[90
     const s=book(),first=n>s.top;
     const silver=s.pay[n]?0:silverOf(n);
     if(silver){s.pay[n]=1;P.silver+=silver;}
-    if(first){s.top=n;s.t[n]=secs;if(n>=SPIRE_GATE)s.rule=2;}
+    if(first){s.top=n;s.t[n]=secs;if(n>=SPIRE_GATE)s.rule=3;}
     if(first||silver)save();
     showTitle(`${n}층을 넘었다`,`${secs}초`+(silver?` · 은자 ${silver.toLocaleString('ko-KR')}`:''));
     P.hp=pMaxHp();P.mp=pMaxMp();
@@ -25147,7 +25161,7 @@ const SPIRE_SILVER=[[1,2000],[10,15000],[30,100000],[50,400000],[70,1200000],[90
     showTitle('이계의첨탑의 상',`이미 넘은 ${s.top}층까지의 은자 ${sum.toLocaleString('ko-KR')}을 받았다`);
   }
   /* 열 사람이 약하던 때에 넘은 기록 */
-  const oldTen=()=>top()>=SPIRE_GATE&&book().rule!==2;
+  const oldTen=()=>top()>=SPIRE_GATE&&book().rule!==3;
   function openGate(){
     if(!opened()||DLG||CS||WAR||run||!P.alive)return;
     P.moveTo=null;P.route=null;
@@ -25169,7 +25183,7 @@ const SPIRE_SILVER=[[1,2000],[10,15000],[30,100000],[50,400000],[70,1200000],[90
       [['첨탑지기','100층부터의 기록과 100층·110층의 문장을 지우고 새로 적겠소. 99층까지의 기록과 문장은 그대로 두오. 이미 받은 은자는 다시 드리지 않소.']],null,
       [{label:'다시 적는다',fn:()=>{
         for(let i=SPIRE_GATE;i<=SPIRE_TOP;i++)delete s.t[i];
-        delete s.s[10];delete s.s[11];s.top=SPIRE_GATE-1;s.rule=2;save();later(.05,openGate);
+        delete s.s[10];delete s.s[11];s.top=SPIRE_GATE-1;s.rule=3;save();later(.05,openGate);
       }},{label:'그대로 둔다',fn:()=>{}}]))});
     if(TEST_MODE)choices.push({label:'시험판 · 층을 골라 오른다',fn:pickFloor});
     choices.push({label:'첨탑 순위표를 본다',fn:()=>later(.05,openRanks)},{label:'물러난다 (Esc)',fn:()=>{}});
