@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 12:38:02 e69b8b5 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 12:43:39 f9d4e89 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3382,7 +3382,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 12:38:02 e69b8b5 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 12:43:39 f9d4e89 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -16382,7 +16382,10 @@ function martialPowerLabel(g,stats){
 
 /* ===== Claude: 79_enhance ===== */
 /* 풍진·흑천·이계 장비 강화. 같은 장비를 하나 더 가지면 그것을 써서 +1, 최대 +4.
-   강화 단계는 Q.tEnh[id]. 그 장비의 공격 · 방어 · 체력: 1강 +10% · 2강 +20% · 3강 +32% · 4강 +75%.
+   같은 장비도 한 점씩 강화 단계가 따로다 (사용자 2026-12-27 「0단으로 드랍해야 된다」「풍진·흑천·이계도 그렇게 바꿔」).
+     T_sword = 대표(입는 자리에는 늘 이 번호만 온다) · T_sword~2 … ~9 = 따로 강화한 것 · T_sword~0 = 강화하지 않은 새것(한 칸에 쌓이고 재료가 된다).
+     떨어지는 것은 늘 ~0 이다. 번호 정리는 settle 하나가 한다. 천외는 재료가 달라 zw_outer_set 의 규칙을 쓴다.
+   강화 단계는 Q.tEnh[번호]. 그 장비의 공격 · 방어 · 체력: 1강 +10% · 2강 +20% · 3강 +32% · 4강 +75%.
    다섯 부위를 모두 입고 있으면 가장 낮은 단계로 세트 효과와 연출이 켜진다 (80_ 이 아니라 이 파일 아래쪽) */
 {
   const MAX=4,GAIN=[0,.10,.20,.32,.75],STATS=[['atk','공격'],['def','방어'],['hp','체력']];
@@ -16433,31 +16436,117 @@ function martialPowerLabel(g,stats){
   }
   const previousIcon=drawIcon;
   drawIcon=function(item,size){
-    if(item?.icon&&PARTS.includes(item.id))return item.icon;
+    if(item?.icon&&Object.hasOwn(BASE,item.id))return item.icon;
     return previousIcon(item,size);
   };
   const previousTip=tipHTML;
   tipHTML=function(item,...args){
     const result=previousTip(item,...args);
-    if(!item?.icon||!PARTS.includes(item.id))return result;
+    if(!item?.icon||!Object.hasOwn(BASE,item.id))return result;
     const icon=equipmentItemIcon(item,40);
     icon.classList.add('gear-tooltip-icon');
     delete icon.dataset.item;
     return icon.outerHTML+result;
   };
   const BASE=Object.fromEntries(PARTS.map(id=>[id,ITEMS[id].name]));
+  /* 여벌은 본래 장비를 물려받는다. 뒤 파일이 본래 장비의 수치나 등급을 고쳐도 그대로 따라온다. 목록을 훑는 화면에는 숨긴다 */
+  const numbers=id=>[id,...[2,3,4,5,6,7,8,9].map(n=>id+'~'+n)],fresh=id=>id+'~0',baseOf=id=>typeof id==='string'?id.split('~')[0]:id;
+  for(const id of PARTS)for(const copy of [...numbers(id).slice(1),fresh(id)]){
+    const item=Object.create(ITEMS[id]);
+    Object.assign(item,{id:copy,name:BASE[id]});
+    Object.defineProperty(item,'copyOf',{value:id});
+    Object.defineProperty(ITEMS,copy,{value:item,configurable:true,writable:true});
+    BASE[copy]=BASE[id];
+  }
   const lv=id=>Math.max(0,Math.min(MAX,(typeof Q!=='undefined'&&Q&&Q.tEnh&&Q.tEnh[id])|0));
   const count=(L,id)=>(L||[]).filter(x=>x===id).length;
   const worn=id=>Object.values(P.equip||{}).includes(id);
-  /* 입은 장비가 없으면 가방과 보관함을 합쳐 본체 하나를 남긴다. */
-  const spare=id=>Math.max(0,count(P.bag,id)+count(P.store,id)-(worn(id)?0:1));
+  const have=id=>count(P.bag,id)+count(P.store,id);
+  /* id 를 강화할 때 쓸 수 있는 새것의 수. 새것끼리 강화하면 하나는 본체로 남는다 */
+  const spare=id=>Math.max(0,have(fresh(baseOf(id)))-(id===fresh(baseOf(id))?1:0));
+  const setLevel=(id,n)=>{(Q.tEnh??={})[id]=n;};
+  /* 모든 파일이 읽힌 뒤 한 번, 물려받은 수치를 여벌에 옮겨 적는다. 비교 창(99zz_rift_ring_tune)이 본래 장비에 강화 몫을 잠깐 더할 때 새것까지 세 보이지 않게 한다 */
+  let solid=false;
+  function solidify(){
+    if(solid)return;solid=true;
+    for(const id of PARTS)for(const copy of [...numbers(id).slice(1),fresh(id)])
+      for(const key in ITEMS[id])if(!Object.hasOwn(ITEMS[copy],key))ITEMS[copy][key]=ITEMS[id][key];
+  }
+  /* 번호 정리: 입은 것은 대표 번호로, 0강 여벌은 한 칸으로 */
+  function settle(){
+    if(typeof Q==='undefined'||!Q||!P?.bag||!P.equip)return;
+    P.store??=[];
+    solidify();
+    const lists=[P.bag,P.store],first=!Q.gearCopies;
+    const freeNumber=id=>numbers(id).slice(1).find(x=>!owned(x));
+    const change=(from,to)=>{for(const list of lists){const i=list.indexOf(from);if(i>=0){list[i]=to;return true;}}return false;};
+    for(const slot in P.equip){
+      const copy=P.equip[slot];
+      if(!copy||!Object.hasOwn(BASE,copy)||baseOf(copy)===copy)continue;
+      const id=baseOf(copy),mine=lv(copy),other=lv(id);
+      if(have(id)){
+        const to=!other?fresh(id):copy===fresh(id)?freeNumber(id):copy;
+        if(!to)continue;
+        change(id,to);if(other)setLevel(to,other);
+      }
+      if(copy!==fresh(id)&&!owned(copy))setLevel(copy,0);
+      setLevel(id,mine);P.equip[slot]=id;
+    }
+    for(const id of PARTS){
+      /* 대표가 없어졌으면(옷장에 넣거나 팔았으면) 남은 것 가운데 가장 많이 강화한 것이 대표가 된다 */
+      if(!owned(id)){
+        const best=numbers(id).slice(1).filter(owned).sort((a,b)=>lv(b)-lv(a))[0]||(have(fresh(id))?fresh(id):null);
+        if(!best){if(lv(id))setLevel(id,0);continue;}
+        const n=lv(best);change(best,id);if(best!==fresh(id))setLevel(best,0);setLevel(id,n);
+      }
+      /* 대표 번호가 여럿이면 하나만 남긴다. 예전 저장의 4강 여벌은 그때도 4강으로 쓸 수 있었으므로 4강 그대로 둔다 */
+      for(let extra=have(id)-(worn(id)?0:1);extra>0;extra--){
+        const list=P.store.includes(id)?P.store:P.bag,i=list.lastIndexOf(id);
+        const keep=first&&lv(id)>=MAX?freeNumber(id):null;
+        list[i]=keep||fresh(id);if(keep)setLevel(keep,MAX);
+      }
+      for(const copy of numbers(id).slice(1))if(!lv(copy))while(change(copy,fresh(id)));
+    }
+    Q.gearCopies=1;
+    rename();
+  }
   const owned=id=>worn(id)||count(P.bag,id)+count(P.store,id)>0;
   const bonus=(id,k,n)=>Math.round((ITEMS[id][k]||0)*GAIN[n]);
   const oldAllowedReward=allowedNewReward;
   allowedNewReward=id=>Object.hasOwn(BASE,id)||oldAllowedReward(id);
   const ringSlots=new Map(SET_PARTS.filter(part=>part.startsWith('ring')).flatMap(part=>[
-    [gsetId(0,part),part],['T_'+part,part],['IR_'+part,part]
-  ]));
+    gsetId(0,part),'T_'+part,'IR_'+part].flatMap(id=>[...numbers(id),fresh(id)].map(x=>[x,part]))
+  ));
+  const oldOnGear=onGear;
+  onGear=function(...args){settle();return oldOnGear(...args);};
+  /* 주운 새것도 바로 정리한다 */
+  const oldUpdate=update;let bagSize=-1;
+  update=function(dt){
+    const result=oldUpdate(dt);
+    if(running&&P?.bag&&P.bag.length!==bagSize){settle();bagSize=P.bag.length;}
+    return result;
+  };
+  const oldBegin=start;
+  start=function(...args){const result=oldBegin.apply(this,args);bagSize=-1;if(running)settle();return result;};
+  /* 무공을 바꿔 무기를 꺼낼 때 같은 무기가 여럿이면 가장 많이 강화한 것을 꺼낸다 */
+  const oldWeaponFor=weaponFor;
+  weaponFor=function(line){
+    const id=oldWeaponFor(line);
+    if(!Object.hasOwn(BASE,id||'')||id===P.equip.weapon)return id;
+    return [...numbers(baseOf(id)),fresh(baseOf(id))].filter(x=>P.bag.includes(x)).sort((a,b)=>lv(b)-lv(a))[0]||id;
+  };
+  /* 옷장: 가방과 보관함에서 가장 많이 강화한 한 점씩. 입은 것은 남는다 */
+  const mySet=set=>set.items.every(id=>PARTS.includes(id));
+  const oldItems=wardrobeItems,oldMax=wardrobeAllMax,oldMaxCount=wardrobeMaxCount;
+  wardrobeItems=function(set){
+    if(!mySet(set))return oldItems(set);
+    return set.items.map(id=>{
+      const best=[...numbers(id),fresh(id)].filter(have).sort((a,b)=>lv(b)-lv(a))[0];
+      return best?{id:best,source:P.bag.includes(best)?'bag':'store'}:{id,source:null,equipped:worn(id)};
+    });
+  };
+  wardrobeMaxCount=set=>mySet(set)?wardrobeItems(set).filter(x=>(x.source||x.equipped)&&lv(x.id)>=MAX).length:oldMaxCount(set);
+  wardrobeAllMax=set=>mySet(set)?wardrobeMaxCount(set)===set.items.length:oldMax(set);
   const oldEqSlot=eqSlot;
   eqSlot=item=>ringSlots.get(item.id)||oldEqSlot(item);
   const oldEquip=equip;
@@ -16506,18 +16595,11 @@ function martialPowerLabel(g,stats){
   let lastKill=null;
   function chooseHuntDrop(ids){
     const stock=[...P.bag,...(P.store||[]),...Object.values(P.equip),...loot.filter(drop=>!drop.got).map(drop=>drop.id)];
-    const units=id=>{
-      const copies=count(stock,id);
-      return copies?copies+lv(id):0;
-    };
-    /* 강화 단계는 장비 이름마다 하나(Q.tEnh)라서, 가진 적 없거나 팔아 버린 장비도 예전 4강이 남아 있으면 "+4"로 떨어졌고
-       그 장비가 늘 「가장 부족한 것」으로 뽑혀 4강짜리만 나왔다(사용자 2026-12-26).
-       하나도 없는 장비는 0강 새것으로 떨어지고, 이미 4강을 갖춘 장비는 더 나오지 않는다 */
-    const wanted=ids.filter(id=>!count(stock,id)||lv(id)<MAX);
-    if(!wanted.length)return null;
-    const missing=Math.min(...wanted.map(units)),id=pick(wanted.filter(id=>units(id)===missing));
-    if(!count(stock,id)&&lv(id)){Q.tEnh[id]=0;rename();}
-    return id;
+    /* 지금까지 그 부위에 들어간 장비 수(강화에 쓴 재료까지). 적은 부위부터 고르게 나온다.
+       4강을 가졌어도 계속 나오고, 떨어지는 것은 늘 0강 새것이다 (사용자 2026-12-27) */
+    const units=id=>stock.reduce((sum,x)=>sum+(baseOf(x)===id?1+lv(x):0),0);
+    const least=Math.min(...ids.map(units));
+    return fresh(pick(ids.filter(id=>units(id)===least)));
   }
   const oldKill=killEnemy;
   killEnemy=function(enemy,...args){
@@ -16542,7 +16624,6 @@ function martialPowerLabel(g,stats){
     if(zone==='outer')return result;   /* 이계의층 드랍은 zw_outer_dungeon.js */
     if(Math.random()>=DROP_CHANCE[zone])return result;
     const id=chooseHuntDrop(huntParts[zone]);
-    if(!id)return result;   /* 한 벌이 모두 4강이면 더 떨어지지 않는다 */
     huntReward=true;
     activeSetHuntDropId=id;
     try{
@@ -16562,7 +16643,7 @@ function martialPowerLabel(g,stats){
     if(k==='atk'||k==='def'||k==='hp')for(const id of Object.values(P.equip||{}))if(id&&BASE[id]&&lv(id))v+=bonus(id,k,lv(id));
     return v;
   };
-  const rename=()=>{for(const id of PARTS)ITEMS[id].name=(lv(id)?'+'+lv(id)+' ':'')+BASE[id];};
+  const rename=()=>{for(const id of Object.keys(BASE))ITEMS[id].name=(lv(id)?'+'+lv(id)+' ':'')+BASE[id];};
   window.renameEnhancedGear=rename;
 
   const style=document.createElement('style');
@@ -16599,18 +16680,20 @@ function martialPowerLabel(g,stats){
   function ehDo(id){
     const n=lv(id);
     if(n>=MAX||!spare(id))return;
-    if(!confirm(`${BASE[id]} 여벌 하나를 써서 +${n+1}강으로 만듭니다. 쓴 장비는 사라집니다. 진행할까요?`))return;
-    const L=P.bag.includes(id)?P.bag:P.store;
-    const i=L.lastIndexOf(id);if(i<0)return;
-    L.splice(i,1);
-    (Q.tEnh||(Q.tEnh={}))[id]=n+1;
+    const base=baseOf(id),stock=fresh(base),target=id===stock?numbers(base).find(x=>!owned(x)):id;
+    if(!target)return;
+    if(!confirm(`${BASE[id]} 새것 하나를 써서 +${n+1}강으로 만듭니다. 쓴 장비는 사라집니다. 진행할까요?`))return;
+    const take=()=>{const L=P.bag.includes(stock)?P.bag:P.store;L.splice(L.lastIndexOf(stock),1);};
+    take();
+    if(id===stock){take();P.bag.push(target);}
+    setLevel(target,n+1);
     rename();onGear();save();
     showTitle(`+${n+1} ${BASE[id]}`,'강화 성공');
     ehRender();
   }
   function ehRender(){
     const info=document.createElement('p');info.className='tr-funds';
-    info.textContent='여벌 장비를 써서 같은 풍진·흑천·이계 장비를 강화합니다. 공격 · 방어 · 체력은 1강 +10%, 2강 +20%, 3강 +32%, 4강 +75% 오릅니다.';
+    info.textContent='0강 새것을 재료로 써서 같은 풍진·흑천·이계 장비를 강화합니다. 같은 장비도 한 점씩 단계가 따로라서, 4강을 가진 채 새것으로 한 벌을 더 만들 수 있습니다. 공격 · 방어 · 체력은 1강 +10%, 2강 +20%, 3강 +32%, 4강 +75% 오릅니다.';
     const requirements=document.createElement('p');requirements.className='tr-funds';
     requirements.textContent='세트 효과 · 같은 세트의 무기 1개와 방어구 4부위를 착용하면 가장 낮은 강화 단계까지 효과가 켜집니다. 장신구는 자유롭게 장착할 수 있습니다.';
     const effects=effectSets.map(([label,parts])=>{
@@ -16621,15 +16704,18 @@ function martialPowerLabel(g,stats){
       return card;
     });
     const grid=document.createElement('div');grid.className='tr-grid';
-    for(const id of PARTS){
-      const n=lv(id),have=owned(id),extra=spare(id);
+    settle();
+    /* 강화한 것은 한 점씩, 0강 새것은 한 줄로. 대표가 아직 0강이면 새것 줄은 재료로만 보인다 */
+    const rows=PARTS.flatMap(id=>[id,...numbers(id).slice(1).filter(owned),...(have(fresh(id))&&lv(id)?[fresh(id)]:[])]);
+    for(const id of rows){
+      const n=lv(id),mine=owned(id),extra=spare(id),stock=have(fresh(baseOf(id))),isFresh=id===fresh(baseOf(id));
       const card=document.createElement('div');card.className='tr-card';
       const nm=document.createElement('b');nm.className='tr-name';nm.textContent=`${BASE[id]} ${'★'.repeat(n)}${'☆'.repeat(MAX-n)}`;
-      const st=document.createElement('small');st.textContent=have?`${n}강 · 여벌 ${extra}개`:'아직 없음';
+      const st=document.createElement('small');st.textContent=!mine?'아직 없음':isFresh?`0강 새것 ${stock}개`:`${n}강${worn(id)?' · 착용':''} · 재료로 쓸 새것 ${stock}개`;
       const eff=document.createElement('small');
       eff.textContent=STATS.filter(([k])=>ITEMS[id][k]).map(([k,t])=>`${t} +${bonus(id,k,n)}`+(n<MAX?` → +${bonus(id,k,n+1)}`:'')).join(' · ');
       const btn=document.createElement('button');btn.type='button';btn.className='sm';btn.dataset.eh=id;
-      btn.textContent=n>=MAX?'4강 완료':!have?'장비 필요':extra?`${n+1}강 하기`:'여벌 필요';
+      btn.textContent=n>=MAX?'4강 완료':!mine?'장비 필요':extra?`${n+1}강 하기`:isFresh?'새것 2개 필요':'새것 필요';
       btn.disabled=n>=MAX||!extra;btn.onclick=()=>ehDo(id);
       const heading=document.createElement('div');
       heading.className='gear-card-heading';
@@ -23053,7 +23139,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
      둘째 것(OW_sword~2)을 입으면 번호와 강화 단계를 서로 맞바꾼다. 장비마다의 단계는 그대로다 */
   function settle(){
     for(const slot in P.equip||{}){
-      const copy=P.equip[slot],id=ITEMS[copy]?.copyOf;
+      const copy=P.equip[slot],id=ITEMS[copy]?.outerSet&&ITEMS[copy].copyOf;
       if(!id)continue;
       const mine=level(copy),other=level(id),from=[P.bag,P.store||[]].find(list=>list.includes(id));
       if(from)from[from.indexOf(id)]=copy;
@@ -24076,7 +24162,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
     },
     set(list){
       const at=id=>[(DUNGEONS[id].x+.5)*T,(DUNGEONS[id].y+1.2)*T];
-      note(list,'아래로 갈수록 세다. 부족한 부위부터 나오고, 하나도 없던 장비는 0강으로 나온다. 같은 장비를 더 모아 4강까지 올린다 (천외는 천외석).');
+      note(list,'아래로 갈수록 세다. 부족한 부위부터 나오고, 4강을 가졌어도 0강 새것이 계속 나온다. 새것을 재료로 4강까지 올리고 (천외는 천외석), 같은 장비도 한 점씩 따로 강화해 옷장에 넣을 수 있다.');
       row(list,'<b>철혈</b> <span class="st">시작</span>'+small('들판과 천원심연 이전 던전 · 일반 0.9% · 정예 4%')+small('무기 다섯 · 갑의 · 삿갓 · 바지 · 신'));
       row(list,'<b class="g3">풍진</b> <span class="st">천원심연</span>'+small('한 마리당 1% · 비무 첫 승리(무기) · 보물 상자')+small('무기 다섯 · 옷 네 부위 · 옥패 · 목걸이 · 음양 반지'),...at('cheonwon'));
       row(list,'<b class="g8">흑천</b> <span class="st">이계 던전</span>'+small('한 마리당 1% · 현무암계(화경부터) · 적토계 · 회백계(현경부터) · 장 보상 던전')+small('무기 다섯 · 옷 네 부위 · 장신구 넷'),...at('basalt_north'));
