@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 14:42:10 4326288 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 15:49:16 5dfb489 · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3382,7 +3382,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 14:42:10 4326288 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 15:49:16 5dfb489 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -14234,7 +14234,7 @@ function livingFactionPower(faction){
   };
   function dungeonEncounter(){
     const id=M?.id;
-    if(!DUNGEONS[id]||war8()||id==='sect_arena'||id==='otherland'){expedition=null;return;}
+    if(!DUNGEONS[id]||war8()||id==='sect_arena'||id==='otherland'||id==='spire'||id==='first_cave'){expedition=null;return;}
     if(expedition?.id!==id)expedition={id,map:null,unit:null,party:false};
     if(expedition.map!==M){
       const site=otherworldById.get(id),required=site?.[3]??DUNGEONS[id].minRealm??1;
@@ -17124,6 +17124,7 @@ const artUpgrade=(()=>{
   /* 이계의층(zw_outer_dungeon.js) */
   Object.assign(stoneTints,{outerA:'sepia(.35) hue-rotate(-38deg) saturate(1.9) brightness(.82)',outerB:'grayscale(.55) hue-rotate(110deg) saturate(1.4) brightness(.9)',
     outerC:'grayscale(.75) sepia(.3) hue-rotate(200deg) saturate(2) brightness(.72)'});
+  window.RIFT_TINTS=stoneTints;   /* 첨탑(zw_spire.js)이 열 사람의 색을 더한다 */
   const tinted=new Map();
   function load(kind){
     if(sheets.has(kind))return sheets.get(kind);
@@ -23290,7 +23291,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
     return tag0(x,y,text,color,...rest);
   };
   drawTags=function(...args){
-    bosses=M?.outerFloor?mobs.filter(e=>e.realmTitle&&!e.dead):null;
+    bosses=M?.outerFloor||M?.spire?mobs.filter(e=>e.realmTitle&&!e.dead):null;
     if(bosses&&!bosses.length)bosses=null;
     try{return tags0(...args);}finally{bosses=null;}
   };
@@ -24408,6 +24409,617 @@ GCOL[OUTER_GRADE]='#35f2d0';
     }
     const url=c.toDataURL();cache.set(item.id,url);return url;
   };
+}
+
+/* ===== Claude: zw_spire ===== */
+/* 이계의첨탑 110층 · 문장 · 첨탑 순위표 (사용자 2026-12-27 구성 확정)
+   - 1~99층: 잡졸 100마리(2분). 5층마다 중간 보스, 10층마다 보스(3분). 100~109층은 이계의 열 사람, 110층은 이계의 왕.
+     열 사람과 왕은 탑이 비춘 「그림자」다. 본인은 16장 이후를 위해 남긴다. 100층부터는 15장을 마쳐야 오른다.
+   - 이미 깬 층은 다시 도전하지 않는다. 언제나 깬 층의 다음 층부터다.
+   - 신청은 들판의 첨탑 문 앞에서만 한다. 자동 이동도 메뉴 입장도 없다. 실패하면 문 앞으로 내려온다.
+   - 보상은 10층마다 열리는 문장 한 칸뿐이다. 잡졸은 은자도 물건도 주지 않는다.
+   - 탑 안에서는 환단을 쓸 수 없다. 층에 오를 때마다 체력과 내공이 가득 찬다.
+   - 난이도: 천외경 절정 · 천외 4강 한 벌 · 내실을 모두 마친 몸이 100층에서 겨우 진다. 천외경 초절정(5,200)에 닿으면 넘는다.
+     값은 SPIRE_KEYS 하나로 정한다. 바꾸면 클로드패치\첨탑_인수인계.md 의 방법으로 다시 잰다.
+   - 순위표의 이름은 모두 무혼 순위의 실존 인물이다(가짜 인물을 만들지 않는다).
+   저장: Q.spire={top:깬 층, t:{층:초}, s:{칸(1~11):'atk'|'eva'|'def'|'hp'}, met} */
+const SPIRE_ID='spire',SPIRE_TOP=110,SPIRE_GATE=100;
+/* 층마다의 세기. 사이 층은 이어서 셈한다(체력·공격은 비율로, 나머지는 곧게).
+   [층, 잡졸 체력, 잡졸 공격, 방어, 적중, 회피, 보스 체력, 보스 공격] */
+const SPIRE_KEYS=[
+  [1,300,12,3,3,2,20000,50],
+  [10,1000,28,10,12,8,80000,130],
+  [20,5500,100,24,17,13,260000,330],
+  [35,13000,500,62,26,20,450000,1300],
+  [50,38000,1900,140,35,29,980000,2800],
+  [60,64000,3700,265,44,36,1750000,6200],
+  [75,122000,15000,530,54,45,3300000,15000],
+  [90,160000,27000,850,67,55,3800000,25000],
+  [99,230000,40000,980,80,62,6500000,50000],
+  [100,230000,40000,1000,82,63,14500000,58000],
+  [109,260000,46000,1100,90,68,16000000,68000],
+  [110,280000,48000,1150,92,70,17000000,72000]
+];
+{
+  const ZONES=[
+    {to:9,name:'짐승의 층',theme:2,mobs:['wolf','snake','boar']},
+    {to:19,name:'벌레의 층',theme:5,mobs:['spider','centipede','fox']},
+    {to:29,name:'무덤의 층',theme:8,mobs:['jiang','ghoul','bjiang']},
+    {to:39,name:'서리의 층',theme:9,mobs:['iwolf','bear','tiger']},
+    {to:49,name:'돌의 층',theme:3,mobs:['golem','spider','jiang']},
+    {to:59,name:'그림자의 층',theme:6,mobs:['shadow','lion','shadowG']},
+    {to:69,name:'현무암의 층',theme:8,mobs:['basalt','golemK','basalt']},
+    {to:79,name:'붉은 흙의 층',theme:10,mobs:['clay','ash','clay']},
+    {to:89,name:'잿빛 군세의 층',theme:10,mobs:['ash','clay','ash']},
+    {to:99,name:'층벽의 층',theme:4,mobs:['outer_1_0','under_2_1','abyss_3_2'],skin:['outerA','outerB','outerC']},
+    {to:109,name:'열 사람의 층',theme:10,mobs:['outer_1_0','under_2_1','abyss_3_2'],skin:['outerC']},
+    {to:110,name:'빈 옥좌',theme:4,mobs:['abyss_3_0','abyss_3_1','abyss_3_2'],skin:['outerC']}
+  ];
+  const zoneOf=n=>ZONES.find(z=>n<=z.to);
+  const field=id=>()=>BOSSES.find(b=>b.id===id),cave=id=>()=>({...DUNGEONS[id].boss,id:'d_'+id});
+  const rift=(name,art,skin,s,desc,gift)=>({name,art,skin,s,desc,gift});
+  /* 다섯 층마다의 주인. 이미 강호에서 만난 것들이 먼저, 위로 갈수록 이계의 것들이 나온다 */
+  const LORDS={
+    5:{from:field('baekho')},10:{from:field('jine')},15:{from:field('yoho')},20:{from:cave('mandok')},25:{from:cave('gobun')},
+    30:{from:cave('bingok')},35:{from:cave('hyeolma')},40:{from:cave('seokrin')},45:{from:cave('hanwol')},50:{from:cave('noejeong')},
+    55:{from:cave('jeokha')},60:{from:cave('cheonwon')},65:{from:cave('basalt_north')},70:{from:cave('clay_east')},75:{from:cave('ash_north')},
+    80:rift('은발 이계 사자의 영','rift_envoy','spire_silver',1.9,'회안진의 균열에서 처음 마주쳤던 사자','blink'),
+    85:rift('병기고를 삼킨 자','rift_brute','outerA',2.15,'이계의층 1층의 주인','quake'),
+    90:rift('보옥을 문 자','rift_envoy','outerB',2.15,'이계의층 2층의 주인','ward'),
+    95:rift('열한째의 그림자','rift_envoy','outerC',2.15,'열에 들지 못한 자','blink,rain'),
+    100:rift('열째 귀곡','rift_patrol','ten_10',2.1,'이계의 열 사람 · 우는 창','rain'),
+    101:rift('아홉째 한령','rift_envoy','ten_9',2.0,'이계의 열 사람 · 얼지 않는 서리','rain,ward'),
+    102:rift('여덟째 철우','rift_brute','ten_8',2.4,'이계의 열 사람 · 성문을 지고 다닌 자','quake,ward'),
+    103:rift('일곱째 묵염','rift_soldier','ten_7',2.15,'이계의 열 사람 · 검은 불','rain,line'),
+    104:rift('여섯째 진악','rift_brute','jinak',2.4,'이계의 열 사람 · 산을 눕히는 자','quake,crush'),
+    105:rift('다섯째 회명','rift_envoy','ten_5',2.05,'이계의 열 사람 · 재의 이름','blink,leech'),
+    106:rift('넷째 흑뢰','rift_patrol','ten_4',2.15,'이계의 열 사람 · 소리보다 먼저 닿는 자','line,rain'),
+    107:rift('셋째 참월','rift_envoy','chamwol',2.0,'이계의 열 사람 · 달을 벤 자','line,blink'),
+    108:rift('둘째 공야','rift_soldier','ten_2',2.2,'이계의 열 사람 · 왕의 그림자를 걷는 자','blink,ward,leech'),
+    109:rift('첫째 천쇄','rift_brute','ten_1',2.5,'이계의 열 사람 · 하늘을 잠근 자','quake,line,ward'),
+    110:rift('이계의 왕','rift_envoy','spire_king',2.7,'기억하는 동안 누구도 죽지 않는 자','line,blink,quake,leech')
+  };
+  if(window.RIFT_TINTS)Object.assign(window.RIFT_TINTS,{spire_silver:'grayscale(.7) brightness(1.35)',ten_10:'hue-rotate(150deg) saturate(.8) brightness(.95)',
+    ten_9:'grayscale(.35) hue-rotate(175deg) saturate(1.5) brightness(1.25)',ten_8:'grayscale(.85) brightness(.75) contrast(1.2)',
+    ten_7:'grayscale(.6) brightness(.55) contrast(1.25)',ten_5:'grayscale(.9) brightness(1.1)',ten_4:'hue-rotate(235deg) saturate(1.5) brightness(.8)',
+    ten_2:'grayscale(.5) hue-rotate(260deg) saturate(1.3) brightness(.65)',ten_1:'sepia(.6) saturate(1.7) brightness(1.02)',
+    spire_king:'sepia(.45) saturate(2) hue-rotate(8deg) brightness(.72) contrast(1.15)'});
+
+  const isLord=n=>n>=SPIRE_GATE||n%5===0;
+  const limitOf=n=>isLord(n)?180:120;
+  function keyAt(n){
+    const K=SPIRE_KEYS;let i=0;while(i<K.length-2&&n>K[i+1][0])i++;
+    const a=K[i],b=K[i+1],f=Math.max(0,Math.min(1,(n-a[0])/(b[0]-a[0])));
+    const geo=k=>a[k]*(b[k]/a[k])**f,lin=k=>a[k]+(b[k]-a[k])*f;
+    return {hp:Math.round(geo(1)),atk:Math.round(geo(2)),def:lin(3),acc:lin(4),eva:lin(5),bossHp:Math.round(geo(6)),bossAtk:Math.round(geo(7))};
+  }
+  const book=()=>{const s=Q.spire||(Q.spire={top:0,t:{},s:{}});s.t||={};s.s||={};return s;};
+  const top=()=>Q?.spire?.top||0;
+  const opened=()=>running&&Q&&(TEST_MODE||!pqOn());
+  const heaven=()=>TEST_MODE||!!window.outerEra?.();
+  const inSpire=()=>M!==WORLD&&M?.id===SPIRE_ID;
+
+  /* ================= 문장(紋章): 새로운 내실 ================= */
+  const STATS={atk:['공격력','공격',k=>8*k],eva:['회피','회피',k=>.5*k],def:['방어','방어',k=>7*k],hp:['체력','최대 체력',k=>80*k+25*k*k]};
+  const FADE=.86;   /* 한쪽에 몰면 다음 문장부터 .86배씩 약해진다 */
+  const SIGILS=11;
+  function sigilSum(key){
+    const s=Q?.spire?.s;if(!s)return 0;
+    const list=Object.keys(s).filter(k=>s[k]===key).map(k=>STATS[key][2](+k)).sort((a,b)=>b-a);
+    const sum=list.reduce((n,v,i)=>n+v*FADE**i,0);
+    return key==='eva'?Math.round(sum*10)/10:Math.round(sum);
+  }
+  window.spireSigilSum=sigilSum;
+  const openSlots=()=>Math.min(SIGILS,Math.floor(top()/10));
+  const emptySlots=()=>Array.from({length:openSlots()},(_,i)=>i+1).filter(k=>!Q.spire.s[k]);
+  const rubCost=k=>200000*k;
+  {
+    const gear0=gear;
+    gear=function(key){return gear0(key)+(STATS[key]?sigilSum(key):0);};
+  }
+  function engrave(k,key){book().s[k]=key;save();toast(`${k*10}층의 문장을 ${STATS[key][0]}에 새겼다`,'#bfe0ff');}
+
+  /* ================= 들판의 첨탑 ================= */
+  let gate=null;
+  Object.defineProperty(DUNGEONS,SPIRE_ID,{value:{name:'이계의첨탑',x:0,y:0,theme:8,floors:1,mobs:[['wolf',1]],rec:'층마다 시간 안에 이긴다',
+    boss:{name:'첨탑',realm:1,hp:1,atk:1,def:0,range:5,col:'#aaa'}},configurable:true,enumerable:false,writable:true});
+  function placeGate(){
+    gate=null;
+    const inn=townById('inn')||TOWNS[0];if(!inn)return;
+    const passable=new Set([TL.GROUND,TL.TREE,TL.ROAD]);
+    const clear=(x,y)=>{
+      if(x<24||y<24||x>N-24||y>N-24)return false;
+      for(let dy=-6;dy<=6;dy++)for(let dx=-6;dx<=6;dx++)if(dx*dx+dy*dy<=36&&!passable.has(tiles[(y+dy)*N+x+dx]))return false;
+      for(const t of TOWNS)if(Math.hypot(t.x-x,t.y-y)<t.r+8)return false;
+      for(const h of HUNTS)if(Math.hypot(h.x-x,h.y-y)<h.r+6)return false;
+      for(const id in DUNGEONS){const d=DUNGEONS[id];if(Math.hypot(d.x-x,d.y-y)<16)return false;}
+      return true;
+    };
+    /* 문파대전 경기장(객잔 남쪽)과 겹치지 않게 북쪽부터 찾는다 */
+    for(let r=inn.r+14;r<inn.r+90&&!gate;r+=2)for(let k=0;k<32&&!gate;k++){
+      const a=-Math.PI/2+(k%2?1:-1)*Math.ceil(k/2)/32*Math.PI*2,x=Math.round(inn.x+Math.cos(a)*r),y=Math.round(inn.y+Math.sin(a)*r);
+      if(clear(x,y))gate=[x,y];
+    }
+    if(!gate)return;
+    carve([inn.x,inn.y],gate,false);
+    clearDisk(gate[0],gate[1],5.5,TL.PLAZA);tset(gate[0],gate[1],TL.ENTR);
+    const d=DUNGEONS[SPIRE_ID];d.x=gate[0];d.y=gate[1];
+  }
+  {
+    const world0=genWorld;
+    genWorld=function(...args){
+      const result=world0(...args);
+      try{placeGate();}catch(error){console.error('[spire gate]',error);}
+      return result;
+    };
+  }
+  const gatePoint=()=>gate?[(gate[0]+.5)*T,(gate[1]+.5)*T]:null;
+  const nearGate=()=>{const p=gatePoint();return !!p&&M===WORLD&&!INT&&Math.hypot(P.x-p[0],P.y-p[1])<200;};
+  {
+    /* 숨은 항목이라 본래 입구 그리기에서 빠진다. 강호와 큰 지도를 그리는 동안만 보이게 한다 */
+    const shown=fn=>function(...args){
+      const show=M===WORLD&&!!gate&&opened();
+      if(show)Object.defineProperty(DUNGEONS,SPIRE_ID,{enumerable:true});
+      try{return fn.apply(this,args);}finally{if(show)Object.defineProperty(DUNGEONS,SPIRE_ID,{enumerable:false});}
+    };
+    renderWorld=shown(renderWorld);
+    drawWorldMap=shown(drawWorldMap);
+    const entrance0=drawEntrance;
+    drawEntrance=function(id,cx,cy,...rest){if(id!==SPIRE_ID)return entrance0(id,cx,cy,...rest);drawSpire(cx,cy);};
+    const tags0=drawTags;
+    drawTags=function(...args){
+      /* 탑의 무리는 수가 많아 이름표를 달지 않는다 */
+      const all=mobs;if(run)mobs=all.filter(e=>!e.spire||e.boss);
+      let result;try{result=tags0.apply(this,args);}finally{mobs=all;}
+      const p=gatePoint();
+      if(p&&M===WORLD&&!INT&&opened()){
+        const [sx,sy]=toS(p[0],p[1]);
+        if(sx>-200&&sx<VW+200&&sy>-60&&sy<VH+560)tagText(sx,sy-104,'이계의첨탑','#cfe0ff',top()?`깬 층 ${top()} · 다음 ${Math.min(SPIRE_TOP,top()+1)}층`:'아직 오르지 않았다');
+        if(nearGate()&&!paused()&&$('prompt').hidden)showPrompt(sx,sy-134,'E · 첨탑에 도전을 신청한다');
+      }
+      return result;
+    };
+  }
+  function drawSpire(cx,cy){
+    ctx.save();
+    ctx.fillStyle='rgba(0,0,0,.34)';ctx.beginPath();ctx.ellipse(cx,cy+8,150,48,0,0,Math.PI*2);ctx.fill();
+    for(let k=0;k<3;k++){
+      const w=128-k*17,h=42-k*6,y=cy+4-k*8;
+      ctx.fillStyle=['#4b4f5a','#565b68','#636978'][k];
+      ctx.beginPath();ctx.moveTo(cx,y-h/2);ctx.lineTo(cx+w,y);ctx.lineTo(cx,y+h/2);ctx.lineTo(cx-w,y);ctx.closePath();ctx.fill();
+      ctx.strokeStyle='rgba(16,18,24,.5)';ctx.lineWidth=1.2;ctx.stroke();
+    }
+    /* 열한 단: 열 층씩 한 단. 깬 단의 창에는 불이 켜진다 */
+    const lit=Math.floor(top()/10);let y=cy-12;
+    for(let k=0;k<SIGILS;k++){
+      const w=74-k*5.1,h=46-k*1.2,next=w-5.1;
+      const g=ctx.createLinearGradient(cx-w,0,cx+w,0);
+      g.addColorStop(0,'#2b2f3a');g.addColorStop(.45,'#5b6272');g.addColorStop(1,'#1d2029');
+      ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(cx-w,y);ctx.lineTo(cx-next,y-h);ctx.lineTo(cx+next,y-h);ctx.lineTo(cx+w,y);ctx.closePath();ctx.fill();
+      ctx.strokeStyle='rgba(10,12,17,.55)';ctx.lineWidth=1.4;ctx.stroke();
+      ctx.strokeStyle='rgba(12,14,20,.35)';ctx.lineWidth=1;
+      for(let j=1;j<3;j++){const yy=y-h*j/3,ww=w-(w-next)*j/3;ctx.beginPath();ctx.moveTo(cx-ww,yy);ctx.lineTo(cx+ww,yy);ctx.stroke();}
+      if(k){
+        ctx.fillStyle=k<=lit?'#ffe2a0':'#11141b';
+        for(const s of w>34?[-.5,0,.5]:[0]){ctx.beginPath();ctx.ellipse(cx+s*w,y-h*.5,3.4,8,0,0,Math.PI*2);ctx.fill();}
+      }
+      /* 단마다 얹은 처마 */
+      ctx.fillStyle='#161a22';ctx.beginPath();ctx.moveTo(cx-next-13,y-h+3);ctx.quadraticCurveTo(cx-next,y-h-7,cx-next+8,y-h-8);ctx.lineTo(cx+next-8,y-h-8);
+      ctx.quadraticCurveTo(cx+next,y-h-7,cx+next+13,y-h+3);ctx.lineTo(cx+next,y-h+1);ctx.lineTo(cx-next,y-h+1);ctx.closePath();ctx.fill();
+      y-=h;
+    }
+    /* 꼭대기의 갈라진 틈 */
+    ctx.fillStyle='#1a1e27';ctx.beginPath();ctx.moveTo(cx-19,y-4);ctx.lineTo(cx-3,y-74);ctx.lineTo(cx+1,y-58);ctx.lineTo(cx+5,y-82);ctx.lineTo(cx+19,y-4);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#9fb6e6';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx+1,y-60);ctx.lineTo(cx-3,y-40);ctx.lineTo(cx+3,y-24);ctx.lineTo(cx,y-8);ctx.stroke();
+    /* 문 */
+    ctx.fillStyle='#0b0d12';ctx.beginPath();ctx.moveTo(cx-24,cy-8);ctx.lineTo(cx-24,cy-46);ctx.quadraticCurveTo(cx,cy-72,cx+24,cy-46);ctx.lineTo(cx+24,cy-8);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#8d97ad';ctx.lineWidth=3;ctx.stroke();
+    /* 신청하는 돌: 이름을 적는 비석 */
+    ctx.fillStyle='#737a8a';ctx.fillRect(cx+58,cy-46,26,50);ctx.fillStyle='#8f97a8';ctx.beginPath();ctx.ellipse(cx+71,cy-46,13,8,0,Math.PI,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#262a34';ctx.font='700 13px "Noto Serif KR",serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('登',cx+71,cy-32);ctx.fillText('塔',cx+71,cy-15);
+    ctx.restore();
+  }
+
+  /* ================= 탑 안 ================= */
+  const SIZE=40,MID=20,RAD=11.5;
+  function buildMap(n){
+    const theme=zoneOf(n).theme,t=new Uint8Array(SIZE*SIZE).fill(TL.BUILD);
+    for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++){const d=Math.hypot(x+.5-MID,y+.5-MID);if(d<=RAD)t[y*SIZE+x]=d>RAD-1.6||d<2.2?TL.PLAZA:TL.GROUND;}
+    const img=document.createElement('canvas');img.width=img.height=SIZE;const g=img.getContext('2d');
+    g.fillStyle='#0e1016';g.fillRect(0,0,SIZE,SIZE);g.fillStyle='#646c7c';g.beginPath();g.arc(MID,MID,RAD,0,Math.PI*2);g.fill();
+    return {kind:'dungeon',id:SPIRE_ID,fl:1,n:SIZE,tiles:t,reg:new Uint8Array(SIZE*SIZE).fill(theme),start:0,end:0,dist:new Int32Array(SIZE*SIZE).fill(30),armed:false,img,spire:true};
+  }
+  {
+    const gen=genDungeon;genDungeon=function(id,...args){return id===SPIRE_ID?buildMap(run?.n||1):gen(id,...args);};
+    const limit=dungeonMobLimit;dungeonMobLimit=function(...args){return inSpire()?0:limit(...args);};
+    const spawn=dunMobSpawn;dunMobSpawn=function(...args){if(inSpire())return;return spawn(...args);};
+    const lord=dunBossSpawn;dunBossSpawn=function(...args){if(inSpire())return;return lord(...args);};
+    const tick=dunTick;dunTick=function(...args){if(inSpire())return;return tick(...args);};
+    const boss=makeBoss;makeBoss=function(o,...args){const b=boss(o,...args);if(o?.id==='d_'+SPIRE_ID)b.dead=true;return b;};
+    const enter=enterDungeon;
+    enterDungeon=function(id,...args){
+      if(id===SPIRE_ID&&!run){P.enterDun=null;if(nearGate())openGate();return false;}
+      return enter(id,...args);
+    };
+  }
+  let run=null;
+  window.spireState=()=>run;
+  const ringPoint=(r0,r1)=>{
+    for(let k=0;k<30;k++){
+      const a=Math.random()*6.283,r=r0+Math.random()*(r1-r0),x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;
+      if(Math.hypot(x/T-MID,y/T-MID)<RAD-1&&canStand(x,y,22,false))return [x,y];
+    }
+    const a=Math.random()*6.283,r=(RAD-2)*T;return [MID*T+Math.cos(a)*r,MID*T+Math.sin(a)*r];
+  };
+  function dress(e,n,guard){
+    const k=keyAt(n),zone=zoneOf(n);
+    e.spire=true;e.outerSet=1;e.tuned=1;e.tm='h';e.keep=true;e.hostile=true;e.aggro2=true;e.aggro=3000;e.realm=P.realm;
+    e.hp=e.maxHp=Math.round(k.hp*(guard?1.4:.9+Math.random()*.2));e.atk=k.atk;e.def=k.def;e.acc=k.acc;e.eva=k.eva;e.crit=0;e.silver=null;e.leap=false;
+    e.spd=Math.max(200,(e.spd||160)*1.15);e.elite=false;
+    const art=ET[e.type]?.outerArtKey;
+    if(art){e.outerUnit=true;e.art=art;e.otherworldType='ash';e.riftSkin=pick(zone.skin);e.s=art==='rift_brute'?1.5:1.38;}
+    return e;
+  }
+  function addMob(n,guard){
+    const [x,y]=ringPoint(330,560),e=dress(makeMob(pick(zoneOf(n).mobs),x,y),n,guard);
+    e.state='chase';mobs.push(e);return e;
+  }
+  function addLord(n){
+    const L=LORDS[n],k=keyAt(n),src=L.from?L.from():{id:'spire_lord',realm:9,range:60,col:'#aab4d8',look:null};
+    const [x,y]=ringPoint(300,420);
+    const e=makeBoss({...src,id:src.id,name:(L.name||src.name).replace(' · 우두머리',''),x:x/T-.5,y:y/T-.5,hp:k.bossHp,atk:k.bossAtk,def:k.def*1.05,desc:L.desc||src.desc||'',drop:null});
+    e.spire=true;e.outerSet=1;e.tuned=1;e.keep=true;e.hostile=true;e.met=true;e.talked=true;e.awake=true;e.human=false;
+    e.realm=P.realm;e.acc=k.acc+6;e.eva=k.eva+4;e.crit=0;e.silver=null;e.hp=e.maxHp=k.bossHp;e.spireGift=(L.gift||'').split(',').filter(Boolean);e.giftAt=5;e.wardT=0;
+    e.spd=Math.max(190,e.spd||180);
+    if(L.art){e.outerUnit=true;e.art=L.art;e.otherworldType='ash';e.beast=null;e.look=null;e.riftSkin=L.skin;e.s=L.s;e.r=34;}
+    e.realmTitle=n>=SPIRE_GATE?OUTER_SUPREME:{name:n+'층의주인',color:'#a9d4ff'};   /* 빈칸이 있으면 이름표 바꾸기가 어긋난다 */
+    mobs.push(e);engagedBoss=e;return e;
+  }
+  /* 천외경 초절정에 이르지 못한 몸은 100층부터의 그림자를 끝까지 베지 못한다 */
+  const beyond=()=>(P.wongi||0)>=OUTER_SUPREME.threshold;
+  const heavenly=()=>beyond()?Math.min(2,1.45+(P.wongi-OUTER_SUPREME.threshold)/4000):1;
+  {
+    const calc0=calc;
+    calc=function(a,d,...rest){
+      const result=calc0(a,d,...rest);
+      if(!run||!result||!(result.v>0)||run.n<SPIRE_GATE&&!d?.wardT)return result;
+      if(a===P&&d?.spire)result.v=Math.max(1,Math.round(result.v*(d.wardT>0?.35:1)*(run.n>=SPIRE_GATE?heavenly():1)));
+      else if(d===P&&a?.spire&&beyond())result.v=Math.max(1,Math.round(result.v*.72));
+      return result;
+    };
+    const hurt0=hurtPlayer;
+    hurtPlayer=function(src,...args){
+      if(run&&run.state!=='fight')return;
+      const before=P.hp,result=hurt0(src,...args);
+      if(src?.spireGift?.includes('leech')&&P.hp<before&&src.hp>0){src.hp=Math.min(src.maxHp,src.hp+src.maxHp*.001);floater(src.x,src.y,'흡수','#b9d0ff',14);}
+      return result;
+    };
+    const die0=playerDie;
+    playerDie=function(...args){if(run&&inSpire()){P.hp=1;finish(false,'쓰러졌다');return;}return die0.apply(this,args);};
+    const potion0=potion;
+    potion=function(...args){if(run&&inSpire()){toast('첨탑 안에서는 환단을 쓸 수 없다');return;}return potion0.apply(this,args);};
+    const kill0=killEnemy;
+    killEnemy=function(e,...args){
+      if(!e?.spire)return kill0(e,...args);
+      if(e.dead)return;
+      e.dead=true;P.kills++;burst(e.x,e.y,e.boss?50:12,e.boss?e.col||'#aab4d8':'#2a2e3a',e.boss?420:200);
+      if(P.target===e)P.target=null;if(P.sel===e)P.sel=null;if(engagedBoss===e)engagedBoss=null;
+      if(!run)return;
+      if(e.boss){shake=14;run.lordDown=true;for(const m of mobs)if(m.spire&&!m.dead){m.dead=true;burst(m.x,m.y,8,'#2a2e3a',160);}}
+      else run.kills++;
+    };
+  }
+  /* ---------- 주인들의 재주: 바닥에 자리가 먼저 보이고 나서 친다 ---------- */
+  const circle=(e,x,y,r,t,mult)=>fx.push({k:'tele',shape:'c',x,y,r,t,max:t,done:()=>{
+    if(e.dead||!run)return;if(Math.hypot(P.x-x,P.y-y)<r+P.r)hurtPlayer(e,mult);shake=Math.max(shake,6);fx.push({k:'ring',x,y,r0:14,r1:r,t:.26,max:.26,col:'170,190,240',w:5});}});
+  const strip=(e,x,y,a,len,w,t,mult)=>fx.push({k:'tele',shape:'l',x,y,a,len,w,t,max:t,done:()=>{
+    if(e.dead||!run)return;const dx=P.x-x,dy=P.y-y,along=dx*Math.cos(a)+dy*Math.sin(a),side=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));
+    if(along>-P.r&&along<len+P.r&&side<w/2+P.r)hurtPlayer(e,mult);shake=Math.max(shake,5);}});
+  const GIFT={
+    rain(e){for(let i=0;i<5;i++)later(i*.28,()=>{if(!e.dead&&run)circle(e,P.x+(Math.random()-.5)*(i?210:0),P.y+(Math.random()-.5)*(i?210:0),84,.85,1);});},
+    line(e){const a=Math.random()*3.14;for(let i=0;i<3;i++){const b=a+i*1.047;strip(e,P.x-Math.cos(b)*420,P.y-Math.sin(b)*420,b,840,62,.95+i*.18,1.3);}},
+    quake(e){circle(e,e.x,e.y,275,1.35,2);},
+    crush(e){circle(e,P.x,P.y,165,1,2.1);},
+    ward(e){e.wardT=4;toast(e.name+'이(가) 기를 둘렀다 · 4초','#bcd0ff');},
+    blink(e){
+      const a=(P.face||0)+Math.PI,x=P.x+Math.cos(a)*95,y=P.y+Math.sin(a)*95;
+      burst(e.x,e.y,14,'#8f9cc4',200);
+      if(Math.hypot(x/T-MID,y/T-MID)<RAD-1){e.x=x;e.y=y;}
+      e.state='chase';e.charging=false;e.cd=.9;circle(e,e.x,e.y,125,.7,1.5);
+    }
+  };
+  {
+    const boss0=updBoss;
+    updBoss=function(b,dt,...args){
+      if(!b.spire)return boss0(b,dt,...args);
+      if(!run||run.state!=='fight'){b.hitT-=dt;return;}
+      if(b.wardT>0)b.wardT-=dt;
+      const active=b.spireGift.filter(g=>GIFT[g]);
+      if(active.length&&!b.charging&&(b.giftAt-=dt)<=0){b.giftAt=(b.hp<b.maxHp*.5?5.2:7)/(active.length>2?1.15:1);GIFT[active[(b.giftN=(b.giftN||0)+1)%active.length]](b);}
+      return boss0(b,dt,...args);
+    };
+    const mob0=updMob;
+    updMob=function(e,...args){if(e.spire&&(!run||run.state!=='fight'))return;return mob0(e,...args);};
+    const deco0=drawFxTop;
+    drawFxTop=function(...args){
+      const result=deco0(...args);
+      if(run)for(const e of mobs)if(e.spire&&!e.dead&&e.wardT>0){const [x,y]=toS(e.x,e.y);ctx.save();ctx.strokeStyle='rgba(180,205,255,.75)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,y-8,54,24,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
+      return result;
+    };
+  }
+
+  /* ---------- 진행 ---------- */
+  function sweep(){for(const e of mobs)if(e.spire)e.dead=true;mobs=mobs.filter(e=>!e.spire);projs=[];fx=fx.filter(f=>f.k!=='tele');loot=[];engagedBoss=null;P.target=null;P.sel=null;}
+  function place(){P.x=MID*T;P.y=MID*T;P.vx=P.vy=0;P.moveTo=null;P.route=null;P.rgoal=null;cwx=P.x;cwy=P.y;}
+  function setFloor(n){
+    sweep();
+    if(M.reg[0]!==zoneOf(n).theme)M.reg.fill(zoneOf(n).theme);
+    Object.assign(run,{n,t:0,wait:2.6,state:'ready',kills:0,out:0,lord:null,lordDown:false,limit:limitOf(n)});
+    P.hp=pMaxHp();P.mp=pMaxMp();P.farm=null;P.qa=null;P.huntType=null;
+    showTitle(`${n}층 · ${isLord(n)?LORDS[n].name||LORDS[n].from().name:zoneOf(n).name}`,isLord(n)?'3분 안에 쓰러뜨린다':'2분 안에 백을 벤다');
+  }
+  function climb(n){
+    if(!opened()||run||!nearGate()&&!TEST_MODE)return;
+    if(DLG||CS||WAR||!P.alive)return;
+    P.auto=false;P.route=null;P.moveTo=null;P.enterDun=null;P.talkTo=null;P.target=null;P.recall=0;
+    run={n,state:'enter',t:0,limit:limitOf(n),kills:0,out:0,from:n};
+    enterDungeon(SPIRE_ID,1);
+  }
+  function finish(won,why){
+    if(!run||run.state!=='fight')return;
+    const n=run.n,secs=Math.round(run.t*10)/10;
+    sweep();run.state=won?'won':'lost';
+    if(!won){
+      P.auto=false;P.hp=Math.max(P.hp,1);
+      const mark=run.mark;
+      later(.4,()=>say([['',`${n}층 · ${why}. ${mark}`],['','발밑의 돌이 갈라지고, 정신을 차리니 첨탑의 문 앞이다.']],leave));
+      return;
+    }
+    const s=book(),first=n>s.top;
+    if(first){s.top=n;s.t[n]=secs;save();}
+    showTitle(`${n}층을 넘었다`,`${secs}초`);
+    P.hp=pMaxHp();P.mp=pMaxMp();
+    if(n===SPIRE_TOP){P.auto=false;later(1.2,()=>say([['','옥좌가 비었다. 왕의 그림자가 있던 자리에 바람만 남았다.'],['','탑이 비춘 것은 그림자였다. 그림자의 주인은 아직 저 너머에 있다.']],()=>askSigil(n,leave)));return;}
+    if(n===SPIRE_GATE-1&&!heaven()){P.auto=false;later(1,()=>say([['','위층으로 오르는 문이 닫혀 있다. 안쪽에서 열 사람의 숨소리가 들린다.'],['','아직 만날 때가 아니다. 제15장 「닫히는 문」을 마치면 이 문이 열린다.']],leave));return;}
+    if(first&&n%10===0){const auto=P.auto;P.auto=false;later(1,()=>askSigil(n,()=>say([['',`${n}층 위로 계단이 이어진다.`]],null,
+      [{label:`${n+1}층으로 오른다`,fn:()=>{setFloor(n+1);P.auto=auto;}},{label:'내려간다',fn:leave}])));return;}
+    run.wait=3;run.state='next';
+  }
+  function askSigil(n,then){
+    const k=n/10;
+    if(book().s[k]){then();return;}
+    say([['',`${n}층의 벽에서 빛 한 줄기가 떨어져 나와 몸에 스민다. 문장 한 칸이 열렸다. 어디에 새길까.`]],null,
+      Object.entries(STATS).map(([key,[name,,f]])=>({label:`${name} +${f(k)}`,fn:()=>{engrave(k,key);then();}})));
+  }
+  function leave(){
+    if(!run)return;
+    sweep();run=null;hud.hidden=true;P.auto=false;P.hp=pMaxHp();
+    if(inSpire())exitDungeon();
+  }
+  function tick(dt){
+    if(!run){if(inSpire()&&!DLG&&!tick.out){tick.out=true;later(.2,()=>{tick.out=false;if(!run&&inSpire())exitDungeon();});}return;}
+    if(!inSpire()){if(run.state!=='enter'){sweep();run=null;hud.hidden=true;}else if((run.t+=dt)>6)run=null;return;}
+    if(run.state==='enter'){place();setFloor(run.n);return;}
+    if(DLG){run.idle=0;return;}
+    /* 끝맺는 대화를 Esc로 닫아도 갇히지 않게 문 앞으로 내려보낸다. 못 새긴 문장은 문장 창에서 새긴다 */
+    if(run.state==='won'||run.state==='lost'){if((run.idle=(run.idle||0)+dt)>3)leave();return;}
+    if(run.state==='ready'){if((run.wait-=dt)<=0){run.state='fight';if(isLord(run.n))run.lord=addLord(run.n);}return;}
+    if(run.state==='next'){if((run.wait-=dt)<=0)setFloor(run.n+1);return;}
+    if(run.state!=='fight')return;
+    run.t+=dt;
+    const n=run.n,alive=mobs.filter(e=>e.spire&&!e.dead&&!e.boss).length;
+    for(const e of mobs)if(!e.spire&&!e.dead&&!e.npc)dress(e,n,true);   /* 보스가 기세를 바꿀 때 부르는 무리 */
+    mobs=mobs.filter(e=>!e.spire||!e.dead);
+    if(isLord(n)){
+      run.mark=run.lord?`${run.lord.name}의 체력이 ${Math.max(1,Math.ceil(100*run.lord.hp/run.lord.maxHp))}% 남아 있었다`:'';
+      if(run.lordDown){finish(true);return;}
+    }else{
+      run.mark=`${run.kills}마리를 베었다`;
+      if(run.kills>=100){finish(true);return;}
+      /* 늘 스물넷 안팎이 둘러싸고, 줄면 여섯 넘게 무리 지어 다시 몰려온다 */
+      const left=100-run.out,room=26-alive;
+      if(left>0&&(room>=6||room>=left)){const pack=Math.min(left,room);for(let i=0;i<pack;i++)addMob(n);run.out+=pack;}
+    }
+    for(const e of mobs)if(e.spire&&!e.dead&&Math.hypot(e.x/T-MID,e.y/T-MID)>RAD+.6){const [x,y]=ringPoint(200,360);e.x=x;e.y=y;}
+    if(run.t>=run.limit)finish(false,'시간이 다했다');
+  }
+  {
+    const update0=update;
+    update=function(dt){
+      const result=update0(dt);
+      if(running&&Q)try{tick(dt);}catch(error){if(tick.err!==error.message){tick.err=error.message;console.error('[spire]',error);}}
+      return result;
+    };
+    const start0=start;
+    start=function(...args){run=null;hud.hidden=true;return start0.apply(this,args);};
+  }
+
+  /* ================= 화면 ================= */
+  const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el;};
+  document.head.append(node('style',`
+#sp-hud{position:fixed;left:50%;top:92px;transform:translateX(-50%);z-index:40;box-sizing:border-box;width:min(340px,70vw);padding:8px 14px 10px;color:#e8edf8;background:rgba(17,20,29,.86);
+  border:1px solid #64708e;border-radius:7px;font-size:14px;text-align:center}
+#sp-hud[hidden]{display:none}
+#sp-hud .sp-line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#sp-hud b{font-size:16px}#sp-hud .sp-time{font-variant-numeric:tabular-nums;font-size:18px;font-weight:700;color:#cfe0ff}#sp-hud .sp-time.low{color:#ffc766}
+#sp-hud .sp-bar{height:7px;margin-top:6px;border-radius:4px;background:#0b0d13;overflow:hidden;border:1px solid #3c4660}#sp-hud .sp-bar i{display:block;height:100%;background:#8fb0f0}
+#sp-hud button{font:inherit;font-size:12px;padding:2px 9px;color:#dfe7f8;background:#2a3143;border:1px solid #64708e;border-radius:4px;cursor:pointer}
+.sp-panel{box-sizing:border-box;width:min(800px,calc(100vw - 26px));max-height:calc(100vh - 24px);overflow:auto;padding:0;color:#e3e8f4;background:#171b27;border:1px solid #6f7fa6;border-radius:7px;box-shadow:0 20px 70px #000d}
+.sp-panel::backdrop{background:#07090eba}
+.sp-panel header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 18px;background:#262e45;border-bottom:1px solid #56648a;position:sticky;top:0;z-index:1}
+.sp-panel h2{margin:0;font-size:21px;color:#dbe6ff}.sp-panel .sp-body{padding:14px 18px 18px}
+.sp-panel p{margin:0 0 10px;line-height:1.5;color:#b9c4dc}
+.sp-panel button{font:inherit;font-size:13px;color:#e3ebfb;border:1px solid #6f7fa6;background:#2b344d;padding:5px 9px;border-radius:4px;cursor:pointer}
+.sp-panel button:disabled{opacity:.5;cursor:default}
+.sp-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.sp-sum div{padding:9px 10px;border:1px solid #475372;border-radius:5px;background:#1f2536}
+.sp-sum small{display:block;color:#a3b0cc}.sp-sum b{font-size:18px;color:#e9f0ff}
+.sp-slot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid #3b4561;border-radius:5px;margin-bottom:6px;background:#1c2130}
+.sp-slot>b{min-width:64px;color:#dbe6ff}.sp-slot>span{flex:1 1 150px;color:#c3cde3}.sp-slot.shut{opacity:.55}
+.sp-panel table{width:100%;border-collapse:collapse;font-size:13px}.sp-panel th,.sp-panel td{padding:5px 8px;border-bottom:1px solid #333c55;text-align:left;white-space:nowrap}
+.sp-panel th{color:#a9bbe4}.sp-panel td.num,.sp-panel th.num{text-align:right;font-variant-numeric:tabular-nums}.sp-panel tr.me{background:#35415f}
+.sp-tools{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+`));
+  const hud=node('div');hud.id='sp-hud';hud.hidden=true;document.body.append(hud);
+  for(const type of ['pointerdown','mousedown','touchstart','click'])hud.addEventListener(type,event=>event.stopPropagation());
+  const line=node('div',null,'sp-line'),name=node('b'),clock=node('span',null,'sp-time'),quit=node('button','물러난다'),note=node('div'),bar=node('div',null,'sp-bar'),fill=node('i');
+  quit.type='button';quit.onclick=()=>{quit.blur();if(run&&!DLG&&confirm('첨탑에서 내려갑니다. 지금 층은 넘지 못한 것으로 남습니다. 내려갈까요?'))leave();};
+  line.append(name,clock,quit);bar.append(fill);hud.append(line,note,bar);
+  {
+    const hud0=drawHud;
+    drawHud=function(...args){
+      const result=hud0(...args),show=!!run&&inSpire()&&run.state!=='enter';
+      if(hud.hidden===show)hud.hidden=!show;
+      if(!show)return result;
+      const left=Math.max(0,run.limit-run.t),lord=run.lord,n=run.n,set=(el,text)=>{if(el.textContent!==text)el.textContent=text;};
+      set(name,`첨탑 ${n}층`);
+      set(clock,run.state==='ready'?`${Math.ceil(run.wait)}초 뒤 시작`:run.state==='next'?`${Math.ceil(run.wait)}초 뒤 ${n+1}층`:left.toFixed(1)+'초');
+      clock.classList.toggle('low',run.state==='fight'&&left<20);
+      set(note,isLord(n)?lord?`${lord.name} · ${Math.max(0,Math.ceil(100*lord.hp/lord.maxHp))}%${lord.wardT>0?' · 기를 둘렀다':''}`:'주인이 오고 있다':`벤 적 ${run.kills} / 100`);
+      const plain=isLord(n)&&!!lord&&!(lord.wardT>0);if(note.hidden!==plain)note.hidden=plain;if(bar.hidden!==isLord(n))bar.hidden=isLord(n);   /* 주인의 체력은 위쪽 큰 막대에 나온다 */
+      fill.style.width=(isLord(n)?lord?100*Math.max(0,lord.hp)/lord.maxHp:100:run.kills)+'%';
+      const el=typeof rgname!=='undefined'&&rgname,title='이계의첨탑 '+n+'층';if(el&&el.textContent!==title)el.textContent=title;
+      return result;
+    };
+  }
+  function makePanel(id,text){
+    const panel=node('dialog',null,'sp-panel'),head=node('header'),shut=node('button','닫기 (Esc)'),body=node('div',null,'sp-body'),title=node('h2',text);
+    panel.id=id;title.id=id+'-title';panel.setAttribute('aria-labelledby',title.id);shut.type='button';shut.onclick=()=>panel.close();
+    head.append(title,shut);panel.append(head,body);document.body.append(panel);
+    panel.addEventListener('keydown',event=>event.stopPropagation());
+    panel.addEventListener('keyup',event=>{keys[event.code]=false;event.stopPropagation();});
+    return {panel,body};
+  }
+  const sigil=makePanel('sigil-panel','문장'),ranks=makePanel('spire-ranks','첨탑 순위표');
+  const button=(text,fn,off)=>{const b=node('button',text);b.type='button';b.disabled=!!off;b.onclick=fn;return b;};
+  const won=v=>v.toLocaleString('ko-KR');
+  function renderSigils(){
+    const s=book(),sum=node('div',null,'sp-sum'),tools=node('div',null,'sp-tools');
+    for(const [key,[title]] of Object.entries(STATS)){const box=node('div'),count=Object.values(s.s).filter(v=>v===key).length;box.append(node('small',`${title} · ${count}칸`),node('b','+'+won(sigilSum(key))));sum.append(box);}
+    tools.append(button('첨탑 순위표',()=>{sigil.panel.close();openRanks();}));
+    const list=[];
+    for(let k=1;k<=SIGILS;k++){
+      const row=node('div',null,'sp-slot'),open=k<=openSlots(),now=s.s[k];
+      if(!open)row.classList.add('shut');
+      row.append(node('b',k*10+'층'));
+      row.append(node('span',!open?`${k*10}층의 주인을 이기면 열린다`:now?`${STATS[now][0]} +${won(STATS[now][2](k))}`:'비어 있다. 새길 곳을 고른다'));
+      if(open&&!now)for(const [key,[title,,f]] of Object.entries(STATS))row.append(button(`${title} +${won(f(k))}`,()=>{engrave(k,key);renderSigils();}));
+      if(now)row.append(button(`지우기 · 은자 ${won(rubCost(k))}`,()=>{
+        if(P.silver<rubCost(k)||!confirm(`${k*10}층의 문장을 지웁니다. 은자 ${won(rubCost(k))}을 쓰고, 지운 칸에는 다시 새길 수 있습니다. 지울까요?`))return;
+        P.silver-=rubCost(k);delete s.s[k];save();renderSigils();
+      },P.silver<rubCost(k)));
+      list.push(row);
+    }
+    const nodes=[node('p','첨탑의 10층마다 주인을 처음 이기면 문장 한 칸이 열립니다. 어디에 새길지는 직접 고릅니다. 같은 곳에 여럿을 새기면 두 번째부터 조금씩 약해집니다.'),sum,tools,...list];
+    if(TEST_MODE){
+      const t=node('div',null,'sp-tools');
+      t.append(button('시험판 · 첨탑 앞으로',()=>{const p=gatePoint();if(!p||M!==WORLD||INT||run)return;sigil.panel.close();P.x=p[0];P.y=p[1]+150;P.route=null;P.moveTo=null;cwx=P.x;cwy=P.y;}),
+        button('시험판 · 문장 아홉 칸 열기',()=>{s.top=Math.max(s.top,90);save();renderSigils();}),
+        button('시험판 · 첨탑 기록 지우기',()=>{Q.spire={top:0,t:{},s:{}};save();renderSigils();}));
+      nodes.push(t);
+    }
+    sigil.body.replaceChildren(...nodes);
+  }
+  function openSigils(){
+    if(!running||hardPause()||sigil.panel.open)return;
+    if(!opened()){toast('문장은 서막을 마치고 이계의첨탑에 올라야 열린다','#bfe0ff');return;}
+    closeOthers();renderSigils();sigil.panel.showModal();
+  }
+  const launch=button('문장',openSigils);launch.id='bsigil';launch.dataset.menuMark='紋';
+  {
+    const side0=sideCol;
+    sideCol=function(...args){
+      const result=side0(...args),anchor=$('byeongong')||$('btraining');
+      launch.hidden=!running;
+      if(!MOB&&anchor?.parentNode?.id==='sidecol'&&anchor.nextElementSibling!==launch)anchor.after(launch);
+      return result;
+    };
+    const hud1=drawHud;
+    drawHud=function(...args){const result=hud1(...args);if(launch.hidden===running)launch.hidden=!running;return result;};
+  }
+
+  /* ================= 신청 ================= */
+  function openGate(){
+    if(!opened()||DLG||CS||WAR||run||!P.alive)return;
+    P.moveTo=null;P.route=null;
+    const s=book(),n=s.top+1,lines=[];
+    if(!s.met){
+      s.met=1;save();
+      lines.push(['','검은 돌로 쌓은 탑이 구름 위까지 솟아 있다. 객잔 사람들 말로는 어느 새벽에 갑자기 서 있었다고 한다.'],
+        ['첨탑지기','이름을 적으시오. 이 탑은 이름을 적은 사람만 들인다오.'],
+        ['첨탑지기','층마다 백이 기다리고, 다섯 층마다 주인이 있소. 백은 2분, 주인은 3분. 시간이 다하면 탑이 사람을 뱉어 내오.'],
+        [ME,'꼭대기에는 무엇이 있지?'],
+        ['첨탑지기','백십 층에 옥좌가 하나 있다 하오. 거기까지 오른 사람이 없으니 나도 들은 말이오.']);
+    }
+    const next=n>SPIRE_TOP?null:n>=SPIRE_GATE&&!heaven()?0:n;
+    lines.push(next===null?['첨탑지기','백십 층에 그대의 이름이 있소. 더 오를 층이 없구려.']:next===0?['첨탑지기','그 위의 문은 아직 잠겨 있소. 큰 문의 일이 끝난 뒤에 다시 오시오. (제15장을 마치면 열린다)']:
+      ['첨탑지기',s.top?`${s.top}층까지 넘었구려. 넘은 층은 다시 오르지 않소. ${n}층부터요.`:'첫 층부터요. 환단은 문 앞에 두고 가시오.']);
+    const choices=[];
+    if(next)choices.push({label:`${next}층에 도전한다 · ${isLord(next)?(LORDS[next].name||LORDS[next].from().name)+' · 3분':zoneOf(next).name+' · 2분'}`,fn:()=>climb(next)});
+    if(TEST_MODE)choices.push({label:'시험판 · 층을 골라 오른다',fn:pickFloor});
+    choices.push({label:'첨탑 순위표를 본다',fn:()=>later(.05,openRanks)},{label:'물러난다 (Esc)',fn:()=>{}});
+    say(lines,null,choices);
+  }
+  function pickFloor(){
+    const grid=node('div',null,'sp-tools');
+    for(let n=1;n<=SPIRE_TOP;n++)if(n===1||n%5===0||n>=SPIRE_GATE||n%10===9)grid.append(button(n+'층',()=>{ranks.panel.close();climb(n);}));
+    ranks.body.replaceChildren(node('p','시험판에서만 층을 고를 수 있습니다. 고른 층부터 위로 이어서 오릅니다.'),grid);
+    if(!ranks.panel.open)ranks.panel.showModal();
+  }
+  addEventListener('keydown',event=>{
+    if(event.code!=='KeyE'||event.repeat||!running||paused()||document.querySelector('dialog[open]')||!nearGate()||!opened()||run)return;
+    openGate();event.preventDefault();event.stopImmediatePropagation();
+  },true);
+
+  /* ================= 순위표 ================= */
+  /* 무혼 → 오를 수 있는 층. 주인공으로 잰 난이도와 같은 자다 */
+  const REACH=[[0,2],[100,5],[200,8],[330,12],[470,17],[620,23],[950,34],[1610,48],[2155,59],[3280,74],[4300,90],[4710,99],[5200,100]];
+  const reach=w=>{let i=0;while(i<REACH.length-2&&w>REACH[i+1][0])i++;const [a,x]=REACH[i],[b,y]=REACH[i+1];return x+(y-x)*Math.max(0,Math.min(1,(w-a)/(b-a)));};
+  const chance=text=>{let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0)/4294967296;};
+  function npcRecord(row){
+    const id=row.n.id,hours=(Q.livingWorld?.seconds||0)/3600,luck=chance(id+'탑');
+    const age=1-Math.exp(-(hours*(.7+luck*.6)+Math.min(8,(Q.step||0)/8))/9);
+    const best=Math.max(1,Math.min(SPIRE_GATE-1,Math.floor(reach(row.w)*(.94+luck*.08)*(.78+.22*age))));
+    let secs=0;
+    for(let i=1;i<=best;i++)secs+=limitOf(i)*Math.max(.2,Math.min(.97,.26+.6*(i/best)**2.4+(chance(id+i)-.5)*.14-.05*age));
+    return {top:best,secs:Math.round(secs)};
+  }
+  function spireRows(){
+    const rows=rankList(),me=rows.find(r=>r.me),s=Q.spire||{top:0,t:{}};
+    const out=rows.filter(r=>!r.me&&r.n&&!r.n.res&&!r.n.soldier&&!r.n.gone7).map(r=>({...npcRecord(r),row:r,hid:rankRealmHidden(r,me)}));
+    if(s.top)out.push({top:s.top,secs:Math.round(Object.values(s.t||{}).reduce((a,b)=>a+b,0)),row:me,me:true});
+    out.sort((a,b)=>b.top-a.top||a.secs-b.secs);out.forEach((r,i)=>r.rk=i+1);
+    return out;
+  }
+  window.spireRows=spireRows;
+  function openRanks(){
+    if(!running||!opened())return;
+    const rows=spireRows(),mine=rows.find(r=>r.me),shown=rows.slice(0,200);
+    if(mine&&!shown.includes(mine))shown.push(mine);
+    const table=node('table'),head=table.createTHead().insertRow(),tbody=table.createTBody();
+    for(const [text,num] of [['순위',1],['소속'],['이름'],['경지'],['깬 층',1],['걸린 시간',1]]){const th=node('th',text,num?'num':'');th.scope='col';head.append(th);}
+    for(const r of shown){
+      const tr=tbody.insertRow(),x=r.row;if(r.me)tr.className='me';
+      const put=(text,cls,color)=>{const td=tr.insertCell();td.textContent=text;if(cls)td.className=cls;if(color)td.style.color=color;};
+      put(r.rk,'num');put([x.fac,x.sect].filter(Boolean).join(' · '));put(x.name);
+      put(r.hid?'??':r.me?currentRealmName():npcRealmLabel(x.r),'',r.hid?'#c7bfcf':realmColor(x.r,x.w));
+      put(r.top+'층','num');put(`${won(r.secs)}초`,'num');
+    }
+    const text=mine?`흑사천주 ${mine.rk}위 · ${mine.top}층까지 ${won(mine.secs)}초`:'흑사천주는 아직 이름을 올리지 않았습니다. 첨탑의 첫 층을 넘으면 오릅니다.';
+    ranks.body.replaceChildren(node('p',text+` · 이름을 올린 사람 ${won(rows.length)}명`),node('p','높이 오른 사람이 위에 섭니다. 같은 층이면 1층부터 그 층까지 싸운 시간을 모두 더해 빠른 사람이 앞섭니다. 세월이 지나 무혼이 오르면 다른 무림인의 기록도 오릅니다.'),table);
+    if(!ranks.panel.open)ranks.panel.showModal();
+  }
+  window.openSpireRanks=openRanks;
+  {
+    /* 무혼 순위 창에서도 볼 수 있다 */
+    const rank0=renderRank;
+    renderRank=function(...args){
+      const result=rank0.apply(this,args),tabs=$('ranktabs');
+      if(tabs&&opened())tabs.append(' ',Object.assign(button('이계의첨탑',()=>{$('rankw').hidden=true;openRanks();}),{className:'ghost sm'}));
+      return result;
+    };
+  }
+  window.SPIRE={keyAt,LORDS,climb,setFloor,leave,gatePoint,openGate,openRanks,openSigils,finish,isLord,npcRecord};
 }
 
 /* ===== Claude: zx_geomma_alive ===== */
