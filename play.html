@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 05:19:21 ae550ad · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 11:41:19 ab1a47c · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3381,7 +3381,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 05:19:21 ae550ad · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 11:41:19 ab1a47c · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -13787,12 +13787,12 @@ const livingLanes=[
   ['shinji','seal','bhm'],['shinji','seal','h_golem'],['shinji','sjs','nug'],['shinji','bcd','har']
 ];
 const livingWeapons={
-  chunggae:'spear',hermit:'fist',geomma:'sword',magyoju:'sword',yeonju:'spear',e4:'saber',
+  chunggae:'spear',hermit:'fist',geomma:'sword',magyoju:'fist',yeonju:'spear',e4:'saber',
   bingju:'sword',heukyeom:'spear',yeoncheong:'sword',general:'spear'
 };
 const livingLines=['fist','sword','saber','spear','axe'];
 const signatureIds={
-  chunggae:'spear17',magyoju:'sword16',hermit:'fist18',geomma:'sword18',
+  chunggae:'spear17',magyoju:'fist16',hermit:'fist18',geomma:'sword18',
   yeonju:'spear18',e4:'saber16',bingju:'sword19',heukyeom:'spear19',
   yeoncheong:'sword17',general:'spear16'
 };
@@ -23126,7 +23126,8 @@ GCOL[OUTER_GRADE]='#35f2d0';
    정파 한월·천원·태허 / 사파 풍진·석린·뇌정(여 적하) / 천령조정 건곤 / 흑월궁 무량 / 마교·구연 전용 복식.
    그림만 바꾼다. 장비·능력치·판정은 그대로다. 흑천과 황금단은 주인공 쪽 전용이라 여기서 쓰지 않는다.
    - 고유 그림이 있는 주요 인물, 황금단원, 노인 그림의 원로는 원래 모습을 지킨다.
-   - 그 무기를 든 그림이 없는 사람(예: 구연의 권, 흑월궁 여성의 도)은 원래 모습으로 그린다.
+   - 그 무기를 든 그림이 없는 사람은 원래 모습으로 그린다.
+   - 문주·장로 등 주요 인물 55명은 한 사람씩 따로 그린 옷(LEADERS)을 입는다. 무기가 다르면 원래 모습.
    - 새 그림은 art/npc-outfits (한 칸 280×200, 4열 3행), 남성 세트는 게임에 있던 것(한 칸 200×200). */
 {
   const MEN={'정파':['hanwol','cheonwon','taeheo'],'사파':['pungjin','seokrin','noejeong'],'천령조정':['geongon'],'흑월궁':['muryang']};
@@ -23134,18 +23135,33 @@ GCOL[OUTER_GRADE]='#35f2d0';
     '정파 여':{folder:'hanwol',lines:['fist','sword','saber','axe']},
     '사파 여':{folder:'jeokha',lines:['fist','sword','saber','spear','axe']},
     '천령조정 여':{folder:'geongon',lines:['saber','axe']},
-    '흑월궁 여':{folder:'muryang',lines:['sword','spear']},
-    '마교 여':{folder:'magyo-female',lines:['sword','spear']},
-    '마교 남':{folder:'magyo-male',lines:['sword','spear']},
-    '구연 여':{folder:'union-female',lines:['sword']},
-    '구연 남':{folder:'union-male',lines:['sword']}
+    '흑월궁 여':{folder:'muryang',lines:['sword','spear','fist','saber','axe']},
+    '마교 여':{folder:'magyo-female',lines:['sword','spear','fist','saber','axe']},
+    '마교 남':{folder:'magyo-male',lines:['sword','spear','fist','saber','axe']},
+    '구연 여':{folder:'union-female',lines:['sword','fist','saber','spear','axe']},
+    '구연 남':{folder:'union-male',lines:['sword','fist','saber','spear','axe']}
   };
   const LINES=new Set(['fist','sword','saber','spear','axe']);
   /* 여러 사람이 함께 쓰던 그림. 이 그림을 쓰던 사람만 새 옷을 입는다 */
   const SHARED=/^(supreme|merchant|soldier|soldierLine|commander|warlord|assassin|officer|coach|scholar|rose|frost|ice|fireLady|monkLady|veteranLady|traderLady|herbalist|villager|master|n_.*_concept|dis[MF]\d.*)$/;
-  /* 뒤의 열두 사람은 Codex가 한 사람씩 그리는 주요 인물이다. 그림이 다 오면 그때 넣는다 (사용자 2026-12-27) */
-  const KEEP=new Set(['old_cult_lord','sapa_lord','jin10',
-    'magyoju','chunggae','e4','geomma','sj_s1_master','yeonju','heukyeom','ma_el6','ma_el3','ma_s1_master','sj_s2_master']);
+  const KEEP=new Set(['sapa_lord','jin10']);
+  /* 주요 인물 고유 복식 (사용자 2026-12-27 「넣고 배포해」, 그림 Codex): 번호:[무기, 서 있는 키, 걷기 그림의 키, 여성]
+     무기 civilian 은 싸우지 않는 장로다. 파일은 leader-번호-무기.png, 걷기 그림이 있으면 leader-번호-walk.png */
+  const LEADERS={
+    magyoju:['fist',135,143],chunggae:['spear',145,146],geomma:['sword',151],yeonju:['spear',148],heukyeom:['spear',151],
+    e4:['saber',152,153,1],old_cult_lord:['sword',157],
+    ma_el0:['sword',134],ma_el1:['saber',135],ma_el2:['spear',147],ma_el3:['fist',146],ma_el4:['sword',140],ma_el5:['saber',147],
+    ma_el6:['spear',156,0,1],ma_el7:['fist',148],ma_el8:['sword',145],ma_el9:['saber',145],ma_el10:['spear',142],ma_el11:['fist',148],
+    ma_s1_master:['sword',151],ma_s2_master:['sword',148],ma_s3_master:['sword',138],
+    sj_s1_master:['sword',158],sj_s2_master:['sword',149],sj_s3_master:['sword',151],
+    yeonhwa_master:['sword',147],songhak_master:['sword',146],cloudgate_master:['sword',155],mukhyeon_master:['sword',147],
+    heukyeomgwan_master:['sword',134],goldriver_master:['sword',143],jyb_m:['sword',145,0,1],wpb_m:['saber',152],
+    amcheon_master:['sword',151],gwiwol_master:['sword',162],cheonroe_master:['sword',152],saryu_master:['sword',160],
+    tp_heukyeon_master:['sword',146],yugok_master:['sword',162],heuksae_master:['sword',135],jinyeom_master:['sword',137],
+    mawol_master:['sword',150],tp_unhae_master:['sword',149],tp_gowol_master:['sword',165],
+    e2:['saber',150],e3:['axe',157],e8:['spear',149],e11:['sword',152],
+    e1:['civilian',161],e5:['civilian',161],e6:['civilian',157],e7:['civilian',155],e9:['civilian',155],e10:['civilian',160,0,1],e12:['civilian',163]
+  };
   const REV={hanwol:'hanwol-motion2',cheonwon:'cheonwon-motion2',taeheo:'taeheo-motion2',seokrin:'seokrin-motion2',noejeong:'noejeong-motion2',geongon:'geongon-motion2',muryang:'muryang-motion2'};
   const HURT=new Set(['hanwol','cheonwon','pungjin','seokrin','noejeong']);
   const images=new Map();
@@ -23179,17 +23195,24 @@ GCOL[OUTER_GRADE]='#35f2d0';
     'hanwol-walk':140,'hanwol-fist':139,'hanwol-sword':136,'hanwol-saber':142,'hanwol-axe':142,
     'jeokha-walk':148,'jeokha-fist':148,'jeokha-sword':147,'jeokha-saber':144,'jeokha-spear':146,'jeokha-axe':144,
     'geongon-walk':151,'geongon-saber':149,'geongon-axe':145,
-    'muryang-walk':155,'muryang-sword':148,'muryang-spear':150,
-    'magyo-female-walk':156,'magyo-female-sword':146,'magyo-female-spear':146,
-    'magyo-male-walk':152,'magyo-male-sword':143,'magyo-male-spear':145,
-    'union-male-walk':147,'union-male-sword':131,'union-female-walk':156,'union-female-sword':144
+    'muryang-walk':155,'muryang-sword':148,'muryang-spear':150,'muryang-fist':154,'muryang-saber':150,'muryang-axe':149,
+    'magyo-female-walk':156,'magyo-female-sword':146,'magyo-female-spear':146,'magyo-female-fist':146,'magyo-female-saber':146,'magyo-female-axe':146,
+    'magyo-male-walk':152,'magyo-male-sword':143,'magyo-male-spear':145,'magyo-male-fist':143,'magyo-male-saber':143,'magyo-male-axe':143,
+    'union-male-walk':147,'union-male-sword':131,'union-male-fist':137,'union-male-saber':136,'union-male-spear':137,'union-male-axe':138,'union-female-walk':156,'union-female-sword':144,'union-female-fist':150,'union-female-saber':149,'union-female-spear':148,'union-female-axe':150
   };
   const MAN=168,WOMAN=158;
   const fit=(target,tall)=>tall?Math.max(.9,Math.min(1.28,target/tall)):1;
   const fitNew=name=>fit(/^(magyo|union)-male/.test(name)?MAN:WOMAN,NEW_TALL[name]);
   const fitOld=(folder,key)=>fit(MAN,OLD_TALL[folder]?.[SHEET_KEYS.indexOf(key)]);
+  /* 무릎을 굽힌 자세가 많아 너무 키우면 덩치가 커진다. 1.2배까지만 */
+  const leaderFit=(female,tall)=>Math.max(.95,Math.min(1.2,(female?WOMAN:MAN)/tall));
+  const LEADER_LOOK=new Map(Object.entries(LEADERS).map(([id,[line,tall,walk,female]])=>{
+    const file='leader-'+id+'-';
+    return [id,{leader:true,folder:'leader-'+id,line,sheet:file+line,size:leaderFit(female,tall),walk:walk?file+'walk':null,walkSize:walk?leaderFit(female,walk):1}];
+  }));
   function choose(row){
     const npc=row?.n;
+    if(npc&&!row.me&&LEADER_LOOK.has(npc.id))return LEADER_LOOK.get(npc.id);
     if(!npc||row.me||!row.sect||KEEP.has(npc.id)||/^gd_/.test(npc.id)||npc.seated||npc.res||npc.gone7)return null;
     if(!SHARED.test(paintedKey(npc)||''))return null;
     const line=livingWeapons[npc.id]||npc.look?.weapon;
@@ -23222,6 +23245,12 @@ GCOL[OUTER_GRADE]='#35f2d0';
     const step=Math.floor(Math.max(0,actor.walk||0)*1.6)%4;
     const strike=hit?Math.min(3,Math.floor(progress*4)):wind?1:2;
     const staggered=isStaggered(actor);
+    if(costume.leader){
+      const walking=moving&&!attacking&&!staggered,sheet=(name,size,col)=>({image:newSheet(name),size,width:280,col,still:!attacking&&!walking,staggered});
+      if(costume.line==='civilian')return sheet(costume.sheet,costume.size,walking?[1,2,3,2][step]:0);
+      if(walking&&costume.walk)return sheet(costume.walk,costume.walkSize,step);
+      return sheet(costume.sheet,costume.size,attacking?(actor.act>.17?1:strike):walking?[0,1,3,1][step]:0);
+    }
     if(costume.fresh){
       if(moving&&!attacking&&!staggered)return {image:newSheet(costume.folder+'-walk'),size:fitNew(costume.folder+'-walk'),width:280,col:step,staggered};
       return {image:newSheet(costume.folder+'-'+costume.line),size:fitNew(costume.folder+'-'+costume.line),width:280,col:attacking?strike:0,still:!attacking,staggered};
@@ -23235,14 +23264,25 @@ GCOL[OUTER_GRADE]='#35f2d0';
     return {image:oldSheet(costume.folder,'idle_'+costume.line),size:fitOld(costume.folder,'idle_'+costume.line),width:200,col:Math.floor(time*2+(actor.idlePhase||0))%4,staggered};
   }
 
+  /* 본편 전투의 동료와 연출 속 인물(hero())은 번호를 npc 에 글자로 들고 있다.
+     회상처럼 그림을 따로 지정한 장면과 크게 다친 그림은 그대로 둔다 */
+  function sceneLeader(actor){
+    const id=actor.npc;
+    if(typeof id!=='string'||!LEADER_LOOK.has(id))return null;
+    if(actor.dset)return null;
+    if(actor.artA&&actor.art===actor.artA)return id;
+    const npc=npcs.find(n=>n.id===id);
+    return npc&&actor.art===(ARTOF(npc.art,paintedKey(npc))||npc.art)?id:null;
+  }
   function draw(actor,x,y,scale=1){
     if(!running||!actor||actor===P||actor.dead||actor.beast||actor.illusionSkill||actor.illusionShadow||actor.seated)return false;
-    const id=actor.living?.id??actor.duelNpc?.id??actor.npc?.id??actor.id;
+    const id=typeof actor.npc==='string'?sceneLeader(actor):actor.living?.id??actor.duelNpc?.id??actor.npc?.id??actor.id;
     if(!id)return false;
-    const costume=costumeOf(id);
+    const costume=LEADER_LOOK.get(id)||costumeOf(id);
     if(!costume)return false;
     const line=actor.living?.line||livingWeapons[id]||actor.look?.weapon;
-    if(line!==costume.line)return false;
+    /* 싸우지 않는 장로는 무기를 들거나 싸우는 장면에서만 원래 모습으로 */
+    if(costume.line==='civilian'?line||actor.state==='act'||actor.state==='wind':line!==costume.line)return false;
     const [,direction]=faceDir(actor.face||0),row=direction===3?1:direction,mirror=direction===3;
     const {image,width,size,col,still,staggered}=frameOf(actor,costume);
     if(!image.complete||image.naturalWidth!==width*4||image.naturalHeight!==600)return false;
@@ -23263,6 +23303,20 @@ GCOL[OUTER_GRADE]='#35f2d0';
   const previous=drawPaintedCast;
   drawPaintedCast=function(actor,x,y,scale=1){
     return draw(actor,x,y,scale)||previous(actor,x,y,scale);
+  };
+  /* 본편 전투에서 쓰러진 모습도 같은 옷으로 */
+  const priorScene=drawWarActor;
+  drawWarActor=function(a){
+    const id=a.down&&!a.prop?sceneLeader(a):null,look=id&&LEADER_LOOK.get(id),image=look&&newSheet(look.sheet);
+    if(!image?.naturalWidth)return priorScene(a);
+    const [x,y]=toS(a.x,a.y);
+    if(x<-120||x>VW+120||y<-60||y>VH+180)return;
+    const k=86/183*look.size;
+    ctx.save();ctx.translate(x,y);
+    ctx.fillStyle='rgba(70,8,6,.42)';ctx.beginPath();ctx.ellipse(0,0,34*a.down,12*a.down,0,0,7);ctx.fill();
+    ctx.scale(a.dx||1,.78);ctx.rotate(-1.42*a.down);
+    ctx.drawImage(image,0,0,280,200,-140*k,(-190+80*a.down)*k,280*k,200*k);
+    ctx.restore();
   };
   window.npcOutfits={draw,choose,costumeOf};   /* zz_sect_arena.js 가 문파대전에서 먼저 쓴다 */
 }
