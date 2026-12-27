@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 15:56:14 d6c5a7d · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 16:33:10 f3898a8 · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3381,7 +3381,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 15:56:14 d6c5a7d · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 16:33:10 f3898a8 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -8930,11 +8930,11 @@ function nonArmorSetDrop(level){
 {
   const css=document.createElement('style');
   /* 왼쪽: 무기 · 삿갓 · 갑의 · 바지 · 신 / 오른쪽: 목걸이 · 옥패 · 반지 · 반지 */
-  const L=['weapon','hat','armor','pants','shoes'],Rt=['neck','acc','ring','ring2','goldenSymbol'];
+  const L=['weapon','hat','armor','pants','shoes'],Rt=['neck','acc','ring','ring2','goldenSymbol','firstToken'];
   css.textContent='#pdoll .eqi{height:74px!important;min-height:0!important;box-sizing:border-box;bottom:auto!important;right:auto!important;transform:none!important;}'+
     '#pdoll .eqi img{max-height:42px;}#pdoll .eqi small{font-size:10px;line-height:1.1;}'+
     L.map((s,i)=>`#pdoll .eqi.s_${s}{left:6px!important;top:${4+i*79}px!important;}`).join('')+
-    Rt.map((s,i)=>`#pdoll .eqi.s_${s}{left:calc(100% - 84px)!important;top:${4+i*79}px!important;}`).join('');
+    Rt.map((s,i)=>`#pdoll .eqi.s_${s}{left:calc(100% - 84px)!important;top:${4+i*66}px!important;height:63px!important;}`).join('')+'#pdoll .eqi.s_neck img,#pdoll .eqi.s_acc img,#pdoll .eqi.s_ring img,#pdoll .eqi.s_ring2 img,#pdoll .eqi.s_goldenSymbol img,#pdoll .eqi.s_firstToken img{max-height:36px;}';
   document.head.append(css);
   const old=renderInv;
   renderInv=function(...a){
@@ -14353,7 +14353,7 @@ const outsideOrdinaryGrowth=npc=>npc?.id==='gs_old'||npc?.id==='gs_m';
 function namedCultivationStage(id,rift){
   const plan=namedCultivationPlan[id];
   if(id==='sapa_lord'||id==='hyeolsu'){
-    const risen=['chunggae','magyoju'].every(rival=>namedProgressWongi(rival)>=REALM_AT[12]);
+    const risen=window.jinGrown?.()||['chunggae','magyoju'].every(rival=>namedProgressWongi(rival)>=REALM_AT[12]);   /* 막간은 세 해 뒤다: 그동안 두 사람도 올랐다 */
     return {floor:risen?plan.accession:plan.start,cap:risen?plan.late:plan.early,rate:plan.rate,unlockedByStory:true};
   }
   const milestones=plan.milestones;
@@ -14400,7 +14400,14 @@ function npcStoryCultivation(id,wongi){
 function namedCultivationFor(id){
   const offset=regionalMasterOffsets[id];
   if(Number.isFinite(offset))return {wongi:REALM_AT[7]+offset,realm:7};
-  if(id==='jinmujin'&&Q.riftSuccessorsAscended)return {wongi:REALM_AT[10],realm:10};
+  /* 진무진: 막간(zw_story_interlude.js)에서 청년으로 자라면 사공무(생사경 끝 2,154) 바로 아래, 비무에서 이기면 자연경으로 넘어선다.
+     그 전에는 아직 아이이므로 여느 무림인으로 셈한다. 지도의 번호는 jin10 이다 */
+  if(id==='jin10'&&window.jinGrown?.()){
+    /* 사공무의 바로 아래에서 시작해 그를 넘는다. 넘은 뒤에도 악호와 청연보다는 아래에 선다 */
+    const rivals=Math.min(...['chunggae','magyoju'].map(rival=>namedCultivationFor(rival).wongi-15));
+    const wongi=window.jinCrown()?Math.max(2165,Math.min(2230,rivals)):Math.min(2100,namedCultivationFor('sapa_lord').wongi-40);
+    return {wongi,realm:realmForWongi(wongi)};
+  }
   /* 전대 마교주는 이 성장표에 넣지 않는다: 멈춘 무혼이 ordinaryWongiLimit(일반 무림인 상한)을 끌어내리기 때문이다 (zw_old_cult_lord.js) */
   if(id==='old_cult_lord'&&window.oldCultLordCultivation)return window.oldCultLordCultivation();
   const original=namedProgressWongi(id);
@@ -16390,18 +16397,19 @@ function martialPowerLabel(g,stats){
 /* 시도 가격은 그 던전에서 버는 은자에 맞췄다: 한 마리 은자가 풍진 약 190 · 흑천 1,100~2,100 · 이계 16,000~24,000 (천외는 1,000만부터).
    melt = 0강 새것 하나를 녹이면 나오는 강화석, gift = 예전 규칙(여벌 하나로 확실히 +1)에서 모은 여벌 하나마다 한 번 더 얹어 주는 강화석 */
 const GEAR_ENH=Object.freeze({
-  wind:{label:'풍진',stoneName:'풍진석',coreName:'풍진정수',cost:[5,10,15,20],silver:[10000,11000,12000,13000],melt:20,gift:30,color:'#d6be84',rgb:'214,190,132'},
-  black:{label:'흑천',stoneName:'흑천석',coreName:'흑천정수',cost:[7,14,21,28],silver:[50000,55000,60000,65000],melt:20,gift:30,color:'#b078e6',rgb:'176,120,230'},
-  rift:{label:'이계',stoneName:'이계석',coreName:'이계정수',cost:[8,16,24,32],silver:[1000000,1100000,1200000,1300000],melt:30,gift:50,color:'#6eaaff',rgb:'110,170,255'}
+  wind:{label:'풍진',stoneName:'풍진석',coreName:'풍진정수',cost:[1,2,4,8],silver:[10000,11000,12000,13000],melt:2,gift:3,color:'#d6be84',rgb:'214,190,132'},
+  black:{label:'흑천',stoneName:'흑천석',coreName:'흑천정수',cost:[1,2,4,8],silver:[50000,55000,60000,65000],melt:2,gift:3,color:'#b078e6',rgb:'176,120,230'},
+  rift:{label:'이계',stoneName:'이계석',coreName:'이계정수',cost:[1,2,4,8],silver:[1000000,1100000,1200000,1300000],melt:2,gift:3,color:'#6eaaff',rgb:'110,170,255'}
 });
 for(const g of Object.values(GEAR_ENH))Object.assign(g,{chance:[.8,.6,.4,.2],coreBonus:.3});
 /* 이계 0.6% · 3% 는 사용자가 확정한 값이다. 1% · 5% 로 올렸다가 되돌렸다 (2026-12-27 「시간당 1개 나와야 정상 … 자주 나오는 것도 이상해」) */
 /* 풍진·흑천 1% · 5% → 0.2% · 1% (사용자 2026-12-27 「풍진·흑천도 낮춰줘」. 겹쳐 합성하지 않으니 부위마다 한두 개면 된다). 분당 40~50마리라 시간당 약 6개다 */
+/* 강화석은 1·2·4·8개, 드랍은 예전(일반 50% · 우두머리 3개)의 3분의 1 (사용자 2026-12-27 「강화재료가 너무 남아돈다」「풍진·흑천도 동일하게」). 녹이기도 같은 비율로 20~30 → 2. 정수 20%는 그대로다 */
 /* 한 마리마다: gear 1·2층 장비, stone 3층 강화석(우두머리는 stoneBoss 개), core 3층 우두머리의 정수 */
 const GEAR_RATE=Object.freeze({
-  wind:{gear:.002,gearBoss:.01,stone:.5,stoneBoss:3,core:.2},
-  black:{gear:.002,gearBoss:.01,stone:.5,stoneBoss:3,core:.2},
-  rift:{gear:.006,gearBoss:.03,stone:.5,stoneBoss:3,core:.2}
+  wind:{gear:.002,gearBoss:.01,stone:1/6,stoneBoss:1,core:.2},
+  black:{gear:.002,gearBoss:.01,stone:1/6,stoneBoss:1,core:.2},
+  rift:{gear:.006,gearBoss:.03,stone:1/6,stoneBoss:1,core:.2}
 });
 {
   const MAX=4,GAIN=[0,.10,.20,.32,.75],STATS=[['atk','공격'],['def','방어'],['hp','체력']];
@@ -16830,7 +16838,7 @@ function equipmentItemIcon(item,size=32){
 /* 80: 할 말(talk)이 없는 NPC에게 말을 걸면 게임이 멈추던 버그 (사용자 2026-12-16).
    9장 · 10장에서 더한 NPC(생존자 구소 · 진무진 등)에 talk 가 없었다. 앞으로 더하는 NPC도 여기서 받쳐 준다 */
 {
-  const LINES={sg9:'…아직도 눈을 감으면 그 붉은 하늘이 보입니다, 천주님.',jin10:'산길은 내가 지키고 있소. 걱정 마시오.'};
+  const LINES={sg9:'…아직도 눈을 감으면 그 붉은 하늘이 보입니다, 천주님.',jin10:'산길은 제가 지키고 있어요. 걱정 마세요.'};
   const prev=talkTo;
   talkTo=function(n,...args){
     if(n&&!mobs.includes(n)&&typeof n.talk!=='function')n.talk=SAY(n.name,[LINES[n.id]||'…무슨 일이오.']);
@@ -16902,7 +16910,7 @@ function critPower(){return 1.8+Math.max(0,critRaw()-(.911+1.2));}
     for(const r of window.CH_REPLAY||[]){
       if(!r.seen()&&!TEST_MODE)continue;
       const row=document.createElement('div');row.className='it';
-      const l=document.createElement('div');l.className='l';l.textContent=`제${r.ch}장 · ${r.name}`;
+      const l=document.createElement('div');l.className='l';l.textContent=(r.ch===15.5?'막간':`제${r.ch}장`)+` · ${r.name}`;
       const b=document.createElement('button');b.className='sm';b.textContent='영상 보기';
       b.onclick=()=>{close();replay(r);};
       const box=document.createElement('div');box.className='r';box.append(b);row.append(l,box);list.append(row);
@@ -19187,6 +19195,7 @@ setTimeout(boot,60);
      hub     의뢰판. need 개를 마치면 다음으로 갈 수 있다
      duel    bosses 와 결투. 쓰러지지 않고 무릎을 꿇었다 일어난다. 모두 합쳐 falls 번 꿇리면 끝 (15장). lose 를 적으면 천외경 초절정 전에는 한참 버티다 진다
      run     from → to 로 secs 초 안에 달아난다. chase 가 뒤쫓고 block 이 길을 막는다. 문(rift)이 그동안 좁아진다 (15장)
+   hold·rescue 에 soft 를 적으면 그 단계 적의 체력에 곱한다(막간).
    단계에 map:'던전 id' 를 적으면 강호가 아니라 그 지도에서 진행한다. 자리는 mapSites:{id:[칸x,칸y]},
      들어가는 곳은 gateSite(강호의 자리 id). 지도는 questEngine.maps 에 등록한다. scene 을 적으면 대화 뒤에 영상을 튼다(talk·go).
    저장: Q[key]={m:큰 단계, job:맡은 의뢰, jobs:{id:{i,done,saved,fail}}, w:물결, pick:{}, dk,db}
@@ -19210,7 +19219,10 @@ const questEngine={};
     guard:{mob:'clay',art:['rift_patrol'],name:'왕성 파수병',elite:'왕성 파수장'},
     /* 사람인 적(7장). mob 은 강호의 몹이고 수치는 base 로 정한다. sham 은 마교 옷을 입은 흑월궁 사람이다 */
     moon:{mob:'sjinf',human:true,art:['disM0_0_sj','disM1_0_sj','disM2_0_sj'],name:'흑월궁 검수',elite:'흑월궁 정예 검수',base:{hp:15000,atk:150,def:40}},
-    sham:{mob:'sjinf',human:true,art:['disM0_0_ma','disM1_0_ma','disM2_0_ma'],name:'가짜 마교도',elite:'가짜 마교 호법',base:{hp:13500,atk:142,def:36}}};
+    sham:{mob:'sjinf',human:true,art:['disM0_0_ma','disM1_0_ma','disM2_0_ma'],name:'가짜 마교도',elite:'가짜 마교 호법',base:{hp:13500,atk:142,def:36}},
+    /* 막간(15.5): 사파련을 나간 쇄골파, 태초인의 동굴을 지키는 돌 */
+    rogue:{mob:'sjinf',human:true,art:['disM0_0_brown','disM1_0_brown','disM2_0_brown'],name:'쇄골파 무인',elite:'쇄골파 두령',base:{hp:15000,atk:150,def:40}},
+    stone:{mob:'basalt',art:['rift_brute'],name:'돌이 된 파수',elite:'돌이 된 파수장'}};
   const maps=questEngine.maps=new Map();
   const onMap=st=>st?.map?M!==WORLD&&M.id===st.map:M===WORLD;
 
@@ -19551,8 +19563,35 @@ const questEngine={};
      처음에는 맞설 만하다. 시간이 가면 상대가 힘을 꺼내 상처가 아물고, 더 세게 치고, 덜 다친다.
      쓰러질 만큼 맞으면 악호가 끼어들어 다시 세운다. 싸운 시간이 secs 에 닿거나, 4분의 3을 넘겨 다시 쓰러지면 진다. */
   const STAGE=[{atk:1,guard:1,heal:0},{atk:1.18,guard:.62,heal:.006},{atk:1.38,guard:.34,heal:.014}];
+  /* 태초인의 시험 (duel 의 trial:{secs,least,hands,said,aid}, 사용자 2026-12-27)
+     이기는 싸움이 아니다. 상대가 힘을 단계마다 꺼내 끝내 밀리고, 주인공의 체력이 5%쯤 남으면 싸움이 멈춘다. 죽지 않는다.
+     least 초 전에는 쓰러져도 다시 세운다(aid). 버틴 시간 F.t 와 환영을 흔든 횟수 falls 로 outro(F) 의 말이 달라진다 */
+  const TRIAL=[{atk:1,guard:1,heal:0},{atk:1.12,guard:.72,heal:.002},{atk:1.26,guard:.48,heal:.005},{atk:1.45,guard:.28,heal:.009}];
+  function trialTick(c,st,dt){
+    const F=R.fight,e=R.foes[0];
+    if(R.over){
+      P.hp=Math.min(P.hp,Math.max(1,pMaxHp()*.05));P.auto=false;P.target=null;P.moveTo=null;
+      if(time-R.over>2.6)talkThen(st.outro(F),()=>{P.hp=pMaxHp();P.mp=pMaxMp();finish(c);});
+      return;
+    }
+    if(dist(e,P)<560)F.t+=dt;
+    const k=F.t/F.secs,stage=k<.3?0:k<.62?1:k<1?2:3;
+    if(stage>F.stage){F.stage=stage;shake=12;burst(e.x,e.y,26,e.col,260);e.kneel=0;e.hp=Math.max(e.hp,e.maxHp*.7);showTitle(...F.said[stage-1]);}
+    const now=TRIAL[stage];
+    F.push=1+Math.max(0,F.t-F.secs)/22;F.falls=e.falls;
+    e.atk=e.atk0*now.atk;e.guard=now.guard;if(!(e.kneel>0))e.hp=Math.min(e.maxHp,e.hp+e.maxHp*now.heal*dt);
+    R.bar=[st.t,`${F.hands[stage]} · 버틴 시간 ${Math.floor(F.t)}초`,e.hp/e.maxHp];
+    if(P.hp<=pMaxHp()*.05&&F.t>=F.least)trialEnd();
+  }
+  function trialEnd(){
+    R.over=time;shake=16;P.auto=false;P.target=null;P.moveTo=null;P.hp=Math.max(1,pMaxHp()*.05);
+    for(const f of R.foes){f.kneel=0;f.charging=false;f.state='idle';f.wm=false;}
+    projs=projs.filter(p=>!R.foes.includes(p.src));
+    showTitle('거기까지','주먹이 코앞에서 멈췄다');
+  }
   function losing(c,st,dt){
     const F=R.fight;
+    if(F.trial){trialTick(c,st,dt);return;}
     if(R.over){
       if(time-R.over>2)talkThen(st.outro,()=>{P.hp=pMaxHp();P.mp=pMaxMp();finish(c);});
       return;
@@ -19582,6 +19621,13 @@ const questEngine={};
     if(!F)return priorDie.apply(this,args);
     P.hp=1;
     if(R.over)return;
+    if(F.trial){
+      if(F.t>=F.least||F.help>=4){trialEnd();return;}
+      F.help++;P.hp=pMaxHp()*.6;P.inv=1.5;
+      for(const e of R.foes){const a=Math.atan2(e.y-P.y,e.x-P.x);moveEnt(e,Math.cos(a)*120,Math.sin(a)*120,false);e.state='idle';e.charging=false;e.cd=1.8;}
+      showTitle(R.foes[0].name,F.aid[Math.min(F.help,F.aid.length)-1]);
+      return;
+    }
     F.help++;
     if(F.help>=3&&F.t>=F.secs*.75){beaten();return;}
     P.hp=pMaxHp()*.6;P.inv=1.5;shake=14;
@@ -19593,7 +19639,7 @@ const questEngine={};
   const priorTag=tagText;
   tagText=function(x,y,text,color,...rest){
     const f=R.foes?.length&&R.foes.find(e=>e.undying&&!e.dead&&String(text).startsWith(e.name+' · '));
-    return f?priorTag.call(this,x,y,f.name+' · '+OUTER_SUPREME.name,OUTER_SUPREME.color,...rest):priorTag.call(this,x,y,text,color,...rest);
+    return f?priorTag.call(this,x,y,f.name+' · '+(f.shown?f.shown[0]:OUTER_SUPREME.name),f.shown?f.shown[1]:OUTER_SUPREME.color,...rest):priorTag.call(this,x,y,text,color,...rest);
   };
   /* 한 대의 몫을 묶는다: 강한 몸도 무시하지 못하고, 약한 몸도 한 방에 쓰러지지 않는다 */
   const priorHit=hitEnemy;
@@ -19609,7 +19655,7 @@ const questEngine={};
     if(!result||!(result.v>0))return result;
     if(defender===P&&attacker?.unbeaten){
       const most=pMaxHp()*(R.foes?.length>1?.58:1),stage=R.fight?.stage||0;   /* 둘이 함께 칠 때는 한 대가 가볍다 */
-      result.v=Math.round(most*Math.max(.04+.01*stage,Math.min(.085+.02*stage,result.v/most))*(.92+Math.random()*.16)/(1+.45*(R.fight?.help||0)));   /* 악호가 한 번 살릴 때마다 가벼워진다: 일방적으로 지지 않게 */
+      result.v=Math.round(most*Math.max(.04+.01*stage,Math.min(.085+.02*stage,result.v/most))*(.92+Math.random()*.16)*(R.fight?.push||1)/(1+.45*(R.fight?.help||0)));   /* 악호가 한 번 살릴 때마다 가벼워진다: 일방적으로 지지 않게 */
     }else if(attacker===P&&defender?.unbeaten){
       const cap=.03,share=result.v/defender.maxHp;
       result.v=Math.max(1,Math.round(defender.maxHp*cap*(1-Math.exp(-share/cap))*(defender.guard||1)));
@@ -19629,12 +19675,12 @@ const questEngine={};
         if(st.intro&&!R.told){R.told=true;talkThen(st.intro);return;}
         R.live=true;R.over=0;R.foes=[];
         /* 천외경 초절정에 닿기 전에는 이길 수 없다. 닿으면 예전처럼 무릎을 꿇려 이긴다 */
-        R.fight=st.lose&&P.wongi<OUTER_SUPREME.threshold?{t:0,help:0,stage:0,...st.lose}:null;const up=might(c,canonicalRealm(Math.max(6,P.realm||0)));
+        R.fight=st.trial?{t:0,help:0,stage:0,trial:true,falls:0,...st.trial}:st.lose&&P.wongi<OUTER_SUPREME.threshold?{t:0,help:0,stage:0,...st.lose}:null;const up=might(c,canonicalRealm(Math.max(6,P.realm||0)));
         for(const b of st.bosses){
           const at=spread(p,210,330)||p;
           const e=makeBoss({id:'qe_'+c.key+'_'+b.skin,name:b.name,x:at[0]/T-.5,y:at[1]/T-.5,realm:canonicalRealm(Math.max(6,P.realm||0)),
-            hp:Math.round(b.hp*up.hp),atk:Math.round(b.atk*up.atk),def:b.def||60,col:b.col||'#c0a890',look:{robe:'#4a4440',trim:'#1d1a18',s:b.s||1.8},art:b.art,riftSkin:b.skin,s:b.s||1.8,desc:b.desc});
-          Object.assign(e,{qe:true,keep:true,hostile:true,tm:'h',awake:true,met:true,talked:true,undying:true,falls:0,rival:b.rival},b.extra);
+            hp:Math.round(b.hp*up.hp),atk:Math.round(b.atk*up.atk),def:b.def||60,col:b.col||'#c0a890',...(b.human?{human:true,look:b.look}:{look:{robe:'#4a4440',trim:'#1d1a18',s:b.s||1.8},art:b.art,riftSkin:b.skin}),s:b.s||1.8,desc:b.desc});
+          Object.assign(e,{qe:true,keep:true,hostile:true,tm:'h',awake:true,met:true,talked:true,undying:true,falls:0,rival:b.rival},b.human?{duel:true}:{},b.extra);
           if(R.fight){e.unbeaten=true;e.hp=e.maxHp=Math.round(e.maxHp*.4);e.atk0=e.atk;e.rise=1;e.guard=1;}
           R.foes.push(e);R.units.push(e);mobs.push(e);
         }
@@ -19717,10 +19763,10 @@ const questEngine={};
         const room=(st.cap||8)-alive().length;
         if(room>0){
           const type=st.pool[Math.floor(Math.random()*st.pool.length)];
-          pack(c,type+':'+Math.min(2,room),p,360,520);
+          pack(c,type+':'+Math.min(2,room),p,360,520,{soft:st.soft||1});
         }
         if(st.surge&&R.spawned<st.surge.length&&R.t>st.secs*(R.spawned+1)/(st.surge.length+1)){
-          pack(c,st.surge[R.spawned++],p,380,520);toast('더 큰 무리가 밀려온다!','#ff9a7a');shake=7;
+          pack(c,st.surge[R.spawned++],p,380,520,{soft:st.soft||1});toast('더 큰 무리가 밀려온다!','#ff9a7a');shake=7;
         }
       }
       if(R.spawned>(s.hs||0)&&R.t>st.secs*(R.spawned+.6)/(st.surge.length+1)){s.hs=R.spawned;save();}
@@ -19786,7 +19832,7 @@ const questEngine={};
           at||=spread(p,220,420)||p;
           const who=person(at,{name:st.who||'갇힌 사람',wait:0,trapped:true});
           R.targets.push(who);
-          pack(c,typeof st.guard==='string'?st.guard:st.guard[i%st.guard.length],at,70,170,{hold:true,ward:i});
+          pack(c,typeof st.guard==='string'?st.guard:st.guard[i%st.guard.length],at,70,170,{hold:true,ward:i,soft:st.soft||1});
         }
       }
       R.t+=dt;
@@ -19843,7 +19889,7 @@ const questEngine={};
         const at=spread(p,230,360)||p,b=st.boss,up=might(c,canonicalRealm(Math.max(6,(P.realm||0)-1)));
         const e=makeBoss({id:'qe_'+c.key,name:b.name,x:at[0]/T-.5,y:at[1]/T-.5,realm:canonicalRealm(Math.max(6,(P.realm||0)-1)),
           hp:Math.round(b.hp*up.hp),atk:Math.round(b.atk*up.atk),def:b.def||60,col:b.col||'#c0a890',...(b.human?{human:true,look:b.look}:{look:{robe:'#4a4440',trim:'#1d1a18',s:b.s||1.8},art:b.art,riftSkin:b.skin}),s:b.s||1.8,desc:b.desc});
-        Object.assign(e,{qe:true,keep:true,hostile:true,tm:'h',awake:true,met:true,talked:true,...(b.human?{duel:true}:{})});
+        Object.assign(e,{qe:true,keep:true,hostile:true,tm:'h',awake:true,met:true,talked:true,...(b.human?{duel:true}:{})},b.extra);
         if(R.cast.some(a=>PEER[a.npc]))e.hp=e.maxHp=Math.round(e.maxHp*1.15);   /* 맞수가 곁에 있을 때 (unit 과 같다) */
         R.boss=e;R.units.push(e);mobs.push(e);engagedBoss=e;R.spawned=0;
         if(st.start)pack(c,st.start,p,300,470);
@@ -19922,6 +19968,8 @@ const questEngine={};
   }
   const gateOf=c=>site(c,c.gateSite);
   function enterMap(c,st){
+    if(M!==WORLD||time<(R.entering||0))return;   /* 문이 열리는 동안 한 번 더 들어가면 지도가 새로 만들어져 적이 사라진다 */
+    R.entering=time+2.5;
     const [x,y]=gateOf(c),d=DUNGEONS[st.map];
     d.x=x/T-.5;d.y=y/T-2.5;
     P.auto=false;P.farm=null;P.huntType=null;P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;R.away=false;
@@ -19946,6 +19994,7 @@ const questEngine={};
     if(questEngine.hold?.()){bar();return;}   /* 다음 장의 수련 조건이 남아 있다 (zw_growth_pacing.js) */
     if(st.k==='dungeon'){dungeonTick(c,st,s);bar();return;}
     if(!onMap(st)||INT||WAR){if(R.live||R.cast.length)clearRun();bar();return;}
+    if(R.ground!==M){if(R.live||R.cast.length)clearRun();R.ground=M;}   /* 같은 지도라도 다시 들어오면 적을 새로 세운다 */
     if(DLG||CS)return;
     const p=R.live&&R.center||(st.k==='escort'?(s.f&&R.path?R.path[Math.min(R.path.length-1,s.fi||0)]:site(c,st.from)):site(c,st.at||st.from));
     const d=Math.hypot(P.x-p[0],P.y-p[1]);
@@ -19985,8 +20034,8 @@ const questEngine={};
   function kneelDown(e){
     e.hp=1;
     if(e.kneel>0)return;
-    e.kneel=6.5;e.falls++;e.charging=false;e.state='idle';shake=13;
-    burst(e.x,e.y,22,e.col,240);toast(e.name+'이(가) 무릎을 꿇었다','#e6d2b0');
+    e.kneel=e.kneelFor||6.5;e.falls++;e.charging=false;e.state='idle';shake=13;
+    burst(e.x,e.y,22,e.col,240);toast(e.kneelText||e.name+'이(가) 무릎을 꿇었다','#e6d2b0');
   }
   const priorBoss=updBoss;
   updBoss=function(b,dt,...args){
@@ -19994,7 +20043,7 @@ const questEngine={};
     if(b.unbeaten&&R.over){b.hitT-=dt;b.state='idle';b.wm=false;b.charging=false;return;}
     if(b.kneel>0){
       b.kneel-=dt;b.hitT-=dt;b.state='idle';b.charging=false;
-      if(b.kneel<=0){b.hp=b.maxHp*(b.rise||.6);b.cd=.6;shake=11;toast(b.name+'이(가) 다시 일어선다','#ff9a7a');burst(b.x,b.y,16,b.col,200);}
+      if(b.kneel<=0){b.hp=b.maxHp*(b.rise||.6);b.cd=.6;shake=11;toast(b.riseText||b.name+'이(가) 다시 일어선다','#ff9a7a');burst(b.x,b.y,16,b.col,200);}
       return;
     }
     if(b.rival&&P.target!==b&&dist(b,P)>210&&!['wind','recover','act'].includes(b.state)){
@@ -20634,7 +20683,9 @@ const STORY_CH={
   13:{title:'제13장 · 원무의 길',max:5,job:46000,end:250000,open:()=>Q.step>=59&&(Q.ch12?.phase||0)>=6},
   /* 14·15장은 원래 장이 없다. 토막(ch14a · ch15a)이 장 전체이고, 끝나면 close 가 phase 를 1로 올린다 */
   14:{title:'제14장 · 총공세',max:1,job:50000,end:280000,open:()=>Q.step>=59&&(Q.ch13?.phase||0)>=5},
-  15:{title:'제15장 · 닫히는 문',max:1,job:54000,end:320000,open:()=>Q.step>=59&&(Q.ch14?.phase||0)>=1}
+  15:{title:'제15장 · 닫히는 문',max:1,job:54000,end:320000,open:()=>Q.step>=59&&(Q.ch14?.phase||0)>=1},
+  /* 15장과 16장 사이의 막간 (zw_story_interlude.js). 정수가 아니어서 앞 장을 다시 할 때 지워지지 않는다. short 는 단추에 적는 이름 */
+  15.5:{title:'막간 · 이름을 부르는 사람들',short:'막간',max:2,job:58000,end:360000,open:()=>Q.step>=59&&(Q.ch15?.phase||0)>=1}
 };
 const STORY_LAST=15;
 const STORY_ARCS=[];
@@ -20767,7 +20818,7 @@ function storyDungeon(d){
   start=function(...args){look=0;return begin.apply(this,args);};
 
   /* ---------- 다시 하기 · 시험판 바로 하기 ---------- */
-  const KEEP=()=>['step','war','riftStory','ch8x','ch9','ch10','ch11','ch12','ch13','ch14','ch15','taechoGiven',...STORY_ARCS.map(a=>a.key)];
+  const KEEP=()=>['step','war','riftStory','ch8x','ch9','ch10','ch11','ch12','ch13','ch14','ch15','ch15.5','taechoGiven',...STORY_ARCS.map(a=>a.key)];
   const stop=()=>{P.route=null;P.rgoal=null;P.moveTo=null;P.target=null;P.qa=null;P.auto=false;};
   function replay(ch){
     const back={};
@@ -20805,6 +20856,7 @@ function storyDungeon(d){
   /* 마지막 장까지 마친 뒤의 안내 */
   const text0=questText;
   questText=function(...args){
+    if(running&&Q&&storyPhase(15.5)>=2&&!questEngine.chapter())return '<b>막간 완료 · 이름을 부르는 사람들</b><div class="sub">「이계를 막아다오.」 닫힌 문 저편에서 누군가 문을 두드린다.</div><div class="sub">다음 이야기: 제16장 (준비 중)</div><div class="sub">이야기(J) 창에서 지난 장을 다시 하거나 토벌 의뢰를 맡을 수 있다.</div>';
     if(running&&Q&&storyPhase(15)>=1&&!questEngine.chapter())return '<b>제15장 완료 · 닫히는 문</b><div class="sub">큰 문은 닫혔다. 강호에 남은 작은 틈은 이계 사냥터에서 지킨다.</div><div class="sub">이야기(J) 창에서 지난 장을 다시 하거나 토벌 의뢰를 맡을 수 있다.</div>';
     return text0.apply(this,args);
   };
@@ -20826,7 +20878,7 @@ function storyDungeon(d){
       const r=document.createElement('div');r.className='r';
       const add=(text,fn)=>{const x=document.createElement('button');x.className='ghost sm';x.textContent=text;x.onclick=fn;r.append(x);};
       if(Q.storyReplay?.ch===ch)add('다시 하기 그만두기',()=>{quit();renderQL();});
-      else if(!Q.storyReplay&&(done||TEST_MODE))add(done?ch+'장 다시 하기':ch+'장 해 보기',()=>{
+      else if(!Q.storyReplay&&(done||TEST_MODE))add((book.short||ch+'장')+(done?' 다시 하기':' 해 보기'),()=>{
         if(!confirm(`${book.title}을(를) 처음부터 시작합니다. 무공·경지·재물은 그대로이고, 언제든 그만두면 원래 이야기로 돌아갑니다. 진행할까요?`))return;
         replay(ch);renderQL();
       });
@@ -22780,7 +22832,7 @@ const OUTER_FLOORS=[
 ];
 {
   /* 장비 0.3% · 3% 는 사용자가 확정한 값이다. 0.6% · 6% 로 올렸다가 되돌렸다 (2026-12-27 「시간당 1개 나와야 정상」) */
-  const RATE={gear:.003,gearBoss:.03,book:.0015,bookBoss:.05,stone:.50,stoneBoss:3,core:.20,daehwan:5};
+  const RATE={gear:.003,gearBoss:.03,book:.0015,bookBoss:.05,stone:1/6,stoneBoss:1,core:.20,daehwan:5};
   window.OUTER_RATE=RATE;
   const byId=new Map(OUTER_FLOORS.map(f=>[f.id,f]));
   const open=()=>TEST_MODE||window.outerEra();
@@ -22931,7 +22983,7 @@ const OUTER_FLOORS=[
     const section=document.createElement('section');section.className='it';section.style.display='block';section.dataset.outerFloors='1';
     const title=document.createElement('b');title.textContent='이계의층';
     const note=document.createElement('p');
-    note.textContent=open()?'층마다 우두머리가 45초 뒤 다시 나타납니다. 1층은 천외 무기·방어구, 2층은 천외 장신구(일반 0.3% · 우두머리 3%), 1·2층은 이계무공서와 기공진·무형검 비급(일반 0.15% · 우두머리 5%), 3층은 천외석(일반 50% · 우두머리 3개)과 천외정수(우두머리 20%)가 나옵니다. 없는 부위가 먼저 나오고, 가진 장비도 0강 새것으로 다시 나와 따로 강화할 수 있습니다.'
+    note.textContent=open()?'층마다 우두머리가 45초 뒤 다시 나타납니다. 1층은 천외 무기·방어구, 2층은 천외 장신구(일반 0.3% · 우두머리 3%), 1·2층은 이계무공서와 기공진·무형검 비급(일반 0.15% · 우두머리 5%), 3층은 천외석(일반 17% · 우두머리 1개)과 천외정수(우두머리 20%)가 나옵니다. 없는 부위가 먼저 나오고, 가진 장비도 0강 새것으로 다시 나와 따로 강화할 수 있습니다.'
       :'제15장 「닫히는 문」을 마치면 열립니다.';
     section.append(title,note);
     const inside=!!M?.outerFloor;
@@ -23020,8 +23072,9 @@ window.outerEra=()=>!!Q&&(!!Q.outerEra||!!Q.storyGot?.[15]||storyPhase(15)>=1);
   const stepRealm=realm=>realm<0?realm:realmForWongi(stepUp(REALM_AT[Math.floor(canonicalRealm(realm))]??0));
   window.outerStepWongi=wongi=>window.outerEra()?stepUp(wongi):wongi;
   window.outerStepRealm=(realm,id)=>window.outerEra()&&RISERS.has(id)?stepRealm(realm):realm;
-  /* 악호 · 청연 · 백설린 · 설화 · 서청운 · 진무진 · 강무영 · 단운혁 · 하은서, 그리고 자연경에서 멈추는 대장군 */
-  const RISERS=new Set(['magyoju','chunggae','bingju','e4','yeoncheong','jinmujin','heukyeong','gd_0','eunwol','general']);
+  /* 악호 · 청연 · 백설린 · 설화 · 서청운 · 강무영 · 단운혁 · 하은서, 그리고 자연경에서 멈추는 대장군.
+     진무진(jin10)은 막간 이야기에서 따로 자란다(62_named_cultivation) */
+  const RISERS=new Set(['magyoju','chunggae','bingju','e4','yeoncheong','heukyeong','gd_0','eunwol','general']);
   const GENERAL_TOP=3279;   /* 자연경의 끝 */
   const named0=namedCultivationFor;
   namedCultivationFor=function(id){
@@ -23083,7 +23136,7 @@ window.outerEra=()=>!!Q&&(!!Q.outerEra||!!Q.storyGot?.[15]||storyPhase(15)>=1);
    - 수치: 공격·방어·체력은 흑천 기본값 × 2.72 (이계 4강 = 1.5 × 1.75 = 2.625배보다 3.6% 높다). 나머지는 이계 장비의 1.1배.
      강화 상승폭은 다른 세트와 같다(+10 · 20 · 32 · 75%). 세트 효과 셋은 0강부터 모두 켜진다(79_enhance setLv).
    - 그림: 아이콘 13개와 다섯 무기를 든 몸 모두 Codex 그림이다(art/outer-equipment, 그리기는 25b_pj_hero) */
-const OUTER_ENH=Object.freeze({gain:[0,.10,.20,.32,.75],chance:[.8,.6,.4,.2],cost:[10,20,30,40],silver:[10000000,11000000,12000000,13000000],coreBonus:.3,max:4});
+const OUTER_ENH=Object.freeze({gain:[0,.10,.20,.32,.75],chance:[.8,.6,.4,.2],cost:[1,2,4,8],silver:[10000000,11000000,12000000,13000000],coreBonus:.3,max:4});
 const OUTER_GEAR=[...GSET_PARTS,'acc','neck','ring','ring2'].map(part=>'OW_'+part);
 /* 한 부위를 다섯 점까지 따로 가진다: OW_sword, OW_sword~2 … OW_sword~5. 강화 단계(Q.tEnh)도 번호마다 따로다 */
 const OUTER_COPIES=id=>[id,2,3,4,5].map((n,i)=>i?id+'~'+n:id);
@@ -23323,6 +23376,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
      무기 civilian 은 싸우지 않는 장로다. 파일은 leader-번호-무기.png, 걷기 그림이 있으면 leader-번호-walk.png */
   const LEADERS={
     magyoju:['fist',135,143],chunggae:['spear',145,146],geomma:['sword',151],yeonju:['spear',148],heukyeom:['spear',151],
+    first_man:['fist',150],sapa_rebel:['fist',147],sapa_lord:['saber',145],   /* 태초인의 환영 · 쇄골수 마달충 · 사공무 (막간, 있는 그림에 색을 새로 입혔다) */
     e4:['saber',152,153,1],old_cult_lord:['sword',157],
     ma_el0:['sword',134],ma_el1:['saber',135],ma_el2:['spear',147],ma_el3:['fist',146],ma_el4:['sword',140],ma_el5:['saber',147],
     ma_el6:['spear',156,0,1],ma_el7:['fist',148],ma_el8:['sword',145],ma_el9:['saber',145],ma_el10:['spear',142],ma_el11:['fist',148],
@@ -23387,6 +23441,11 @@ GCOL[OUTER_GRADE]='#35f2d0';
   /* 서막의 어린 악호. 그림이 정해지지 않아 상인 그림으로 나왔다 (사용자 2026-12-27).
      마교의 검은 도포를 입히고 어른의 .88 크기로 그린다. 전용 그림이 오면 sheet·walk 만 바꾼다 */
   LEADER_LOOK.set('okc_y',{leader:true,folder:'magyo-male',line:'sword',sheet:'magyo-male-sword',size:MAN*.88/143,walk:'magyo-male-walk',walkSize:MAN*.88/152});
+  /* 막간부터 자란 진무진 (zw_story_interlude.js 가 켜고 끈다). 그 전에는 아이 그림(91)이다 */
+  window.dressJin=on=>{
+    if(!on){LEADER_LOOK.delete('jin10');return;}
+    if(!LEADER_LOOK.has('jin10'))LEADER_LOOK.set('jin10',{leader:true,folder:'leader-jin10',line:'fist',sheet:'leader-jin10-fist',size:1.18,walk:'leader-jin10-walk',walkSize:1.09});
+  };
   function choose(row){
     const npc=row?.n;
     if(npc&&!row.me&&LEADER_LOOK.has(npc.id))return LEADER_LOOK.get(npc.id);
@@ -23465,7 +23524,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
   const bossOf=actor=>actor.warBoss&&LEADER_LOOK.has(actor.src7)?actor.src7:null;
   function draw(actor,x,y,scale=1){
     if(!running||!actor||actor===P||actor.dead||actor.beast||actor.illusionSkill||actor.illusionShadow)return false;
-    const id=typeof actor.npc==='string'?sceneLeader(actor):bossOf(actor)??actor.living?.id??actor.duelNpc?.id??actor.npc?.id??actor.id;
+    const id=typeof actor.npc==='string'?sceneLeader(actor):actor.outfit??bossOf(actor)??actor.living?.id??actor.duelNpc?.id??actor.npc?.id??actor.id;
     if(!id)return false;
     const costume=LEADER_LOOK.get(id)||costumeOf(id);
     if(!costume)return false;
@@ -23482,6 +23541,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
     ctx.translate(x,y);
     if(staggered){const waist=-85*k;ctx.translate(0,waist);ctx.rotate(mirror?.18:-.18);ctx.translate(0,-waist);}
     if(mirror)ctx.scale(-1,1);
+    if(actor.kneel>0)ctx.scale(1.05,.8);   /* 비무에서 무릎을 꿇은 동안 */
     if(lunge){if(row===1){ctx.translate(9*lunge*scale,0);ctx.rotate(.15*lunge);}else ctx.translate(0,(row===0?5:-5)*lunge*scale);}
     /* 서 있는 그림이 한 장뿐이라 발을 붙인 채 숨만 쉰다 */
     if(still&&!staggered)ctx.scale(1,1+.008*Math.sin(time*2.2+(actor.x||0)*.05));
@@ -23539,6 +23599,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
      들판에서는 새 옷인데 대화창에는 상인 그림이나 예전 얼굴이 나왔다. 전신 그림의 머리와 가슴을 잘라 쓴다.
      [머리 꼭대기, 머리 가운데] 는 앞을 보고 선 첫 칸에서 잰 점이다. 파일로 바로 열면 그림의 점을 읽을 수 없어 미리 재어 적었다 */
   const HEAD_AT={
+    jin10:[52,140],first_man:[41,140],sapa_rebel:[43,140],sapa_lord:[45,137],
     yeonju:[43,129],old_cult_lord:[33,139],geomma:[40,138],mukhyeon_master:[40,136],e1:[30,152],amcheon_master:[39,140],heukyeom:[43,133],
     chunggae:[45,130],magyoju:[54,138],e4:[38,137],e3:[33,128],jyb_m:[45,134],yeonhwa_master:[42,140],songhak_master:[40,140],
     cloudgate_master:[35,140],yugok_master:[29,135],heuksae_master:[55,140],gwiwol_master:[28,136],jinyeom_master:[52,136],
@@ -23566,7 +23627,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
   };
   const LINE_AT=['fist','sword','saber','spear','axe'];
   /* 이름 대신 자리로 적힌 말하는 사람 */
-  const CALLED={'남궁혁':'hermit','대장군':'general','진무진':'jin10','연주':'yeonju','마교주':'magyoju','교주':'magyoju','전대 교주':'old_cult_lord','전대 마교주':'old_cult_lord'};
+  const CALLED={'남궁혁':'hermit','대장군':'general','진무진':'jin10','태초인':'first_man','태초인의 환영':'first_man','마달충':'sapa_rebel','연주':'yeonju','마교주':'magyoju','교주':'magyoju','전대 교주':'old_cult_lord','전대 마교주':'old_cult_lord'};
   const leaderNames=new Map();
   function speakerId(who){
     if(!who||who===ME)return null;
@@ -23582,7 +23643,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
   function portraitOf(id){
     if(!id)return null;
     if(id==='okc_y'||id==='magyoju'&&pqOn())return {image:imageFor('npc-outfits/young-akho-face.png?rev=1')};
-    if(id==='jin10')return {image:imageFor('jinmujin/stand.png'),at:[47,97],span:76};
+    if(id==='jin10'&&!LEADER_LOOK.has(id))return {image:imageFor('jinmujin/stand.png'),at:[47,97],span:76};
     const costume=LEADER_LOOK.get(id)||costumeOf(id);
     if(!costume)return null;
     if(!costume.leader&&!costume.fresh){
@@ -23899,7 +23960,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
     const done=E.attempt(id,useCore);
     if(!done){toast('지금은 이 장비를 강화할 수 없습니다');return;}
     const won=done.won;
-    scene={mode:'charge',at:now(),id,next:done.id,from,won,cost,core:useCore,stones:Array.from({length:Math.min(24,cost)},(_,i)=>({a:i/Math.min(24,cost)*Math.PI*2+Math.random()*.3,r:150+Math.random()*70,d:Math.random()*.9,s:5+Math.random()*5}))};
+    scene={mode:'charge',at:now(),id,next:done.id,from,won,cost,core:useCore,stones:Array.from({length:Math.max(6,cost)},(_,i)=>({a:i/Math.max(6,cost)*Math.PI*2+Math.random()*.3,r:150+Math.random()*70,d:Math.random()*.9,s:5+Math.random()*5}))};
     live.textContent='';render();
     const mine=scene;setTimeout(()=>{if(scene===mine)reveal();},CHARGE*1000+80);   /* 화면이 가려져 그리기가 멈춰도 결과는 나온다 */
   }
@@ -24133,7 +24194,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
   const live=/^(OW|IR|T|Spj|ER|J|R|C\d)_/;
   const isGear=it=>!!it&&EQS2.includes(it.slot);
   const START_CLOTHES=['a_hm','p_mm','s_mh'];
-  const goneItem=it=>isGear(it)&&(retiredSetItem(it.id)||!live.test(it.id)&&!basicMerchantWeapons.includes(it.id)&&!START_CLOTHES.includes(it.id)&&it.id!=='golden_corps_symbol');
+  const goneItem=it=>isGear(it)&&(retiredSetItem(it.id)||!live.test(it.id)&&!basicMerchantWeapons.includes(it.id)&&!START_CLOTHES.includes(it.id)&&it.id!=='golden_corps_symbol'&&it.id!=='first_man_token');
   window.goneEquipment=id=>goneItem(ITEMS[id]);
 
   /* 우두머리가 떨구지 않는 고유 장비를 표에서 지운다 (dropItem 이 이미 막고 있던 것) */
@@ -24158,6 +24219,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
     if(id==='c_dh')return ['우두머리 처치 (확정 1개) · 환술 던전과 이계의층 우두머리는 5개','장 보상 · 의뢰 · 대장간 4단계부터 석백로가 판다'];
     if(id==='potion')return ['일반 몹 4% (던전 6.4%) · 정예 60% · 약방과 상점'];
     if(id==='golden_corps_symbol')return ['서막에서 황금단을 세우면 받는다'];
+    if(id==='first_man_token')return ['막간 「이름 없는 사람」에서 태초인의 시험을 치르면 받는다'];
     if(basicMerchantWeapons.includes(id))return ['대장간 · 무기 상인','잃어버리면 일반 몹에게서 6%로 다시 나온다'];
     if(/^Spj_/.test(id)){
       const main=[`천원심연 ${/_(acc|neck|ring2?)(~|$)/.test(id)?2:1}층 · 일반 0.2% · 우두머리 1% (부족한 부위부터)`];
@@ -24220,7 +24282,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
         row(list,`<b style="color:#ff9a8a">${d.boss.name}</b> <span class="st">${d.name} ${window.gearZoneOf(id)?'세 층':d.floors+'층'}</span>${small(d.rec||'')}${get}`,(d.x+.5)*T,(d.y+1.2)*T);
       }
       const door=DUNGEONS.outer_1;
-      if(door)row(list,`<b style="color:#ff9a8a">이계의층 우두머리</b> <span class="st">세 층</span>${small('1층 천외 무기·방어구 3% · 2층 천외 장신구 3% · 1·2층 이계무공서와 기공진·무형검 5% · 3층 천외석 3개와 천외정수 20%')}`,(door.x+.5)*T,(door.y+1.2)*T);
+      if(door)row(list,`<b style="color:#ff9a8a">이계의층 우두머리</b> <span class="st">세 층</span>${small('1층 천외 무기·방어구 3% · 2층 천외 장신구 3% · 1·2층 이계무공서와 기공진·무형검 5% · 3층 천외석 1개와 천외정수 20%')}`,(door.x+.5)*T,(door.y+1.2)*T);
       if(hermitKnown()||Q.step>=5){
         const h=townById('hermit');
         row(list,`<b style="color:#fff4b0">${hermitKnown()?'「패산군」 남궁혁':'이름 없는 노인'}</b> <span class="st">전투(R) · 이길수록 강해진다</span>`+
@@ -24238,7 +24300,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
         ['<b class="g8">흑천</b>','이계 던전과 장 보상 던전 1층 무기·방어구, 2층 장신구 · 일반 0.2% · 우두머리 1%'],
         ['<b class="g4">이계 장비</b>','환술 던전 1층 무기·방어구, 2층 장신구 · 분신 0.6% · 보스 3%'],
         ['<b class="g9">천외</b>','이계의층 1층 무기·방어구, 2층 장신구 · 일반 0.3% · 우두머리 3%'],
-        ['<b>강화석 · 정수</b>','각 던전의 3층 · 강화석은 일반 50%, 우두머리 3개 · 정수는 우두머리 20%'],
+        ['<b>강화석 · 정수</b>','각 던전의 3층 · 강화석은 일반 17%, 우두머리 1개 · 정수는 우두머리 20%'],
         ['<b class="g7">검성의 유품</b>','제8장 뒤 · 무기 다섯은 이름 없는 노인과 결투 · 장신구 넷은 요왕 4% 또는 제련 · 옷은 형상변환'],
         ['<b>그 밖의 장신구</b>','청류반지 · 일류 이하인 들판과 던전의 몹 0.5%<br>현철목걸이 · 화경 이상 우두머리 4%<br>이계의 심환 · 이계 던전 0.02%, 우두머리 0.1%'],
         ['<b>상승비급</b>','성장 이야기와 본편 보상 · 제4장부터 들판 0.5% · 던전 1.2% · 우두머리 60%'],
@@ -24255,12 +24317,12 @@ GCOL[OUTER_GRADE]='#35f2d0';
     },
     set(list){
       const at=id=>[(DUNGEONS[id].x+.5)*T,(DUNGEONS[id].y+1.2)*T];
-      note(list,'아래로 갈수록 세다. 부족한 부위부터 나오고, 4강을 가졌어도 0강 새것이 계속 나온다. 네 세트 모두 1층 무기·방어구, 2층 장신구, 3층 강화석이다. 강화 제단에서 4강까지 올린다 (성공 80 · 60 · 40 · 20%, 정수를 쓰면 +30%, 실패해도 단계는 그대로). 남는 새것은 강화석으로 녹일 수 있다.');
+      note(list,'아래로 갈수록 세다. 부족한 부위부터 나오고, 4강을 가졌어도 0강 새것이 계속 나온다. 네 세트 모두 1층 무기·방어구, 2층 장신구, 3층 강화석이다. 강화 제단에서 4강까지 올린다 (강화석 1 · 2 · 4 · 8개, 성공 80 · 60 · 40 · 20%, 정수를 쓰면 +30%, 실패해도 단계는 그대로). 남는 새것은 강화석으로 녹일 수 있다.');
       row(list,'<b>철혈</b> <span class="st">시작</span>'+small('들판과 천원심연 이전 던전 · 일반 0.9% · 정예 4%')+small('무기 다섯 · 갑의 · 삿갓 · 바지 · 신'));
       row(list,'<b class="g3">풍진</b> <span class="st">천원심연</span>'+small('일반 0.2% · 우두머리 1% · 비무 첫 승리(무기) · 보물 상자 · 강화 한 번에 풍진석 5~20개, 은자 1만부터')+small('무기 다섯 · 옷 네 부위 · 옥패 · 목걸이 · 음양 반지'),...at('cheonwon'));
       row(list,'<b class="g8">흑천</b> <span class="st">이계 던전</span>'+small('일반 0.2% · 우두머리 1% · 강화 한 번에 흑천석 7~28개, 은자 5만부터 · 현무암계(화경부터) · 적토계 · 회백계(현경부터) · 장 보상 던전')+small('무기 다섯 · 옷 네 부위 · 장신구 넷'),...at('basalt_north'));
       row(list,'<b class="g4">이계</b> <span class="st">환술 던전</span>'+small('분신 0.6% · 보스 3% · 강화 한 번에 이계석 8~32개, 은자 100만부터 · 제11장 「열리는 문」 뒤 자연경 · 무혼 2,465부터')+small('무기 다섯 · 옷 네 부위 · 장신구 넷'));
-      row(list,'<b class="g9">천외</b> <span class="st">이계의층</span>'+small('1층 무기·방어구, 2층 장신구 · 일반 0.3% · 우두머리 3% · 제15장 「닫히는 문」 뒤')+small('강화 한 번에 천외석 10~40개, 은자 1,000만부터 · 없는 부위가 먼저 나오고, 가진 장비도 0강 새것으로 다시 나온다. 한 점씩 따로 강화해 옷장에 넣을 수 있다'));
+      row(list,'<b class="g9">천외</b> <span class="st">이계의층</span>'+small('1층 무기·방어구, 2층 장신구 · 일반 0.3% · 우두머리 3% · 제15장 「닫히는 문」 뒤')+small('강화 한 번에 천외석 1·2·4·8개, 은자 1,000만부터 · 없는 부위가 먼저 나오고, 가진 장비도 0강 새것으로 다시 나온다. 한 점씩 따로 강화해 옷장에 넣을 수 있다'));
       row(list,'<b class="g7">검성의 유품</b>'+small('제8장 뒤 · 무기 다섯은 이름 없는 노인과 결투(생사경부터) · 장신구 넷은 요왕 4% 또는 제련'));
       note(list,`${GONE_SETS}은 이제 나오지 않는다.`);
     }
@@ -24407,7 +24469,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
     const section=document.createElement('section');section.className='it';section.style.display='block';section.dataset.gearFloors='1';
     const title=document.createElement('b');title.textContent=inside?DUNGEONS[inside].name+' · 층 옮기기':'풍진 · 흑천 · 이계 던전의 자동 사냥';
     const note=document.createElement('p');
-    note.textContent='1층은 무기와 방어구, 2층은 장신구, 3층은 강화석(일반 50% · 우두머리 3개)과 정수(우두머리 20%)가 나옵니다. 아래층일수록 조금 더 세고 은자도 더 줍니다.';
+    note.textContent='1층은 무기와 방어구, 2층은 장신구, 3층은 강화석(일반 17% · 우두머리 1개)과 정수(우두머리 20%)가 나옵니다. 아래층일수록 조금 더 세고 은자도 더 줍니다.';
     section.append(title,note);
     /* 들판에서는 던전이 스무 곳이 넘으므로 접어 둔다 */
     const folded=document.createElement('details'),more=document.createElement('summary');more.textContent='던전과 층 고르기';more.style.cursor='pointer';folded.append(more);
@@ -24471,7 +24533,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
    - 1~99층: 잡졸 100마리(2분). 5층마다 중간 보스, 10층마다 보스(3분). 100~109층은 이계의 열 사람, 110층은 이계의 왕.
      열 사람과 왕은 탑이 비춘 「그림자」다. 본인은 16장 이후를 위해 남긴다. 100층부터는 15장을 마쳐야 오른다.
    - 이미 깬 층은 다시 도전하지 않는다. 언제나 깬 층의 다음 층부터다.
-   - 신청은 들판의 첨탑 문 앞에서만 한다. 자동 이동도 메뉴 입장도 없다. 실패하면 문 앞으로 내려온다.
+   - 들어가는 것은 들판의 첨탑 문 앞에서만 한다. 문 앞에 서면 「진입하기」 단추가 뜨고, 메뉴의 「이계의첨탑」은 문 앞까지 걸어가 준다(사용자 2026-12-27). 실패하면 문 앞으로 내려온다.
    - 보상은 10층마다 열리는 문장 한 칸뿐이다. 잡졸은 은자도 물건도 주지 않는다.
    - 탑 안에서는 환단을 쓸 수 없다. 층에 오를 때마다 체력과 내공이 가득 찬다.
    - 난이도: 천외경 절정 · 천외 4강 한 벌 · 내실을 모두 마친 몸이 100층에서 겨우 진다. 천외경 초절정(5,200)에 닿으면 넘는다.
@@ -24630,7 +24692,6 @@ const SPIRE_KEYS=[
       if(p&&M===WORLD&&!INT&&opened()){
         const [sx,sy]=toS(p[0],p[1]);
         if(sx>-200&&sx<VW+200&&sy>-60&&sy<VH+560)tagText(sx,sy-104,'이계의첨탑','#cfe0ff',top()?`깬 층 ${top()} · 다음 ${Math.min(SPIRE_TOP,top()+1)}층`:'아직 오르지 않았다');
-        if(nearGate()&&!paused()&&$('prompt').hidden)showPrompt(sx,sy-134,'E · 첨탑에 도전을 신청한다');
       }
       return result;
     };
@@ -25023,8 +25084,72 @@ const SPIRE_KEYS=[
   }
   addEventListener('keydown',event=>{
     if(event.code!=='KeyE'||event.repeat||!running||paused()||document.querySelector('dialog[open]')||!nearGate()||!opened()||run)return;
-    openGate();event.preventDefault();event.stopImmediatePropagation();
+    enterGate();event.preventDefault();event.stopImmediatePropagation();
   },true);
+
+  /* 문 앞의 단추. 태블릿에는 E 키가 없으므로 이것이 들어가는 길이다. 처음에는 첨탑지기의 말을 듣고, 그 뒤로는 바로 들어간다 */
+  const nextFloor=()=>{const n=top()+1;return n>SPIRE_TOP||n>=SPIRE_GATE&&!heaven()?0:n;};
+  function enterGate(){
+    if(!nearGate()||!opened()||run||paused())return;
+    if(!Q.spire?.met||!nextFloor())openGate();else climb(nextFloor());
+  }
+  document.head.append(node('style',`
+#sp-gate{position:fixed;left:50%;bottom:27%;transform:translateX(-50%);z-index:41;display:flex;gap:8px;align-items:stretch}
+#sp-gate[hidden]{display:none}
+#sp-gate button{font:inherit;cursor:pointer;touch-action:manipulation;color:#eef3ff;background:#2b344d;border:1px solid #8fa3d2;border-radius:7px;padding:10px 14px;font-size:14px;white-space:nowrap}
+#sp-gate button:first-child{font-size:19px;font-weight:800;padding:13px 24px;color:#fff3d6;background:#6a4517;border-color:#ffce6b}
+#sp-gate button:focus-visible{outline:2px solid #ffe0a0}
+    /* 낮은 화면에서는 단추가 아래의 비전 칸을 덮지 않게 조금 좁힌다 */
+    @media(max-height:820px){body:not(.mob) #sidecol{gap:3px!important}body:not(.mob) #sidecol button{min-height:24px;padding:1px 5px}}`));
+  const door=node('div');door.id='sp-gate';door.hidden=true;document.body.append(door);
+  for(const type of ['pointerdown','mousedown','touchstart','click'])door.addEventListener(type,event=>event.stopPropagation());
+  const enterButton=button('진입하기',()=>{enterButton.blur();enterGate();}),talkButton=button('첨탑지기와 이야기',()=>{talkButton.blur();openGate();});
+  door.append(enterButton,talkButton);
+  {
+    const hud2=drawHud;
+    drawHud=function(...args){
+      const result=hud2(...args),show=running&&opened()&&!run&&P.alive&&nearGate()&&!paused()&&!document.querySelector('dialog[open]');
+      if(door.hidden===show)door.hidden=!show;
+      if(show){const n=nextFloor(),text='진입하기'+(n?` · ${n}층`:'')+(MOB?'':' (E)');if(enterButton.textContent!==text)enterButton.textContent=text;}
+      return result;
+    };
+  }
+  /* 메뉴의 바로가기: 문 앞까지 스스로 걸어간다 */
+  function goSpire(){
+    if(!running||!P.alive||DLG||CS||run)return;
+    if(!opened()){toast('이계의첨탑은 서막을 마친 뒤에 갈 수 있다','#bfe0ff');return;}
+    if(WAR||questEngine.R.live){toast('싸움이 끝난 뒤에 갈 수 있다','#bfe0ff');return;}
+    const walk=()=>{
+      const p=gatePoint();if(!p||M!==WORLD||INT)return;
+      P.qa=null;P.huntType=null;P.farm=null;P.auto=false;
+      if(nearGate()){toast('첨탑의 문 앞이다','#bfe0ff');return;}
+      closeOthers();document.body.classList.remove('mmenu');
+      routeTo2({x:p[0],y:p[1]+120},'이계의첨탑으로 간다 · 움직이면 멈춘다');
+    };
+    if(INT){exitBuilding();later(1.2,walk);return;}
+    if(M!==WORLD){
+      if(!confirm('지금 있는 던전에서 나가 이계의첨탑으로 갑니다. 갈까요?'))return;
+      exitDungeon();later(1.2,walk);return;
+    }
+    walk();
+  }
+  const path=button('이계의첨탑',goSpire);path.id='bspire';path.dataset.menuMark='塔';
+  {
+    const side1=sideCol;
+    sideCol=function(...args){
+      const result=side1(...args);
+      if(!MOB&&launch.parentNode?.id==='sidecol'&&launch.nextElementSibling!==path)launch.after(path);
+      return result;
+    };
+    const hud3=drawHud;
+    drawHud=function(...args){
+      const result=hud3(...args);if(path.hidden===running)path.hidden=!running;
+      /* 모바일 · 태블릿: ☰ 메뉴의 연공 옆 */
+      const anchor=MOB&&(!launch.isConnected||!path.isConnected)&&($('byeongong')||$('btraining'));
+      if(anchor?.isConnected){launch.className=path.className=anchor.className;anchor.after(launch,path);}
+      return result;
+    };
+  }
 
   /* ================= 순위표 ================= */
   /* 무혼 → 오를 수 있는 층. 주인공으로 잰 난이도와 같은 자다 */
@@ -25074,7 +25199,544 @@ const SPIRE_KEYS=[
       return result;
     };
   }
-  window.SPIRE={keyAt,LORDS,climb,setFloor,leave,gatePoint,openGate,openRanks,openSigils,finish,isLord,npcRecord};
+  window.SPIRE={enterGate,goSpire,keyAt,LORDS,climb,setFloor,leave,gatePoint,openGate,openRanks,openSigils,finish,isLord,npcRecord};
+}
+
+/* ===== Claude: zw_story_interlude ===== */
+/* 막간 · 이름을 부르는 사람들 (15장과 16장 사이, 사용자 2026-12-27 "구성대로 만들어봐~")
+   토막 둘로 되어 있다. STORY_CH 의 번호는 15.5, 진행은 Q['ch15.5'].phase.
+     ch15b (phase 0) 진무진: 큰 문이 닫히고 세 해. 청년이 된 진무진이 사공무를 넘어 사파의 1인자가 된다.
+     ch15c (phase 1) 태초인의 동굴: 원무보다 앞서 맨 처음 문을 막은 이름 없는 사람의 환영과 겨룬다.
+   지킬 것
+     · 사공무는 생사경 끝(2,154)에서 멈춘 채 물러난다. 죽지도, 망신당하지도 않는다. 사파련의 살림은 계속 맡는다.
+     · 태초인과의 싸움은 시험이다. 이기지 못한다. 체력 5%쯤에서 멈추고 징표는 누구나 받는다(zw_quest_engine 의 trial).
+       오래 버틴 사람에게는 말이 달라질 뿐이다.
+     · 태초무공은 원무가 지은 것이 아니라 태초인의 손자국을 원무가 풀어 적은 것이다.
+     · 「이계를 막아다오」가 16장의 시작이 된다.
+   적의 세기: ch15b 의 적은 사람이라 흑천·이계 장비의 이계 추가 피해가 붙지 않는다. 15장과 같은 tough [2,5] 를 주면 한 물결이 3분을 넘고
+     지키기·구출은 깰 수 없었다. 그래서 [.6,1.8] 이고, 지키기·구출의 적은 soft(체력 배수)로 한 번 더 줄였다(2026-12-27 자동 전투로 잼).
+   진무진의 모습·무혼은 저장값을 따로 두지 않고 진행에서 셈한다: jinGrown() 청년(무혼 2,100) · jinCrown() 1인자(2,230). 62번 파일이 읽는다. */
+{
+  const STEP_GROWN=1,STEP_CROWN=13;   /* ch15b 의 단계 번호. 단계를 더하거나 빼면 같이 고친다 */
+  const m=()=>Q?.ch15b?.m||0;
+  window.jinGrown=()=>!!Q&&storyPhase(15)>=1&&(storyPhase(15.5)>=1||m()>=STEP_GROWN);
+  window.jinCrown=()=>window.jinGrown()&&(storyPhase(15.5)>=1||m()>=STEP_CROWN);
+  livingWeapons.jin10='fist';
+
+  /* ---------- 진무진과 사공무의 모습 ---------- */
+  const GROWN={robe:'#26323c',trim:'#b08a50',hair:'#141414',longhair:true,weapon:'fist',kind:'musa'};
+  const TALK={
+    grown:['아침마다 해가 뜨는지 확인하던 버릇은 아직 있어요. 이제는 그냥 해가 좋아서요.','주먹 하나에 이름 하나예요. 천 번을 지르면 하루가 가요.','스승님은 산에서 안 내려오세요. 연기가 매워서 그렇대요.'],
+    crown:['1인자라고 불러도 밥은 제가 해요. 스승님은 국을 자꾸 태우시거든요.','사 맹주님이 아침마다 장부를 보내세요. 주먹보다 이게 더 어려워요.','문이 다시 열리면 이번에는 제가 앞에 설게요. 거기 길은 제가 제일 잘 알아요.'],
+    lord:['자리에서 내려오니 밥이 맛있소. 그동안 무슨 맛으로 먹었는지 모르겠소.','쌀값은 내가 보고, 싸움은 그 녀석이 보오. 이제야 간이 맞소.','등 뒤에 천 명을 업고 오는 주먹을 무슨 수로 막겠소. 졌는데 속이 시원하더군.']
+  };
+  const baseTitle=(n,text)=>{
+    if(n.title0!=null)n.title0=text;
+    n.title=text+((n.title||'').match(/ · 문도 \d+명$/)?.[0]||'');
+  };
+  let child=null;
+  function dress(){
+    const stage=window.jinCrown()?2:window.jinGrown()?1:0;
+    window.dressJin?.(stage>0);
+    const jin=npcs.find(n=>n.id==='jin10');
+    if(jin&&jin.stage!==stage){
+      if(!stage&&jin.stage==null)child={look:jin.look};
+      child||={look:jin.look};
+      jin.stage=stage;
+      jin.look=stage?GROWN:child.look;
+      if(typeof LOOKBY==='object')LOOKBY[jin.name]=jin.look;
+      baseTitle(jin,['패산군의 제자','패산군의 제자 「천명권」','사파의 1인자 「천명권」 · 패산군의 제자'][stage]);
+      jin.talk=stage?SAY('진무진',TALK[stage===2?'crown':'grown']):undefined;
+      jin.realm=stage?namedCultivationFor('jin10').realm:3;
+      RANK=null;
+    }
+    const lord=npcs.find(n=>n.id==='sapa_lord');
+    if(lord&&!!lord.stepped!==(stage===2)){
+      lord.oldTalk||=lord.talk;lord.stepped=stage===2;
+      baseTitle(lord,stage===2?'사파련 총맹주 「혈천패왕」 · 사파의 큰살림':'사파련 총맹주 「혈천패왕」 · 사파의 1인자');
+      lord.talk=stage===2?SAY('사공무',TALK.lord):lord.oldTalk;
+      RANK=null;
+    }
+  }
+  const setup0=setupNpcs;
+  setupNpcs=function(...args){
+    const result=setup0.apply(this,args);
+    try{if(Q)dress();}catch(error){console.error('[interlude]',error);}
+    return result;
+  };
+
+  /* ---------- 태초인의 징표: 황금단 상징 아래의 새 칸 ---------- */
+  const TOKEN='first_man_token',SLOT='firstToken';
+  EQS2.push(SLOT);
+  SLOTN[SLOT]='태초인의 징표';
+  ITEMS[TOKEN]={id:TOKEN,name:'태초인의 징표',slot:SLOT,g:5,quest:true,uniq:true,leg:true,atk:14,def:10,hp:500,acc:3,eva:2,
+    desc:'맨 처음 문을 막은 사람의 손자국이 눌린 돌패. 손을 대면 자국이 꼭 맞는다.'};
+  function giveToken(){
+    if(Q.firstTokenGranted)return false;
+    P.equip[SLOT]=TOKEN;Q.firstTokenGranted=true;
+    return true;
+  }
+  {
+    const icon=drawIcon;
+    drawIcon=function(item,...args){return item?.id===TOKEN?patchArtUrl('npc-outfits/first-man-token.png'):icon(item,...args);};
+    const drop=dropBag;
+    dropBag=function(index,...args){
+      if(P.bag[index]===TOKEN){toast('태초인의 징표는 버릴 수 없습니다.');return;}
+      return drop(index,...args);
+    };
+  }
+
+  /* ---------- 태초인의 동굴 ---------- */
+  const CAVE='first_cave',N0=136;
+  const ROOM={mouth:[16,100,8],hands:[34,78,11],split:[62,92,12],mural:[60,54,11],deep:[90,68,13],heart:[114,38,14]};
+  const LINKS=[['mouth','hands'],['hands','split'],['hands','mural'],['split','deep'],['mural','deep'],['deep','heart']];
+  let cave=null;
+  function buildCave(){
+    const n=N0,tiles=new Uint8Array(n*n).fill(TL.MOUNT),reg=new Uint8Array(n*n).fill(10),dist=new Int32Array(n*n).fill(30);
+    const disk=(cx,cy,r)=>{for(let y=Math.floor(cy-r-2);y<=cy+r+2;y++)for(let x=Math.floor(cx-r-2);x<=cx+r+2;x++)
+      if(x>2&&y>2&&x<n-3&&y<n-3&&Math.hypot(x-cx,y-cy)<=r+(hash(x>>1,y>>1,37)-.5)*2)tiles[y*n+x]=TL.GROUND;};
+    for(const [a,b] of LINKS){
+      const [ax,ay]=ROOM[a],[bx,by]=ROOM[b],len=Math.hypot(bx-ax,by-ay),px=-(by-ay)/len,py=(bx-ax)/len;
+      for(let i=0;i<=len;i++){const f=i/len,bend=Math.sin(f*Math.PI)*3;disk(ax+(bx-ax)*f+px*bend,ay+(by-ay)*f+py*bend,3.6);}
+    }
+    for(const [x,y,r] of Object.values(ROOM))disk(x,y,r);
+    const img=mkCanvas(n,n),g=img.getContext('2d'),im=g.createImageData(n,n);
+    for(let i=0;i<n*n;i++)im.data.set([...(tiles[i]===TL.MOUNT?[20,19,20]:[92,88,82]),255],i*4);
+    g.putImageData(im,0,0);
+    return {n,tiles,reg,dist,img};
+  }
+  Object.defineProperty(DUNGEONS,CAVE,{value:{name:'태초인의 동굴',x:0,y:0,theme:8,floors:1,mobs:[['basalt',1]],rec:'막간',
+    boss:{name:'태초인',realm:1,hp:1,atk:1,def:0,range:5,col:'#aaa'}},configurable:true,enumerable:false,writable:true});
+  questEngine.maps.set(CAVE,{ground:'#a49e94'});
+  const inCave=()=>M!==WORLD&&M?.id===CAVE;
+  {
+    const gen=genDungeon;
+    genDungeon=function(id,floor,...args){
+      if(id!==CAVE)return gen(id,floor,...args);
+      cave||=buildCave();
+      const room=ROOM[questEngine.step(caveArc)?.enter||'mouth'],start=(room[1]+4)*N0+room[0]-4,tiles=cave.tiles.slice();
+      tiles[start]=TL.UP;
+      return {kind:'dungeon',id,fl:1,n:N0,tiles,reg:cave.reg,start,end:start,dist:cave.dist,armed:false,img:cave.img,questMap:true};
+    };
+    const limit=dungeonMobLimit;dungeonMobLimit=function(...args){return inCave()?0:limit(...args);};
+    const spawn=dunMobSpawn;dunMobSpawn=function(...args){if(inCave())return;return spawn(...args);};
+    const lord=dunBossSpawn;dunBossSpawn=function(...args){if(inCave())return;return lord(...args);};
+    const tick=dunTick;dunTick=function(...args){if(inCave())return;return tick(...args);};
+    const boss=makeBoss;
+    makeBoss=function(o,...args){const b=boss(o,...args);if(o?.id==='d_'+CAVE)b.dead=true;return b;};
+    const enter=enterDungeon;
+    enterDungeon=function(id,...args){
+      if(id===CAVE&&M===WORLD)later(.5,()=>{if(inCave())showTitle('태초인의 동굴','글자가 생기기 전의 벽');});
+      return enter(id,...args);
+    };
+    const back=respawn;
+    respawn=function(...args){
+      const here=inCave(),auto=P.qa?.k==='main',result=back.apply(this,args);
+      if(here)later(.4,()=>{
+        if(M!==WORLD||questEngine.chapter()!==caveArc||!questEngine.step(caveArc)?.map)return;
+        questEngine.enterMap(caveArc,questEngine.step(caveArc));
+        if(auto){P.qa={k:'main'};later(1.4,()=>{if(inCave()&&!P.route)goMain();});}
+      });
+      return result;
+    };
+  }
+
+  /* ---------- 늘 서 있는 것들: 동굴 입구 · 손자국 벽 ---------- */
+  const thing=(prop,x,y,o)=>({prop,x,y,r:20,hp:0,maxHp:0,z:0,vz:0,down:0,state:'idle',still:true,keep:true,scenery:true,look:{s:1},...o});
+  const inside=[['handwall','hands',-5,-5,'첫 번째 벽',0],['handwall','mural',-5,-5,'두 번째 벽',1],['handwall','heart',-7,-7,'마지막 벽',2]]
+    .map(([prop,room,dx,dy,name,kind])=>thing(prop,(ROOM[room][0]+dx+.5)*T,(ROOM[room][1]+dy+.5)*T,{name,kind}));
+  let mouth=null;
+  const scenery=()=>{
+    if(CS||INT||WAR)return [];
+    if(inCave())return inside;
+    if(M!==WORLD||!Q.ch15c||(Q.ch15c.m||0)<4&&storyPhase(15.5)<2)return [];
+    if(!mouth){const p=questEngine.site(caveArc,'cave');mouth=thing('cavemouth',p[0]-1.6*T,p[1]-1.6*T,{name:'태초인의 동굴'});}
+    return Math.hypot(P.x-mouth.x,P.y-mouth.y)<1700?[mouth]:[];
+  };
+  let shown=[];
+  const extra0=questEngine.drawExtra;
+  questEngine.drawExtra=function(a){
+    if(a.prop!=='handwall'&&a.prop!=='cavemouth')return extra0?.(a);
+    const [x,y]=toS(a.x,a.y);
+    if(x<-300||x>VW+300||y<-60||y>VH+330)return true;
+    ctx.save();ctx.translate(x,y);
+    if(a.prop==='cavemouth'){
+      ctx.fillStyle='#4a463f';ctx.beginPath();ctx.moveTo(-150,6);ctx.lineTo(-138,-74);ctx.lineTo(-86,-142);ctx.lineTo(-18,-168);ctx.lineTo(62,-150);ctx.lineTo(126,-92);ctx.lineTo(152,4);ctx.closePath();ctx.fill();
+      ctx.lineWidth=2.5;ctx.strokeStyle='#24211d';ctx.stroke();
+      ctx.fillStyle='#5f5a51';ctx.beginPath();ctx.moveTo(-138,-74);ctx.lineTo(-86,-142);ctx.lineTo(-18,-168);ctx.lineTo(-40,-122);ctx.lineTo(-92,-84);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#0d0b0a';ctx.beginPath();ctx.moveTo(-58,6);ctx.quadraticCurveTo(-64,-66,-24,-98);ctx.quadraticCurveTo(8,-114,40,-90);ctx.quadraticCurveTo(66,-56,58,6);ctx.closePath();ctx.fill();ctx.stroke();
+      hand(-92,-34,.8,'#1f1c18',-.1);
+    }else{
+      ctx.fillStyle='#45413b';ctx.beginPath();ctx.moveTo(-200,0);ctx.lineTo(-192,-112);ctx.lineTo(-120,-146);ctx.lineTo(-10,-134);ctx.lineTo(96,-152);ctx.lineTo(184,-118);ctx.lineTo(200,0);ctx.closePath();ctx.fill();
+      ctx.lineWidth=2;ctx.strokeStyle='#1d1b18';ctx.stroke();
+      const ink='#8a4a32',pale='#b9ab92';
+      if(a.kind===0)for(let k=0;k<13;k++)hand(-160+k%7*52+(k>6?26:0),-34-Math.floor(k/7)*52,.62+hash(k,3,5)*.2,k===8?pale:ink,(hash(k,1,5)-.5)*.7);
+      else if(a.kind===1){
+        /* 하늘이 찢어진 틈과 그 앞에 홀로 선 사람, 뒤에 앉은 사람들 */
+        ctx.strokeStyle=ink;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-104,-128);ctx.lineTo(-118,-98);ctx.lineTo(-96,-70);ctx.lineTo(-114,-38);ctx.lineTo(-100,-12);ctx.stroke();
+        man(-52,-14,1.35,pale);for(let k=0;k<6;k++)man(20+k*26,-12-k%2*14,.72,ink);
+        hand(-52,-100,.6,pale,0);
+      }else{hand(0,-48,2.1,pale,0);for(const s of [-1,1])for(let k=0;k<3;k++)man(s*(74+k*36),-14,.8,ink);}
+    }
+    ctx.restore();return true;
+  };
+  function hand(x,y,s,color,turn){
+    ctx.save();ctx.translate(x,y);ctx.rotate(turn);ctx.scale(s,s);
+    ctx.fillStyle=ctx.strokeStyle=color;ctx.lineCap='round';ctx.lineWidth=7;
+    ctx.beginPath();ctx.ellipse(0,0,14,13,0,0,7);ctx.fill();
+    ctx.beginPath();for(const [a,b,c,d] of [[-9,-8,-13,-29],[-3,-10,-4,-36],[4,-10,5,-35],[10,-7,14,-27],[-11,3,-23,-8]]){ctx.moveTo(a,b);ctx.lineTo(c,d);}ctx.stroke();
+    ctx.restore();
+  }
+  function man(x,y,s,color){
+    ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle=ctx.strokeStyle=color;ctx.lineCap='round';ctx.lineWidth=4.5;
+    ctx.beginPath();ctx.arc(0,-46,6,0,7);ctx.fill();
+    ctx.beginPath();ctx.moveTo(0,-39);ctx.lineTo(0,-18);ctx.lineTo(-8,0);ctx.moveTo(0,-18);ctx.lineTo(8,0);ctx.moveTo(-15,-34);ctx.lineTo(0,-34);ctx.lineTo(13,-42);ctx.stroke();
+    ctx.restore();
+  }
+  let look=0;
+  const step0=update;
+  update=function(dt){
+    const result=step0(dt);
+    if(!running||!Q)return result;
+    const now=scenery();
+    if(shown!==now){WA=WA.filter(a=>!shown.includes(a)||now.includes(a));shown=now;}
+    for(const a of now)if(!WA.includes(a))WA.push(a);
+    if(time>=look){look=time+1;dress();}
+    return result;
+  };
+  const tags0=drawTags;
+  drawTags=function(...args){
+    const result=tags0.apply(this,args);
+    for(const a of shown){const [x,y]=toS(a.x,a.y);if(onScreen(x,y))tagText(x,y-(a.prop==='cavemouth'?182:166),a.name,'#d9cfb8');}
+    return result;
+  };
+  const begin=start;
+  start=function(...args){
+    look=0;shown=[];
+    const result=begin.apply(this,args);
+    if(running&&Q){
+      dress();
+      /* 시험판은 이야기를 하지 않아도 징표를 끼고 있다 */
+      if(TEST_MODE)giveToken();
+    }
+    return result;
+  };
+
+  /* ---------- 영상 ---------- */
+  function* years(){
+    CS.black=1;ck.black(1);yield .6;
+    yield ck.title('세 해','');
+    yield ck.say('','큰 문이 닫히고 세 해가 지났다. 하늘은 한 번도 붉지 않았다.');
+    yield ck.say('','남쪽 산의 오두막에서는 날마다 천 번씩 주먹 소리가 났다. 처음에는 나뭇잎이 떨렸고, 다음 해에는 가지가, 그다음 해에는 산새가 자리를 옮겼다.');
+    yield ck.say('','아이는 이제 처마에 머리를 부딪친다.');
+    ck.black(0);yield .5;
+  }
+  function* bout(o){
+    const at0=o||[P.x,P.y];
+    CS.black=1;ck.black(1);
+    const lord=hero('sapa_lord',at0,-150,0,{side:0}),jin=hero('jin10',at0,150,0,{side:1});
+    const crowd=[];
+    for(let i=0;i<14;i++){const left=i%2,p=at(at0,(i-6.5)*52,left?-190:200);crowd.push(soldier('sp',0,p[0],p[1],{still:true,name:'사파 무사'}));}
+    ck.cam(0,0,1.05);yield .5;ck.black(0);
+    yield ck.title('사공무와 진무진','사파의 첫 자리');
+    yield ck.on(lord,1.4,.6);
+    yield ck.say('사공무','향 하나가 탈 때까지요. 봐주면 밥상을 엎겠소.',lord);
+    yield ck.on(jin,1.4,.6);
+    yield ck.say('진무진','네. 봐드릴 만큼 여유가 없어요.',jin);
+    yield* clash(lord,jin,6,{ca:'255,190,110',cb:'190,215,235'});
+    yield ck.on(lord,1.45,.4);
+    yield ck.say('사공무','간이 안 배었군! 한 이름씩 때리지 마시오. 천 명을 한꺼번에 업고 오시오!',lord);
+    yield ck.on(jin,1.45,.4);
+    yield ck.say('진무진','…김덕만. 이순옥. 박돌쇠. 최금분.',jin);
+    yield ck.say('','진무진의 입술이 움직였다. 이름 하나에 주먹 하나. 부르는 소리가 점점 빨라지다가, 어느 순간 하나로 이어졌다.');
+    yield* clash(lord,jin,9,{ca:'255,190,110',cb:'225,235,245',blood:.25,z:1.2});
+    ck.go(jin,-70,0,1300);ck.go(lord,-150,0,900);yield .35;
+    ck.slash(jin,190,'225,235,245');ck.boom(lord.x,lord.y,260,'225,230,240');ck.flash(1);lord.wound=2;yield .7;
+    ck.go(lord,-250,0,420);yield .8;
+    yield ck.say('','사공무의 도가 땅에 꽂혔다. 도를 짚고 선 채로, 그는 한참 숨을 골랐다. 향은 아직 손가락 한 마디가 남아 있었다.');
+    yield ck.on(lord,1.5,.5);
+    yield ck.say('사공무','…배부르다. 이십 년 만에 배가 부르오.',lord);
+    yield ck.on(jin,1.5,.5);
+    yield ck.say('진무진','다치셨어요? 제가 마지막에 힘을 못 뺐어요.',jin);
+    yield ck.on(lord,1.5,.4);
+    yield ck.say('사공무','뺐으면 엎었을 거요. 자, 다들 보았소? 오늘부터 사파의 첫 자리는 저 사람이오!',lord);
+    ck.cam(0,0,.95,.8);
+    for(const a of crowd)a.act=.3;
+    yield ck.say('','사파는 무릎을 꿇지 않는다. 대신 모두가 밥그릇을 들었다. 그것이 사파의 예였다.');
+    ck.black(1);yield .7;
+  }
+  function* knock3(){
+    CS.black=1;ck.black(1);yield .7;
+    yield ck.title('그날 밤','');
+    yield ck.say('','닫힌 큰 문 앞에는 세 해 동안 아무 일도 없었다. 보초는 하품을 하다가, 멈췄다.');
+    yield ck.say('','쿵.');
+    yield .5;
+    yield ck.say('','바람 소리가 아니었다. 보초는 문에 귀를 댔다.');
+    yield ck.say('','쿵. …쿵.');
+    yield .5;
+    yield ck.say('','저편에서 누군가 두드리고 있었다. 부수려는 소리가 아니었다. 사람이 사람의 집을 찾아왔을 때처럼, 세 번.');
+    yield ck.title('막간 끝','제16장으로 이어진다');
+    yield .6;
+  }
+  [['세 해','ch15b',1,years],['사공무와 진무진','ch15b',STEP_CROWN,bout],['문을 두드리는 소리','ch15c',14,knock3]].forEach(([name,key,done,scene])=>{
+    (window.CH_REPLAY||(window.CH_REPLAY=[])).push({ch:15.5,name,seen:()=>(Q[key]?.m||0)>=done||storyPhase(15.5)>=2,scene:()=>scene});
+  });
+
+  /* ================= 토막 하나 · 진무진 ================= */
+  const jn={cast:['jin10']},band={cast:['jin10'],troops:[['sp',5]]};
+  storyArc({ch:15.5,at:0,close:true,tough:[.6,1.8],key:'ch15b',hpMul:5.6,atkMul:3.5,short:'사파',need:4,board:'사파련의 밥상',nextLabel:'쇄골채로 간다',
+    boardNote:'쇄골파가 사파의 다섯 곳을 한꺼번에 눌렀다. 네 곳을 풀면 그들의 산채로 가는 길이 열린다.',
+    extraBoard:'막간 토벌 의뢰 · 사파의 다섯 곳',extraNote:'쇄골파의 남은 무리가 다시 모였다. 본편 진행에는 영향이 없다.',
+    doneTitle:'사파의 1인자',doneText:'진무진이 사파의 첫 자리에 섰다',
+    sites:{ferry:[522,640],ferryback:[505,612],lair:[640,440],lairgate:[628,452],ring:[466,284],
+      grainA:[566,392],grainB:[540,378],forge:[590,492],herb:[430,492],hunt:[618,240],paesan:[480,262]},
+    steps:[
+      {k:'talk',npc:'e4',title:'세 해',t:'천하객잔의 설화를 만난다.',scene:years,lines:[
+        ['설화','오라버니, 세 해 만에 처음으로 객잔에 빈방이 없어요. 전부 사파 쪽에서 내려온 사람들이에요.'],
+        ['@ME','사파에서? 사공무가 있는데?'],
+        ['설화','쇄골파라는 데가 사파련을 나갔대요. 길목마다 앉아서 쌀을 뺏고요. 사 맹주는 총공세 때 다친 허리가 안 나았는데, 그걸 다들 알아 버렸어요.'],
+        ['설화','그리고 이상한 소문이 있어요. 뺏긴 쌀이 밤마다 돌아온대요. 문 앞에요. 어떤 젊은이가 놓고 간다던데, 이름을 물으면 제 이름은 안 대고 남의 이름만 댄대요.'],
+        ['@ME','…남의 이름?'],['설화','네. 날마다 다른 이름을요.']]},
+      {k:'talk',npc:'jin10',title:'남의 이름을 대는 사람',t:'패산군의 오두막으로 진무진을 찾아간다.',lines:[
+        ['','마당에 청년 하나가 서 있었다. 주먹을 지를 때마다 입술이 움직였다. 어깨가 먼저 나가지 않았다.'],
+        ['진무진','오셨어요? …아, 구백아흔여섯에서 끊겼다. 잠깐만요. 네 명 남았어요.'],
+        ['@ME','많이 컸네. 처마 고쳐야겠다.'],['진무진','벌써 두 번 고쳤어요. 스승님이 저더러 그만 크래요.'],
+        ['@ME','밤마다 쌀 돌려주는 거, 너지?'],
+        ['진무진','…이름을 물어보시길래요. 제 이름을 대면 스승님이 곤란하실까 봐, 벽에 있던 이름을 하나씩 말했어요. 그러면 그 사람이 한 일이 되잖아요.'],
+        ['진무진','천 명이 다 한 번씩 좋은 일을 하면 저도 제 이름을 대려고 했어요. 아직 육백 명 남았어요.'],
+        ['남궁혁','말리려거든 말려 보거라. 나는 세 해 동안 못 말렸다.'],
+        ['@ME','말리긴요. 같이 가자. 오늘은 누구 차례야?'],['진무진','나루터의 뱃사공이요. 이름은 한복동 아저씨예요.']]},
+      {k:'kill',at:'ferry',...jn,title:'한복동의 나루터',t:'나루터를 차지한 쇄골파를 몰아낸다.',waves:['rogue:7','+rogue:1,rogue:6','+rogue:3,rogue:4'],intro:[
+        ['쇄골파 무인','건너려면 쌀 두 가마다. 없으면 사람을 두고 가든가.'],
+        ['진무진','사람을 두고 가라는 말, 저한테는 하지 마세요.'],['쇄골파 무인','넌 또 누구야?'],['진무진','한복동이요.']],outro:[
+        ['쇄골파 무인','하, 한복동은 어제 우리가 끌고 간 사공인데…?'],
+        ['진무진','…어디로요?'],['@ME','무진아. 웃으면서 물어.'],['진무진','어디로요?'],['쇄골파 무인','둑, 둑 위에! 다 묶어 놨어!']]},
+      {k:'rescue',at:'ferryback',...jn,title:'묶인 사공들',t:'둑 위에 묶인 사람들을 푼다. 다섯 명 이상.',who:'묶인 사공',n:7,need:5,soft:.6,secs:420,r0:330,r1:380,guard:['rogue:3','+rogue:1,rogue:1','rogue:4']},
+      {k:'talk',npc:'sapa_lord',title:'식은 밥상',t:'사령궁의 사공무를 만난다.',lines:[
+        ['','사공무는 밥상 앞에 앉아 있었다. 밥에서 김이 나지 않았다. 일어서려다 허리를 짚고 도로 앉았다.'],
+        ['사공무','앉으시오. 밥은 식었소. 요즘은 다 식은 다음에 먹소.'],
+        ['@ME','맹주님이 직접 가시면 하루면 끝날 일 아닙니까.'],
+        ['사공무','하루면 끝나지. 그리고 이틀째에 내가 못 일어나오. 사흘째에 다섯 놈이 더 나가고.'],
+        ['사공무','사파는 이익으로 모인다고 내가 말했소. 그러니 이익이 식으면 흩어지는 것도 사파요. 원망은 안 하오.'],
+        ['진무진','저, 그 밥 데워 드릴까요?'],
+        ['사공무','…뭐?'],['진무진','식은 밥은 물 조금 붓고 뚜껑 덮으면 돼요. 이계에서는 식은 밥도 없었거든요.'],
+        ['','사공무는 한참 진무진을 보다가, 처음으로 웃었다.'],
+        ['사공무','이름이 뭐요?'],['진무진','오늘은 한복동이에요. 아직 해가 안 졌으니까요.'],
+        ['사공무','…다섯 곳이 눌려 있소. 쌀길, 대장간, 약초밭, 사냥터, 패산문. 한복동과 흑사천주께 부탁하오. 밥이 식기 전에.']]},
+      {k:'hub',title:'사파의 다섯 곳',t:'의뢰판에서 먼저 갈 곳을 정한다.'},
+      {k:'talk',npc:'hyeolsu',title:'오른팔의 말',t:'흑풍채의 백무진을 만난다.',lines:[
+        ['백무진','산채를 찾았소. 북동쪽 골짜기요. 우두머리는 쇄골수 마달충. 스무 해 전에 맹주와 같은 솥의 밥을 먹던 자요.'],
+        ['@ME','같은 편이었던 사람이 왜요?'],
+        ['백무진','약한 우두머리 밑에서는 아랫것들이 굶는다, 그게 그자의 말이오. 틀린 말은 아니라서 더 화가 나오.'],
+        ['백무진','그리고, 거기 젊은이. 쌀 돌려준 것이 그대라지. 우리 채의 아이들이 그대 흉내를 내오. 남의 이름을 대고 물을 길어다 놓더군.'],
+        ['진무진','…정말요?'],['백무진','사파에서 그런 놀이는 처음 보았소.']]},
+      {k:'kill',at:'lairgate',...band,title:'쇄골채의 문',t:'산채 앞의 무리를 뚫는다.',waves:['rogue:9','+rogue:2,rogue:7','+rogue:4,rogue:5','+rogue:5,rogue:4']},
+      {k:'boss',at:'lair',...band,title:'쇄골수 마달충',t:'마달충을 쓰러뜨린다.',boss:{name:'쇄골수 마달충',hp:600000,atk:398,def:86,human:true,look:{robe:'#5a3a1c',trim:'#c9b48a',weapon:'fist',kind:'musa'},s:1.2,col:'#b98a5a',
+        desc:'사파련을 나간 쇄골파의 우두머리',extra:{outfit:'sapa_rebel',spd:215,wind:.6,range:128}},start:'rogue:5',adds:['+rogue:2,rogue:6','+rogue:4,rogue:3','+rogue:3,rogue:6'],intro:[
+        ['마달충','왔구나. 흑사천주에, 쌀 도둑에. 사공무는 역시 안 왔군. 못 왔겠지.'],
+        ['진무진','허리가 아프세요. 저희가 대신 왔어요.'],
+        ['마달충','우두머리가 아프면 끝난 거다! 사파는 센 놈이 앞에 서야 뒤가 먹고산다!'],
+        ['진무진','…그 말은 맞는 것 같아요. 그런데 아저씨 뒤에 있는 사람들, 다 말랐던데요.']],outro:[
+        ['','마달충은 무너진 벽에 기대앉았다. 진무진의 주먹이 그의 얼굴 앞에서 멈춰 있었다.'],
+        ['마달충','…왜 멈추냐. 사파는 그렇게 안 한다.'],
+        ['진무진','아저씨 이름은 벽에 없어서요. 거기 없는 이름은 살아 있는 이름이에요. 제가 지우면 안 돼요.'],
+        ['마달충','무슨 소리인지 하나도 모르겠다.'],['@ME','나도 처음엔 그랬어요.'],
+        ['마달충','…사공무한테 전해라. 내 밑의 놈들은 굶기지 말아 달라고. 굶겨서 데리고 나온 게 아니야. 나도 먹이고 싶었다.']]},
+      {k:'talk',npc:'sapa_lord',title:'첫 자리',t:'사공무에게 돌아간다.',lines:[
+        ['사공무','마달충의 사람들은 다 들였소. 솥을 세 개 더 걸었지. 그자는 부엌에서 장작을 패오.'],
+        ['사공무','그런데 부엌에서 묘한 말을 들었소. 다들 다음 맹주 이야기를 하는데, 이름을 몰라서 한복동이라고 부르더군.'],
+        ['진무진','아, 아니에요! 저는 그냥…'],
+        ['사공무','사파의 첫 자리는 물려주는 게 아니오. 넘어야 하는 거지. 나를 넘으시오.'],
+        ['진무진','저는 맹주가 되고 싶은 게 아니에요.'],
+        ['사공무','누가 맹주를 하랬소? 장부는 내가 보오. 나는 앞에 서는 사람을 말하는 거요. 문이 다시 열리면 사파에서 누가 맨 앞에 설지.'],
+        ['','진무진은 한참 말이 없었다.'],
+        ['진무진','…그건, 저요. 거기 길을 아는 사람이 저니까요.'],
+        ['사공무','사흘 뒤요. 사령궁 북쪽 빈터. 허리는 그때까지 붙여 놓겠소.']]},
+      {k:'duel',at:'ring',manual:true,title:'천 번째 주먹',t:'진무진과 겨룬다. 세 번 무릎을 꿇리면 끝난다.',falls:3,bosses:[{name:'진무진',skin:'jin',human:true,look:GROWN,hp:420000,atk:362,def:80,s:1.1,col:'#c7d2da',
+        desc:'패산군의 제자 「천명권」',extra:{outfit:'jin10',spd:268,wind:.44,range:126,shown:['생사경','#d9c7f2']}}],intro:[
+        ['진무진','형님, 부탁이 있어요. 내일 전에 저랑 한번 싸워 주세요. 봐주지 말고요.'],
+        ['@ME','사공무를 넘는 게 걱정돼?'],
+        ['진무진','아니요. 이름을 부르면 주먹이 느려져요. 한 명 한 명 얼굴이 떠올라서요. 그런데 안 부르면, 그냥 주먹이에요.'],
+        ['@ME','그럼 불러 봐. 내가 다 들어 줄 테니까.']],outro:[
+        ['진무진','하아, 하아… 구백 번째까지는 왔는데, 끝까지 못 갔어요.'],
+        ['@ME','한 명씩 부르니까 그래. 그 사람들, 벽에 따로따로 있었어?'],
+        ['진무진','…아니요. 다 붙어 있었어요. 틈도 없이.'],
+        ['@ME','그럼 천 명이 아니라 한 벽이지.'],
+        ['','진무진은 자기 손을 오래 내려다보았다. 그날 밤, 오두막에서는 주먹 소리가 한 번만 났다. 산이 한 번 울렸다.']]},
+      {k:'hold',at:'ring',troops:[['sp',7]],title:'비무 자리',t:'비무가 시작될 때까지 자리를 지킨다.',people:9,folkHp:560,who:'구경 온 사람',soft:.6,secs:210,cap:11,
+        pool:['rogue'],surge:['+rogue:2,rogue:6','+rogue:3,rogue:6','+rogue:5,rogue:4'],intro:[
+        ['백무진','마달충을 따르지 않던 놈들이 남아 있소. 오늘 두 사람이 다 지치면 한꺼번에 치겠다는 속셈이오.'],
+        ['@ME','그럼 지치기 전에 제가 치우죠. 두 분은 싸우기만 하라고 하세요.'],
+        ['백무진','사파 사람 비무에 흑사천주가 문지기라. 나중에 자랑하겠소.']],lost:'구경꾼이 흩어졌다. 다시 자리를 정리한다'},
+      {k:'go',at:'ring',r:260,title:'사공무와 진무진',t:'두 사람의 비무를 지켜본다.',scene:bout,lines:[
+        ['','빈터에 사파의 모든 문파가 모였다. 아무도 떠들지 않았다. 향 하나에 불이 붙었다.'],
+        ['종리한','어느 쪽에 걸었소?'],['하후진','…안 걸었다. 어느 쪽이 이겨도 밥은 먹을 것 같아서.']]},
+      {k:'talk',npc:'hermit',title:'제 이름',t:'패산군 남궁혁에게 소식을 전한다.',lines:[
+        ['남궁혁','들었다. 온 산이 떠들썩하더구나.'],
+        ['@ME','서운하지 않으세요? 어르신의 자리를 이은 건데, 정작 어르신은 구경도 안 오시고.'],
+        ['남궁혁','봤다. 나무 위에서.'],['진무진','스승님…! 그 허리로 나무를요?'],
+        ['남궁혁','네 어깨가 먼저 안 나가더구나. 그거 하나 보러 갔다.'],
+        ['진무진','스승님, 저 오늘 처음으로 제 이름 댔어요. 쌀 돌려준 집에서 물어보길래. 진무진이라고요.'],
+        ['','남궁혁은 대답 대신 아궁이에 장작을 넣었다. 연기가 유난히 매운 날이었다.'],
+        ['남궁혁','…그건 그렇고, 황도에서 사람이 왔었다. 이름을 새긴 벽에서 이상한 것이 나왔다더구나. 맨 윗줄, 첫 이름보다 위에서.']]}
+    ],
+    jobs:[
+      {id:'grain',name:'식은 쌀길',side:'흑풍채',desc:'쌀 수레가 사흘째 산길에 묶여 있다. 흑풍채까지 데려간다.',result:g=>`쌀과 함께 ${g.saved||0}명이 돌아왔다`,steps:[
+        {k:'kill',at:'grainA',...band,t:'수레를 막고 선 쇄골파를 친다.',waves:['rogue:8','+rogue:2,rogue:5']},
+        {k:'escort',from:'grainA',to:'grainB',...band,t:'쌀 수레를 흑풍채 앞까지 데려간다.',who:'수레꾼',name:'쌀 수레',people:6,folkHp:480,speed:92,hp:7000,ambush:['rogue:8','+rogue:2,rogue:5','+rogue:3,rogue:4']},
+        {k:'talk',npc:'hyeolsu',t:'백무진에게 쌀을 넘긴다.',lines:[
+          ['백무진','사흘 치 밥이 이제야 왔군. 아이들 것부터 덜어 놓았소.'],
+          ['진무진','수레 밑에 숨어 있던 분이 계세요. 돌아가는 길을 모르신대요. 하룻밤만 재워 주세요.'],
+          ['백무진','…그대는 싸움터에서 그런 게 보이오?'],['진무진','숨어 본 사람은 숨을 만한 데가 먼저 보여요.']]}]},
+      {id:'forge',name:'꺼지지 않는 화로',side:'귀검장',desc:'화로가 꺼지면 귀검장의 한 해 농사가 끝난다. 불이 살아날 때까지 지킨다.',result:()=>'화로를 지켰다',steps:[
+        {k:'hold',at:'forge',...band,t:'화로를 지킨다.',prop:'gate',name:'귀검장 화로',soft:.6,hp:13000,secs:195,cap:11,pool:['rogue'],surge:['rogue:8','+rogue:3,rogue:4','+rogue:4,rogue:4'],lost:'화로가 식었다. 다시 불을 지핀다'},
+        {k:'go',at:'forge',r:260,...band,t:'하후진과 이야기한다.',lines:[
+          ['하후진','네놈 주먹에서는 소리가 나더군. 이름을 부르는 소리.'],['진무진','시끄러웠어요?'],
+          ['하후진','…내 검은 소리가 안 난다고 자랑하고 살았다. 그런데 소리 없는 검은 아무도 기억을 안 하더라. 불러라. 계속.']]}]},
+      {id:'herb',name:'독초밭의 사람들',side:'독운방',desc:'약초꾼들이 독초밭에 갇혔다. 오래 두면 숨을 못 쉰다.',result:g=>`독초밭에서 ${g.saved||0}명을 데려왔다`,steps:[
+        {k:'rescue',at:'herb',...jn,t:'독초밭의 약초꾼을 찾는다. 다섯 명 이상.',who:'약초꾼',n:7,need:5,soft:.6,secs:420,r0:340,r1:380,guard:['rogue:3','+rogue:1,rogue:1']},
+        {k:'kill',at:'herb',...jn,t:'뒤쫓아 온 무리를 막는다.',waves:['rogue:8','+rogue:3,rogue:5'],outro:[
+          ['묘천','내 독초밭에서 사람을 일곱이나 꺼내? 숨은 어떻게 참았느냐.'],['진무진','안 참았어요. 여기 공기는 달아요. 문 너머에 비하면요.'],
+          ['묘천','…그런 소리를 웃으면서 하지 마라. 늙은이 속이 쓰리다.']]}]},
+      {id:'hunt',name:'눈 내린 사냥터',side:'혈랑곡',desc:'쇄골파 두령이 사냥터를 차지하고 늑대를 다 쫓아냈다.',result:()=>'사냥터에 늑대가 돌아왔다',steps:[
+        {k:'kill',at:'hunt',...band,t:'사냥터의 쇄골파를 몰아낸다.',waves:['rogue:9','+rogue:3,rogue:5']},
+        {k:'boss',at:'hunt',...band,t:'두령 쌍도끼 두만석을 쓰러뜨린다.',boss:{name:'쌍도끼 두만석',hp:480000,atk:390,def:82,human:true,look:{robe:'#4a3220',trim:'#a08050',weapon:'axe',kind:'musa'},s:1.15,col:'#a8794a',desc:'마달충의 의형제',extra:{spd:190,wind:.75,range:132}},start:'rogue:4',adds:['rogue:8','+rogue:4,rogue:3'],outro:[
+          ['종리한','늑대는 무리로 사냥하지. 앞에 서는 놈이 제일 먼저 다치고. 그런데 너, 아까 우리 애 앞으로 뛰어들었지?'],
+          ['진무진','가까워서요.'],['종리한','…그래. 앞에 서는 놈들은 다 그렇게 말하더라.']]}]},
+      {id:'paesan',name:'비워 둔 문주 자리',side:'패산문',desc:'문주가 없는 문파라고 얕보고 쇄골파가 현판을 떼러 온다.',result:()=>'패산문의 현판을 지켰다',steps:[
+        {k:'kill',at:'paesan',...band,t:'패산문으로 올라오는 무리를 막는다.',waves:['rogue:8','+rogue:2,rogue:6','+rogue:4,rogue:4']},
+        {k:'talk',npc:'paesan_master',t:'곽진산과 이야기한다.',lines:[
+          ['곽진산','방금 그 권… 어깨를 늦추고 허리로 미는 것. 그대, 그 권을 누구에게 배웠소?'],
+          ['진무진','산에 사시는 할아버지요. 국을 자꾸 태우세요.'],
+          ['','곽진산은 고개를 돌렸다. 어깨가 조금 떨렸다.'],
+          ['곽진산','…그분은 여기 계실 때도 태우셨소. 전해 주시오. 솥은 그 자리에 있다고.']]}]}
+    ]});
+
+  /* ================= 토막 둘 · 태초인의 동굴 ================= */
+  const C={map:CAVE},ghost='태초인의 환영';
+  const caveArc=storyArc({ch:15.5,at:1,close:true,tough:[2,5],key:'ch15c',hpMul:3.05,atkMul:1.78,short:'손자국',need:3,board:'돌에 남은 손자국',nextLabel:'손자국을 맞춰 본다',
+    boardNote:'원무가 글에 적어 둔 네 곳. 세 곳의 손자국을 찾으면 나머지 하나가 어디를 가리키는지 알 수 있다.',
+    extraBoard:'막간 토벌 의뢰 · 손자국이 있는 곳',extraNote:'손자국이 있는 바위 둘레에 다시 작은 틈이 벌어졌다. 본편 진행에는 영향이 없다.',
+    doneTitle:'막간 완료 · 이름을 부르는 사람들',doneText:'「이계를 막아다오」',gateSite:'cave',
+    sites:{cave:[660,1020],south:[480,1100],east:[1040,320],north:[440,104],mid:[760,620]},
+    mapSites:Object.fromEntries(Object.entries(ROOM).map(([k,v])=>[k,[v[0],v[1]]])),
+    steps:[
+      {k:'talk',npc:'general',title:'첫 이름보다 위',t:'북천왕궁의 강태겸을 만난다.',lines:[
+        ['강태겸','석벽을 닦던 노인이 찾아냈소. 원무의 벽에서 옮겨 온 돌인데, 맨 윗줄의 이끼를 벗기니 이것이 나왔소.'],
+        ['','탁본에는 글자가 없었다. 손자국이었다. 돌에 새긴 것이 아니라, 돌이 눌려 들어가 있었다.'],
+        ['@ME','…손으로 누른 거예요. 정을 댄 자국이 하나도 없어요.'],
+        ['강태겸','원무의 손보다 크오. 무덤의 유골과 재어 보았소. 게다가 원무의 글씨가 이 손자국을 피해서 시작하오. 먼저 있었다는 뜻이오.'],
+        ['@ME','원무보다 먼저 문을 본 사람이 있었다는 말이네요.']]},
+      {k:'talk',npc:'hermit',title:'적었을 뿐이다',t:'패산군에게 탁본을 보인다.',lines:[
+        ['남궁혁','원무의 무공서 끝장에 한 줄이 있다. 겸손인 줄 알고 넘겼는데, 이제 보니 그대로 적은 말이었구나.'],
+        ['남궁혁','「나는 짓지 않았다. 돌에 남은 것을 적었을 뿐이다.」'],
+        ['@ME','태초무공을 원무가 만든 게 아니었군요.'],
+        ['남궁혁','그 아래에 네 곳이 적혀 있다. 남쪽 골짜기, 동쪽 송림, 북쪽 눈밭, 가운데 벌판. 원무가 돌을 보러 다닌 길이겠지.'],
+        ['진무진','저도 갈래요. 이름이 없는 사람이잖아요. 벽에 자리도 없고요. 그러면 아무도 안 불러 줘요.']]},
+      {k:'hub',title:'네 곳의 돌',t:'의뢰판에서 먼저 갈 곳을 정한다.'},
+      {k:'talk',npc:'hermit',title:'손가락이 가리키는 곳',t:'손자국의 탁본을 들고 패산군에게 돌아간다.',lines:[
+        ['','탁본을 나란히 펴 놓았다. 손의 크기가 모두 같았다. 한 사람의 손이었다.'],
+        ['진무진','이거, 놓인 방향이 다 달라요. 손가락 끝을 이어 보면…'],
+        ['','진무진이 지도 위에 실을 놓았다. 실들이 남쪽 깊은 산 한 곳에서 만났다. 길도 이름도 없는 자리였다.'],
+        ['남궁혁','거기는 새도 돌아간다. 나도 젊었을 때 들어가려다 못 들어갔다. 산이 밀어내더구나.'],
+        ['@ME','밀어낸 게 아니라, 기다린 걸지도 모르죠.'],
+        ['남궁혁','태초의 사람이라. 이름이 없으니 태초인이라 부르자꾸나. 조심하거라. 원무가 네 곳을 다 적고도 그곳만은 적지 않았다. 까닭이 있을 게다.']]},
+      {k:'kill',at:'cave',...jn,title:'새도 돌아가는 산',t:'동굴 앞에 모인 이계의 잔당을 물리친다.',waves:['ash:8','+guard:2,hound:6','+guard:3,+clay:2,ash:4'],outro:[
+        ['@ME','이계의 것들이 왜 여기에 모여 있지?'],
+        ['진무진','들어가려던 게 아니에요. 발자국이 다 바깥쪽이에요. 못 나오게 지키고 있었어요. 안에 있는 걸요.'],
+        ['진무진','저는 여기 있을게요. 뒤가 비면 안 되니까요. 형님, 혹시 만나면… 이름을 물어봐 주세요.']]},
+      {k:'go',at:'hands',...C,enter:'mouth',title:'첫 번째 벽',t:'동굴 안으로 들어간다.',lines:[
+        ['','안은 따뜻했다. 벽에 손자국이 가득했다. 큰 손, 작은 손, 손가락이 셋뿐인 손.'],
+        ['@ME','…여기 살던 사람들이구나. 이름을 적을 글자가 없어서 손을 남긴 거야.'],
+        ['','맨 가운데 손자국 하나만 빛깔이 달랐다. 손을 가까이 대자 어둠 속에서 돌 구르는 소리가 났다.']]},
+      {k:'kill',at:'hands',...C,enter:'hands',title:'돌이 된 파수',t:'벽을 지키는 돌들을 상대한다.',waves:['stone:5','+stone:1,stone:5','+stone:2,stone:4']},
+      {k:'seal',at:'split',...C,enter:'hands',title:'오래된 틈',t:'동굴 속에 남은 틈 셋을 닫는다.',name:'오래된 틈',n:3,sec:6,pack:['stone:4','ash:7','+stone:1,stone:3'],pack2:'ash:5',intro:[
+        ['','벌어진 틈마다 손자국이 눌려 있었다. 누군가 손바닥으로 막은 자리였다. 손을 뗀 지 너무 오래되어 다시 새고 있었다.']]},
+      {k:'go',at:'mural',...C,enter:'split',title:'두 번째 벽',t:'안쪽 벽의 그림을 살핀다.',lines:[
+        ['','하늘이 세로로 찢어져 있었다. 그 앞에 한 사람이 서 있고, 뒤에는 사람들이 앉아 있었다.'],
+        ['@ME','원무 때가 아니야. 이 사람들은 칼도 없고 창도 없어. 문이 맨 처음 열린 날이다.'],
+        ['','그림은 이어졌다. 한 사람이 문을 손으로 민다. 해가 지고, 해가 뜨고, 또 진다. 앉아 있던 사람들이 하나씩 일어나 그의 등에 손을 얹는다.'],
+        ['','마지막 그림에는 문이 없었다. 그리고 서 있던 사람도 없었다. 등에 얹었던 손들만 허공에 남아 있었다.'],
+        ['@ME','…주먹으로 민 자국은 권, 손날은 검, 내리친 건 도. 원무가 적은 다섯 무공이 전부 이 한 사람 몸짓이었어.']]},
+      {k:'boss',at:'deep',...C,enter:'mural',title:'마지막 파수',t:'깊은 방을 지키는 돌을 쓰러뜨린다.',boss:{name:'잠들지 않는 파수',hp:450000,atk:402,def:90,art:'rift_brute',skin:'basalt',s:2.4,col:'#a8a294',desc:'태초의 사람들이 세워 둔 돌'},start:'stone:3',adds:['stone:5','+stone:2,stone:3','+stone:3,ash:4'],outro:[
+        ['','돌이 무릎을 꿇었다. 무너진 것이 아니었다. 길을 비켜 준 것이었다.']]},
+      {k:'go',at:'heart',...C,enter:'deep',title:'이름 없는 사람',t:'동굴의 가장 깊은 곳으로 들어간다. 여기부터는 직접 싸운다.',lines:[
+        ['','가장 깊은 방에 한 사람이 서 있었다. 몸 너머로 벽이 비쳤다. 그는 벽에 손을 대고 있었다. 아주 오래전부터 그러고 있었던 것처럼.'],
+        ['@ME','…누구십니까.'],
+        [ghost,'묻는 말이 바뀌었구나. 예전에 온 이는 「어떻게」를 물었다.'],
+        ['@ME','원무를 만나셨군요.'],
+        [ghost,'그 아이는 적고 돌아갔다. 겨루자고는 하지 않더구나. 너는 어떠하냐.'],
+        ['@ME','배우러 왔습니다.'],
+        [ghost,'그럼 손을 들어라. 죽이지 않는다. 나는 네가 어디까지 서 있을 수 있는지를 볼 것이다.']]},
+      {k:'duel',at:'heart',...C,enter:'deep',manual:true,title:'태초인의 시험',t:'태초인의 환영과 겨룬다. 버틸 수 있는 데까지 버틴다.',falls:99,
+        bosses:[{name:ghost,skin:'first',human:true,look:{robe:'#cfd2d4',trim:'#8e9498',weapon:'fist',kind:'musa'},hp:330000,atk:398,def:90,s:1.25,col:'#dfe3e6',
+          desc:'맨 처음 문을 막은 사람',extra:{outfit:'first_man',spd:262,wind:.5,range:136,kneelFor:3.2,kneelText:'환영이 물결처럼 흔들린다',riseText:'환영이 다시 모인다'}}],
+        trial:{secs:165,least:80,hands:['한 손으로 상대한다','두 손을 들었다','발을 떼었다','문을 밀던 힘'],
+          said:[[ghost,'한 손으로는 실례겠구나'],[ghost,'좋다. 나도 한 걸음 나서마'],[ghost,'이것이 문을 밀던 힘이다. 서 있어 보아라']],
+          aid:['일어나라. 아직 네 손을 다 보지 못했다','숨이 끊어진 것이 아니다. 숨 쉬는 법을 잊은 것이다','다시. 등 뒤에 누가 앉아 있는지 떠올려라','한 번 더 서 보아라']},
+        outro(F){
+          const long=F.t>=165*1.2,mid=F.t>=165*.7;
+          Q.firstMan={t:Math.max(Math.round(F.t),Q.firstMan?.t||0),falls:Math.max(F.falls||0,Q.firstMan?.falls||0)};
+          return [
+            ['','주먹이 코앞에서 멈췄다. 바람만 지나갔다. 뒤쪽 벽에 손바닥만 한 자국이 소리 없이 생겼다.'],
+            ['@ME','…왜 멈추셨습니까.'],
+            [ghost,'시험은 끝났다. 네가 다하기 전에 멈추는 것까지가 시험이다.'],
+            ...(long?[[ghost,'오래 서 있었구나. 내가 힘을 다 꺼낸 뒤에도 서 있던 이는, 문 저편의 열 말고는 네가 처음이다.']]
+              :mid?[[ghost,'두 번 밀려나고도 앞으로 걸어왔다. 뒤로 물러서는 법은 배우지 않은 모양이구나.']]
+              :[[ghost,'짧았으나 등을 보이지 않았다. 그것은 가르쳐서 되는 것이 아니다.']]),
+            ...(F.falls>=3?[[ghost,'그리고 네 손이 나를 '+F.falls+'번 흩어 놓았다. 천 년에 한 번도 없던 일이다.']]:[]),
+            [ghost,'너는 강하다. 그리고 너는 더 강해질 수 있다.'],
+            ['@ME','어르신이 서 계신 곳은… 참월이 말한 하늘 바깥입니까.'],
+            [ghost,'바깥이라. 그렇게들 부르느냐. 나는 그저 문을 밀다가, 밀 것이 더 없는 자리까지 갔을 뿐이다.'],
+            ['','그제야 알았다. 천외경의 끝. 강호의 누구도 닿은 적이 없다고 알려진 초절정에, 이름조차 남지 않은 사람이 맨 먼저 서 있었다.'],
+            [ghost,'문 저편의 왕을 나는 쓰러뜨리지 못했다. 닫았을 뿐이다. 그 뒤에 온 아이도 닫았을 뿐이고.'],
+            [ghost,'닫은 문은 다시 열린다. 그러니 부탁하마. 이계를 막아다오.'],
+            ['@ME','막겠습니다. 그런데 어르신, 부탁받은 게 하나 있습니다. 성함을 여쭤 보라고요.'],
+            ['','환영은 처음으로 대답이 늦었다.'],
+            [ghost,'이름이라. 우리 때에는 그런 것이 없었다. 서로 손을 잡으면 누구인지 알았지.'],
+            ['','그가 손을 내밀었다. 잡힐 리 없는 손이 따뜻했다. 손을 펴자 돌패 하나가 놓여 있었다. 손자국이 눌린 돌이었다.']
+          ];
+        },
+        done(){
+          if(giveToken()){drawPortrait?.();if(ui.inv)renderInv();toast('태초인의 징표를 새 칸에 장착했습니다. 소지품에서 볼 수 있습니다.','#ffd36a');}
+        }},
+      {k:'talk',npc:'jin10',title:'손을 잡으면',t:'오두막으로 돌아가 진무진에게 이야기한다.',lines:[
+        ['진무진','이름, 물어봐 주셨어요?'],
+        ['@ME','없대. 그때는 손을 잡으면 누구인지 알았대.'],
+        ['','진무진은 돌패의 손자국에 제 손을 대어 보았다. 조금 컸다.'],
+        ['진무진','…그럼 이제 알아요. 누구인지.'],
+        ['남궁혁','천외경 초절정이 천 년도 더 전에 있었다니. 무림이 자라난 줄 알았더니, 내내 그 사람의 그림자 안에 있었구나.'],
+        ['@ME','이계를 막아 달라고 하셨어요. 닫는 게 아니라, 막아 달라고.'],
+        ['남궁혁','닫는 것과 막는 것이라. …이번에는 끝을 보라는 말이겠지.']]},
+      {k:'talk',npc:'e4',title:'문을 두드리는 소리',t:'천하객잔으로 돌아간다.',scene:knock3,lines:[
+        ['설화','얼굴이 왜 그래요? 졌어요?'],['@ME','응. 졌어.'],['설화','…근데 왜 웃어요?'],
+        ['@ME','갈 데가 남았다는 걸 봤거든.'],
+        ['설화','밥 먹고 가요. 어디든. 무진이도 부르고, 악호 오라버니한테도 사람 보냈어요. 오늘은 다 같이 먹어요.'],
+        ['','그날 저녁, 천하객잔의 가장 큰 상에 밥그릇이 하나 더 놓였다. 주인은 끝내 오지 않았지만, 아무도 치우지 않았다.']]}
+    ],
+    jobs:[
+      {id:'south',name:'남쪽 골짜기',side:'사류곡 너머',desc:'물이 돌을 피해 흐르는 골짜기. 이계의 추적병이 먼저 와 있다.',result:()=>'첫 손자국을 찾았다: 미는 손',steps:[
+        {k:'kill',at:'south',...jn,t:'골짜기의 추적병을 물리친다.',waves:['hound:9','+hound:2,ash:5','+guard:3,hound:4']},
+        {k:'go',at:'south',r:300,...jn,t:'물가의 바위를 살핀다.',lines:[
+          ['','바위 한가운데가 손바닥 모양으로 꺼져 있었다. 물은 천 년 동안 그 손을 피해 흘렀다.'],
+          ['진무진','미는 손이에요. 때린 게 아니라. 뒤에 있는 걸 지키려고 민 거예요.'],['@ME','어떻게 알아?'],['진무진','저도 바위 뒤에서 그렇게 밀어 봤거든요.']]}]},
+      {id:'east',name:'동쪽 송림',side:'송학원 근처',desc:'소나무가 한 방향으로만 누운 숲. 안쪽에 작은 틈이 벌어져 있다.',result:()=>'손자국을 찾았다: 가르는 손',steps:[
+        {k:'seal',at:'east',...jn,t:'숲에 벌어진 틈 셋을 닫는다.',name:'작은 틈',n:3,sec:6,pack:['ash:7','+guard:1,guard:4','hound:7'],pack2:'ash:5'},
+        {k:'go',at:'east',r:420,...jn,t:'숲 가운데의 바위를 살핀다.',lines:[
+          ['','바위가 두 쪽으로 갈라져 있었다. 갈라진 면이 거울 같았다. 한쪽 끝에 손날 자국이 있었다.'],
+          ['@ME','검을 쓴 게 아니야. 손으로 갈랐어. 원무의 검보 첫 초식이 여기서 나왔구나.']]}]},
+      {id:'north',name:'북쪽 눈밭',side:'설원군영 근처',desc:'눈이 쌓이지 않는 자리가 하나 있다. 이계의 거령이 그 위에 앉아 있다.',result:()=>'손자국을 찾았다: 기다리는 손',steps:[
+        {k:'boss',at:'north',...jn,t:'눈밭의 거령을 쓰러뜨린다.',boss:{name:'눈을 깔고 앉은 거령',hp:380000,atk:396,def:84,art:'rift_brute',skin:'clay',s:2.25,desc:'문이 닫힐 때 돌아가지 못한 거령'},start:'ash:5',adds:['clay:3,ash:3','+guard:3,hound:4']},
+        {k:'go',at:'north',r:300,...jn,t:'눈이 쌓이지 않는 돌을 살핀다.',lines:[
+          ['','돌은 아직도 미지근했다. 손자국 옆에 작은 손자국이 여럿 겹쳐 있었다. 아이들의 손이었다.'],
+          ['진무진','추워서 다 같이 손을 댄 거예요. 이 사람 손이 제일 따뜻했나 봐요.']]}]},
+      {id:'mid',name:'가운데 벌판',side:'중원의 벌판',desc:'농부들이 돌을 옮기려 할 때마다 이계의 것들이 나타난다.',result:g=>`벌판에서 ${g.saved||0}명을 지켰다: 드는 손`,steps:[
+        {k:'hold',at:'mid',...jn,t:'농부들이 돌을 다 파낼 때까지 지킨다.',people:8,folkHp:420,who:'농부',secs:185,cap:12,pool:['ash','hound','guard'],surge:['hound:9','+guard:2,ash:5','+clay:2,guard:4'],lost:'농부들이 흩어졌다. 다시 모은다'},
+        {k:'go',at:'mid',r:300,...jn,t:'파낸 돌을 살핀다.',lines:[
+          ['농부','이거 받침돌인가 했는데, 밑에 손자국이 있습니다. 누가 이걸 들고 왔다는 겁니까? 집채만 한 것을요?'],
+          ['@ME','들고 와서, 내려놓고, 손을 뗀 거예요. 여기가 살기 좋은 땅이라고 표시한 거죠.'],['농부','…아이고. 그럼 우리 마을 첫 어른이시네.']]}]}
+    ]});
+  window.INTERLUDE={ROOM,CAVE,caveArc,giveToken,dress,bout};
 }
 
 /* ===== Claude: zx_geomma_alive ===== */
@@ -25227,7 +25889,7 @@ if(!TOWNS.some(t=>t.id===SAPA_TOWN.id)){
   const FIVE=new Set(['sm2','cg','bwm','thg','ggj']);
   const founders={magyoju:'wpb',geomma:'nug'};
   /* 문파를 떠나 있어도 문파대전에는 자기 문파로 나서는 사람 (사용자 2026-12-25: 패산군은 패산문 문도로 출전, 제자 진무진도 함께) */
-  const memberOf={hermit:'paesan',jinmujin:'paesan'};
+  const memberOf={hermit:'paesan',jin10:'paesan'};
   const affiliations=new Map([
     ...['sm2','cg','bwm','thg','ggj','ogr'].map(id=>[id,'정파']),
     ...['hp','hrg','dub','gjj'].map(id=>[id,'사파']),
@@ -25926,7 +26588,7 @@ if(!TOWNS.some(t=>t.id===SAPA_TOWN.id)){
     const realm=Math.floor(unit.realm||0);
     unit.sweep=realm>=7?'paljin':realm>=5?'osun':null;
     /* 사파련 총맹주 사공무는 칠존이 아니지만 칠존만큼 강하다: 금강불괴·심법도 같이 쓴다 */
-    const seven=SEVEN_NPC_IDS.includes(spec.npc?.id)||spec.npc?.id==='sapa_lord'||spec.npc?.id==='old_cult_lord';
+    const seven=SEVEN_NPC_IDS.includes(spec.npc?.id)||spec.npc?.id==='sapa_lord'||spec.npc?.id==='jin10'&&!!window.jinCrown?.()||spec.npc?.id==='old_cult_lord';
     unit.geumgang=seven;unit.simbeop=seven;
   }
   /* 천지휩쓸기: 둘레의 적 모두(닿는 거리 1.8배). 전방쇄진: 앞쪽 반원의 적 다섯 이상(1.4배). 주인공 31_melee와 같은 규칙 */
