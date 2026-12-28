@@ -181,9 +181,9 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 22:32:35 2175716 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-29 00:25:53 56167ff · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
-      <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 (유풍보)</div>
+      <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 · 강과 담 뛰어넘기</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
       <div><b>F</b>환단 복용</div><div><b>R</b>흑월궁 고수에게 결투</div><div><b>P</b>도트 그래픽 켜고 끄기</div>
     </div>
@@ -818,11 +818,36 @@ Object.assign(window.PROIMG,{"c-01":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
 </script><script>
 'use strict';
 // ================= 기본 설정 =================
-const N=1200, T=64, SEED=1729;
+const N=2400, T=64, SEED=1729;
+/* 큰 강호 (2026-12-28): 옛 지도(1,200칸)에 적어 둔 자리를 새 지도(2,400칸)의 자리로 바꾼다.
+   이야기 자리는 모두 옛 좌표로 적혀 있으므로, 새로 적을 때도 옛 좌표라면 반드시 BW(x,y)를 거친다.
+   1) 동쪽(구연·단혼협·흑월궁) x≥650        → 통째로 (+1180,+560)
+   2) 마교 x≤312, y≥640                      → 통째로 (0,+1150)
+   3) 황도와 북방 y<190                      → 통째로 (+560,0)
+   4) 나머지 정파·사파의 강호                → 문파 둘레는 모양 그대로, 문파 사이는 두 배 넘게 벌린다 */
+const BIG_ANCHOR=[[260,240,14],[170,330,12],[90,250,9],[300,470,9],[200,580,9],[110,450,6],[360,385,10],[530,350,11],[600,220,8],[450,470,8],[590,470,8],[520,560,10],
+ [480,830,8,1250,2090],[90,390,12],[305,280,12],[230,510,12],[85,510,12],[575,575,12],[450,325,12],[480,460,12],[600,445,12,1668,850],[280,365,12],[118,294,12],[205,454,12],[573,667,12],
+ [622,527,12],[487,519,12],[470,640,11],[300,600,11],[370,880,8,640,1560],[480,240,12,1372,1985],[250,520,24,680,1120]];
+const bigLine=(x,y)=>[Math.round(60+x*2.6),Math.round(470+(y-190)*1.85)];
+function BW(x,y){
+  if(x>=650)return [x+1180,y+560];
+  if(x<=312&&y>=640)return [x,y+1150];
+  if(y<190)return [x+560,y];
+  let best=null,bd=20;for(const a of BIG_ANCHOR){const d=Math.hypot(x-a[0],y-a[1])-a[2];if(d<bd){bd=d;best=a;}}
+  if(best){const c=best.length>3?[best[3],best[4]]:bigLine(best[0],best[1]);return [c[0]+x-best[0],c[1]+y-best[1]];}
+  const q=bigLine(x,y);return [q[0]+x%1,q[1]+y%1];
+}
+const BWT=(x,y)=>{const p=BW(x,y);return [p[0]*T,p[1]*T];};
 const R={GOV:1,JP:2,SP:3,MA:4,GU:5,SJ:6};
 const RNAME={1:'천령조정 · 황도',2:'강호 · 정파',3:'강호 · 사파',4:'마교 영역',5:'구연',6:'흑월궁'};
-const TL={GROUND:0,ROAD:1,WATER:2,MOUNT:3,TREE:4,BUILD:5,WALL:6,BRIDGE:7,PLAZA:8,BARRIER:9,UP:10,DOWN:11,ENTR:12};
-const BLOCK=[0,0,1,1,1,1,1,0,0,0,0,0,0];
+const TL={GROUND:0,ROAD:1,WATER:2,MOUNT:3,TREE:4,BUILD:5,WALL:6,BRIDGE:7,PLAZA:8,BARRIER:9,UP:10,DOWN:11,ENTR:12,CLIFF:13};
+const BLOCK=[0,0,1,1,1,1,1,0,0,0,0,0,0,1];
+/* 큰 강호의 높낮이: 칸마다 높이(한 단위 HU 픽셀)와 돌계단. 만드는 곳은 zw_big_terrain */
+let BIGH=null,BIGS=null,camH=0;const HU=4;
+function hz(wx,wy){if(!BIGH||INT||M!==WORLD)return 0;const u=wx/T-.5,v=wy/T-.5,i=Math.floor(u),j=Math.floor(v);if(i<1||j<1||i>=N-2||j>=N-2)return 0;
+  const k=j*N+i,a=BIGH[k],b=BIGH[k+1],c=BIGH[k+N],d=BIGH[k+N+1];if(a===b&&a===c&&a===d)return a*HU;
+  const o=BIGH[Math.floor(wy/T)*N+Math.floor(wx/T)],f=u-i,g=v-j,q=z=>z-o>6||o-z>6?o:z;
+  return ((q(a)*(1-f)+q(b)*f)*(1-g)+(q(c)*(1-f)+q(d)*f)*g)*HU;}
 const REALMS=['삼류','이류','일류','절정','초절정','화경','화경','현경','현경','현경','생사경'];
 const RCOL={1:[124,122,88],2:[92,112,66],3:[128,104,72],4:[92,62,54],5:[70,102,70],6:[98,96,112],7:[86,74,58],8:[90,88,82],9:[146,166,184],10:[92,42,38]};
 let TEST_MODE=false; // 테스트: 모든 무공 극. 출시할 때는 false (전부 0성에서 시작)
@@ -859,7 +884,7 @@ const tiles=new Uint8Array(N*N), reg=new Uint8Array(N*N);
 const WORLD={kind:'world',n:N,tiles,reg};
 let M=WORLD;
 // 단혼협: 흑월궁 북쪽 벽(흑월궁↔구연 경계)에 구연이 친 결계 → 구연 서쪽 협곡 → 강호(사파)
-const BAR=[781,606], CJ=[781,566], CX=[651,498];
+const BAR=BW(781,606), CJ=BW(781,566), CX=BW(651,498);
 const TOWNS=[
  {id:'hsc',name:'흑사천',x:690,y:380,r:16,style:'black',tpl:'HS',base:true},
  {id:'gym',name:'구연맹',x:790,y:290,r:17,style:'gu',tpl:'G',base:true},
@@ -896,6 +921,7 @@ const TOWNS=[
  {id:'y_cg',name:'천검문 수련장',x:186,y:350,r:5,style:'plain',tpl:'Y',yard:true},
  {id:'y_hp',name:'흑풍채 수련장',x:548,y:370,r:5,style:'plain',tpl:'Y',yard:true},
 ];
+for(const t of TOWNS)[t.x,t.y]=BW(t.x,t.y);
 const NEW_SECTS=[['cheongrim','청림문',90,390,'gu','ogr'],['yongmun','용문검각',305,280,'white','sm2'],['baegak','백악산장',230,510,'plain','thg'],['munwol','문월각',85,510,'white','ogr'],['heukryong','흑룡채',575,575,'brown','gjj'],['saryeong','사령궁',450,325,'brown','hp'],['jeokgang','적강문',480,460,'red','dub'],['pungun','풍운각',600,445,'brown','gjj'],['yeonhwa','연화문',915,270,'gu','umg'],['songhak','송학원',1010,360,'gu','umg'],['goldriver','금하장',975,480,'gu','bhm'],['cloudgate','운령문',925,125,'gu','cwj'],['snowpost','설원군영',480,100,'red','gwy'],['seolmun','설령검문',265,135,'white','hwang'],['yugok','유곡분타',205,935,'ma','magyo'],['heuksae','흑새분타',70,970,'ma','magyo'],['gwiwol','귀월각',950,770,'sj','sjs'],['mukhyeon','묵현문',1000,910,'sj','har']];
 NEW_SECTS.push(
  ['royalcourt','북천왕궁',325,26,'gold','hwang'],
@@ -903,6 +929,7 @@ NEW_SECTS.push(
  ['sanhyeol','산혈문',573,667,'brown','temple'],['hwangsa','황사채',622,527,'brown','gjj'],['dangol','단골방',487,519,'brown','dub'],
  ['jinyeom','진염단',112,908,'ma','magyo'],['heukyeomgwan','흑염관',246,850,'ma','wpb'],['mawol','마월별원',152,1004,'ma','heuksae'],
  ['cheonroe','천뢰문',940,685,'sj','nug'],['saryu','사류곡',745,945,'sj','bcd'],['amcheon','암천루',949,1010,'sj','mukhyeon']);
+ for(const s of NEW_SECTS)[s[2],s[3]]=BW(s[2],s[3]);
  for(const [id,name,x,y,style] of NEW_SECTS)TOWNS.push({id,name,x,y,style,r:id==='royalcourt'?21:12,tpl:id==='royalcourt'?'P':'L',base:true,added:true});
 const TPL={
  MA:[[-5,-15,10,7,3,'hall'],[-13,-10,5,4,2,'tower'],[8,-10,5,4,2,'tower'],[-12,2,5,4,2,'house'],[8,2,5,4,2,'house'],[-9,9,3,3,2,'tower'],[7,9,3,3,2,'tower']],
@@ -935,49 +962,77 @@ const HUNTS=[
 let curHunt=null;
 const BUILDINGS=[];
 const ARENAS=[[520,560,12],[150,90,9],[90,590,9],[200,690,9],[781,700,10],[860,640,5]];
+for(const id in DUNGEONS){const d=DUNGEONS[id];[d.x,d.y]=BW(d.x,d.y);}
+for(const h of HUNTS)[h.x,h.y]=BW(h.x,h.y);
+for(const a of ARENAS)[a[0],a[1]]=BW(a[0],a[1]);
 const tv=(x,y)=>tiles[y*N+x];
 function tset(x,y,t){if(x>=0&&y>=0&&x<N&&y<N)tiles[y*N+x]=t;}
 function townById(id){return TOWNS.find(t=>t.id===id);}
-function pt(p){if(typeof p==='string'){const t=townById(p);return [t.x,t.y];}return p;}
+function pt(p){if(typeof p==='string'){const t=townById(p);return t.gate||[t.x,t.y];}return p;}/* 산 위의 문파는 길이 산문 앞(gate)까지만 온다 */
 function canyonWalls(a,b,s0,s1){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/L,(b[1]-a[1])/L],n=[-u[1],u[0]];
   for(let s=s0;s<=L+s1;s+=.5)for(let k=3.6;k<=8.5;k+=.5)for(const sg of [1,-1]){const x=Math.round(a[0]+u[0]*s+n[0]*k*sg),y=Math.round(a[1]+u[1]*s+n[1]*k*sg);
     if(x<0||y<0||x>=N||y>=N)continue;const t=tv(x,y);if(t!==TL.ROAD&&t!==TL.BRIDGE&&t!==TL.PLAZA&&t!==TL.BUILD)tset(x,y,TL.MOUNT);}}
+/* ===== 큰 강호 (2026-12-28): 한 변 2,400칸. 설계는 클로드패치/큰강호_설계.md =====
+   동쪽(구연·단혼협·흑월궁)·마교·황도는 옛 모양 그대로 덩어리째 옮겼고, 넓어진 땅은 모두 정파·사파의 강호다. */
+const bigRiverA=y=>1095+Math.sin(y/90)*30;            // 큰 강: 북쪽 산맥에서 남쪽 바다로
+const bigRiverB=x=>1480+Math.sin(x/80)*26;            // 서쪽 갈래: 마교 산맥에서 큰 강으로
+const bigRiverC=x=>1800+Math.sin(x/95)*24;            // 동쪽 갈래: 큰 강에서 동해로
+const bigSea=(x,y)=>x>=1836&&(y<552||y>1770)||y>2306+Math.sin(x/47)*14&&x>330;
+/* 넓은 땅의 큰 무늬는 네 칸마다 셈하고 사이를 이어 붙인다 (지도 만드는 시간을 줄인다) */
+function bigNoise(fn){const S=4,W=Math.ceil(N/S)+2,g=new Float32Array(W*W);for(let j=0;j<W;j++)for(let i=0;i<W;i++)g[j*W+i]=fn(i*S,j*S);
+  return (x,y)=>{const i=x>>2,j=y>>2,u=(x&3)/4,v=(y&3)/4,k=j*W+i;return (g[k]*(1-u)+g[k+1]*u)*(1-v)+(g[k+W]*(1-u)+g[k+W+1]*u)*v;};}
 function genWorld(){
+  const warpX=bigNoise((x,y)=>(fbm(x/55,y/55)-.5)*36),warpY=bigNoise((x,y)=>(fbm(x/55+50,y/55+50)-.5)*36),rock=bigNoise((x,y)=>fbm(x/26+100,y/26+100)),pond=bigNoise((x,y)=>fbm(x/18+400,y/18+400));
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){
-    const i=y*N+x, wx=x+(fbm(x/55,y/55)-.5)*36, wy=y+(fbm(x/55+50,y/55+50)-.5)*36;
-    let r; if(wx>=665&&wy>=610) r=R.SJ; else if(wx>=650&&wy<600) r=R.GU; else if(wy<190) r=R.GOV; else if(wx<300&&wy>=640) r=R.MA; else r=wx<400?R.JP:R.SP;
+    const i=y*N+x, wx=x+warpX(x,y), wy=y+warpY(x,y), ex=wx-1180, ey=wy-560, my=wy-1150, sea=bigSea(x,y);
+    let r;
+    if(wx>=1830&&!sea) r=ex>=665&&ey>=610?R.SJ:ey<600?R.GU:R.SP;
+    else if(sea) r=y<1000?R.GU:R.SP;
+    else if(wy<300) r=R.GOV; else if(wx<300&&my>=640) r=R.MA; else r=wx<1095?R.JP:R.SP;
     reg[i]=r; let t=TL.GROUND;
-    const edge=Math.min(x,y,N-1-x,N-1-y); if(edge<6+fbm(x/9,y/9)*6) t=TL.MOUNT;
-    if(Math.abs(wx-665)<6&&wy>=604) t=TL.MOUNT;                 // 흑월궁 서쪽 벽
-    if(Math.abs(wy-610)<6&&wx>=659) t=TL.MOUNT;                 // 흑월궁 북쪽 벽
-    if(Math.abs(wy-598)<5&&wx>=646) t=TL.MOUNT;                 // 구연 남쪽 벽
-    if(Math.abs(wx-650)<4&&wy<598&&!((y>300&&y<312)||(y>440&&y<452))) t=TL.MOUNT; // 구연 ↔ 강호
-    if((Math.abs(wy-640)<4&&wx<300&&!(x>180&&x<192))||(Math.abs(wx-300)<4&&wy>640&&!(y>760&&y<772))) t=TL.MOUNT; // 마교 경계
-    if(Math.abs(wy-190)<1.1&&wx<646) t=TL.WALL;
-    const m=fbm(x/26+100,y/26+100), thr=(r===R.SP&&wy>660)?.75:(r===R.SJ?.77:(r===R.MA?.79:.84));
-    if(t===TL.GROUND&&m>thr) t=TL.MOUNT;
-    if(t===TL.GROUND&&(r===R.JP||r===R.SP)&&y>195&&y<880){const c=395+Math.sin(y/55)*40+(fbm(3,y/40)-.5)*30; if(Math.abs(x-c)<2.5) t=TL.WATER;}
-    if(t===TL.GROUND&&(r===R.GU||r===R.GOV||r===R.JP)&&fbm(x/18+400,y/18+400)<.15) t=TL.WATER;
-    if(t===TL.GROUND){const f=fbm(x/12+300,y/12+300),th={1:.79,2:.75,3:.77,4:.78,5:.74,6:.77}[r];
-      if(f>th||hash(x,y,99)<.0025) t=TL.TREE;}
+    if(sea) t=TL.WATER;
+    else{
+      const edge=Math.min(x,y,N-1-x,N-1-y); if(edge<6+fbm(x/9,y/9)*6) t=TL.MOUNT;
+      if(wx>=1822){
+        if(Math.abs(ex-665)<6&&ey>=604) t=TL.MOUNT;                 // 흑월궁 서쪽 벽
+        if(Math.abs(ey-610)<6&&ex>=659) t=TL.MOUNT;                 // 흑월궁 북쪽 벽
+        if(Math.abs(ey-598)<5&&ex>=646) t=TL.MOUNT;                 // 구연 남쪽 벽
+        if(y<564||y>1756) t=TL.MOUNT;                               // 동쪽 땅의 바닷가 벼랑
+      }
+      if(Math.abs(ex-650)<4&&ey<598&&!((y>860&&y<872)||(y>1000&&y<1012))) t=TL.MOUNT; // 구연 ↔ 강호
+      if((Math.abs(my-640)<4&&wx<300&&!(x>180&&x<192))||(Math.abs(wx-300)<4&&my>640&&!(y>1910&&y<1922))) t=TL.MOUNT; // 마교 경계
+      if(wy<190&&(x<548||x>1212)&&x<1830) t=TL.MOUNT;               // 황도 좌우의 설산
+      if(wy>=194&&wy<424&&wx<1826) t=TL.MOUNT;                      // 황도로 가려면 넘어야 하는 큰 산맥
+      if(Math.abs(wy-190)<1.1&&x>=548&&x<=1212) t=TL.WALL;
+      const thr=(r===R.SP&&wy>1300)?.77:(r===R.SJ?.77:(r===R.MA?.79:.82));
+      if(t===TL.GROUND&&rock(x,y)>thr) t=TL.MOUNT;
+      if(t!==TL.WALL&&y>418&&(Math.abs(x-bigRiverA(y))<7||x>320&&x<1100&&Math.abs(y-bigRiverB(x))<5.5||x>1090&&x<1842&&Math.abs(y-bigRiverC(x))<6.5)) t=TL.WATER;
+      if(t===TL.GROUND&&(r===R.GU||r===R.GOV||r===R.JP)&&pond(x,y)<.15) t=TL.WATER;
+      if(t===TL.GROUND){const f=fbm(x/12+300,y/12+300),th={1:.79,2:.75,3:.77,4:.78,5:.74,6:.77}[r];
+        if(f>th||hash(x,y,99)<.0025) t=TL.TREE;}
+    }
     tiles[i]=t;
   }
   for(const tw of TOWNS){clearDisk(tw.x,tw.y,tw.r+3,TL.GROUND);clearDisk(tw.x,tw.y,tw.r,TL.PLAZA);}
+  window.BIG.plan();
+  const B=BW,GATE_N=[890,193];
   const ROADS=[['hsc','gym'],['hsc','hp'],['gym','cwj'],['gym','bhm'],['gym','mgs'],['gym','umg'],
    ['hp','inn'],['inn','cg'],['cg','sm2'],['sm2','inn'],['cg','bwm'],['cg','ogr'],['inn','thg'],['thg','ggj'],['ogr','ggj'],
-   ['inn',[330,193]],[[330,193],'hwang'],['hwang','gwy'],['cg',[170,193]],
+   ['inn',[900,560]],[[900,560],[888,440]],[[888,440],[908,372]],[[908,372],[868,312]],[[868,312],[902,250]],[[902,250],GATE_N],[GATE_N,'hwang'],['hwang','gwy'],
    ['hp','hrg'],['hp','dub'],['hp','gjj'],['gjj','temple'],['dub','temple'],
-   ['sjs',[781,690]],[[781,690],CJ,1],[CJ,CX,1],[CX,'gjj'],['sjs','nug'],['sjs','bcd'],['sjs','har'],['inn',[330,520]],['hsc','y_hsc'],['inn','y_inn'],['gym','y_gym'],['cg','y_cg'],['hp','y_hp']];
+   ['sjs',B(781,690)],[B(781,690),CJ,1],[CJ,CX,1],[CX,'gjj'],['sjs','nug'],['sjs','bcd'],['sjs','har'],['inn',B(330,520)],['hsc','y_hsc'],['inn','y_inn'],['gym','y_gym'],['cg','y_cg'],['hp','y_hp']];
   for(const [a,b,st] of ROADS) carve(pt(a),pt(b),true,!!st);
   for(const [id,,,,,parent] of NEW_SECTS)carve(pt(parent),pt(id),true,false);
   // 단혼협: 결계에서 위로 곧게 → 구연 서쪽을 지나 강호로. 양옆은 절벽.
-  canyonWalls([781,646],CJ,0,8);canyonWalls(CJ,CX,-6,4);
-  const TRAILS=[[[330,520],[250,600],[186,642],[200,690]],[[200,690],[150,760],[110,800]],[[200,690],[250,760]],[[150,760],[60,700]],[[150,760],[150,850]],
-   [[520,560],[505,650],[470,720],[500,780],[480,830]],[[690,392],[730,470],[776,586]],[[781,700],[830,670],[860,640]],
-   [[330,85],[240,80],[150,90]],[[240,80],[200,140]],[[850,150],[870,90]],[[110,450],[95,520],[90,590]],[[450,470],[440,600]]];
+  canyonWalls(B(781,646),CJ,0,8);canyonWalls(CJ,CX,-6,4);
+  const TRAILS=[[B(330,520),B(250,600),[560,1420],[330,1600],B(186,642),B(200,690)],[B(200,690),B(150,760),B(110,800)],[B(200,690),B(250,760)],[B(150,760),B(60,700)],[B(150,760),B(150,850)],
+   [pt('temple'),B(505,650),[1300,1560],[1335,1760],pt('paesan'),[1300,2030],pt('hermit')],[B(690,392),B(730,470),B(776,586)],[B(781,700),B(830,670),B(860,640)],
+   [B(330,85),B(240,80),B(150,90)],[B(240,80),B(200,140)],[B(850,150),B(870,90)],[B(110,450),B(95,520),B(90,590)],[B(450,470),B(440,600)],
+   [pt('tp_cheongseok'),[760,1400],pt('gsy')],[pt('gsy'),[840,1700],[1000,1900],[1180,1960],pt('paesan')]];
   for(const tr of TRAILS) for(let i=0;i<tr.length-1;i++) carve(tr[i],tr[i+1],false);
   for(const z of HUNTS){for(let y=z.y-z.r;y<=z.y+z.r;y++)for(let x=z.x-z.r;x<=z.x+z.r;x++){if(x<8||y<8||x>=N-8||y>=N-8)continue;const d=Math.hypot(x-z.x,y-z.y);if(d>z.r)continue;const t=tv(x,y);
     if(t===TL.TREE&&hash(x,y,88)<.7)tset(x,y,TL.GROUND);if(t===TL.MOUNT&&d<z.r*.75)tset(x,y,TL.GROUND);}carve(pt(z.from),[z.x,z.y],false);}
+  window.BIG.raise();
   for(const a of ARENAS) clearDisk(a[0],a[1],a[2],TL.GROUND);
   for(const id in DUNGEONS){const d=DUNGEONS[id];clearDisk(d.x,d.y,4,TL.GROUND);tset(d.x,d.y,TL.ENTR);}
   for(const tw of TOWNS){for(const [dx,dy,w,h,fl,role] of TPL[tw.tpl]){
@@ -1322,6 +1377,7 @@ const BOSSES=[
  {id:'gwangroe',human:true,name:'흑월궁 12대표 광뢰',realm:4.5,hp:26000,atk:150,def:18,x:781,y:700,look:{robe:'#24204a',trim:'#9fd2ff',weapon:'sword',blade:'#e8f4ff',glow:'#8fc8ff',s:1.5,longhair:true,aura:'#8fc8ff'},col:'#8fc8ff',desc:'흑월궁 12대표 · 초절정 이상',drop:'w_crg'},
 ];
 
+for(const b of BOSSES)[b.x,b.y]=BW(b.x,b.y);
 // ================= 상태 =================
 const P={x:0,y:0,vx:0,vy:0,r:16,hp:2600,mp:500,baseAtk:100,baseDef:16,realm:5,wongi:0,spd:285,gongSpd:620,sel:null,face:0,aim:0,aimT:0,moveDir:0,combo:0,comboT:0,atkCd:0,dashCd:0,dashT:0,dvx:0,dvy:0,inv:0,cds:[0,0,0],potCd:0,potions:5,
   equip:{weapon:'w_hs',armor:'a_hl',hat:'h_hsg',shoes:'s_by',acc:'j_gd',pants:'p_cj',neck:'n_hy',ring:'r_ho',ring2:'r_gg'},bag:['w_cgg','w_gsb','w_bcc','w_yy','a_hcu','h_jr','j_hr'],kills:0,silver:120,mpUp:0,alive:true,lastHurt:-99,walk:0,moving:false,gong:false,gongToggle:false,anim:null,salgi:0,gangsin:0,target:null,moveTo:null,talkTo:null,enterTo:null,enterDun:null,recall:0,
@@ -1339,7 +1395,7 @@ function tb(){const b={atk:0,hp:0,crit:0,mpr:0};for(const t of TITLES)if(P.kills
 function gear(k){let s=0;for(const sl in P.equip){const it=ITEMS[P.equip[sl]];if(it&&it[k])s+=it[k];}return s;}
 const psOn=id=>window.autoSpecialPassive?.(id)??(P.ps[id]&&P.mast[id]>=99.99);
 const pAtk=(duel=false)=>(P.baseAtk+gear('atk')+tb().atk)*(P.salgi>0?1.15:1)*(!duel&&psOn('gangsin')?1.1:1)*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.032)+wardrobeBonus("atk")*(duel?duelWardrobeShare:1), pDef=(duel=false)=>Math.round((P.baseDef+gear('def')+(!duel&&psOn('gangsin')?30:0))*relicMul()*(P.bless>time?1.15:1)*(1+currentRealmStrength()*.04)), pMaxHp=()=>Math.round((2600+gear('hp')-goldenCorpsHp()+tb().hp)*relicMul()*(1+currentRealmStrength()*.045))+wardrobeBonus("hp")+goldenCorpsHp(), pMaxMp=()=>500+gear('mp')+P.mpUp, pCrit=()=>critCurve(critRaw()), pSpdMul=()=>(1+gear('spd')/100)*(psOn('bobeop')?1.15:1);
-const HOME=[690*T+T/2,386*T];
+const HOME=[BW(690,386)[0]*T+T/2,BW(690,386)[1]*T];
 function curTitle(){return arcDone('p11')||(!Q.pq&&Q.step>=35)?'황금단장':'';}
 function weaponLine(){const w=ITEMS[P.equip.weapon];return w?w.weapon:'fist';}
 function curMG(){return MG[P.mg[weaponLine()]];}
@@ -1356,8 +1412,10 @@ const wpos=()=>INT?[INT.ox,INT.oy]:M!==WORLD?[WST.ex,WST.ey]:[P.x,P.y];
 
 // ================= 좌표 =================
 let camX=0,camY=0;
-const toS=(wx,wy)=>[wx-wy-camX+VW/2,(wx+wy)/2-camY+VH/2];
-const toW=(sx,sy)=>{const a=sx-VW/2+camX,b=(sy-VH/2+camY)*2;return [(a+b)/2,(b-a)/2];};
+const toS=(wx,wy)=>[wx-wy-camX+VW/2,(wx+wy)/2-camY+VH/2+camH-hz(wx,wy)];
+const toFlat=(sx,sy)=>{const a=sx-VW/2+camX,b=(sy-VH/2+camY)*2;return [(a+b)/2,(b-a)/2];};
+/* 화면의 한 점 → 땅: 산이 겹쳐 보이면 앞(위)에 보이는 땅을 고른다 */
+const toW=(sx,sy)=>{if(!BIGH||INT||M!==WORLD)return toFlat(sx,sy);const top=window.BIG.nearTop();for(let h=top;h>0;h-=4){const w=toFlat(sx,sy+h-camH);if(hz(w[0],w[1])>=h-2)return w;}return toFlat(sx,sy-camH);};
 const P3=(x,y,z)=>{const p=toS(x*T,y*T);return [p[0],p[1]-z];};
 function blockedAt(wx,wy,isP){
   if(INT){const I=INT;if(wx<10||wy<10||wx>I.w*T-10)return true;if(wy>I.h*T-14&&Math.abs(wx-I.w*T/2)>56)return true;if(wy>I.h*T-2)return true;
@@ -1545,7 +1603,7 @@ function startNpcDuel(n){const t=n.town?townById(n.town):null;let ax=n.x,ay=n.y;
   const go=()=>{n.away=true;const lord=!!n.lord||!!n.strong;
     const b=makeBoss({id:'duel_'+n.id,human:true,name:n.name,realm:lord?Math.max(5,n.realm>=0?n.realm:5):Math.max(3,n.realm),hp:lord?(n.realm>=7?120000:60000):22000,atk:lord?240:140,def:lord?26:17,x:ax/T-.5,y:ay/T-.5,look:n.look,col:n.look.aura||n.look.trim||'#d6aa4f',desc:n.title+(lord&&n.realm<0?' · 경지 불명':' · '+REALMS[Math.floor(n.realm)])});
     b.npc=n;b.duel=true;b.talked=true;b.awake=true;b.met=true;b.spd=lord?230:200;mobs.push(b);engagedBoss=b;P.target=b;P.sel=b;if(n.id==='hermit')hermitBoss(b);else showTitle('비무',`${n.title} ${n.name}`);shake=8;};
-  if(t&&t.base){for(let k=0;k<32;k++){const a=k/32*Math.PI*2,r=(t.r+7)*T,x=t.x*T+Math.cos(a)*r,y=t.y*T+Math.sin(a)*r;if(canStand(x,y,30,true)&&!townAt(x,y,3)&&canStand(x+90,y+90,16,true)){ax=x;ay=y;break;}}
+  if(t&&t.base){for(let k=0;k<320;k++){const a=k/32*Math.PI*2,r=(t.r+7+Math.floor(k/32)*6)*T,x=t.x*T+Math.cos(a)*r,y=t.y*T+Math.sin(a)*r;if(canStand(x,y,30,true)&&!townAt(x,y,3)&&canStand(x+90,y+90,16,true)){ax=x;ay=y;break;}}
     say([[n.name,'성 안에서 칼을 섞을 수는 없지. 밖으로 나가자.']],()=>{P.x=ax+90;P.y=ay+90;P.vx=P.vy=0;cwx=P.x;cwy=P.y;go();});}
   else go();}
 function npcDuelWon(b){const n=b.npc;n.away=false;engagedBoss=null;P.target=null;P.sel=null;shake=14;if(n.id==='hermit'){hermitWon(b);return;}const first=!Q.duelWon.includes(n.id);
@@ -1788,9 +1846,9 @@ function placeCourtLeaders(){
   n.court=hall;n.courtOffset=hash(town.x,town.y,27)*24;
  }
 }
-function questTarget(){if(M!==WORLD||INT)return null;if(Q.step>=15)return questTarget2();if(Q.step===0)return npcPos('heukyeong');if(Q.step===1)return npcPos('hyeolsu');if(Q.step===2)return [520*T,560*T];if(Q.step===3)return npcPos('bingju');if(Q.step===4)return [484*T,820*T];
+function questTarget(){if(M!==WORLD||INT)return null;if(Q.step>=15)return questTarget2();if(Q.step===0)return npcPos('heukyeong');if(Q.step===1)return npcPos('hyeolsu');if(Q.step===2)return BWT(520,560);if(Q.step===3)return npcPos('bingju');if(Q.step===4)return BWT(484,824);
  const tg={5:'yeonju',6:'guard',8:'eunwol',10:'yeonju',11:'magyoju',12:'cgmaster',13:'hyeolsu',14:'general'}[Q.step];if(tg)return npcPos(tg);
- if(Q.step===7)return [716*T,532*T];if(Q.step===9)return [781.5*T,700.5*T];return null;}
+ if(Q.step===7)return BWT(716,532);if(Q.step===9)return BWT(781.5,700.5);return null;}
 // ----- 제2장 · 제3장 퀘스트 대사 -----
 const QTALK={
  yeonju:{5:()=>say([['연주','오셨소, 천주? 마침 부르려던 참이오.'],[ME,'연주님, 무탈하십니까?'],['연주','단혼협 결계에 금이 갔소. 지난밤 무언가가 그 틈으로 빠져나갔다고 하오.'],[ME,'흑월궁 놈들입니까.'],['연주','아마 그럴 것이오. 수호무사에게 가 보시오. 구연이 세운 결계니 구연이 지켜야지.']],()=>{Q.step=6;save();showTitle('제2장','구연의 결계');}),
@@ -1906,8 +1964,13 @@ function updInterior(){const I=INT;if(P.y<(I.h-1.7)*T)I.armed=true;
 const SAVEKEY='sword_disciple_pre_release_test';var GUIDE=false,SYNCOPEN=false;
 const CHARACTER_SAVE_PREFIX=SAVEKEY+'_character_';
 let activeCharacterId=null;
-function save(){try{const [x,y]=wpos();const data=JSON.stringify({characterId:activeCharacterId,Q,equip:P.equip,bag:P.bag,potions:P.potions,kills:P.kills,silver:P.silver,mpUp:P.mpUp,mast:P.mast,mg:P.mg,ps:P.ps,realmSel:P.realmSel,learned:P.learned,x,y,test:TEST_MODE,base:P.base,troops:P.troops,store:P.store,name:P.name,autoRi:P.autoRi??1,troopMode:P.troopMode,troopPost:P.troopPost,hermitWins:P.hermitWins||0,sq:P.sq||{},act:P.act||[],sqTotal:P.sqTotal||0,bookIdx:P.bookIdx||0});if(activeCharacterId)localStorage.setItem(CHARACTER_SAVE_PREFIX+activeCharacterId,data);localStorage.setItem(SAVEKEY,data);}catch(e){}}
+function save(){try{const [x,y]=wpos();const data=JSON.stringify({characterId:activeCharacterId,Q,equip:P.equip,bag:P.bag,potions:P.potions,kills:P.kills,silver:P.silver,mpUp:P.mpUp,mast:P.mast,mg:P.mg,ps:P.ps,realmSel:P.realmSel,learned:P.learned,x,y,mapV:2,test:TEST_MODE,base:P.base,troops:P.troops,store:P.store,name:P.name,autoRi:P.autoRi??1,troopMode:P.troopMode,troopPost:P.troopPost,hermitWins:P.hermitWins||0,sq:P.sq||{},act:P.act||[],sqTotal:P.sqTotal||0,bookIdx:P.bookIdx||0});if(activeCharacterId)localStorage.setItem(CHARACTER_SAVE_PREFIX+activeCharacterId,data);localStorage.setItem(SAVEKEY,data);}catch(e){}}
 function loadSave(){try{return JSON.parse((localStorage.getItem(SAVEKEY)||'null')/* 없앤 백룡·황룡·청룡은 흑룡·적룡으로 바꿔 준다 */.replace(/"D([ycw])_/g,(m,k)=>k==='w'?'"Dr_':'"Db_'));}catch(e){return null;}}
+/* 옛 지도에서 저장한 사람: 서 있던 자리와 개척 영지를 새 지도로 옮기고, 밝혀 둔 어두운 지도는 처음부터 다시 밝힌다 */
+{const _load=loadSave;loadSave=function(){const d=_load();if(!d||d.mapV>=2)return d;
+  if(Number.isFinite(d.x)&&Number.isFinite(d.y)){const [x,y]=BW(d.x/T,d.y/T);d.x=x*T;d.y=y*T;}
+  const q=d.Q;if(q){delete q.fog;for(const land of Object.values(q.estate9?.sites||{}))if(land.point){const [x,y]=BW(land.point[0],land.point[1]);land.point=[Math.round(x),Math.round(y)];}if(q.estate9)delete q.estate9.homePlots;}
+  d.mapV=2;return d;};}
 
 // ================= 입력 =================
 addEventListener('keydown',e=>{keys[e.code]=true;if(!running)return;
@@ -2382,7 +2445,7 @@ function drawBuilding(b){
  const width=tavernVisualScale(b)*(pa?BART_W[pa]||.8:1)*Math.max(220,(b.w+b.h)*(structure==='moonKeep'?35:structure==='bloodPalace'?46:65));
  const entry=P3(b.doorX,b.doorY,0),cx=landmark?entry[0]-(structure==='bloodPalace'?.20:.015)*width:center[0];
  if(artUpgrade.house(b,cx,foot[1]+6,width)||b.style!=='ruin'&&inkProp(structure,cx,landmark?entry[1]+3:foot[1]+6,width)){
-  if(canEnter(b)&&!pa&&structure!=='bloodPalace'&&structure!=='moonKeep'){
+  if(canEnter(b)&&!pa&&structure!=='bloodPalace'&&structure!=='moonKeep'&&structure!=='house'&&!(b.floors<2&&b.role==='house')){/* 집 그림에는 이미 문이 있다 */
    const x=b.doorX,y=b.y+b.h+.04,dx=b.role==='palace'?.81:.59,Hh=b.role==='palace'?146:121;
    const face=(radius,low,height,color)=>quad(P3(x-radius,y,low),P3(x+radius,y,low),P3(x+radius,y,height),P3(x-radius,y,height),color);
    face(dx+.13,0,Hh+10,'#4e3829');face(dx,5,Hh,'#161a17');face(dx*.87,9,Hh-11,'#2b241c');
@@ -2613,22 +2676,26 @@ function renderInterior(){const I=INT;
  objs.sort((a,b)=>a.d-b.d);for(const o of objs){if(o.f)drawFurn(o.f);else drawEnt(o.e);}}
 function renderWorld(){
  const n=M.n,TS=M.tiles,RG=M.reg,isW=M===WORLD;
- const cs=[toW(-160,-200),toW(VW+160,-200),toW(-160,VH+260),toW(VW+160,VH+260)];
+ const high=isW&&BIGH&&window.BIG.made,hiTop=high?window.BIG.nearTop():0;
+ const cs=[toFlat(-160,-200-camH),toFlat(VW+160,-200-camH),toFlat(-160,VH+260+hiTop-camH),toFlat(VW+160,VH+260+hiTop-camH)];
  const x0=Math.max(0,Math.floor(Math.min(...cs.map(c=>c[0]))/T)),x1=Math.min(n-1,Math.floor(Math.max(...cs.map(c=>c[0]))/T));
  const y0=Math.max(0,Math.floor(Math.min(...cs.map(c=>c[1]))/T)),y1=Math.min(n-1,Math.floor(Math.max(...cs.map(c=>c[1]))/T));
  const objs=[];
  for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){
   const [cx,cy]=toS(tx*T+T/2,ty*T+T/2);if(cx<-140||cx>VW+140||cy<-60||cy>VH+220)continue;
   const i=ty*n+tx,t=TS[i],r=RG[i];
-  const surface=isW&&t===TL.BARRIER?TL.ROAD:t;
+  const surface=isW&&t===TL.BARRIER?TL.ROAD:t===TL.CLIFF?TL.GROUND:t;
   const tex=assetTex(surface,r,tx,ty)||inkGround(surface,r,tx,ty)||texFor(surface,r,tx,ty);
+  /* 완만한 비탈: 앞 칸이 조금 낮으면 같은 무늬를 한 번 더 깔아 틈을 메운다 */
+  if(high&&tex){const h0=BIGH[i],dn=Math.max(h0-BIGH[i+1],h0-BIGH[i+n]);if(dn>0)ctx.drawImage(tex,cx-66,cy-34+Math.min(dn,4)*HU,132,68);}
   if(tex)ctx.drawImage(tex,cx-66,cy-34,132,68);
   else{ctx.fillStyle=groundColor(t,r,tx,ty);ctx.beginPath();ctx.moveTo(cx,cy-33);ctx.lineTo(cx+65,cy);ctx.lineTo(cx,cy+33);ctx.lineTo(cx-65,cy);ctx.closePath();ctx.fill();}
-  if(t===TL.WATER&&hash(tx,ty,63)<.03&&ART.n_lotus)objs.push({d:tx+ty+.4,k:'lotus',cx,cy});
+  if(high&&BIGH[i])window.BIG.paint(tx,ty,cx,cy,r,t,objs,tex);
+  if(t===TL.WATER&&hash(tx,ty,63)<.03&&ART.n_lotus&&!bigSea(tx,ty))objs.push({d:tx+ty+.4,k:'lotus',cx,cy});
   if(isW&&(t===TL.GROUND||t===TL.TREE||t===TL.MOUNT))landTint(tx,ty,r,cx,cy);if(t===TL.GROUND&&landProp(tx,ty,r)&&!broken.has(i)&&!(M===WORLD&&ZMAP&&ZMAP[i]===ZTOWN))objs.push({d:tx+ty+.9,k:'prop',r,tx,ty,cx,cy});
   if(t===TL.WATER&&ART.water)paintedWater(cx,cy,tx,ty);
   /* 광장 석등 · 등롱: 사용자 요청으로 제거 (이동할 때 흔들려 보였음) */
-  if(t===TL.BRIDGE){ctx.strokeStyle='#4a3420';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-40,cy-10);ctx.lineTo(cx+20,cy+20);ctx.moveTo(cx-20,cy-20);ctx.lineTo(cx+40,cy+10);ctx.stroke();}
+  if(t===TL.BRIDGE&&isW)window.BIG.bridge(tx,ty,cx,cy);else if(t===TL.BRIDGE){ctx.strokeStyle='#4a3420';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-40,cy-10);ctx.lineTo(cx+20,cy+20);ctx.moveTo(cx-20,cy-20);ctx.lineTo(cx+40,cy+10);ctx.stroke();}
   if(t===TL.UP||t===TL.DOWN){ctx.fillStyle='#0a0606';ctx.beginPath();ctx.moveTo(cx,cy-26);ctx.lineTo(cx+52,cy);ctx.lineTo(cx,cy+26);ctx.lineTo(cx-52,cy);ctx.closePath();ctx.fill();ctx.strokeStyle='#8a7a5a';ctx.lineWidth=2;for(let k=1;k<4;k++){ctx.beginPath();ctx.moveTo(cx-52+k*10,cy-k*5+(t===TL.UP?0:6));ctx.lineTo(cx+k*10,cy+26-k*5+(t===TL.UP?0:6));ctx.stroke();}
    const g=ctx.createRadialGradient(cx,cy,2,cx,cy,40);g.addColorStop(0,'rgba(255,220,140,.35)');g.addColorStop(1,'rgba(255,220,140,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,40,0,7);ctx.fill();}
   if(t===TL.MOUNT||t===TL.TREE||t===TL.WALL||t===TL.BARRIER||t===TL.ENTR)objs.push({d:tx+ty+1,k:t,tx,ty,cx,cy,r});}
@@ -2639,9 +2706,11 @@ function renderWorld(){
   drawPicks(objs);for(const f of folk){if(Math.abs(f.x-P.x)+Math.abs(f.y-P.y)<2600)objs.push({d:(f.x+f.y)/T,k:'f',e:f});}for(const t of TROOPS2)objs.push({d:(t.x+t.y)/T,k:'f',e:t});for(const a of WA)objs.push({d:(a.x+a.y)/T-(a.down?.6:0),k:'w',e:a});}
  if(war8())for(const a of chapter8Allies)objs.push({d:(a.x+a.y)/T,k:'w',e:a});objs.push({d:(P.x+P.y)/T,k:'e',e:P});for(const e of mobs)objs.push({d:(e.x+e.y)/T,k:'e',e});
  for(const l of loot)objs.push({d:(l.x+l.y)/T-.1,k:'l',l});
+ if(high)window.BIG.order(objs);
  objs.sort((a,b)=>a.d-b.d);
  for(const o of objs){
-  if(o.k==='e')drawEnt(o.e);
+  if(o.k==='gt')window.BIG.again(o);
+  else if(o.k==='e')drawEnt(o.e);
    else if(o.k==='w')drawWarActor(o.e);
   else if(o.k==='f'){const [sx,sy]=toS(o.e.x,o.e.y);if(onScreen(sx,sy)){if(o.e===hoverNpc){ctx.strokeStyle='rgba(140,230,170,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(sx,sy,24,10,0,0,7);ctx.stroke();}if(!drawPaintedCast(o.e,sx,sy,o.e.look?.s||1))drawFig(ctx,sx,sy,o.e.look,{face:o.e.face,walk:o.e.walk,moving:o.e.wm});}}
   else if(o.k==='l')drawLoot(o.l);
@@ -2695,7 +2764,7 @@ function drawRealmAura(sx,sy,r,fl,front){if(isGS()){drawSage(sx,sy,fl,front);ret
  ctx.restore();}
 function render(){
  mainCtx.setTransform(DPR,0,0,DPR,0,0);mainCtx.fillStyle='#0d0b0a';mainCtx.fillRect(0,0,W,H);if(!worldReady)return;
- const shx=(Math.random()-.5)*shake,shy=(Math.random()-.5)*shake;camX=cwx-cwy+shx;camY=(cwx+cwy)/2-30+shy;
+ const shx=(Math.random()-.5)*shake,shy=(Math.random()-.5)*shake;camX=cwx-cwy+shx;camY=(cwx+cwy)/2-30+shy;{const h=hz(cwx,cwy);camH=!h&&(INT||M!==WORLD)||Math.abs(h-camH)>260?h:camH+(h-camH)*.16;}
  if(PIX){ctx=bctx;bctx.setTransform(1,0,0,1,0,0);bctx.fillStyle='#0d0b0a';bctx.fillRect(0,0,buf.width,buf.height);bctx.imageSmoothingEnabled=false;bctx.setTransform(Z/PX,0,0,Z/PX,0,0);}
  else{ctx=mainCtx;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.setTransform(DPR*Z,0,0,DPR*Z,0,0);}
  if(INT)renderInterior();else{renderWorld();postFX();}
@@ -2768,7 +2837,7 @@ function drawWorldMap(){const c=$('wmc'),r=locRect(c);c.width=r.width*DPR;c.heig
  const m=(u,v)=>[cx+(u-N/2-(v-N/2))*k,cy+((u-N/2)+(v-N/2))*k/2];
  g.textAlign='center';
  const lab=(u,v,t,col,size,font)=>{const [x,y]=m(u,v);g.font=`${font||'800'} ${size}px "Nanum Myeongjo",serif`;g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.8)';g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y);};
- lab(330,140,'천령조정',"rgba(255,240,200,.55)",28);lab(200,410,'정파',"rgba(255,240,200,.55)",28);lab(520,420,'사파',"rgba(255,240,200,.55)",28);lab(150,740,'마교 (추정)',"rgba(255,200,190,.5)",24);lab(800,220,'구연',"rgba(255,240,200,.55)",28);lab(790,740,'흑월궁',"rgba(230,220,255,.55)",28);lab(712,524,'단혼협',"rgba(230,210,255,.7)",15);
+ lab(890,140,'천령조정',"rgba(255,240,200,.55)",28);lab(560,850,'정파',"rgba(255,240,200,.55)",28);lab(1420,900,'사파',"rgba(255,240,200,.55)",28);lab(150,1890,'마교 (추정)',"rgba(255,200,190,.5)",24);lab(1980,780,'구연',"rgba(255,240,200,.55)",28);lab(1970,1300,'흑월궁',"rgba(230,220,255,.55)",28);lab(...BW(712,524),'단혼협',"rgba(230,210,255,.7)",15);
  for(const t of TOWNS){if(t.hidden&&!Q.seen.includes(t.id)||fogged(t.x,t.y))continue;const seen=Q.seen.includes(t.id);const [x,y]=m(t.x,t.y);g.fillStyle=seen?'#f0e0c0':'#8a8070';g.fillRect(x-3,y-3,6,6);lab(t.x,t.y-6,t.name,seen?'#f0e0c0':'#9a9080',12,'700');}
  for(const z of HUNTS){if(fogged(z.x,z.y))continue;const [x,y]=m(z.x,z.y);g.strokeStyle='rgba(255,140,90,.8)';g.lineWidth=1.5;g.setLineDash([4,3]);g.beginPath();g.ellipse(x,y,z.r*k*1.414,z.r*k*.707,0,0,7);g.stroke();g.setLineDash([]);lab(z.x,z.y,z.name,'#ffb090',12,'700');}
  for(const id in DUNGEONS){const d=DUNGEONS[id],[x,y]=m(d.x,d.y);if(fogged(d.x,d.y))continue;g.fillStyle='#d090ff';g.beginPath();g.moveTo(x,y-8);g.lineTo(x+7,y+5);g.lineTo(x-7,y+5);g.closePath();g.fill();lab(d.x,d.y-8,d.name,'#e0c0ff',12,'700');}
@@ -2882,7 +2951,7 @@ function gateText(){const r=MAINREQ(Q.step);return`의뢰 ${P.sqTotal||0}/${r.sq
 const QNPC={0:'heukyeong',1:'hyeolsu',3:'bingju',4:'hermit',5:'yeonju',6:'guard',8:'eunwol',10:'yeonju',11:'magyoju',12:'cgmaster',13:'hyeolsu',14:'general',20:'e4',21:'chunggae'};
 const QSX=[['그림자 숲의 그림자 장수를 쓰러뜨린다','외전 · 강호 남쪽 숲'],['만독동의 만독지모를 쓰러뜨린다','외전 · 던전 3층 (E로 들어간다)'],['천년고분의 묘주를 잠재운다','외전 · 던전 3층'],['빙옥동의 빙백요왕을 쓰러뜨린다','외전 · 던전 3층'],['혈마굴의 혈귀왕을 쓰러뜨린다','외전 · 던전 3층'],['천하객잔의 설화를 만난다','외전 · 4장로의 소식'],['청죽문의 청연에게 간다','제4장 · 정사 연합의 첫 격돌'],['자유 탐색','제4장 · 단혼협에 새 기척이 감돈다']];
 const DUNORD=['mandok','gobun','bingok','hyeolma'];
-function questTarget2(){if(Q.step===15)return[265.5*T,695.5*T];if(Q.step>=16&&Q.step<=19){const d=DUNGEONS[DUNORD[Q.step-16]];return[(d.x+.5)*T,(d.y+1.2)*T];}if(Q.step===20)return npcPos('e4');if(Q.step===21)return npcPos('chunggae');return null;}
+function questTarget2(){if(Q.step===15)return BWT(265.5,695.5);if(Q.step>=16&&Q.step<=19){const d=DUNGEONS[DUNORD[Q.step-16]];return[(d.x+.5)*T,(d.y+1.2)*T];}if(Q.step===20)return npcPos('e4');if(Q.step===21)return npcPos('chunggae');return null;}
 let lastStep=-1;
 function stepWatch(){if(lastStep<0){lastStep=Q.step;return;}if(Q.step===lastStep)return;const from=lastStep;lastStep=Q.step;if(Q.step>from&&Q.step>(Q.top||0)){const rw=1500+from*1200+([5,11,15,21].includes(Q.step)?20000:0);P.silver+=rw;giveMastery(60);later(1,()=>toast(`임무 보상 · 은자 +${rw.toLocaleString()} · 무공 수련`,'#ffd860'));}
  if(P.qa&&P.qa.k==='main'){P.huntType=null;P.auto=false;if(Q.step<59&&![5,11,15,31,40,50].includes(Q.step))qaLater(goMain,1.8);else P.qa=null;}}
@@ -2943,7 +3012,7 @@ const RESL=[['요즘 들판에 짐승이 부쩍 늘었소.','밤에는 문을 �
 function spotIn(t,rmin,rmax){for(let k=0;k<50;k++){const a=rnd()*6.283,d=rmin+rnd()*(rmax-rmin),dx=Math.round(Math.cos(a)*d),dy=Math.round(Math.sin(a)*d),x=(t.x+dx)*T+T/2,y=(t.y+dy)*T+T/2;if(!canStand(x,y,16,true))continue;if(npcs.some(n=>Math.hypot(n.x-x,n.y-y)<T*1.4))continue;return[dx,dy];}return[1,1];}
 const sideTowns=()=>TOWNS.filter(t=>t.base&&!t.yard&&!t.temple&&t.id!=='hsc');
 function regOf(x,y){return reg[Math.floor(y/T)*N+Math.floor(x/T)];}
-function fieldPt(t){const tr=reg[t.y*N+t.x];for(let k=0;k<80;k++){const a=k*.77,d=t.r+9+k*.35,x=(t.x+Math.cos(a)*d)*T,y=(t.y+Math.sin(a)*d)*T;if(canStand(x,y,20,true)&&!townAt(x,y,4)&&regOf(x,y)===tr)return[x,y];}return[t.x*T,(t.y+t.r+12)*T];}
+function fieldPt(t){const tr=reg[t.y*N+t.x];for(let k=0;k<200;k++){const a=k*.77,d=t.r+9+k*.35,x=(t.x+Math.cos(a)*d)*T,y=(t.y+Math.sin(a)*d)*T;if(canStand(x,y,20,true)&&!townAt(x,y,4)&&regOf(x,y)===tr)return[x,y];}return[t.x*T,(t.y+t.r+12)*T];}
 function portSetup(){worldSetup();
  // 흑사천 · 구연 강자들의 경지
  for(const n of npcs){const m=/^e(\d+)$/.exec(n.id);if(m)n.realm=m[1]==='4'?6:+m[1]<=3?4:3;}
@@ -2954,7 +3023,7 @@ function portSetup(){worldSetup();
  for(const id of['geumrang','eunwol'])(npcs.find(n=>n.id===id)||{}).realm=4;
  gdSetup();
  // 마을 사람 · 수비병
- let k=0;for(const t of sideTowns()){const n=t.r>12?4:t.r>8?3:2;for(let i=0;i<n;i++){const nm=RESN[(k++)%RESN.length],[dx,dy]=spotIn(t,2,Math.max(3,t.r*.75)),fem=/부인|할멈|과부/.test(nm);const lines=RESL[(k+i)%RESL.length];
+ let k=0;for(const t of sideTowns()){const n=t.r>12&&t.tpl!=='SECTW'?4:t.r>8?3:2;for(let i=0;i<n;i++){const nm=RESN[(k++)%RESN.length],[dx,dy]=spotIn(t,2,Math.max(3,t.r*.75)),fem=/부인|할멈|과부/.test(nm);const lines=RESL[(k+i)%RESL.length];
    addNpc({id:`res_${t.id}_${i}`,name:nm,title:`${t.name} 주민`,town:t.id,dx,dy,realm:0,hideRealm:true,res:1,lines2:lines,look:{robe:['#7a6a52','#5a6a7a','#7a5a4a','#6a7a5a','#8a7a6a'][k%5],trim:'#3a2a1a',female:fem,longhair:fem,beard:/노인/.test(nm),hair:/노인|할멈/.test(nm)?'#bdbdbd':null,hat:k%3===0,weapon:null,kind:k%2?'musa':'dopo'},talk:SAY(nm,lines)});}
   if(t.r>=12){for(let i=0;i<2;i++){const [dx,dy]=spotIn(t,t.r*.6,t.r*.85);addNpc({id:`sol_${t.id}_${i}`,name:`${t.name} 수비병`,title:'병사',town:t.id,dx,dy,realm:1,hideRealm:true,soldier:1,look:{robe:'#5a2a24',trim:'#c9a043',weapon:'spear',helm:true,kind:'gap'},talk:SAY(`${t.name} 수비병`,['수상한 자는 들이지 않는다.',`${t.name}의 문을 지키는 것이 내 일이오.`])});}}}
  buildSideQuests();
@@ -3319,7 +3388,7 @@ function worldSetup(){srand(4242);for(const t of TOWNS)if(t.walled)buildWalls(t)
   let master=npcs.find(n=>n.town===t.id&&(n.id===t.id+'_m'||n.id===t.id+'_master'))||npcs.find(n=>n.town===t.id&&(n.lord||n.strong));
   if(master&&master.id===t.id+'_master'){master.name=genName(false);master.title=`${sect} 문주`;LOOKBY[master.name]=master.look;master.talk=SAY(master.name,[`${sect}의 문주 ${master.name}이오. 먼 길 오셨소.`,'변경의 길을 살피고 있소. 우리 제자들의 이야기도 들어 보시오.']);}
   const hall=bAt(t,'본전');if(master&&hall&&!master.lord){const [dx,dy]=placeNear(t,...doorSpot(t,hall));master.x=(t.x+dx)*T+T/2;master.y=(t.y+dy)*T+T/2;}
-  const big=t.tpl==='SECTL',nDis=big?8:t.tpl==='SECTM'?5:3;
+  const big=t.tpl==='SECTL',nDis=big?8:/^SECT[MW]$/.test(t.tpl)?5:3;
   const RL=big?[3,2,2,2,1,1,1,0]:[2,2,1,1,0];
   for(let i=0;i<nDis;i++){const fem=rnd()<.3,nm=genName(fem),realm=RL[i%RL.length],title=i===0?`${sect} 대제자`:realm>=2?`${sect} 제자`:`${sect} 말단 제자`;const near=hall&&i<3?doorSpot(t,hall,(i-1)*2):[Math.round((rnd()-.5)*t.r*1.1),Math.round((rnd()-.5)*t.r*1.1)];const [dx,dy]=placeNear(t,...near);
    addNpc({id:`dis_${t.id}_${i}`,name:nm,title,town:t.id,dx,dy,realm,dis:1,look:{robe:pal[0],trim:pal[1],weapon:['sword','saber','spear','fist','axe'][(rnd()*5)|0],female:fem,longhair:fem,hair:fem?'#14100e':null,kind:fem?'jangsam':rnd()<.5?'musa':'dopo',band:!fem&&rnd()<.3?pal[1]:null},talk:SAY(nm,[`${sect}의 ${nm}입니다.`,...RLINES[i%RLINES.length]])});}
@@ -3382,7 +3451,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-27 22:32:35 2175716 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-29 00:25:53 56167ff · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -3467,11 +3536,11 @@ function bigTpl(R,hallUse,ring1Use,ring2Use,towerUse){const out=[],use=[];const 
  for(let row=0;row<2;row++)for(let col=0;col<4;col++){const x=-34+col*18+(col>1?4:0),y=10+row*9;out.push([x,y,10,4,2,'house']);use.push('금군 막사');}
  out.push([-26,-14,6,5,2,'house']);use.push('병기고');out.push([20,-14,6,5,2,'house']);use.push('군량 창고');
  TPL.GOVB=out;TPLUSE.GOVB=use;}
-{const hw=townById('hwang');hw.x=330;hw.y=100;hw.r=66;hw.tpl='GOVB';hw.walled=true;const rc=townById('royalcourt');if(rc){rc.x=330;rc.y=46;rc.r=14;}
- const mg=townById('magyo');mg.x=130;mg.y=832;mg.r=55;mg.tpl='MAB';DUNGEONS.hyeolma.x=40;DUNGEONS.hyeolma.y=885;
+{const hw=townById('hwang');[hw.x,hw.y]=BW(330,100);hw.r=66;hw.tpl='GOVB';hw.walled=true;const rc=townById('royalcourt');if(rc){[rc.x,rc.y]=BW(330,46);rc.r=14;}
+ const mg=townById('magyo');[mg.x,mg.y]=BW(130,832);mg.r=55;mg.tpl='MAB';[DUNGEONS.hyeolma.x,DUNGEONS.hyeolma.y]=BW(40,885);
  const sj=townById('sjs');sj.r=55;sj.tpl='SJB';}
 /* 넓어진 남쪽 땅: 마교 · 흑월궁 분타 */
-for(const [id,name,x,y,style,parent] of[['ma_s1','혈풍분타',120,1120,'ma','mawol'],['ma_s2','흑월분타',262,1085,'ma','yugok'],['ma_s3','천마분원',60,1060,'ma','heuksae'],['sj_s1','은린곡',860,1115,'sj','saryu'],['sj_s2','현월곡',1050,1070,'sj','amcheon'],['sj_s3','묵영곡',1110,930,'sj','mukhyeon']]){TOWNS.push({id,name,x,y,style,r:12,tpl:'SECTM',base:true,added:true});NEW_SECTS.push([id,name,x,y,style,parent]);}
+for(const [id,name,ox,oy,style,parent] of[['ma_s1','혈풍분타',120,1120,'ma','mawol'],['ma_s2','흑월분타',262,1085,'ma','yugok'],['ma_s3','천마분원',60,1060,'ma','heuksae'],['sj_s1','은린곡',860,1115,'sj','saryu'],['sj_s2','현월곡',1050,1070,'sj','amcheon'],['sj_s3','묵영곡',1110,930,'sj','mukhyeon']]){const [x,y]=BW(ox,oy);TOWNS.push({id,name,x,y,style,r:12,tpl:'SECTM',base:true,added:true});NEW_SECTS.push([id,name,x,y,style,parent]);}
 /* 자연경 · 자연경 고유 색 */
 /* 황도 성벽 */
 function buildWalls(t){for(let a=0;a<Math.PI*2;a+=.004)for(const rr of[t.r-2.6,t.r-2]){const x=Math.round(t.x+Math.cos(a)*rr),y=Math.round(t.y+Math.sin(a)*rr),dx=x-t.x,dy=y-t.y;if(Math.abs(dx)<3||Math.abs(dy)<3)continue;const o=tv(x,y);if(o===TL.BUILD||o===TL.WATER)continue;tset(x,y,TL.WALL);}NAV=null;if(M)navReset();}
@@ -3502,7 +3571,8 @@ function setButtons(box){for(const [k,nm,mx,c] of[['gs','검성의 유품',9,'#f
 /* 절: 지역마다 하나씩. 주지에게 말을 걸면 몸을 회복하고 가호를 받는다 */
 TPL.TEMPLE=[[-5,-8,10,6,2,'hall'],[7,-6,3,3,5,'tower'],[-10,1,5,4,1,'house'],[5,2,5,4,1,'house']];TPLUSE.TEMPLE=['대웅전','석탑','승방','요사채'];
 const TEMPLES=[['tp_baekun','백운선원',420,60,'gold'],['tp_jeokmyeol','적멸사',130,175,'white'],['tp_muryang','무량암',470,640,'brown'],['tp_gowol','고월사',950,200,'gu'],['tp_heukyeon','흑연사',990,820,'sj'],['tp_hyeolbul','혈불당',300,1000,'ma'],['tp_cheongseok','청석암',300,600,'plain'],['tp_unhae','운해사',760,520,'gu']];
-for(const [id,name,x,y,style] of TEMPLES){TOWNS.push({id,name,x,y,style,r:11,tpl:'TEMPLE',base:true,added:true,temple:true});NEW_SECTS.push([id,name,x,y,style,{tp_baekun:'hwang',tp_jeokmyeol:'bwm',tp_muryang:'dub',tp_gowol:'cwj',tp_heukyeon:'gwiwol',tp_hyeolbul:'yugok',tp_cheongseok:'thg',tp_unhae:'bhm'}[id]]);}
+for(const s of TEMPLES)[s[2],s[3]]=BW(s[2],s[3]);
+for(const [id,name,x,y,style] of TEMPLES){TOWNS.push({id,name,x,y,style,r:11,tpl:'TEMPLE',base:true,added:true,temple:true});NEW_SECTS.push([id,name,x,y,style,{tp_baekun:'hwang',tp_jeokmyeol:'seolmun',tp_muryang:'dub',tp_gowol:'cwj',tp_heukyeon:'gwiwol',tp_hyeolbul:'yugok',tp_cheongseok:'thg',tp_unhae:'bhm'}[id]]);}
 function templeSetup(){srand(777);for(const [id,name] of TEMPLES){const t=townById(id);if(!t)continue;const hall=bAt(t,'대웅전');const nm=genName(false)+' 대사';const [dx,dy]=hall?placeNear(t,...doorSpot(t,hall)):[0,2];
   addNpc({id:id+'_abbot',name:nm,title:`${name} 주지`,town:id,dx,dy,realm:id==='tp_hyeolbul'?5:4,art:'master',look:{robe:'#8a6a3a',trim:'#c9a043',weapon:'staff',beard:true,hair:'#e8e8e8',kind:'jangsam'},talk:()=>templeBless(nm,name)});
   for(let i=0;i<4;i++){const [x,y]=placeNear(t,Math.round((rnd()-.5)*14),Math.round((rnd()-.5)*12));addNpc({id:`${id}_monk${i}`,name:genName(false)+' 스님',title:`${name} 승려`,town:id,dx:x,dy:y,realm:i===0?2:1,art:'hermit',look:{robe:'#9a7a4a',trim:'#5a3a1a',weapon:'staff',kind:'jangsam'},talk:SAY('스님',['나무아미타불… 시주께서는 어디서 오셨소.','이 절은 강호의 다툼과 상관없는 곳이오. 쉬어 가시오.'])});}}}
@@ -3780,6 +3850,7 @@ const ZONES=[
  {id:'z_tiger',name:'맹호산',type:'mount',x:440,y:132,r:46},
  {id:'z_golem',name:'돌거인 협곡',type:'canyon',x:610,y:410,r:38},
  {id:'z_ridge',name:'구연 동령',type:'mount',x:1085,y:330,r:48}];
+for(const z of ZONES)[z.x,z.y]=BW(z.x,z.y);
 const ZTYPE={bamboo:1,jungle:2,mount:3,canyon:4},ZTOWN=9;
 let ZMAP=null;const GATES=[],PAVILIONS=[];
 function zoneShape(z,x,y){const d=Math.hypot(x-z.x,y-z.y);if(d>z.r*1.25)return false;return d<z.r*(.8+.4*fbm(x/11+z.x*.07,y/11+z.y*.07));}
@@ -3802,6 +3873,7 @@ const ZONE_TRAILS=[
  [[[290,600],[268,585],[255,570]],[255,570,4]],                                   // 청석 죽림: 절 → 대숲 쉼터
  [[[480,760],[455,745],[440,725]],[440,725,2]],                                   // 남만 밀림: 옛 전장 비석
  [[[440,132],[465,150],[478,170]],null]];                                         // 맹호산 남쪽 고개
+for(const z of ZONE_TRAILS){z[0]=z[0].map(p=>BW(p[0],p[1]));if(z[1])z[1]=[...BW(z[1][0],z[1][1]),z[1][2]];}
 function zoneTrail(a,b){const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d*2));for(let i=0;i<=n;i++){const f=i/n,wob=(fbm(a[0]/9+f*3,a[1]/9)-.5)*4*Math.sin(Math.PI*f),x=a[0]+(b[0]-a[0])*f+wob,y=a[1]+(b[1]-a[1])*f-wob*.5;
  for(let yy=Math.floor(y-2);yy<=y+2;yy++)for(let xx=Math.floor(x-2);xx<=x+2;xx++){const dd=Math.hypot(xx-x,yy-y),o=tv(xx,yy);if(o===TL.BUILD||o===TL.ENTR||o===TL.WATER||o===TL.BRIDGE||o===TL.PLAZA)continue;if(dd<1.2)tset(xx,yy,TL.ROAD);else if(dd<1.9&&(o===TL.TREE||o===TL.MOUNT))tset(xx,yy,TL.GROUND);}}}
 function segNear(a,b,z){const R=z.r*1.3,dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1;let f=((z.x-a[0])*dx+(z.y-a[1])*dy)/L;f=Math.max(0,Math.min(1,f));return Math.hypot(a[0]+dx*f-z.x,a[1]+dy*f-z.y)<R+8;}
@@ -3860,7 +3932,7 @@ const C4_SPOT=[CJ[0]+(CX[0]-CJ[0])*.55,CJ[1]+(CX[1]-CJ[1])*.55];
 {const a27=['','단혼협 협곡 안'];Object.defineProperty(a27,0,{get:()=>`결계를 넘어온 흑월궁 선봉을 막는다 (${Q.k2||0}/10)`});
  QSX.splice(7,1,['북천왕궁의 대장군을 만난다','제4장 · 황도의 군대가 움직인다'],['구연맹의 연주를 만난다','제4장 · 구연의 고민'],['마교 총단의 악호를 만난다','제4장 · 벗과 마주하다'],['천하객잔의 설화를 만난다','제4장 · 불길에 휩싸인 객잔'],['단혼협 결계 수호무사에게 간다','제4장 · 결계가 무너진다'],a27,['단혼협에서 서청운을 구한다','제4장 · 검성의 둘째 제자'],['서청운과 이야기한다','제4장 · 검성의 무공'],['구연맹의 연주에게 알린다','제4장 · 구연의 선택'],['자유 탐색','제4장 완료 · 다음 이야기는 곧']);}
 Object.assign(QNPC,{22:'general',23:'yeonju',24:'magyoju',25:'e4',26:'guard',29:'yeoncheong',30:'yeonju'});
-{const _qt2=questTarget2;questTarget2=function(){if(Q.step<22)return _qt2();if(Q.step===27)return[716*T,532*T];if(Q.step===28)return[C4_SPOT[0]*T,C4_SPOT[1]*T];const id=QNPC[Q.step];return id?npcPos(id):null;};}
+{const _qt2=questTarget2;questTarget2=function(){if(Q.step<22)return _qt2();if(Q.step===27)return BWT(716,532);if(Q.step===28)return[C4_SPOT[0]*T,C4_SPOT[1]*T];const id=QNPC[Q.step];return id?npcPos(id):null;};}
 const c4Add=(id,o)=>{QTALK[id]=Object.assign(QTALK[id]||{},o);};
 const c4Go=(st,t1,t2)=>()=>{Q.step=st;save();if(t1)showTitle(t1,t2);};
 c4Add('general',{22:()=>say([['대장군','청연이 벽을 넘었다는 소식은 들었다. 그래도 전선은 밀리고 있다.'],['대장군','마교는 정파와 사파가 손을 잡아도 버거운 상대다. 약속대로 금군이 출정한다.'],[ME,'강호는 황도의 은혜를 잊지 않을 겁니다.'],['대장군','은혜가 아니다. 강호가 무너지면 다음은 황도니까. 천령조정은 숫자로 싸운다.'],['대장군','문제는 구연이다. 연주가 문주들을 불러 모았다더군.']],c4Go(23,'금군 출정','구연맹으로'))});
@@ -3899,10 +3971,11 @@ const LAND={1:{th:.60,tr:['pine','n_ginkgo','pine','n_cherry'],pr:['n_flower_whi
  4:{th:.59,tr:['n_dead_tree','pine','n_dead_tree'],pr:['n_rock_spire','n_rock_cluster','n_stump','boulder','n_flower_red',null],tint:['96,26,22','30,20,20']},
  5:{th:.56,tr:['n_willow','n_bamboo','n_cherry','pine','n_ginkgo','n_willow'],pr:['n_flower_white','n_flower_red','n_log','n_rock_cluster',null,null],tint:['118,156,78','36,72,50']},
  6:{th:.59,tr:['n_dead_tree','pine','pine','n_dead_tree'],pr:['n_rock_spire','n_rock_cluster','n_rock_spire','boulder',null,null],tint:['96,84,150','30,34,62']}};
+const landKeepAt=([x,y,r])=>[...BW(x,y),r];
 const landN=(x,y)=>fbm(x/12+31,y/12+87),landM=(x,y)=>fbm(x/30+5,y/30+63);
 const LANDKEEP=[[240,575,12],[706,546,13],[716,551,12],[359,403,11],[333,180,12],[164,482,12],[800,690,13],[123,450,10],[520,560,13],[247,588,8],[150,90,10],[90,590,10],[200,690,10],[781,700,10],[716,532,10],[485,830,9],[860,640,6]];
 function landGroves(){const near=new Uint8Array(N*N);const mark=(x,y,r)=>{for(let j=Math.max(0,y-r|0);j<=Math.min(N-1,y+r);j++)for(let i=Math.max(0,x-r|0);i<=Math.min(N-1,x+r);i++)if((i-x)**2+(j-y)**2<=r*r)near[j*N+i]=1;};
- for(const [x,y,r] of LANDKEEP)mark(x,y,r);for(const p of [CX,CJ,BAR,C4_SPOT])mark(Math.round(p[0]),Math.round(p[1]),9);
+ for(const [x,y,r] of LANDKEEP.map(landKeepAt))mark(x,y,r);for(const p of [CX,CJ,BAR,C4_SPOT])mark(Math.round(p[0]),Math.round(p[1]),9);
  for(const t of TOWNS)mark(t.x,t.y,t.r+6);for(const id in DUNGEONS)mark(DUNGEONS[id].x,DUNGEONS[id].y,8);for(const h of HUNTS)mark(Math.round(h.x),Math.round(h.y),Math.min(h.r+2,14));for(const a of ARENAS)mark(Math.round(a[0]),Math.round(a[1]),a[2]+3);
  for(const [a,b] of CARVES){const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]));for(let k=0;k<=n;k+=2)mark(Math.round(a[0]+(b[0]-a[0])*k/n),Math.round(a[1]+(b[1]-a[1])*k/n),7);}
  let c=0;for(let y=3;y<N-3;y++)for(let x=3;x<N-3;x++){const i=y*N+x;if(tiles[i]!==TL.GROUND||near[i]||ZMAP[i])continue;const L=LAND[reg[i]];if(!L)continue;let ok=true;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,2],[0,-2]]){const t=tiles[i+dy*N+dx];if(t!==TL.GROUND&&t!==TL.TREE&&t!==TL.MOUNT){ok=false;break;}}if(!ok)continue;
@@ -3990,7 +4063,7 @@ function tintSets(){faceCrops();let refL=0;const K=Object.keys(ART).filter(k=>/^
   g.putImageData(id,0,0);ART[nk]=c;const A=window.ART_STRIKE_ANCHOR;if(A&&A[k]!=null&&A[nk]==null)A[nk]=A[k];}}
 /* 자동 진행이 켜져 있는데 길이 사라지면 다시 찾아 이어 간다 */
 /* 단혼협의 흑월궁 무인(7 · 27단계): 사냥 범위 밖에 흩어졌거나 불러오기로 사라졌으면 남은 수만큼 가까이 온다 */
-let infT=0;function infilTick(dt){if(Q.step!==7&&Q.step!==27||M!==WORLD||INT||!P.alive)return;infT-=dt;if(infT>0)return;infT=2;if(Math.hypot(716*T-P.x,532*T-P.y)>1400)return;const L=mobs.filter(m=>m.type==='sjinf'&&!m.dead);if(L.some(m=>dist(m,P)<380&&!(m.unreach>time)))return;const left=10-(Q.k2||0);let n=Math.min(3,left);L.sort((a,b)=>dist(a,P)-dist(b,P));
+let infT=0;function infilTick(dt){if(Q.step!==7&&Q.step!==27||M!==WORLD||INT||!P.alive)return;infT-=dt;if(infT>0)return;infT=2;if(Math.hypot(BWT(716,532)[0]-P.x,BWT(716,532)[1]-P.y)>1400)return;const L=mobs.filter(m=>m.type==='sjinf'&&!m.dead);if(L.some(m=>dist(m,P)<380&&!(m.unreach>time)))return;const left=10-(Q.k2||0);let n=Math.min(3,left);L.sort((a,b)=>dist(a,P)-dist(b,P));
  for(let k=0;k<40&&n>0;k++){const a=Math.random()*6.28,d=220+Math.random()*130,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;if(!canStand(x,y,16,true)||!lineOk(x,y,P.x,P.y,11))continue;let m=L.shift();if(!m){m=makeMob('sjinf',x,y);m.keep=true;mobs.push(m);}m.x=x;m.y=y;m.hx=x;m.hy=y;m.unreach=0;m.state='chase';n--;}}
 /* 던전 자동 진행: 덤비는 적을 물리치며 계단을 찾아 내려가고, 요왕을 잡으면 밖으로 나와 본편을 잇는다 */
 let dunT=0;function dunTick(dt){if(M===WORLD||INT||!P.qa||P.qa.k!=='main'||DLG||!P.alive){dunT=0;return;}P.auto=false;P.huntType=null;
@@ -4038,13 +4111,13 @@ function passDistance(x,y,ax,ay,bx,by){
 function passageLandscape(o){
  if(M!==WORLD||INT)return 0;
  const {tx:x,ty:y}=o;
- if(x>=638&&x<=801&&y>=480&&y<=656){
-  if(passDistance(x,y,781,650,CJ[0],CJ[1])<13||passDistance(x,y,CJ[0],CJ[1],CX[0],CX[1])<12)return 1;
+ if(x>=1818&&x<=1981&&y>=1040&&y<=1216){
+  if(passDistance(x,y,...BW(781,650),CJ[0],CJ[1])<13||passDistance(x,y,CJ[0],CJ[1],CX[0],CX[1])<12)return 1;
  }
- if(x<325&&y>=600&&y<=878){
-  if(passDistance(x,y,250,600,186,642)<15||passDistance(x,y,186,642,200,690)<18||
-   passDistance(x,y,200,690,150,760)<16||passDistance(x,y,150,760,130,832)<19||
-   passDistance(x,y,300,733,300,803)<13)return 2;
+ if(x<345&&y>=1580&&y<=2028){
+  if(passDistance(x,y,330,1600,186,1792)<15||passDistance(x,y,186,1792,200,1840)<18||
+   passDistance(x,y,200,1840,150,1910)<16||passDistance(x,y,150,1910,130,1982)<19||
+   passDistance(x,y,300,1883,300,1953)<13)return 2;
  }
  return 0;
 }
@@ -4164,7 +4237,7 @@ QSX.splice(35,1,['흑사천의 강무영에게 간다','제7장 · 사라진 연
 Object.assign(QNPC,{50:'heukyeong',51:'chunggae',52:'e4',53:'gd_0',55:'yeoncheong',56:'hermit',58:'yeonju'});
 const C7_ID='war_okcheonbi';
 {const _q7=questTarget2;questTarget2=function(){if(Q.step<50)return _q7();if(Q.step===54)return warSpot7('yeon');if(Q.step===57)return warSpot7('gm');const id=QNPC[Q.step];return id?npcPos(id):null;};}
-function warSpot7(k){return k==='yeon'?warSpot('yeon',(CX[0]+CJ[0])/2+6,(CX[1]+CJ[1])/2+4,30,(x,y)=>!HOSTREG(regOf(x,y))):warSpot('gm',800,690,36,(x,y)=>regOf(x,y)===6&&!TOWNS.some(t=>Math.hypot(t.x*T-x,t.y*T-y)<(t.r+9)*T));}
+function warSpot7(k){return k==='yeon'?warSpot('yeon',(CX[0]+CJ[0])/2+6,(CX[1]+CJ[1])/2+4,30,(x,y)=>!HOSTREG(regOf(x,y))):warSpot('gm',...BW(800,690),36,(x,y)=>regOf(x,y)===6&&!TOWNS.some(t=>Math.hypot(t.x*T-x,t.y*T-y)<(t.r+9)*T));}
 c4Add('heukyeong',{50:()=>say([['강무영','천주님, 큰일입니다. 연주님이 사라지셨습니다.'],[ME,'구연맹의 연주가?'],['강무영','사흘 전 밤, 홀로 무너진 결계를 넘으셨다고 합니다. 서찰 한 줄만 남기셨습니다.'],['','"내 손으로 친 결계다. 깨진 것도 내가 매듭짓겠다."'],[ME,'…검마를 만나러 가신 거다.'],['강무영','강호도 움직이고 있습니다. 정사 연합이 이 틈에 마교 총단을 치자고 합니다. 천주님도 함께 가자고요.'],[ME,'나는 마교로 가지 않는다. 청연 대협에게 내가 직접 말하겠다.']],c4Go(51,'제7장','검마'))});
 c4Add('chunggae',{51:()=>say([['청연','다들 총단을 치자고 난리요. 악호가 다친 지금이 기회라면서.'],[ME,'저는 가지 않습니다. 그날 네 앞에 서지 않겠다고 벗과 약속했습니다.'],['청연','그 벗이 정파와 사파를 그리 죽였는데도?'],[ME,'그 죄는 그 친구가 질 일입니다. 저는 제 약속을 지킬 뿐입니다. 대신 흑월궁은 제가 막겠습니다. 혼자서라도.'],['청연','…하. 그대답군. 연합은 내가 붙들어 두지. 총단으로는 한 놈도 못 가게.'],['청연','설화 문주가 그대를 찾소. 객잔 터에 별난 손님이 다녀갔다고.']],c4Go(52,'약속','천하객잔으로'))});
 c4Add('e4',{52:()=>say([['설화','어젯밤에 누가 다녀갔게요. 붕대를 감은 젊은 사내 하나가 타다 남은 마루에 혼자 앉아 있었어요.'],['설화','은자 궤짝을 올려놓더군요. 객잔 값이래요. 흑월궁을 불러들인 값이라고.'],[ME,'…뭐라고 하던가요.'],['설화','미안하다고요. 그리고 빈 잔에 술을 따라 놓고 이렇게 말했어요. "그 녀석이 약속을 지키고 있다 들었소. 나도 내 군을 붙들어 두겠소."'],['설화','천주. 두 분 다 참 바보 같아요. 좋은 뜻으로요.'],['설화','흑월궁으로 가실 거죠? 구연맹의 단운혁이 기다린대요. 황금단에서 제일 강하다는 그 사람이요.']],c4Go(53,'빈 잔','구연맹으로'))});
@@ -4343,7 +4416,7 @@ function meA(o,h,v,wound){const p=at(o,h,v),lk=heroLookKey(),base=(lk&&ART[lk+'0
 {const _ht=hostTick;hostTick=function(dt){if(WAR||CS)return;_ht(dt);};}
 /* ---------- 장면 ---------- */
 const WAREV=[
-{id:'inv',step:22,name:'마교 침공',title:'마교 침공',goal:'서쪽 전선으로 간다',spot:()=>warSpot('inv',240,575,36,(x,y)=>!HOSTREG(regOf(x,y))),
+{id:'inv',step:22,name:'마교 침공',title:'마교 침공',goal:'서쪽 전선으로 간다',spot:()=>warSpot('inv',...BW(240,575),36,(x,y)=>!HOSTREG(regOf(x,y))),
  battle:{goal:'피난민을 쫓는 혈강시를 막아라',need:40,cap:13,foe:'jiang',stat:{hp:3800,maxHp:3800,atk:98,name:'혈강시'}},allies:[['jp',7],['sp',7],['plain',3]],
  done(){showTitle('마교 대전','북천왕궁의 대장군에게 알려라');},
  *intro(o){const ma=army('ma',1,40,o,330,0,8,44),jp=army('jp',0,16,o,-260,-70,4),sp=army('sp',0,16,o,-260,95,4);const hy=hero('heukyeom',o,300,20,{side:1,aura:'255,90,30'}),hs=hero('hyeolsu',o,-230,110,{side:0}),wj=hero('cgmaster',o,-230,-60,{side:0}),bj=hero('bingju',o,-280,0,{side:0,aura:'140,210,255'});
@@ -4366,7 +4439,7 @@ const WAREV=[
   ck.cam(-10,0,.85,1);ck.all(sj,-260,0,280);ck.all(gu,190,0,280);ck.all(gd,190,0,300);yield 1;ck.boom(o[0],o[1],260,'170,130,255');CS.brawl=true;yield 1.6;
   for(const g of G){ck.go(g,60+Math.random()*80,-120+Math.random()*240,640);}yield .6;for(const g of G){ck.sweep(g,120,'255,220,120');yield .35;}yield ck.say('남궁휘','단장님, 좌익은 저희가 뚫겠습니다!',G[0]);
   ck.go(k,10,10,700);yield .5;ck.sweep(k,230,'170,110,255');yield ck.say('','흑월궁의 검은 빨랐다. 구연의 정예도 하나둘 쓰러지기 시작했다.');}},
-{id:'seol',step:35,name:'붉은 검',title:'분노한 4장로',goal:'천하객잔 앞 불길로 간다',spot:()=>warSpot('seol',362,400,30,(x,y)=>!HOSTREG(regOf(x,y))),
+{id:'seol',step:35,name:'붉은 검',title:'분노한 4장로',goal:'천하객잔 앞 불길로 간다',spot:()=>warSpot('seol',...BW(362,400),30,(x,y)=>!HOSTREG(regOf(x,y))),
  battle:{goal:'흑월궁 12대표 사류를 쓰러뜨려라',need:999,cap:7,foe:'sj',escort:true},allies:[['gu',5]],heroes:[],
  onBegin(w){const p=at(w.o,230,0),src=npcs.find(n=>n.id==='sj_dae3');const b=makeBoss({id:'war_saryu',human:true,name:'흑월궁 12대표 사류',realm:5,hp:42000,atk:165,def:20,x:p[0]/T-.5,y:p[1]/T-.5,look:src?src.look:{robe:'#1c1630',weapon:'sword',s:1},col:'#8fffa0',desc:'흑월궁 12대표'});if(src){b.art=src.art;b.tall=src.tall;}b.warBoss=b.duel=b.talked=b.awake=b.met=true;mobs.push(b);engagedBoss=b;w.boss=b;P.target=b;
   const a=hero('e4',w.o,-170,-150,{side:0,still:true,aura:'255,60,40',gauge:1}),c=hero('sj_dae1',w.o,-60,-150,{side:1,still:true,gauge:1});w.du=[a,c];w.duGen=null;
@@ -4382,7 +4455,7 @@ const WAREV=[
   yield ck.say('사류','둘이서 간다! 저 객잔 주인부터 베어라!',r);ck.go(r,40,0,800);yield .6;yield ck.say('설화','천주. 한 놈만 맡아 주세요. 저쪽은 제 객잔 값이에요.',e);}
  ,*outro(o){const e=hero('e4',o,-60,0,{side:0,wound:1,aura:'255,60,40'}),m=hero('sj_dae1',o,120,0,{side:1,wound:1});ck.tint('rgba(120,30,0,.26)');ck.cam(20,0,1.2);yield* clash(e,m,5,{blood:.6,ca:'255,80,60',cb:'170,130,255'});ck.go(e,m?60:0,0,1200);yield .3;ck.slash(e,190,'255,60,50');ck.boom(m.x,m.y,240,'255,60,50');ck.flash(1);m.wound=3;yield .5;yield ck.say('진묵하검','검마께… 전해야… 흑사천을 건드리지 말라고…',m);ck.go(m,520,0,420);yield .9;
   yield ck.on(e,1.5,.6);yield ck.say('설화','후. 다시 웃어야 하는데. 잘 안 되네요, 천주.',e);yield ck.say(ME,'오늘은 웃지 않아도 됩니다.');yield ck.say('설화','객잔 값은 교주에게도 받아 낼 거예요. 흑월궁을 불러들인 게 그 사람이니까. 대장군께 가 보세요. 황도가 급하대요.',e);}},
-{id:'royal',step:36,name:'금군 돌격',title:'황도의 방패',goal:'대장군의 싸움을 지켜본다',spot:()=>warSpot('royal',330,186,30,(x,y)=>!HOSTREG(regOf(x,y))&&!TOWNS.some(t=>t.base&&Math.hypot(t.x*T-x,t.y*T-y)<(t.r+9)*T)),
+{id:'royal',step:36,name:'금군 돌격',title:'황도의 방패',goal:'대장군의 싸움을 지켜본다',spot:()=>warSpot('royal',...BW(330,186),30,(x,y)=>!HOSTREG(regOf(x,y))&&!TOWNS.some(t=>t.base&&Math.hypot(t.x*T-x,t.y*T-y)<(t.r+9)*T)),
  battle:{as:{id:'general',name:'대장군',art:'general',artA:'generalBattle',tall:1.14,title:'철혈군신'},goal:'마교 본대를 밀어내라',need:56,cap:15,foe:'ma',elite:.2,eliteName:'마교 혈위대',reinf(w){toast('금군의 두 번째 돌격이다!','#ffd36a');showTitle('금군 돌격','대장군이 길을 연다');shake=12;for(let i=0;i<9;i++){const p=at(w.o,-420-Math.random()*80,-150+i*38);soldier('royal',0,p[0],p[1],{hp:260,maxHp:260,spd:300});}}},allies:[['royal',9],['jp',3],['sp',3]],
  done(){showTitle('황도의 방패','대장군과 이야기한다');},
  *intro(o){const ma=army('ma',1,36,o,300,0,7,44),al=[...army('jp',0,8,o,-150,-60,3),...army('sp',0,8,o,-150,80,3)],ry=army('royal',0,28,o,-640,0,5,50),g=hero('general',o,-560,0,{side:0,aura:'255,210,110',spd:420});
@@ -4391,7 +4464,7 @@ const WAREV=[
   yield ck.cam(-640,0,1.05,1.2);yield ck.say('대장군','황도의 군은 강호의 일에 나서지 않는다. 오늘까지는 그랬지.',g);yield ck.say('대장군','강호가 무너지면 다음은 황도다. 금군, 창을 내려라!',g);ck.flash(.6);yield ck.title('금군 돌격','禁 軍 突 擊');
   for(const a of ry)a.still=false;ck.all(ry,600,0,430);ck.go(g,40,0,450);yield ck.cam(0,0,.82,1.7);ck.boom(o[0],o[1],320,'255,210,120');ck.sweep(g,260,'255,210,120');CS.brawl=true;yield 1.4;ck.go(g,170,40,520);yield .4;ck.sweep(g,200,'255,210,120');yield 1;
   yield ck.say('대장군','흑사천주는 벗과의 약속 때문에 이 싸움에 서지 않는다. 좋다. 그럼 내가 두 사람 몫을 하면 되지!',g);}},
-{id:'corpse',step:37,name:'시체 들판',title:'혈투',goal:'서쪽 전선의 싸움을 지켜본다',spot:()=>warSpot('corpse',165,480,34,(x,y)=>!HOSTREG(regOf(x,y))),
+{id:'corpse',step:37,name:'시체 들판',title:'혈투',goal:'서쪽 전선의 싸움을 지켜본다',spot:()=>warSpot('corpse',...BW(165,480),34,(x,y)=>!HOSTREG(regOf(x,y))),
  battle:{as:{id:'chunggae',name:'청연',art:'u_chunggae',artA:'chunggaeBattle',tall:1,title:'취선개'},goal:'흑련호법을 쓰러뜨려라',need:999,cap:6,foe:'ma',escort:true},allies:[['jp',6],['sp',6]],
  onBegin(w){warBossMk(w,{id:'war_heukyeom',src:'heukyeom',name:'마교 2인자 흑련호법',realm:Math.min(6.5,Math.max(5,P.realm+.3)),hp:56000,atk:132,def:21,col:'#ff7a3a',desc:'마교 2인자'},230);},
  done(){Q.step=38;save();revealHermit();showTitle('도주한 천마','무너진 결계로');},
@@ -4588,6 +4661,8 @@ function maxedN(){let n=0;for(const id in MG)if((MG[id].tier===1||P.learned.incl
 function arcProg(a){const s=arcSt(a.id),q=a.q[s.i];if(!q)return[1,1];return q.k==='kill'?[s.c,q.n]:q.k==='realm'?[P.wongi||0,REALM_AT[q.r]]:q.k==='mast'?[maxedN(),q.n]:q.k==='mat'?[mats()[q.d],q.n]:[s.c,1];}
 function arcOk(a){const p=arcProg(a);return p[0]>=p[1];}
 function c7Open(cx,cy,r0,r1,okf){for(let r=r0;r<r1;r++)for(let a=0;a<6.28;a+=.3){const x=(cx+.5+Math.cos(a)*r)*T,y=(cy+.5+Math.sin(a)*r)*T;if(inBase(x,y)||!canStand(x,y,30,true)||okf&&!okf(x,y))continue;let ok=0;for(let k=0;k<8;k++)if(lineOk(x,y,x+Math.cos(k*.785)*180,y+Math.sin(k*.785)*180,16))ok++;if(ok>=6)return[x,y];}return null;}
+/* 이야기의 at 은 옛 좌표다. 이미 새 지도에서 가져온 자리에는 nw 표시가 있다 */
+const bigAt=p=>p.nw?p:BW(p[0],p[1]);
 const arcSpotC={};function arcSpot(a){if(arcSpotC[a.id])return arcSpotC[a.id];const ok=(x,y)=>!HOSTREG(regOf(x,y))&&!townAt(x,y,3);return arcSpotC[a.id]=c7Open(a.at[0],a.at[1],a.r[0],a.r[1],ok)||[(a.at[0]+a.r[0])*T,a.at[1]*T];}
 function arcGoal(a){const s=arcSt(a.id),q=a.q[s.i],n=npcs.find(n=>n.id===a.npc);const giver=()=>{const [x,y]=npcPos(a.npc);return{x,y,npc:n};};if(!s.on||arcOk(a))return giver();if(q.k==='talk'){const [x,y]=npcPos(q.npc);return{x,y,npc:npcs.find(n=>n.id===q.npc)};}if(q.k==='mat')return{dun:q.d};const [x,y]=arcSpot(a);return{x,y,hunt:q.m||a.q.find(z=>z.k==='kill').m};}
 function arcReward(a,s){const q=a.q[s.i],n=ARCS.indexOf(a)+1;giveMastery(120+60*n+(q.training||0));P.silver+=1500*n;Q.st=Q.st||{};Q.st.atk=(Q.st.atk||0)+1;Q.st.hp=(Q.st.hp||0)+20*n;return `무공 수련 · 공격 +1 · 체력 +${20*n} · 은자 ${(1500*n).toLocaleString()}`;}
@@ -4707,7 +4782,7 @@ const J27=EVBY('seal');{const _i=J27.intro;J27.intro=function*(o){const sj=army(
 WAREV.push({id:'once',step:28,name:'한 번',title:'검성의 검식',goal:'단혼협 안쪽의 서청운에게 간다',spot:()=>[(C4_SPOT[0]+.5)*T,(C4_SPOT[1]+.5)*T],done(){Q.step=29;save();c4Place();showTitle('한 번','서청운과 이야기한다');},
  *intro(o){const y=hero('yeoncheong',o,-40,0,{side:0,wound:2}),n=hero('sj_dae2',o,60,0,{side:1,aura:'120,160,255'}),L=army('sj',1,6,o,150,0,3,60),m=meA(o,-330,60);for(const a of L)a.still=true;ck.tint('rgba(10,10,50,.34)');CS.black=1;ck.black(1);ck.cam(20,0,1.3);yield .3;ck.black(0);yield ck.say('','서청운이 무릎을 꿇었다. 천둥 같은 창이 그 머리 위에 멈춰 있었다.');yield ck.say('뇌정','검성의 제자라기에 기대했거늘. 맛도 없겠구나.',n);yield ck.cam(-300,50,1.5,1);yield ck.say(ME,'내가 좀 도와줄까?',m);yield ck.say('서청운','사…형…',y);yield ck.say('뇌정','하나 더 왔군. 막아라. 전부!',n);ck.all(L,-60,0,200);yield ck.cam(0,0,1.15,.7);yield ck.say(ME,'잘 봐둬. 검성의 검식을 보여주지.',m);ck.title('劍聖劍式','한 번');yield .8;yield* oneCut(o,m,[n,...L]);yield ck.say('','뇌정은 막았다. 흑월궁 고수 열이 앞을 모두 막아섰다. 막은 것이 맞았다.');yield ck.say('','그런데 창은 멀쩡하고, 사람만 온몸이 베여 있었다.');yield ck.say('뇌정','막…았는데…',n);yield ck.on(m,1.6,.5);yield ck.say(ME,'응. 막았어.',m);yield ck.say('서청운','…',y);}});
 /* 32: 백설린의 출정 */
-WAREV.push({id:'ice',step:32,name:'겨울이 왔다',title:'설검각',goal:'얼어붙는 들판으로 간다',spot:()=>warSpot('ice',238,300,34,(x,y)=>!HOSTREG(regOf(x,y))),battle:{as:{id:'bingju',name:'백설린',art:'bingju',artA:'bingju',tall:1,title:'설원검후'},goal:'마교 선봉을 얼려라',need:80,cap:18,foe:'ma',elite:.2,eliteName:'마교 혈위대'},allies:[['jp',16]],done(){showTitle('겨울','백설린과 이야기한다');},
+WAREV.push({id:'ice',step:32,name:'겨울이 왔다',title:'설검각',goal:'얼어붙는 들판으로 간다',spot:()=>warSpot('ice',...BW(238,300),34,(x,y)=>!HOSTREG(regOf(x,y))),battle:{as:{id:'bingju',name:'백설린',art:'bingju',artA:'bingju',tall:1,title:'설원검후'},goal:'마교 선봉을 얼려라',need:80,cap:18,foe:'ma',elite:.2,eliteName:'마교 혈위대'},allies:[['jp',16]],done(){showTitle('겨울','백설린과 이야기한다');},
  *intro(o){const ma=army('ma',1,44,o,300,0,9,42),jp=army('jp',0,10,o,-120,0,4),ic=army('jp',0,34,o,-620,0,6,44),b=hero('bingju',o,-540,0,{side:0,aura:'150,220,255',spd:200});for(const a of ic)a.still=true;ck.tint('rgba(60,0,0,.2)');CS.black=1;ck.black(1);ck.cam(0,0,1);yield .3;ck.black(0);CS.brawl=true;yield ck.say('','정파의 네 문파가 밀리고 있었다. 들판에 마교의 제단불이 타올랐다.');CS.brawl=false;yield ck.say('','눈이 내렸다. 가을이었다.');yield ck.cam(-540,0,1.15,1.1);yield ck.title('설검각','千 人 出 山');yield ck.say('백설린','겨울이 왔답니다. 돌아가실 분은 지금 돌아가세요.',b);yield ck.say('마교 선봉','여자 하나로 뭘…');for(const a of ic)a.still=false;ck.all(ic,430,0,150);ck.go(b,-60,0,170);ck.tint('rgba(120,190,255,.30)');yield ck.cam(-60,0,.95,2.4);for(let i=0;i<5;i++){const p=at(o,-60+i*90,0);fx.push({k:'ring',x:p[0],y:p[1],r0:20,r1:260,t:.7,max:.7,col:'170,225,255',w:9});burst(p[0],p[1],26,'#dff2ff',420);yield .32;}for(const a of ma)if(Math.random()<.7)knock(a);ck.flash(1);yield ck.say('','한 걸음에 들이 얼고, 두 걸음에 불이 얼었다. 삼천이 선 채로 멈췄다.');yield ck.say(ME,'저쪽은 내버려둬도 되겠네.');}});
 /* 35: 설화 단신 출정 */
 const J35=EVBY('seol');Object.assign(J35,{name:'눈이 돈 장로',title:'묵현문의 밤',goal:'4장로 설화의 흔적을 쫓는다',battle:{as:{id:'e4',name:'설화',art:'seolhwa',artA:'seolhwaBattle',tall:1,title:'흑사천 4장로'},goal:'묵현문을 지운다',need:75,cap:17,foe:'sj',elite:.3,eliteName:'묵현문 장로'},allies:[],heroes:[],onBegin:null,
@@ -4752,7 +4827,7 @@ WAREV.push({id:'gold',step:34,name:'황금단의 밤',title:'황금단 작전',g
  intro:function*(o){const e=hero('gd_0',o,-420,0,{side:0,spd:420}),w=hero('eunwol',o,-470,-70,{side:0}),gr=hero('gd_1',o,-480,60,{side:0}),L=army('sj',1,26,o,240,0,6,46),v=army('plain',1,6,o,170,70,3,44);for(const a of v)a.still=true;ck.tint('rgba(4,4,40,.56)');CS.black=1;ck.black(1);ck.cam(180,0,1.2);yield .3;ck.black(0);yield ck.say('','밤. 흑월궁의 병참 수레가 길을 따라 움직였다. 수레가 울었다.');yield ck.say('하은서','부단장님. 식량 수레가 아닙니다. 사람입니다.',w);yield ck.on(e,1.7,.6);yield ck.say('단운혁','…단장에게는 병참이라고만 보고해.',e);yield ck.say('하은서','네.',w);e.aura='255,50,40';yield ck.say('단운혁','수레만 남겨라. 나머지는 길에 필요 없다.',e);ck.flash(1);ck.title('혈풍도','黃 金 團');for(const [h,k] of [[-80,-40],[60,40],[170,-50],[260,30]]){ck.go(e,h,k,1100);yield .26;ck.slash(e,200,'255,60,50');ck.sweep(e,140,'255,60,50');yield .16;}},
  outro:function*(o){const e=hero('gd_0',o,-120,0,{side:0,wound:1,aura:'255,50,40'}),g=hero('gwiyoung',o,130,0,{side:1,aura:'90,60,160'});ck.tint('rgba(4,4,40,.56)');ck.cam(0,0,1.3);yield .3;yield ck.say('야운백','어둠 속에서 나를 찾을 수 있겠느냐.',g);yield ck.say('단운혁','찾을 필요 없소. 다 베면 그중 하나가 당신이니까.',e);yield* clash(e,g,8,{blood:.4,ca:'255,70,50',cb:'140,90,220'});ck.slash(e,260,'255,60,50');ck.boom(g.x,g.y,260,'255,60,50');ck.flash(1);knock(g);yield .8;yield ck.say('야운백','그림자가… 왜 베이지…',g);yield ck.say('','단운혁은 칼을 닦지 않고 수레의 빗장을 하나씩 풀었다. 해가 뜰 때까지 아무 말이 없었다.');ck.black(1);yield .9;},done(){Q.step=35;save();showTitle('황금단의 밤','4장로가 사라졌다');}});
 QSX[34-15]=['황금단의 밤을 지켜본다','제5장 · 황금단의 밤'];QSX[33-15][1]='제5장 · 단혼협 어귀';QSX[56-15]=['남쪽 깊은 산의 남궁혁을 만난다','제7장 · 치우러'];QSX[52-15][1]='제7장 · 두 잔';QSX[48-15][1]='제6장 · 남이 입은 옷';
-{const e=EVBY('seol');e.spot=()=>warSpot('seol',800,640,40,(x,y)=>regOf(x,y)===6);}
+{const e=EVBY('seol');e.spot=()=>warSpot('seol',...BW(800,640),40,(x,y)=>regOf(x,y)===6);}
 /* 유품검은 6장을 마친 사람에게 (이어하기 포함) */
 
 /* 주변 반짝임은 없애고 무혼만큼 은은하게만 빛난다 (사용자 2026-12-03) */
@@ -5192,7 +5267,7 @@ WAREV.unshift({id:'pro',step:-1,name:'임금의 검 (검성의 과거)',title:'�
   b.aura=null;yield ck.on(b,1.4,.4);yield qsay('설원검후','당신이 흑사천주였군요. 소문과 다르게 상당히 무례하군요? 당신이 찾는 유품은 남쪽 산골짜기에 사는 노인에게 물어보시죠. 당신의 힘으로 얻을 수 있을지는 모르겠지만.',b);yield qsay(ME,'그곳이 어디요?',m);
   const v=L[1];yield qsay('설검각 부문주','폐사찰 뒤편에서 남쪽으로 오르십시오. 메마른 개울을 따라가면 오두막이 나옵니다. 그리고 오늘의 행동은 다음에 구연에 책임을 묻도록 하지요.',v);
   yield qsay('','천주는 답하지 않았다. 식탁에 빈 잔만 남겨 두고 처소를 나갔다.');m.sit=false;ck.go(m,-130,0,260);yield .6;ck.go(m,-290,190,260);yield 1.3;WA=WA.filter(a=>a!==m);yield qsay('설검각 부문주','흑사천주가 그렇게 강한 자입니까?',v);yield qsay('서청운','내가 마지막으로 봤던 사형의 힘은 이미 검성과 동급이었어. 아마 당신과 싸워도 당신이 이긴다는 보장은 없을 거야.',y);ck.black(1);yield .8;}},
-{id:'ten',step:4,name:'산골짜기의 열 합',title:'열 합',goal:'남쪽 산골짜기의 노인을 찾는다',silver:300,spot:()=>warSpot('ten',487,824,30,(x,y)=>!HOSTREG(regOf(x,y))),
+{id:'ten',step:4,name:'산골짜기의 열 합',title:'열 합',goal:'남쪽 산골짜기의 노인을 찾는다',silver:300,spot:()=>warSpot('ten',...BW(487,824),30,(x,y)=>!HOSTREG(regOf(x,y))),
  battle:{need:0,cap:0,goal:'노인과 열 합을 겨룬다'},
  onBegin(w){const b=warBossMk(w,{id:'war_ten',src:'hermit',name:'나무꾼 노인',realm:P.realm,hp:1e6,atk:40,def:0,col:'#c8b48a',desc:'기척이 없는 노인'});b.hideRealm=true;for(let t=0;t<40&&!canStand(b.x,b.y,20,true);t++){const p=at(w.o,(Math.random()-.5)*420,(Math.random()-.5)*300);b.x=p[0];b.y=p[1];}b.hx=b.x;b.hy=b.y;w.ex=0;w.last=b.hp;w.lt=0;},
  *intro(o){const m=meA(o,-300,0),h=hero('hermit',o,40,0,{side:1});h.name='나무꾼 노인';ck.tint('rgba(30,20,10,.22)');CS.black=1;ck.black(1);ck.cam(0,0,1.3);yield .3;ck.black(0);yield qsay('','마른 개울 끝에서 노인이 장작을 묶고 있었다. 옷도 기척도, 어린 천주가 기억하는 누구와도 달랐다.');ck.go(m,-90,0,130);yield 1.5;yield qsay(ME,'검성의 유품을 아시오?',m);yield qsay('나무꾼 노인','그걸 물으러 여기까지 왔소? 그러면 묻기 전에 검부터 내려놓을 수 있는지 봅시다.',h);yield ck.title('열 합','十 合');},
@@ -5390,7 +5465,7 @@ renderQL=function(){$('qlwsub').textContent=`무혼 ${P.wongi} · ${visibleRealm
  const nm=['제1장','제2장','제3장','외전','제4장','제5장','제6장','제7장'];CHREQ.forEach((c,i)=>row(nm[i],`무혼 ${c[1]} · ${wRealm(c[1])}`,(P.wongi||0)>=c[1]?'#8fe08a':'#8a8070'));};
 /* ================= v71 서막: 검성의 뜰에서 흑사천까지 (사용자 2026-12-04) =================
    새로 시작하면 검성의 제자로 시작한다. 뜰에서 자라 화경으로 세상에 나오고, 강호를 거쳐 구연에 흑사천을 세운 뒤 본편 제1장이 열린다. */
-TOWNS.push({id:'gsy',name:'검성의 뜰',x:370,y:880,r:7,style:'hut',tpl:'GSY'});
+TOWNS.push({id:'gsy',name:'검성의 뜰',x:BW(370,880)[0],y:BW(370,880)[1],r:7,style:'hut',tpl:'GSY'});
 TPL.GSY=[[-5,-6,6,4,1,'house'],[3,-4,3,3,1,'hut']];
 const PQ=[
 {id:'p1',name:'물통 두 개',where:'검성의 뜰',npc:'gs_m',at:[370,880],r:[4,22],reward:{atk:1,hp:40,item:'j_by'},end:[['검성','물통 두 개를 하루도 안 흘렸구나.'],['@ME','졸면서 길었습니다.'],['검성','…그래서 안 흘린 거다.']],q:[
@@ -5448,7 +5523,7 @@ function pqPlain(){return pqOn()&&!arcDone('p9');}
 function pqAge(){return !pqOn()?1:!arcDone('p2')?.84:!arcDone('p5')?.93:1;}
 arcCur=function(){if(!pqOn())return null;for(const a of ARCS)if(!arcDone(a.id))return a;return null;};
 {const _p=arcProg;arcProg=function(a){const s=arcSt(a.id),q=a.q[s.i];if(q&&q.k==='silver')return[P.silver,q.n];if(q&&q.k==='dummy')return[s.c,q.n];return _p(a);};}
-arcSpot=function(a){const s=arcSt(a.id),q=a.q[Math.min(s.i,a.q.length-1)]||{},key=a.id+':'+s.i;if(arcSpotC[key])return arcSpotC[key];const c=q.at||a.at,rr=q.rr||a.r,ok=(x,y)=>!HOSTREG(regOf(x,y))&&!townAt(x,y,3);return arcSpotC[key]=c7Open(c[0],c[1],rr[0],rr[1],ok)||[(c[0]+rr[0])*T,c[1]*T];};
+arcSpot=function(a){const s=arcSt(a.id),q=a.q[Math.min(s.i,a.q.length-1)]||{},key=a.id+':'+s.i;if(arcSpotC[key])return arcSpotC[key];const c=bigAt(q.at||a.at),rr=q.rr||a.r,ok=(x,y)=>!HOSTREG(regOf(x,y))&&!townAt(x,y,3);return arcSpotC[key]=c7Open(c[0],c[1],rr[0],rr[1],ok)||[(c[0]+rr[0])*T,c[1]*T];};
 function pqDummy(){const g=townById('gsy');let b=null,bd=1e9;for(const e of mobs){if(!e.dummy)continue;const d=Math.hypot(e.x/T-g.x,e.y/T-g.y);if(d<bd){bd=d;b=e;}}return bd<20?b:null;}
 {const _ag=arcGoal;arcGoal=function(a){const s=arcSt(a.id),q=a.q[s.i];if(q&&s.on&&!arcOk(a)&&q.k==='dummy'){const d=pqDummy();if(d)return{x:d.x+T*.9,y:d.y+T*.9,hunt:'dummy'};}return _ag(a);};}
 {const _sh=startHunt;startHunt=function(type){_sh(type);if(type==='dummy')P.autoDummy=true;};}
@@ -5463,7 +5538,7 @@ function pqPlace(){const get=id=>npcs.find(n=>n.id===id),H=[-1e6,-1e6],on=pqOn()
  set('gs_m',on?'home':H);set('okc_y',on&&pqStarted('p2')&&!arcDone('p4')?'home':H);
  if(!on){for(const n of npcs)if(n._pqh&&n.id!=='gs_m'&&n.id!=='okc_y')pqPut(n,'home');return;}
  const dn=arcDone,ii=id=>pqA(id).i,st=pqStarted;
- const hk=get('heukyeong');if(!pqHk){const p=c7Open(470,520,3,26,(x,y)=>!townAt(x,y,2));pqHk=p||[470*T,520*T];}
+ const hk=get('heukyeong');if(!pqHk){const p=c7Open(...BW(470,520),3,26,(x,y)=>!townAt(x,y,2));pqHk=p||BWT(470,520);}
  const seolHome=()=>{const h=hk&&(hk._pqh||[hk.x,hk.y]);const c=h?[h[0]+T*2.2,h[1]+T*.6]:null;return c&&canStand(c[0],c[1],14,true)?c:'home';};
  set('e4',!st('p6')?H:ii('p6')<2&&!dn('p6')?'home':!dn('p9')?H:!dn('p12')?seolHome():'home');
  set('heukyeong',!st('p7')?H:ii('p7')<2&&!dn('p7')?pqHk:!st('p9')?H:'home');
@@ -5559,7 +5634,7 @@ for(const e of mobs)if(['boar','bear','spn','spg','mgd'].includes(e.type))e.tm='
 /* 허수아비 터(반경 16칸)에는 몹이 생기지도 머물지도 않는다. 이야기 사냥터도 그 밖에서 고른다 */
 function dumC(){const g=townById('gsy');return g?[(g.x-12.5)*T,(g.y+3.75)*T]:[-1e9,-1e9];}
 const DUM_R=16*T;
-arcSpot=function(a){const s=arcSt(a.id),q=a.q[Math.min(s.i,a.q.length-1)]||{},key=a.id+':'+s.i;if(arcSpotC[key])return arcSpotC[key];const c=q.at||a.at,rr=q.rr||a.r,dc=dumC(),ok=(x,y)=>!HOSTREG(regOf(x,y))&&!townAt(x,y,3)&&Math.hypot(x-dc[0],y-dc[1])>DUM_R+3*T;return arcSpotC[key]=c7Open(c[0],c[1],Math.max(rr[0],8),rr[1]+8,ok)||[(c[0]+rr[1]+4)*T,c[1]*T];};
+arcSpot=function(a){const s=arcSt(a.id),q=a.q[Math.min(s.i,a.q.length-1)]||{},key=a.id+':'+s.i;if(arcSpotC[key])return arcSpotC[key];const c=bigAt(q.at||a.at),rr=q.rr||a.r,dc=dumC(),ok=(x,y)=>!HOSTREG(regOf(x,y))&&!townAt(x,y,3)&&Math.hypot(x-dc[0],y-dc[1])>DUM_R+3*T;return arcSpotC[key]=c7Open(c[0],c[1],Math.max(rr[0],8),rr[1]+8,ok)||[(c[0]+rr[1]+4)*T,c[1]*T];};
 for(const k in arcSpotC)delete arcSpotC[k];
 {const _ms=manageSpawns;manageSpawns=function(){_ms();if(M!==WORLD)return;const dc=dumC();if(Math.hypot(P.x-dc[0],P.y-dc[1])>3000)return;
   mobs=mobs.filter(e=>e.dummy||e.boss||e.npc||e.keep||e.state==='chase'||e.state==='wind'||e.state==='recover'||Math.hypot(e.x-dc[0],e.y-dc[1])>DUM_R);};}
@@ -5746,7 +5821,7 @@ function stationBorderMasters(){
   }
  }
 }
-async function boot(){loadAssets();await loadInkArt();await artUpgrade.setup();genWorld();buildMapImage();buildSprites();buildTextures();setupNpcs();setupFolk();portSetup();
+async function boot(){loadAssets();await loadInkArt();await artUpgrade.setup();const mapT0=performance.now();genWorld();buildMapImage();window.__mapMs=Math.round(performance.now()-mapT0);buildSprites();buildTextures();setupNpcs();setupFolk();portSetup();
  for(let i=0;i<12;i++){
   const name='북천 금위군 '+(i+1);addNpc({id:'royal_ground'+i,name,title:'북천왕궁 호위',town:'royalcourt',dx:i%2?8:-8,dy:-7+Math.floor(i/2)*3,realm:1,hideRealm:true,art:'royalguard',look:{robe:'#413638',weapon:'spear',kind:'gap'},talk:SAY(name,['왕궁 정문은 북쪽 대전 앞에 있다.'])});
  }
@@ -5754,7 +5829,7 @@ async function boot(){loadAssets();await loadInkArt();await artUpgrade.setup();g
   const name='흑사천 경비 '+i;addNpc({id:'home_guard_'+i,name,title:'본진 경비',town:'hsc',dx,dy,realm:1,hideRealm:true,soldier:true,look:{robe:'#30274a',weapon:'spear',kind:'gap'},talk:SAY(name,['수련은 남쪽 마당에서 하실 수 있습니다.'])});
  }
  placeCourtLeaders();stationBorderMasters();baseSetup();invSetup();charSetup();forceSetup();armySetup();templeSetup();picksSetup();fix3Setup();packSetup();lore4Setup();terrainFixNpcs();unoccludeNpcs();for(const B of BOSSES)mobs.push(makeBoss(B));
- for(const t of TOWNS)if(t.yard)for(const [dx,dy] of [[-2,-1],[1,-2],[2,1],[-1,2]])mobs.push(makeMob('dummy',(t.x+dx+.5)*T,(t.y+dy+.5)*T));for(const [dx,dy] of [[-2.6,8],[-1.5,9.2],[.1,10.2]])mobs.push(makeMob('dummy',(690+dx)*T,(380+dy)*T));worldReady=true;P.x=HOME[0];P.y=HOME[1];cwx=P.x;cwy=P.y;calcRealm();PL=playerLook();LOOKBY[ME]=PL;buildSkillBar();drawPortrait();
+ for(const t of TOWNS)if(t.yard)for(const [dx,dy] of [[-2,-1],[1,-2],[2,1],[-1,2]])mobs.push(makeMob('dummy',(t.x+dx+.5)*T,(t.y+dy+.5)*T));for(const [dx,dy] of [[-2.6,8],[-1.5,9.2],[.1,10.2]])mobs.push(makeMob('dummy',(BW(690,380)[0]+dx)*T,(BW(690,380)[1]+dy)*T));worldReady=true;P.x=HOME[0];P.y=HOME[1];cwx=P.x;cwy=P.y;calcRealm();PL=playerLook();LOOKBY[ME]=PL;buildSkillBar();drawPortrait();
  $('bnew').disabled=false;$('bnew').textContent='올극 테스트 시작';$('btest').hidden=false;refreshCharacterSaves();$('bch')?.remove();}
 function start(cont,test){const s=cont?loadSave():null;
  if(s){Object.assign(Q,s.Q);P.equip=Object.assign({hat:null,pants:null,neck:null,ring:null,ring2:null},s.equip);TEST_MODE=false;Object.assign(P.base,s.base||{});P.store=(s.store||[]).filter(id=>ITEMS[id]);P.name=s.name||'흑사천주';P.autoRi=s.autoRi??1;P.troops=s.troops||0;P.troopMode=s.troopMode||'guard';P.troopPost=s.troopPost||null;P.hermitWins=s.hermitWins||0;P.sq=s.sq||{};P.act=(s.act||[]).filter(a=>SQ[a.town]&&SQ[a.town][a.i]);P.sqTotal=s.sqTotal||0;P.bookIdx=s.bookIdx||0;P.bag=s.bag;P.potions=s.potions;P.kills=s.kills||0;P.silver=s.silver||0;P.mpUp=s.mpUp||0;if(s.mast)Object.assign(P.mast,s.mast);if(s.mg)Object.assign(P.mg,s.mg);if(s.ps)Object.assign(P.ps,s.ps);if(s.realmSel!=null)P.realmSel=s.realmSel;if(s.learned)P.learned=s.learned;if(s.x&&canStand(s.x,s.y,10,true)){P.x=s.x;P.y=s.y;}}
@@ -9004,7 +9079,7 @@ function nonArmorSetDrop(level){
     seokrin:{name:'석린굴',x:430,y:250,theme:8,floors:1,lay:'cave',from:'hp',pw:1,
       mobs:[['spider',3],['jiang',2],['golem',.6]],rec:'석린 세트 · 독거미 · 강시 · 돌거인',
       boss:{name:'석린 갑주귀',realm:4.5,hp:22000,atk:140,def:18,look:{robe:'#5a6068',trim:'#b8c4cc',weapon:'axe',s:1.6,aura:'#a8b8c8'},col:'#b8c4cc',desc:'석린굴 깊은 곳 · 돌비늘 갑옷을 두른 귀신',drop:null}},
-    hanwol:{name:'한월곡',x:120,y:140,theme:9,floors:1,lay:'canyon',from:'bwm',pw:1.1,
+    hanwol:{name:'한월곡',x:120,y:140,theme:9,floors:1,lay:'canyon',from:'tp_jeokmyeol',pw:1.1,
       mobs:[['iwolf',3],['bear',2],['tiger',.6]],rec:'한월 세트 · 설랑 · 흑곰 · 백호',
       boss:{name:'한월 검귀',realm:4.5,hp:25000,atk:148,def:18,look:{robe:'#d8e8f4',trim:'#7ab0e0',weapon:'sword',longhair:true,s:1.5,aura:'#a8e0ff'},col:'#a8e0ff',desc:'한월곡 끝 · 달빛 아래 칼을 든 망령',drop:null}},
     noejeong:{name:'뇌정봉',x:930,y:304,theme:6,floors:1,lay:'rooms',from:'umg',pw:1.25,
@@ -9018,6 +9093,7 @@ function nonArmorSetDrop(level){
       mobs:[['shadowG',1],['bjiang',1],['golemK',.5],['ghoul',2]],rec:'초절정 · 무혼 470 이상 · 천원 세트 · 그림자 장수 · 혈강시 · 바위왕',
       boss:{name:'천원 수호신장',realm:5.5,hp:46000,atk:200,def:28,look:{robe:'#f0e0b0',trim:'#ffd060',weapon:'saber',s:1.9,aura:'#fff0a0'},col:'#ffd060',desc:'천원심연 한가운데 · 하늘의 으뜸을 지키는 신장',drop:null}},
   };
+  for(const d of Object.values(NEW))[d.x,d.y]=BW(d.x,d.y);
   Object.assign(DUNGEONS,NEW);
   const previousEnter=enterDungeon;
   enterDungeon=function(id,...args){
@@ -9040,7 +9116,7 @@ function nonArmorSetDrop(level){
   genWorld=function(...a){
     const r=prevWorld(...a);
     for(const id in NEW){const d=NEW[id],tw=TOWNS.find(t=>t.id===d.from);
-      if(tw)carve([tw.x,tw.y],[d.x,d.y],false);
+      if(tw)carve(pt(d.from),[d.x,d.y],false);
       clearDisk(d.x,d.y,4,TL.GROUND);tset(d.x,d.y,TL.ENTR);}
     return r;
   };
@@ -9360,7 +9436,7 @@ window.GPT_SET_IMG={
    2) 일반 무공 이야기(서막 · 제1~3장 · 외전)를 모두 마치고 제4장에 들어서야 상승 무공 비급이 떨어진다. */
 {
   const H=id=>HUNTS.find(h=>h.id===id);
-  const at=id=>{const h=H(id);return h?[Math.round(h.x),Math.round(h.y)]:[360,385];};
+  const at=id=>{const h=H(id);return Object.assign(h?[Math.round(h.x),Math.round(h.y)]:BW(360,385),{nw:1});};
   const rr=id=>{const h=H(id);return [2,h?Math.max(6,h.r-4):20];};
   const TRAIN={id:'p7h',name:'강호 수련',where:'강호 · 사냥터',npc:'innkeeper',at:[360,385],r:[14,40],reward:{atk:4,hp:220,def:2,item:'c_dh'},
     end:[['객잔 주인','석 달이면 돌아온다더니 반년이오. 외상은 그대로고.'],['설화','칼끝이 달라졌어요. 이제 구연에 가도 되겠다.'],['@ME','…외상은 구연에서 갚을게.'],['객잔 주인','그 말, 석 달 전에도 들었소.']],
@@ -9552,7 +9628,7 @@ window.GPT_SET_IMG={
   const ch=()=>{const s=Q.step||0;return s>=50?6:s>=40?5:s>=31?4:s>=21?3:s>=11?2:s>=5?1:0;};
   const ok=()=>running&&Q&&P.alive&&M===WORLD&&!INT&&!DLG&&!CS&&!WAR&&!engagedBoss&&!(typeof pqOn==='function'&&pqOn())&&!(window.__EV&&__EV.cur);
   const tn=id=>TOWNS.find(t=>t.id===id);
-  const site=c=>{const [x,y]=c.at;for(let r=0;r<14;r++)for(let k=0;k<12;k++){const a=k/12*6.283,px=(x+Math.cos(a)*r)*T,py=(y+Math.sin(a)*r)*T;if(canStand(px,py,40,true)&&!townAt(px,py,4))return [px,py];}return [x*T,y*T];};
+  const site=c=>{const [x,y]=BW(c.at[0],c.at[1]);for(let r=0;r<14;r++)for(let k=0;k<12;k++){const a=k/12*6.283,px=(x+Math.cos(a)*r)*T,py=(y+Math.sin(a)*r)*T;if(canStand(px,py,40,true)&&!townAt(px,py,4))return [px,py];}return [x*T,y*T];};
 
   /* 소식이 온다 */
   const announce=force=>{
@@ -9627,7 +9703,7 @@ window.GPT_SET_IMG={
     const f=F.cur;if(!f)return;F.cur=null;F.t=480+Math.random()*300;
     /* 남은 사람들은 제 갈 길로 물러난다 (구연맹 사람은 구연맹 쪽으로) */
     for(const u of f.units)if(!u.dead){u.withdraw=true;u.aggro2=false;u.duel=false;u.tm='n';if(engagedBoss===u)engagedBoss=null;if(P.target===u)P.target=null;
-      if(u.wdA==null){const h=u.feudGu?{x:790,y:290}:u.feud==='j'?f.J:f.S;u.wdA=Math.atan2(h.y*T-u.y,h.x*T-u.x);}u.wdT=u.feudGu?12:9;F.gone.push(u);}
+      if(u.wdA==null){const h=u.feudGu?townById('gym'):u.feud==='j'?f.J:f.S;u.wdA=Math.atan2(h.y*T-u.y,h.x*T-u.x);}u.wdT=u.feudGu?12:9;F.gone.push(u);}
     if(!win)return;
     const g=ch(),mult=Math.max(.3,1-.15*f.kills),sv=Math.max(50000,Math.round((52000+1000*g)*mult));
     Q.feudDone=(Q.feudDone||0)+1;
@@ -11769,7 +11845,7 @@ function protectMartialAction(actor,action,skill,interval){
     const result=makeWorld(...args);
     for(const [type,locations] of Object.entries(layout))for(const [index,location] of locations.entries()){
       const old=typeof location==='string'?HUNTS.find(site=>site.id===location):null;
-      const [x,y]=old?[old.x,old.y]:location;
+      const [x,y]=old?[old.x,old.y]:BW(location[0],location[1]);
       const pos=c7Open(x,y,0,28,(wx,wy)=>!townAt(wx,wy,4));
       const id=old?.id??`habitat_${type}_${index+1}`;
       const site=old??HUNTS.find(entry=>entry.id===id);
@@ -11951,6 +12027,7 @@ function drawOtherworldEnemy(enemy,sx,sy){
 }
 {
   Object.assign(ET,otherworldSpecies);
+  for(const s of otherworldSites)[s[4],s[5]]=BW(s[4],s[5]);
   for(const [id,name,type,rank,x,y,theme] of otherworldSites){
     const base=otherworldSpecies[type];
     GDUN[id]=5;
@@ -13124,7 +13201,7 @@ for(const c of CHREQ)if(c[0]===15||c[0]===21)c[1]=400;
     tick(dt);
     if(!running||!worldReady||M!==WORLD||INT||Q.step!==15||(wait-=dt)>0)return;
     wait=1;
-    const x=265.5*T,y=695.5*T;
+    const [x,y]=BWT(265.5,695.5);
     if(Math.hypot(P.x-x,P.y-y)>30*T)return;
     if(mobs.some(e=>e.type==='shadowG'&&!e.dead&&Math.hypot(e.x-x,e.y-y)<30*T))return;
     for(let tries=0;tries<60;tries++){
@@ -19281,7 +19358,7 @@ const questEngine={};
   function site(c,id){
     if(c.mapSites?.[id])return [(c.mapSites[id][0]+.5)*T,(c.mapSites[id][1]+.5)*T];
     if(c.cache.has(id))return c.cache.get(id);
-    const raw=c.sites[id],[tx,ty]=typeof raw==='function'?raw():raw;
+    const raw=c.sites[id],[tx,ty]=typeof raw==='function'?raw():BW(raw[0],raw[1]);
     let best=null;
     const home=[HOME[0],HOME[1]];
     for(const need of [10,8,6]){
@@ -19292,6 +19369,19 @@ const questEngine={};
       if(best)break;
     }
     best||=c7Open(tx,ty,0,40,(x,y)=>canStand(x,y,24,true))||[(tx+.5)*T,(ty+.5)*T];
+    /* 큰 강호: 땅이 넓어져도 수레 호위는 예전 길이만큼만 간다. 출발 자리를 길을 따라 앞으로 당긴다 */
+    const ride=[...c.steps,...c.jobs.flatMap(j=>j.steps)].find(st=>st.k==='escort'&&st.from===id&&!st.map),end=ride&&c.sites[ride.to];
+    if(end&&typeof raw!=='function'&&typeof end!=='function'){
+      const road=roadOf(best,site(c,ride.to)),want=Math.max(28,Math.hypot(raw[0]-end[0],raw[1]-end[1])*1.3)*T;
+      let len=0,k=road.length-1;for(;k>0&&len<want;k--)len+=Math.hypot(road[k][0]-road[k-1][0],road[k][1]-road[k-1][1]);
+      if(k>4){const [ox,oy]=road[k],near=c7Open(Math.floor(ox/T),Math.floor(oy/T),0,10,(x,y)=>!townAt(x,y,4)&&roomy(x,y,6));best=near||[ox,oy];}
+    }
+    /* 던전 앞에서 떠나는 수레는 출발 자리를 옮길 수 없으니 도착 자리를 당긴다 */
+    const goal=[...c.steps,...c.jobs.flatMap(j=>j.steps)].find(st=>st.k==='escort'&&st.to===id&&!st.map&&typeof c.sites[st.from]==='function');
+    if(goal){
+      const road=roadOf(site(c,goal.from),best);let len=0,k=1;for(;k<road.length-1&&len<95*T;k++)len+=Math.hypot(road[k][0]-road[k-1][0],road[k][1]-road[k-1][1]);
+      if(k<road.length-2){const [ox,oy]=road[k];best=c7Open(Math.floor(ox/T),Math.floor(oy/T),0,10,(x,y)=>!townAt(x,y,4)&&roomy(x,y,6))||[ox,oy];}
+    }
     c.cache.set(id,best);
     return best;
   }
@@ -20602,16 +20692,17 @@ const questEngine={};
      otherworldSites 배열에는 넣지 않는다. 그 배열은 환술 던전 여섯 곳을 만드는 데 쓰인다(98). 드랍·사냥 판정이 읽는 otherworldById 에만 넣는다. */
   const RUIN='rift_ruin';
   const ruinOpen=()=>TEST_MODE||!!Q.ch8Got?.end;
-  otherworldById.set(RUIN,[RUIN,'회안진 폐허','ash',9,425,735,1]);
+  const RUIN_AT=BW(425,735);
+  otherworldById.set(RUIN,[RUIN,'회안진 폐허','ash',9,...RUIN_AT,1]);
   GDUN[RUIN]=5;
-  DUNGEONS[RUIN]={name:'회안진 폐허',x:425,y:735,theme:1,floors:1,lay:'abyss',mobs:[['basalt',4],['clay',3],['ash',2]],
+  DUNGEONS[RUIN]={name:'회안진 폐허',x:RUIN_AT[0],y:RUIN_AT[1],theme:1,floors:1,lay:'abyss',mobs:[['basalt',4],['clay',3],['ash',2]],
     rec:'제8장 완료 · 세 계통의 이계군',
     boss:{...DUNGEONS.ash_south.boss,name:'이계 부선봉장',desc:'회안진을 차지한 자'}};
   {
     const buildWorld=genWorld;
     genWorld=function(...args){
       const result=buildWorld(...args),d=DUNGEONS[RUIN];
-      const gate=c7Open(425,735,0,30,(x,y)=>!townAt(x,y,4)&&!Object.entries(DUNGEONS).some(([id,o])=>id!==RUIN&&Math.hypot(o.x*T-x,o.y*T-y)<14*T));
+      const gate=c7Open(...RUIN_AT,0,30,(x,y)=>!townAt(x,y,4)&&!Object.entries(DUNGEONS).some(([id,o])=>id!==RUIN&&Math.hypot(o.x*T-x,o.y*T-y)<14*T));
       if(gate){d.x=Math.floor(gate[0]/T);d.y=Math.floor(gate[1]/T);}
       clearDisk(d.x,d.y,2,TL.GROUND);tset(d.x,d.y,TL.ENTR);
       return result;
@@ -20761,6 +20852,7 @@ function storyArc(def){
 const STORY_DUNGEONS=[];
 function storyDungeon(d){
   d.open=()=>TEST_MODE||!!Q.storyGot?.[d.ch];
+  [d.x,d.y]=BW(d.x,d.y);
   STORY_DUNGEONS.push(d);
   otherworldById.set(d.id,[d.id,d.name,d.main,9,d.x,d.y,d.theme]);
   GDUN[d.id]=5;
@@ -22877,7 +22969,7 @@ const OUTER_FLOORS=[
         beast:art==='rift_brute'?'golem':null,look:null,r:art==='rift_brute'?27:22,spd:art==='rift_brute'?128:165};
       return [type,art==='rift_brute'?2:3];
     });
-    const d={name:f.name,x:452,y:212,theme:f.theme,floors:1,lay:'abyss',mobs,rec:'제15장 완료 · '+f.drop,
+    const d={name:f.name,x:BW(452,212)[0],y:BW(452,212)[1],theme:f.theme,floors:1,lay:'abyss',mobs,rec:'제15장 완료 · '+f.drop,
       boss:{...DUNGEONS.ash_south.boss,name:f.boss,otherworldType:null,beast:null,look:null,realm:base.realm+.6,desc:'이계의층 '+f.n+'층의 주인',col:'#c0596a',outerBoss:true}};
     if(f.n===1)DUNGEONS[f.id]=d;
     else{
@@ -25933,6 +26025,752 @@ const treeClearing={road:0,thin:0,left:0};
   genWorld=function(...args){const result=makeWorld.apply(this,args);clearTrees();sealPockets();/* 숲 안에 생긴 막힌 빈틈은 메운다 */return result;};
 }
 
+/* ===== Claude: zw_big_terrain ===== */
+/* 큰 강호 · 땅의 높낮이 (사용자 2026-12-28 "산골짜기에 사는 패산군 … 큰 인물을 만나러 갈 때는 계단을 오르고 … 언덕 혹은 산에 있다는 설정")
+   설계와 진행 기록: 클로드패치/큰강호_설계.md
+
+   - BIGH: 칸마다 높이(한 단위 4픽셀, 본문에 선언). BIGS: 돌계단 칸(1 남 · 2 동 · 3 북 · 4 서로 내려간다, 5 계단참).
+   - 화면만 높아진다. 사거리·맞음 판정은 평면 그대로라 전투 균형은 바뀌지 않는다.
+   - 벼랑은 새 막힌 칸(TL.CLIFF)이다. 그래서 길찾기·몹·경공은 따로 고칠 것이 없다.
+     걸을 수 있는 이웃 칸끼리 높이가 여섯 단위 넘게 벌어지면 finish()가 높은 쪽을 막는다. 보이지 않는 벽은 없다.
+   - 차례: genWorld 안에서 plan()(길을 내기 전: 산문 앞자리 town.gate 정하기) → raise()(길을 낸 뒤: 산 쌓기),
+           모든 던전 문과 나무가 자리 잡은 뒤 finish()(지도 그림을 만들기 직전). */
+{
+  /* H 높이, rp 평평한 마당의 반지름, ring 비탈의 폭, dir 계단이 내려가는 쪽, peak 뒷산이 더 솟는 높이 */
+  const HILLS={
+    hsc:{H:64,rp:34,ring:9,peak:24},              // 흑사천: 산 위의 문파
+    gym:{H:72,rp:21,ring:9,peak:30},              // 구연맹
+    cg:{H:108,rp:15,ring:12,peak:34},             // 천검문: 돌계단 백팔 개 (한 칸에 네 단, 스물일곱 칸)
+    sm2:{H:128,rp:17,ring:14,peak:60,snow:1},     // 설검각: 설산 꼭대기
+    bwm:{H:60,rp:12,ring:9,peak:24},
+    thg:{H:72,rp:12,ring:9,peak:30},
+    ggj:{H:44,rp:12,ring:8,peak:16},
+    hp:{H:56,rp:14,ring:8,peak:20},               // 흑풍채: 나루 위 산마루
+    saryeong:{H:52,rp:15,ring:9,peak:24},
+    hrg:{H:36,rp:11,ring:7,peak:14},
+    paesan:{H:44,rp:15,ring:10,peak:24},
+    hermit:{H:28,rp:8,ring:3,peak:8},             // 패산군의 오두막: 골짜기 안 바위턱
+    magyo:{H:72,rp:58,ring:10,peak:30,dir:'E'},   // 마교 총단: 벼랑 위
+    sjs:{H:72,rp:58,ring:10,peak:24,dir:'N'}      // 흑월궁성: 결계 쪽(북쪽)으로 난 산성
+  };
+  /* 산으로 둘러싸인 골짜기: floor 바닥 반지름, wall 산의 폭. 길이 지나는 곳만 트인다 */
+  const VALLEYS=[{id:'hermit',floor:24,wall:20,H:96},{id:'gsy',floor:22,wall:16,H:72}];
+  /* 문파도 커진다: 큰 문파는 반지름 18→24, 전각 일곱→열하나. 작은 문파는 12→16, 다섯→일곱.
+     쓰임(본전·대장간…)의 차례는 그대로라 사람들의 자리와 이름은 바뀌지 않는다 */
+  TPL.SECTL=[[-5,-22,10,7,3,'hall'],[-21,-12,7,5,2,'house'],[14,-12,7,5,2,'house'],[-21,5,6,4,1,'house'],[15,5,6,4,1,'house'],[-9,13,5,4,1,'house'],[4,13,5,4,2,'tower'],[-21,-4,5,4,1,'house'],[16,-4,5,4,1,'house'],[-14,-19,6,5,2,'house'],[8,-19,6,5,2,'house']];
+  TPLUSE.SECTL=[...TPLUSE.SECTL.slice(0,7),'숙소','숙소','회의각','창고'];
+  TPL.SECTW=[[-4,-15,8,6,2,'hall'],[-14,-8,6,4,1,'house'],[7,-8,6,4,2,'house'],[-12,5,5,4,1,'house'],[7,5,5,4,1,'house'],[-14,-1,4,3,1,'house'],[10,-1,4,3,1,'house']];
+  TPLUSE.SECTW=[...TPLUSE.SECTM,'숙소','창고'];
+  const TIGHT=['mgs','hrg','wpb','heukryong','saryeong','seolmun','paesan'];   /* 옆에 사냥터나 던전이 붙어 있어 넓힐 땅이 없는 곳 */
+  for(const t of TOWNS){if(t.tpl==='SECTL')t.r=24;else if(t.tpl==='SECTM'&&!TIGHT.includes(t.id)){t.r=16;t.tpl='SECTW';}}
+  const DIR={S:[0,1,1],E:[1,0,2],N:[0,-1,3],W:[-1,0,4]};
+  const FLIGHT=7,REST=2,HALF=2;
+  const ring=new Uint8Array(N*N);
+  const BIG=window.BIG={HILLS,VALLEYS,made:false,snowAt:()=>0};
+
+  /* 계단이 칸마다 얼마나 높은가: 꼭대기에서 바닥까지. 일곱 칸 오르고 두 칸 쉰다 */
+  function flights(H){const out=[];let h=H,k=0;while(h>4){h-=4;out.push([h,1]);if(++k%FLIGHT===0&&h>8)for(let r=0;r<REST;r++)out.push([h,0]);}return out;}
+  BIG.plan=function(){
+    for(const id in HILLS){
+      const t=townById(id),s=HILLS[id];if(!t)continue;
+      const [ax,ay,code]=DIR[s.dir||'S'];s.t=t;s.rp=Math.max(s.rp,t.r+3);s.ax=ax;s.ay=ay;s.code=code;s.steps=flights(s.H);
+      const far=s.rp+s.steps.length+3;
+      t.gate=[t.x+ax*far,t.y+ay*far];t.hill=s;
+      const yd=townById('y_'+id);if(yd&&t.tpl==='SECTL'){yd.x=t.gate[0]+14;yd.y=t.gate[1]+3;clearDisk(yd.x,yd.y,yd.r+3,TL.GROUND);clearDisk(yd.x,yd.y,yd.r,TL.PLAZA);}   /* 수련장은 산 아래 산문 곁 */
+    }
+  };
+
+  function carveLine(a,b,road,straight,out){const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d));
+    for(let i=0;i<=n;i++){const f=i/n;let x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f;
+      if(!straight){const wob=(fbm(x/14+9,y/14+9)-.5)*(road?10:14)*Math.sin(Math.PI*f);x+=wob;y-=wob*.5;}out.push([x,y]);}}
+
+  /* 정파·사파의 들판은 완만하게 물결치고, 황도 앞 큰 산맥은 실제로 넘어간다 */
+  function openLand(){
+    const flat=[];for(const t of TOWNS)if(!t.high)flat.push([t.x,t.y,t.r+(t.hill?t.hill.rp-t.r+t.hill.ring+10:5)]);
+    for(const id in DUNGEONS){const d=DUNGEONS[id];if(d.x!=null)flat.push([d.x,d.y,8]);}
+    for(const v of VALLEYS){const t=townById(v.id);flat.push([t.x,t.y,v.floor+v.wall+4]);}
+    for(const id in HILLS){const t=HILLS[id].t;if(t)flat.push([t.gate[0],t.gate[1],8]);}
+    const f=bigNoise((x,y)=>{
+      if(x>1816)return 0;
+      if(y<430)return y<196?0:Math.min((y-196)*1.9,(426-y)*1.9,110);
+      if(y>2290)return 0;
+      let m=Math.min(1,(y-430)/40);
+      m=Math.min(m,(Math.abs(x-bigRiverA(y))-12)/34,(x<1120?Math.abs(y-bigRiverB(x))-10:99)/34,(x>1060?Math.abs(y-bigRiverC(x))-11:99)/34,(1816-x)/30,(2290-y)/30);
+      if(x<330&&y>1760)m=0;
+      if(m<=0)return 0;
+      for(const [fx,fy,fr] of flat){const dx=x-fx,dy=y-fy;if(Math.abs(dx)>fr+40||Math.abs(dy)>fr+40)continue;m=Math.min(m,(Math.hypot(dx,dy)-fr)/38);if(m<=0)return 0;}
+      return m*Math.max(0,fbm(x/58+700,y/58+700)-.42)*150;
+    });
+    for(let y=196;y<2292;y++)for(let x=2;x<1818;x++)BIGH[y*N+x]=Math.max(0,Math.min(250,Math.round(f(x,y))));
+  }
+
+  /* 비탈은 넓은 바위턱(LEDGE)으로 층을 이룬다. 칸마다 제각각이면 네모 벽돌처럼 보인다 */
+  const LEDGE=15,ledge=(h,x,y)=>{const n=(fbm(x/9+71,y/9+13)-.5)*26,q=Math.round((h+n)/LEDGE)*LEDGE;return Math.max(6,q);};
+  const keepOut=(x,y,own)=>{for(const t of TOWNS)if(t!==own&&Math.abs(t.x-x)<=t.r+2&&Math.abs(t.y-y)<=t.r+2&&Math.hypot(t.x-x,t.y-y)<t.r+1.5)return true;return false;};
+  function ringTile(i,x,y,h){
+    BIGH[i]=Math.max(0,Math.min(250,Math.round(h)));ring[i]=1;
+    const v=hash(x,y,811);tiles[i]=v<.2?TL.MOUNT:v<.5?TL.TREE:TL.CLIFF;
+  }
+  function raiseHill(s){
+    const t=s.t,{H,rp,ax,ay,code}=s,rw=s.ring,back=Math.round(rw+s.peak/5),R=rp+back+4,near=TOWNS.filter(o=>o!==t&&Math.hypot(o.x-t.x,o.y-t.y)<R+o.r+4&&Math.hypot(o.x-t.x,o.y-t.y)+o.r>rp+2);
+    for(let y=t.y-R;y<=t.y+R;y++)for(let x=t.x-R;x<=t.x+R;x++){
+      if(x<3||y<3||x>=N-3||y>=N-3)continue;
+      const dx=x-t.x,dy=y-t.y,wob=(fbm(x/7+t.x,y/7+t.y)-.5)*5,d=Math.hypot(dx,dy)+(Math.hypot(dx,dy)>rp-1?Math.max(-.5,wob):0),i=y*N+x;
+      if(near.some(o=>Math.hypot(o.x-x,o.y-y)<o.r+1.5))continue;
+      if(d<=rp){
+        BIGH[i]=H;ring[i]=0;
+        if(tiles[i]===TL.MOUNT||tiles[i]===TL.WATER||tiles[i]===TL.TREE&&d>rp-3||tiles[i]===TL.BRIDGE)tiles[i]=TL.GROUND;
+        if(d>rp-1.6&&tiles[i]!==TL.BUILD)ringTile(i,x,y,H);   /* 벼랑 끝 난간 자리 */
+        if(ring[i])tiles[i]=TL.CLIFF;
+        continue;
+      }
+      /* 뒤쪽(북)으로는 산봉우리가 한 번 더 솟았다가 내려간다 */
+      const north=Math.max(0,Math.min(1,(-dy/(d||1)-.15)/.5))*(s.dir==='N'?0:1),w=rw+(back-rw)*north,k=d-rp;
+      if(k>w)continue;
+      const up=north*s.peak*Math.sin(Math.min(1,k/(w*.45))*Math.PI/2),raw=(H+up)*(1-Math.pow(k/(w+1),1.6)),h=k<1.2&&north<.2?Math.min(H,ledge(raw,x,y)):ledge(raw,x,y);
+      ringTile(i,x,y,h);
+    }
+    const put=(s0,w,h,type,st)=>{const x=t.x+ax*s0+(ax?0:w),y=t.y+ay*s0+(ay?0:w),i=y*N+x;if(tiles[i]===TL.BUILD)return;tiles[i]=type;ring[i]=0;BIGH[i]=h;BIGS[i]=st;};
+    for(let q=t.r-2;q<=rp;q++)for(let w=-HALF;w<=HALF;w++){const x=t.x+ax*q+(ax?0:w),y=t.y+ay*q+(ay?0:w),i=y*N+x;if(tiles[i]===TL.BUILD)continue;ring[i]=0;BIGH[i]=H;if(tiles[i]!==TL.PLAZA)tiles[i]=TL.ROAD;}
+    s.steps.forEach(([h,go],k)=>{for(let w=-HALF;w<=HALF;w++)put(rp+1+k,w,h,TL.ROAD,go?code:5);});
+    clearDisk(t.gate[0],t.gate[1],3,TL.GROUND);
+    for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const i=(t.gate[1]+y)*N+t.gate[0]+x;if(!BIGS[i]&&x*x+y*y<=16){ring[i]=0;BIGH[i]=0;if(tiles[i]===TL.CLIFF)tiles[i]=TL.GROUND;}}
+    if(s.snow)BIG.snow=[t.x,t.y,R+6];
+  }
+  function raiseValley(v){
+    const t=townById(v.id);if(!t)return;const R=v.floor+v.wall+3,path=[];
+    for(const [a0,b0,road,st] of CARVES)carveLine(pt(a0),pt(b0),road,st,path);
+    const close=path.filter(p=>Math.hypot(p[0]-t.x,p[1]-t.y)<R+12);
+    for(let y=t.y-R;y<=t.y+R;y++)for(let x=t.x-R;x<=t.x+R;x++){
+      if(x<3||y<3||x>=N-3||y>=N-3)continue;
+      const d=Math.hypot(x-t.x,y-t.y)+(fbm(x/8+40,y/8+40)-.5)*9,k=d-v.floor,i=y*N+x;
+      if(k<0){if(tiles[i]===TL.MOUNT)tiles[i]=TL.GROUND;continue;}
+      if(k>v.wall||keepOut(x,y,t))continue;
+      let road=99;for(const p of close)road=Math.min(road,Math.hypot(p[0]-x,p[1]-y));
+      if(road<3.4){if(BLOCK[tiles[i]]===1&&tiles[i]!==TL.WATER)tiles[i]=TL.GROUND;continue;}
+      const h=ledge(Math.min(Math.sin(Math.min(1,k/v.wall)*Math.PI*.86+.12)*v.H,(road-2.4)*13),x,y);
+      ringTile(i,x,y,Math.max(10,h));
+    }
+  }
+  /* 북천왕궁: 황도 북쪽 끝, 다듬은 돌로 쌓은 네모난 기단 위에 있다. 대장군을 만나려면 앞의 넓은 계단을 오른다 */
+  function raiseCourt(){
+    const t=townById('royalcourt');if(!t)return;const H=32,c=BIG.court=[t.x-19,t.y-19,t.x+19,t.y+13];
+    for(let y=c[1];y<=c[3];y++)for(let x=c[0];x<=c[2];x++){const i=y*N+x;BIGH[i]=H;ring[i]=0;if(tiles[i]===TL.TREE||tiles[i]===TL.WATER||tiles[i]===TL.MOUNT)tiles[i]=TL.PLAZA;}
+    flights(H).forEach(([h,go],k)=>{for(let w=-4;w<=4;w++){const i=(c[3]+1+k)*N+t.x+w;tiles[i]=TL.PLAZA;ring[i]=0;BIGH[i]=h;BIGS[i]=go?1:5;}});
+  }
+  const inCourt=(x,y)=>{const c=BIG.court;return c&&x>=c[0]&&x<=c[2]&&y>=c[1]&&y<=c[3]+9;};
+  BIG.raise=function(){
+    BIGH=new Uint8Array(N*N);BIGS=new Uint8Array(N*N);
+    openLand();
+    for(const v of VALLEYS)raiseValley(v);
+    for(const id in HILLS)if(HILLS[id].t)raiseHill(HILLS[id]);
+    raiseCourt();
+    /* 물은 언제나 수평이다: 못마다 가장 낮은 물가에 맞춘다 */
+    const seen=new Uint8Array(N*N),q=[];
+    for(let s=0;s<N*N;s++){if(seen[s]||tiles[s]!==TL.WATER||!BIGH[s])continue;q.length=0;q.push(s);seen[s]=1;let low=255;
+      for(let a=0;a<q.length;a++){const i=q[a];low=Math.min(low,BIGH[i]);for(const j of [i-1,i+1,i-N,i+N])if(!seen[j]&&tiles[j]===TL.WATER){seen[j]=1;q.push(j);}}
+      for(const i of q)BIGH[i]=Math.max(0,low-1);}
+  };
+  /* 마지막: 비탈에 생긴 빈틈을 막고, 벼랑 끝을 막고, 가까운 곳의 가장 높은 땅을 적어 둔다 */
+  BIG.finish=function(){
+    for(let i=0;i<N*N;i++)if(ring[i]&&BLOCK[tiles[i]]!==1)tiles[i]=TL.CLIFF;
+    const cut=[];
+    for(let y=2;y<N-2;y++)for(let x=2;x<N-2;x++){const i=y*N+x,h=BIGH[i];if(h<7||BLOCK[tiles[i]]===1)continue;
+      for(const j of [i-1,i+1,i-N,i+N])if(BLOCK[tiles[j]]!==1&&h-BIGH[j]>6){cut.push(i);break;}}
+    for(const i of cut)if(tiles[i]!==TL.ENTR)tiles[i]=TL.CLIFF;
+    const W=BIG.W=Math.ceil(N/16);BIG.top=new Uint8Array(W*W);
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=(y>>4)*W+(x>>4),h=BIGH[y*N+x];if(h>BIG.top[k])BIG.top[k]=h;}
+    BIG.made=true;BIG.cut=cut.length;
+  };
+  /* 화면 둘레에서 가장 높은 땅(픽셀). 그만큼 아래쪽 칸까지 그려야 봉우리가 잘리지 않는다 */
+  BIG.nearTop=function(){
+    if(!BIG.made||M!==WORLD||INT)return 0;const W=BIG.W,cx=cwx/T>>4,cy=cwy/T>>4;let m=0;
+    for(let y=Math.max(0,cy-3);y<=Math.min(W-1,cy+3);y++)for(let x=Math.max(0,cx-3);x<=Math.min(W-1,cx+3);x++)m=Math.max(m,BIG.top[y*W+x]);return m*HU;
+  };
+  const build0=buildMapImage;
+  buildMapImage=function(...a){
+    BIG.finish();const r=build0(...a),c=mapCv.getContext('2d');
+    /* 큰 지도에도 높낮이가 보이게: 왼쪽 위에서 비치는 빛으로 음영을 준다 */
+    const S=2,n=N/S,sh=mkCanvas(n,n),g=sh.getContext('2d'),im=g.createImageData(n,n);
+    for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){const i=y*S*N+x*S,d=BIGH[i]-BIGH[i-2*N-2],k=(y*n+x)*4;if(!d&&!BIGH[i])continue;
+      const v=Math.max(-1,Math.min(1,d/14)),lift=BIGH[i]/900;im.data[k]=im.data[k+1]=im.data[k+2]=v+lift>0?255:0;im.data[k+3]=Math.min(150,Math.abs(v)*120+lift*90);}
+    g.putImageData(im,0,0);c.drawImage(sh,0,0,N,N);return r;
+  };
+
+  /* ---------- 그리기 ---------- */
+  const ROCK={0:[150,146,138],1:[142,143,150],2:[124,114,95],3:[124,98,72],4:[98,62,54],5:[104,110,98],6:[92,88,112]};
+  const faces={};
+  /* 벼랑 면: 기울기를 맞춘 66×160 무늬를 지역마다 셋씩 만들어 두고 되풀이해 채운다 */
+  function face(kind,side,v){
+    const key=kind+'|'+side+'|'+v;if(faces[key])return faces[key];
+    const c=mkCanvas(66,160),g=c.getContext('2d'),b=ROCK[kind]||ROCK[2],l=side?.66:.92,pc=(m,a=1)=>`rgba(${b.map(z=>Math.round(z*m*l)).join(',')},${a})`;
+    const slope=x=>side?(33-x/2):(x/2),wrap=(x,y,w,h)=>{const q=((Math.round(y+slope(x))%160)+160)%160;g.fillRect(x,q,w,h);if(q+h>160)g.fillRect(x,q-160,w,h);};
+    /* 코덱스 그림 b_cliff_0~6(198×160, 가로로 세 가지 무늬)이 오면 그것을 기울여 쓴다 */
+    const pic=ART['b_cliff_'+kind];
+    if(pic){for(let x=0;x<66;x++){const o=Math.round(slope(x))%160;g.drawImage(pic,v*66+x,0,1,160,x,o,1,160);if(o)g.drawImage(pic,v*66+x,0,1,160,x,o-160,1,160);}g.fillStyle=side?'rgba(10,8,14,.34)':'rgba(10,8,14,.06)';g.fillRect(0,0,66,160);return faces[key]=ctx.createPattern(c,'repeat');}
+    g.fillStyle=pc(1);g.fillRect(0,0,66,160);
+    if(kind===0){                                              /* 다듬은 돌 */
+      for(let row=0;row<10;row++)for(let x=0;x<66;x+=2){g.fillStyle=pc(.62);wrap(x,row*16,2,2);if((x+(row%2)*16+v*7)%32<2){g.fillStyle=pc(.7);wrap(x,row*16,2,16);}else{g.fillStyle=pc(.95+hash((x+(row%2)*16+v*7)/32|0,row,31+v)*.16);wrap(x,row*16+2,2,14);}}
+    }else{
+      let y=0,n=0;while(y<160){const h=9+Math.floor(hash(n,v,kind+61)*17),m=.8+hash(n,v,kind+62)*.34;
+        for(let x=0;x<66;x+=2){const jag=(fbm(x/11+n*3,v+n)-.5)*12;g.fillStyle=pc(m+(hash(x,n,v+63)-.5)*.1);wrap(x,y+jag,2,Math.min(h+8,160));g.fillStyle=pc(.52,.75);wrap(x,y+jag,2,2);g.fillStyle=pc(1.28,.4);wrap(x,y+jag+2,2,1);}
+        y+=h;n++;}
+      for(let k=0;k<7;k++){let x=hash(k,v,kind+64)*62,yy=hash(k,v,kind+65)*160;g.fillStyle=pc(.42,.7);for(let s=0;s<16;s++){wrap(Math.round(x),yy+s*2,2,3);x+=(hash(k,s,66)-.5)*4;if(x<0||x>64)break;}}
+    }
+    return faces[key]=ctx.createPattern(c,'repeat');
+  }
+  const hAt=(x,y)=>x<0||y<0||x>=N||y>=N?0:BIGH[y*N+x];
+  function sideFace(cx,cy,side,drop,kind,v,snow){
+    if(drop<=0)return;ctx.save();ctx.translate(Math.round(cx)-(side?0:66),Math.round(cy));
+    ctx.beginPath();if(side){ctx.moveTo(0,33);ctx.lineTo(66,-1);ctx.lineTo(66,drop);ctx.lineTo(0,33+drop+1);}else{ctx.moveTo(0,-1);ctx.lineTo(66,33);ctx.lineTo(66,33+drop+1);ctx.lineTo(0,drop);}
+    ctx.closePath();ctx.fillStyle=face(kind,side,v);ctx.fill();
+    ctx.lineWidth=snow?6:3;ctx.strokeStyle=snow?'rgba(238,244,252,.95)':'rgba(34,28,20,.5)';ctx.beginPath();if(side){ctx.moveTo(0,34);ctx.lineTo(66,0);}else{ctx.moveTo(0,0);ctx.lineTo(66,34);}ctx.stroke();
+    ctx.restore();
+  }
+  function stairTile(tx,ty,cx,cy,code){
+    /* 칸의 네 귀: 뒤(위) 오른쪽 앞(아래) 왼쪽. 내려가는 쪽으로 네 단을 놓는다 */
+    const p=(u,v)=>[cx+(u-v)*66,cy+(u+v-1)*33];
+    const order=code===1||code===2?[0,1,2,3]:[3,2,1,0];
+    if(code<3){const e=p(0,0),f=code===1?p(1,0):p(0,1);ctx.fillStyle=code===1?'#7d776b':'#625c52';ctx.beginPath();ctx.moveTo(e[0],e[1]-11);ctx.lineTo(f[0],f[1]-11);ctx.lineTo(f[0],f[1]-5);ctx.lineTo(e[0],e[1]-5);ctx.closePath();ctx.fill();}
+    for(const k of order){
+      const a=k/4,b=(k+1)/4,up=code===1||code===2?(1.5-k)*4:(k-1.5)*4;
+      const q=code===1||code===3?[p(0,a),p(1,a),p(1,b),p(0,b)]:[p(a,0),p(b,0),p(b,1),p(a,1)];
+      const m=.93+hash(tx*4+k,ty,71)*.12;
+      ctx.fillStyle=`rgb(${Math.round(168*m)},${Math.round(162*m)},${Math.round(150*m)})`;ctx.beginPath();q.forEach((z,i)=>i?ctx.lineTo(z[0],z[1]-up):ctx.moveTo(z[0],z[1]-up));ctx.closePath();ctx.fill();
+      if(code===1||code===2){const [e,f]=code===1?[q[3],q[2]]:[q[1],q[2]];
+        ctx.fillStyle=code===1?'#7d776b':'#625c52';ctx.beginPath();ctx.moveTo(e[0],e[1]-up);ctx.lineTo(f[0],f[1]-up);ctx.lineTo(f[0],f[1]-up+5);ctx.lineTo(e[0],e[1]-up+5);ctx.closePath();ctx.fill();
+        ctx.strokeStyle='rgba(236,230,214,.6)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(e[0],e[1]-up);ctx.lineTo(f[0],f[1]-up);ctx.stroke();}
+      else{const [e,f]=code===3?[q[0],q[1]]:[q[0],q[3]];ctx.strokeStyle='rgba(50,44,36,.4)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(e[0],e[1]-up);ctx.lineTo(f[0],f[1]-up);ctx.stroke();}
+    }
+  }
+  /* 바닥 한 칸: 본래 무늬를 그린 다음에 부른다. again=사람을 가리는 앞산을 다시 그릴 때 */
+  BIG.paint=function(tx,ty,cx,cy,r,t,objs,tex){
+    const i=ty*N+tx,h=BIGH[i],st=BIGS[i],dl=(h-hAt(tx,ty+1))*HU,dr=(h-hAt(tx+1,ty))*HU,sn=BIG.snow,snow=sn&&Math.hypot(tx-sn[0],ty-sn[1])<sn[2]&&h>40-hash(tx,ty,72)*18,v=Math.floor(hash(tx,ty,73)*3);
+    if(snow&&!st&&t!==TL.WATER){ctx.fillStyle=t===TL.PLAZA||t===TL.ROAD?"rgba(232,238,248,.35)":`rgb(${[206,213,224].map(q=>Math.round(q+(fbm(tx/5+3,ty/5+8)-.5)*34)).join(",")})`;ctx.beginPath();ctx.moveTo(cx,cy-33.6);ctx.lineTo(cx+67.2,cy);ctx.lineTo(cx,cy+33.6);ctx.lineTo(cx-67.2,cy);ctx.closePath();ctx.fill();}
+    if(t===TL.CLIFF&&!snow&&!inCourt(tx,ty)){ctx.fillStyle=`rgba(${(ROCK[r]||ROCK[2]).join(',')},${.34+hash(tx,ty,74)*.22})`;ctx.beginPath();ctx.moveTo(cx,cy-33.6);ctx.lineTo(cx+67.2,cy);ctx.lineTo(cx,cy+33.6);ctx.lineTo(cx-67.2,cy);ctx.closePath();ctx.fill();}
+    const kind=st||t===TL.BUILD||inCourt(tx,ty)?0:snow?1:r;
+    if(st&&st<5)stairTile(tx,ty,cx,cy,st);
+    if(dl>8&&!(st===1&&dl<20))sideFace(cx,cy,0,dl,kind,v,snow);
+    if(dr>8&&!(st===2&&dr<20))sideFace(cx,cy,1,dr,kind,v,snow);
+    if(!objs||h<4)return;
+    /* 이 칸이 뒤의 낮은 땅을 가리면 사람·나무와 함께 앞뒤를 맞춰 다시 그린다 */
+    const deep=Math.min(16,Math.ceil(h*HU/64)+1);let hide=false;for(let k=1;k<=deep&&!hide;k++)hide=h-hAt(tx-k,ty-k)>8+k*2;
+    if(!hide)hide=h-hAt(tx-1,ty)>8||h-hAt(tx,ty-1)>8;
+    if(hide)objs.push({d:tx+ty-1,k:'gt',tx,ty,cx,cy,r,t,tex});
+  };
+  BIG.again=function(o){if(o.ghost){ctx.save();ctx.globalAlpha=.42;drawEnt(o.e);ctx.restore();return;}if(o.tex)ctx.drawImage(o.tex,o.cx-66,o.cy-34,132,68);BIG.paint(o.tx,o.ty,o.cx,o.cy,o.r,o.t,null,o.tex);};
+  /* 벼랑 바로 뒤에 선 것은 그 벼랑보다 먼저 그린다 */
+  BIG.order=function(objs){
+    /* 앞산에 가려진 주인공과 겨루는 상대는 흐리게라도 보인다 */
+    for(const e of [P,P.target]){if(!e||e.dead||e.x==null)continue;const x=Math.floor(e.x/T),y=Math.floor(e.y/T),h=hAt(x,y);for(let k=1;k<=14;k++)if(hAt(x+k,y+k)-h>k*16+6||hAt(x+k,y+k-1)-h>k*16+2||hAt(x+k-1,y+k)-h>k*16+2){objs.push({d:1e9,k:'gt',ghost:1,e});break;}}
+    for(const o of objs){if(o.k==='gt'||o.k==='b')continue;const e=o.e||o.l||o.p,x=o.tx??(e?Math.floor(e.x/T):null),y=o.ty??(e?Math.floor(e.y/T):null);if(x==null||x<1||y<1||x>=N-2||y>=N-2)continue;
+      const h=BIGH[y*N+x];if(BIGH[(y+1)*N+x]-h>8||BIGH[y*N+x+1]-h>8||BIGH[(y+1)*N+x+1]-h>8)o.d-=2.6;}
+  };
+  /* 설산에는 꽃나무 대신 소나무와 마른 나무 */
+  const inSnow=o=>{const s=BIG.snow;return s&&M===WORLD&&!INT&&BIGH[o.ty*N+o.tx]>30&&Math.hypot(o.tx-s[0],o.ty-s[1])<s[2];};
+  const key0=treeKey;treeKey=function(o){return inSnow(o)?(hash(o.tx,o.ty,6)<.72?'pine':'n_dead_tree'):key0(o);};
+  const art0=drawTreeArt;drawTreeArt=function(o){if(!inSnow(o))return art0(o);const k=treeKey(o);return ART[k]?inkProp(k,o.cx,o.cy+7,treeW(k,o)):art0(o);};
+  /* 산 위 문파의 "둘레"는 이제 비탈이다. 둘레에서 빈 자리를 찾지 못하면 산문 앞에서 찾는다 */
+  const near0=c7Open;
+  c7Open=function(cx,cy,r0,r1,okf){
+    const p=near0(cx,cy,r0,r1,okf);if(p||M!==WORLD)return p;
+    const t=TOWNS.find(t=>t.hill&&Math.hypot(cx-t.x,cy-t.y)<t.hill.rp+t.hill.ring+6);
+    return t?near0(t.gate[0]+t.hill.ax*3,t.gate[1]+t.hill.ay*3,0,26,okf)||near0(t.gate[0]+t.hill.ax*3,t.gate[1]+t.hill.ay*3,0,40):null;
+  };
+  /* 서막 심부름: 화면이 어두워지는 사이에 잡힌 길은 떠난 자리의 길이다. 자리를 옮긴 뒤 버리고 새로 잡는다 */
+  pqWarp=function(x,y,title,sub){
+    P.route=null;P.moveTo=null;P.target=null;P.auto=false;
+    fade(()=>{
+      INT=null;if(M!==WORLD)restoreWorld();
+      P.x=x;P.y=y;P.vx=P.vy=0;P.route=null;P.moveTo=null;cwx=x;cwy=y;
+      if(title)showTitle(title,sub||'');save();
+      if(P.qa&&P.qa.k==='arc'&&arcCur())goArc();
+    });
+  };
+}
+/* ===== Claude: zw_big_wayside ===== */
+/* 큰 강호 · 길 위의 장소들 (사용자 2026-12-28 "길마다 컨텐츠를 만들면 되지 … 민가 … 상점 … 산적 … 쉼터 … 대형 시장이나 객잔 … 대형 회의공간")
+   설계와 진행 기록: 클로드패치/큰강호_설계.md
+
+   - 장소는 모두 TOWNS에 더한다(base 없음: 문파가 아니라서 의뢰·세력·무혼 순위에 끼지 않는다). big: 'village' | 'market' | 'inn' | 'rest' | 'hall' | 'dock'
+   - 좌표는 새 지도의 칸이다(BW를 거치지 않는다). 길은 BIG.plan을 감싸서 낸다.
+   - 저장: Q.big = {cd:{마을:시각}, saved:{마을:횟수}, job:{to,pay,from}, met:시각}
+   - 산적의 세기는 숫자를 적어 두지 않고 지금 주인공을 기준으로 맞춘다(fit). 어느 경지에서 만나도 한 방에 끝나지 않는다. */
+{
+  const BIG=window.BIG;
+  TPL.VIL=[[-8,-7,4,3,1,'house'],[4,-8,4,3,1,'house'],[-9,2,4,3,1,'house'],[5,2,4,3,1,'house'],[-2,-10,4,3,1,'house']];
+  TPL.MKT=[[-15,-11,5,4,1,'house'],[-7,-15,6,4,2,'house'],[3,-15,6,4,2,'house'],[11,-11,5,4,1,'house'],[-17,-2,5,4,1,'house'],[13,-2,5,4,1,'house'],[-13,8,5,4,2,'inn'],[9,8,5,4,1,'house']];
+  TPL.INN2=[[-4,-8,7,4,2,'inn'],[-8,1,4,3,1,'house'],[5,1,4,3,1,'house']];
+  TPL.HALL=[[-7,-15,14,9,2,'hall'],[-16,-7,5,4,2,'house'],[11,-7,5,4,2,'house'],[-15,5,5,4,1,'house'],[10,5,5,4,1,'house']];
+  TPL.REST=[[-2,-4,3,2,1,'hut']];
+  TPL.DOCK=[[-3,-3,3,2,1,'hut']];
+  Object.assign(TPLUSE,{VIL:['민가','민가','민가','민가','촌장 집'],MKT:['비단전','곡물전','보석전','약재전','대장간','표국','시장 객잔','창고'],INN2:['객잔','숙소','숙소'],HALL:['회의청','숙소','숙소','숙소','창고'],REST:['쉼터'],DOCK:['나루집']});
+
+  const V=(id,name,x,y,say2)=>({id,name,x,y,r:11,style:'plain',tpl:'VIL',big:'village',lines:say2});
+  const PLACES=[
+    V('v_solnae','솔내마을',410,632,['소나무 사이로 냇물이 흐른다고 솔내마을이오.','위쪽은 백운문, 아래쪽은 천검문 땅이라 양쪽 무사님들이 다 우리 우물물을 마시고 가지요.']),
+    V('v_beodeul','버들마을',648,742,['봄이면 버들가지가 지붕을 덮는다오.','설검각에서 내려온 분들은 여기서 눈 묻은 신을 말리고 가시지요.']),
+    V('v_dolddari','돌다리마을',868,735,['돌다리를 처음 놓은 분이 검성이라는 말이 있는데, 우리 할아버지 말씀이라 믿을 건 못 되오.']),
+    V('v_gam','감나무골',392,1065,['가을이면 감이 지천이라오. 지나가는 분께는 값을 안 받지요.']),
+    V('v_saebyeok','새벽들마을',772,1215,['들이 넓어 해가 제일 먼저 드는 마을이오.','들이 넓으니 도적들 눈에도 제일 먼저 띄는 게 탈이지요.']),
+    V('v_galdae','갈대마을',930,1335,['갈대를 엮어 자리를 짜서 먹고삽니다. 여강 시장에 내다 팔지요.']),
+    V('v_chamsut','참숯골',1330,608,['흑풍채 대장간 숯은 거의 다 우리가 굽습니다.','채주 어르신이 값은 제대로 쳐 주시니 산적이라고 다 같은 산적은 아니지요.']),
+    V('v_bulgeun','붉은흙마을',1562,1010,['흙이 붉어 그릇이 곱게 나온다오.','사파 땅이라지만 우리는 그냥 그릇 굽는 사람들이오.']),
+    V('v_neoreok','너럭바위마을',1262,980,['저 너른 바위에서 정파와 사파 고수가 사흘을 겨뤘다 합디다. 이긴 사람은 없고 우리 배추밭만 망가졌지요.']),
+    V('v_namsae','남새마을',455,1660,['남새를 길러 배로 실어 보냅니다. 마교 쪽 산이 가까워 밤에는 문을 꼭 닫지요.']),
+    V('v_baram','바람골',842,1905,['바람이 세서 지붕을 새끼줄로 묶어 두었소.']),
+    V('v_mulan','물안마을',985,2140,['큰 강이 바다와 만나는 곳이라 물안마을이라 부른다오.']),
+    V('v_haetteul','해뜰마을',1625,2050,['남쪽 바다에서 해가 뜨는 걸 보려고 먼 데서도 오지요.']),
+    V('v_daesup','대숲마을',1500,1455,['대나무로 화살대를 깎습니다. 누가 사 가는지는 묻지 않는 게 마을 법도요.']),
+    V('v_sogeum','소금마을',1705,1660,['소금을 구워 강호 곳곳에 보냅니다. 도적들이 제일 탐내는 게 금도 은도 아닌 소금이오.']),
+    {id:'b_market',name:'여강 대시장',x:1168,y:1400,r:20,style:'plain',tpl:'MKT',big:'market'},
+    {id:'b_hall',name:'군웅회관',x:984,y:1075,r:18,style:'gu',tpl:'HALL',big:'hall'},
+    {id:'i_gogae',name:'고갯길 객잔',x:938,y:492,r:9,style:'plain',tpl:'INN2',big:'inn',host:'황두식',lines:['저 산만 넘으면 황도라오. 넘기 전에 다들 여기서 묵지요.','고개 위는 바람이 칼 같으니 술 한잔 하고 가시오.']},
+    {id:'i_cheongpung',name:'청풍객잔',x:602,y:900,r:9,style:'plain',tpl:'INN2',big:'inn',host:'이봉순',lines:['정파 손님이 많은 집이라 싸움은 안 되오. 술은 됩니다.','설화 아씨네 천하객잔만은 못해도 국밥은 우리가 낫지요.']},
+    {id:'i_noeul',name:'노을객잔',x:1402,y:905,r:9,style:'brown',tpl:'INN2',big:'inn',host:'마칠복',lines:['사파 손님이 많소. 외상만 아니면 누구든 환영이오.','벽에 난 칼자국은 세지 마시오. 세다가 해 떨어지오.']},
+    {id:'i_dalmaji',name:'달맞이객잔',x:705,y:1650,r:9,style:'plain',tpl:'INN2',big:'inn',host:'문옥분',lines:['달이 강에 비치는 밤이면 방이 없습니다.','서쪽 산 너머 이야기는 여기선 작은 소리로 하시지요.']},
+    {id:'i_namhae',name:'남해객잔',x:1395,y:2215,r:9,style:'plain',tpl:'INN2',big:'inn',host:'어진태',lines:['아침에 잡은 물고기가 저녁상에 오르는 집이오.','남쪽 산에 사는 나무꾼 노인이 가끔 소금을 바꾸러 옵니다. 그 노인이 다녀가면 이상하게 개들이 짖질 않아요.']},
+    ...[['s_gogae','고개마루 쉼터',868,312,1],['s_naetga','냇가 쉼터',566,1040],['s_neutinamu','느티나무 쉼터',1100,625],['s_samgeori','세거리 쉼터',1525,735],['s_gangbyeon','강변 쉼터',905,1560],['s_dol','돌탑 쉼터',1255,1205],['s_namsan','남산 쉼터',1262,1880],['s_badaro','바닷길 쉼터',1690,1880]]
+      .map(([id,name,x,y,high])=>({id,name,x,y,r:5,style:'hut',tpl:'REST',big:'rest',high}))
+  ];
+  /* 나루: 물가의 자리는 강이 흐르는 식에서 바로 잰다. to=물이 있는 쪽 */
+  const A=(y,s)=>[Math.round(bigRiverA(y))+s*13,y,[-s,0]],B2=(x,s)=>[x,Math.round(bigRiverB(x))+s*12,[0,-s]],C2=(x,s)=>[x,Math.round(bigRiverC(x))+s*13,[0,-s]];
+  const DOCKS=[['d_bukgang','북강나루',A(700,-1)],['d_hoegwan','회관나루',A(1080,-1)],['d_yeogang','여강나루',A(1360,1)],['d_paesan','남산나루',A(2010,1)],
+    ['d_seogang','서강나루',B2(610,-1)],['d_byeongyeong','변경나루',B2(352,-1)],['d_donggang','동강나루',C2(1440,-1)],['d_sogeum','소금나루',C2(1752,-1)],
+    ['d_namhae','남해나루',[1450,2288,[0,1]]],['d_guyeon','구연나루',[1905,564,[0,-1]]]];
+  for(const [id,name,[x,y,to]] of DOCKS)PLACES.push({id,name,x,y,r:4,style:'hut',tpl:'DOCK',big:'dock',to});
+  for(const p of PLACES)TOWNS.push(p);
+  BIG.PLACES=PLACES;
+  const st=()=>{const b=Q.big||(Q.big={});b.cd=b.cd||{};b.saved=b.saved||{};return b;};
+  const won=n=>Math.round(n).toLocaleString('ko-KR');
+  /* 보상과 품삯의 잣대: 경지가 오를수록 커진다 */
+  const PAY=[300,600,1200,2400,5000,9000,16000,28000,45000,70000,100000,140000,190000,250000,320000,400000];
+  const pay=()=>PAY[Math.max(0,Math.min(PAY.length-1,Math.floor(P.realm||0)))];
+
+  /* ---------- 길과 다리 ---------- */
+  const stalls=[];
+  const plan0=BIG.plan;
+  BIG.plan=function(){
+    plan0();
+    const open=t=>!t.yard&&t.y>430&&t.x<1812&&!(t.x<330&&t.y>1770);
+    const hills=Object.values(BIG.HILLS).filter(h=>h.t),clear=(a,b,x,y)=>hills.every(h=>{
+      if(h.t===x||h.t===y)return true;const vx=b[0]-a[0],vy=b[1]-a[1],f=Math.max(0,Math.min(1,((h.t.x-a[0])*vx+(h.t.y-a[1])*vy)/(vx*vx+vy*vy||1)));
+      return Math.hypot(a[0]+vx*f-h.t.x,a[1]+vy*f-h.t.y)>h.rp+h.ring+7;});
+    /* 나루의 길은 물 반대쪽으로만 난다. 바로 옆에 다리가 놓이면 배를 탈 까닭이 없다 */
+    const shore=(d,t)=>!d.to||(pt(t.id)[0]-d.x)*d.to[0]+(pt(t.id)[1]-d.y)*d.to[1]<0;
+    const done=new Set();
+    for(const p of PLACES){
+      if(p.high)continue;
+      if(p.id==='d_guyeon'){carve([p.x,p.y+3],pt('mgs'),true,false);continue;}
+      const L=TOWNS.filter(t=>t!==p&&open(t)&&(p.big!=='dock'||t.big!=='dock')&&shore(p,t)&&shore(t,p)).map(t=>[Math.hypot(pt(t.id)[0]-p.x,pt(t.id)[1]-p.y),t]).sort((a,b)=>a[0]-b[0]);
+      let n=0;const want=p.big==='dock'||p.big==='rest'?2:3;
+      for(const [d,t] of L){if(n>=want||d>(p.big==='dock'?520:420))break;const key=[p.id,t.id].sort().join();if(done.has(key)){n++;continue;}
+        const a=[p.x,p.y],b=pt(t.id);if(!clear(a,b,p,t))continue;done.add(key);carve(a,b,true,false);n++;}
+    }
+    /* 강을 건너는 큰길 */
+    for(const [a,b] of [['v_galdae','b_market'],['b_hall','v_neoreok'],['s_neutinamu','v_dolddari'],['v_baram','s_namsan'],['v_mulan','s_namsan'],['v_saebyeok','i_dalmaji'],['ggj','v_namsae'],['s_gangbyeon','v_galdae'],['b_market','s_namsan'],['v_daesup','v_haetteul'],['v_sogeum','s_badaro']]){
+      const x=townById(a),y=townById(b),k=[a,b].sort().join();if(!done.has(k)){done.add(k);carve(pt(a),pt(b),true,false);}}    for(const p of PLACES)if(p.to){
+      const [dx,dy]=p.to;let k=3,wet=0;
+      for(;k<26&&wet<3;k++){const x=p.x+dx*k,y=p.y+dy*k,w=tv(x,y)===TL.WATER;for(let s=0;s<2;s++)tset(x+(dx?0:s),y+(dy?0:s),w||wet?TL.BRIDGE:TL.ROAD);if(w)wet++;}
+      p.pier=[p.x+dx*(k-1),p.y+dy*(k-1)];
+    }
+    const m=townById('b_market');stalls.length=0;
+    for(const [dx,dy,c] of [[-9,-7,0],[-4,-8,1],[4,-8,2],[9,-7,3],[-10,0,4],[9,1,5],[-9,5,2],[-4,8,3],[4,8,0],[-6,-2,1],[6,-3,4],[6,5,5]]){stalls.push([m.x+dx,m.y+dy,c]);tset(m.x+dx,m.y+dy,TL.BUILD);}
+    for(const v of PLACES)if(v.big==='village'){stalls.push([v.x+2,v.y+6,(v.x+v.y)%6]);tset(v.x+2,v.y+6,TL.BUILD);}
+  };
+
+  /* ---------- 노점과 배 그리기 (임시 그림: 코덱스 그림 b_stall_0~5, b_boat가 오면 그것을 쓴다) ---------- */
+  const CLOTH=['#8a3a2e','#35586e','#6d6a34','#7a4a6a','#a8672a','#3f6650'],GOODS=['#c8702a','#b9b08a','#6f9a4a','#a33b34','#d8c27a','#7a5a3a'];
+  function drawStall(tx,ty,c){
+    const [cx,cy]=toS((tx+.5)*T,(ty+.5)*T);if(cx<-120||cx>VW+120||cy<-60||cy>VH+140)return;
+    if(ART['b_stall_'+c]){inkProp('b_stall_'+c,cx,cy+14,120);return;}
+    const g=ctx,post=(x,y,h)=>{g.fillStyle='#4a3421';g.fillRect(x-2.5,y-h,5,h);};
+    g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(cx,cy+6,64,28,0,0,7);g.fill();
+    post(cx-48,cy-4,74);post(cx+2,cy-26,76);
+    g.fillStyle='#6b4a2c';g.beginPath();g.moveTo(cx-46,cy-20);g.lineTo(cx,cy+3);g.lineTo(cx+46,cy-20);g.lineTo(cx,cy-43);g.closePath();g.fill();
+    g.fillStyle='#513620';g.beginPath();g.moveTo(cx-46,cy-20);g.lineTo(cx,cy+3);g.lineTo(cx,cy+24);g.lineTo(cx-46,cy+1);g.closePath();g.fill();
+    g.fillStyle='#3f2a19';g.beginPath();g.moveTo(cx+46,cy-20);g.lineTo(cx,cy+3);g.lineTo(cx,cy+24);g.lineTo(cx+46,cy+1);g.closePath();g.fill();
+    for(let k=0;k<13;k++){const u=hash(tx+k,ty,51)-.5,v=hash(tx,ty+k,52)-.5,x=cx+(u-v)*62,y=cy-21+(u+v)*30;g.fillStyle=tint(GOODS[(c+(k%3?0:2))%6],hash(k,c,53)*.3-.15);g.beginPath();g.ellipse(x,y,6.5,5,0,0,7);g.fill();}
+    post(cx+48,cy-4,72);post(cx-2,cy+20,74);
+    for(const s of [0,1]){const n=6;for(let k=0;k<n;k++){const a=k/n,b=(k+1)/n;g.fillStyle=tint(k%2?CLOTH[c]:'#d8cbb0',s?-.18:0);
+      const L=t=>s?[cx+58*t,cy-62+t*-26]:[cx-58+58*t,cy-88+t*26],U=t=>s?[cx+4+50*t,cy-112+t*-6]:[cx-50+54*t,cy-108-4*t];
+      const p=L(a),q=L(b),r=U(b),w=U(a);g.beginPath();g.moveTo(...p);g.lineTo(...q);g.lineTo(...r);g.lineTo(...w);g.closePath();g.fill();}}
+  }
+  function boat(g,cx,cy,s,t){
+    g.save();g.translate(cx,cy+Math.sin(t*1.6)*2*s);g.scale(s,s);
+    g.fillStyle='rgba(10,24,30,.35)';g.beginPath();g.ellipse(0,10,98,20,0,0,7);g.fill();
+    g.fillStyle='#4d3320';g.beginPath();g.moveTo(-98,-18);g.quadraticCurveTo(-70,18,-30,18);g.lineTo(48,18);g.quadraticCurveTo(82,14,104,-26);g.quadraticCurveTo(60,-6,0,-6);g.quadraticCurveTo(-60,-6,-98,-18);g.fill();
+    g.strokeStyle='#2c1c10';g.lineWidth=2;for(const y of [2,10]){g.beginPath();g.moveTo(-74+y,y);g.quadraticCurveTo(0,y+8,78-y,y-2);g.stroke();}
+    g.fillStyle='#7d5a38';g.beginPath();g.moveTo(-90,-17);g.quadraticCurveTo(0,4,96,-22);g.quadraticCurveTo(0,-14,-90,-17);g.fill();
+    g.fillStyle='#5b4126';g.fillRect(-52,-44,4,36);g.fillRect(-10,-44,4,36);g.fillStyle='#8b7443';g.beginPath();g.moveTo(-64,-40);g.quadraticCurveTo(-29,-70,6,-40);g.closePath();g.fill();
+    g.strokeStyle='#6a5630';g.lineWidth=1.4;for(let k=-56;k<4;k+=8){g.beginPath();g.moveTo(k,-41);g.quadraticCurveTo(-29,-66,-29,-56);g.stroke();}
+    g.fillStyle='#4a3421';g.fillRect(26,-128,5,120);
+    g.fillStyle='#d9cba6';g.beginPath();g.moveTo(31,-124);g.quadraticCurveTo(84+Math.sin(t)*3,-84,74,-26);g.lineTo(31,-20);g.closePath();g.fill();
+    g.strokeStyle='#a08c5e';g.lineWidth=2;for(let k=0;k<4;k++){g.beginPath();g.moveTo(31,-104+k*24);g.lineTo(66+k*4,-98+k*21);g.stroke();}
+    g.restore();
+  }
+  const order0=BIG.order,again0=BIG.again;
+  BIG.again=function(o){if(o.paint)o.paint();else again0(o);};
+  BIG.order=function(objs){
+    order0(objs);const px=P.x/T,py=P.y/T;
+    for(const [x,y,c] of stalls)if(Math.abs(x-cwx/T)<26&&Math.abs(y-cwy/T)<26)objs.push({d:x+y+1.1,k:'gt',paint:()=>drawStall(x,y,c)});
+    for(const p of PLACES)if(p.pier&&Math.abs(p.x-px)<34&&Math.abs(p.y-py)<34){const x=p.pier[0]+(p.to[0]?p.to[0]*1.2:2.6),y=p.pier[1]+(p.to[1]?p.to[1]*1.2:2.6);objs.push({d:x+y,k:'gt',paint:()=>{const [sx,sy]=toS((x+.5)*T,(y+.5)*T);if(ART.b_boat)inkProp('b_boat',sx,sy+16,230);else boat(ctx,sx,sy,1.05,time);}});}
+  };
+
+  /* ---------- 배 타기 ---------- */
+  const fare=(a,b)=>Math.round((60+Math.hypot(a.x-b.x,a.y-b.y)*.35)/10)*10;
+  const box=document.createElement('div');box.id='bigboat';box.hidden=true;
+  box.style.cssText='position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45)';
+  document.body.append(box);
+  const shut=()=>{box.hidden=true;box.style.display='none';box.innerHTML='';};
+  addEventListener('keydown',e=>{if(!box.hidden&&e.code==='Escape'){shut();e.stopImmediatePropagation();}},true);
+  function openBoat(from){
+    if(DLG)closeDlg();closeOthers();
+    const list=PLACES.filter(p=>p.big==='dock'&&p!==from).map(p=>[fare(from,p),p]).sort((a,b)=>a[0]-b[0]);
+    box.innerHTML='<div style="width:min(560px,92vw);max-height:82vh;overflow:auto;background:#1b100e;border:1px solid #a07a3c;padding:18px 20px;color:#eadfc8;font-family:inherit"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px"></b><button class="ghost sm" data-x>닫기</button></div><div class="mtx" style="margin:6px 0 12px"></div><div data-l style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px"></div></div>';
+    box.querySelector('b').textContent=from.name;box.querySelector('.mtx').textContent=`배는 물가까지만 간다. 내린 뒤에는 걸어가야 한다. · 가진 은자 ${won(P.silver)}`;
+    box.querySelector('[data-x]').onclick=shut;const L=box.querySelector('[data-l]');
+    for(const [c,p] of list){const b=document.createElement('button');b.className='sm';b.style.cssText='text-align:left;padding:10px 12px;line-height:1.5;min-height:48px';
+      const near=TOWNS.filter(t=>t.big!=='dock'&&t.big!=='rest'&&!t.yard&&(!t.hidden||Q.seen.includes(t.id))).sort((q,w)=>Math.hypot(q.x-p.x,q.y-p.y)-Math.hypot(w.x-p.x,w.y-p.y)).slice(0,2).map(t=>t.name).join(' · ');
+      b.innerHTML=`<b></b> · 은자 ${won(c)}<br><span class="mtx"></span>`;b.querySelector('b').textContent=p.name;b.querySelector('span').textContent='가까운 곳: '+near;b.disabled=P.silver<c;b.onclick=()=>{shut();sail(from,p,c);};L.append(b);}
+    box.hidden=false;box.style.display='flex';
+  }
+  let sailing=0;
+  function sail(from,to,c){
+    if(sailing||P.silver<c||M!==WORLD||INT)return;sailing=1;P.silver-=c;P.route=null;P.moveTo=null;P.target=null;P.auto=false;
+    const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:70;background:#1a2a30;opacity:0;transition:opacity .35s';
+    const cv2=mkCanvas(innerWidth,innerHeight);cv2.style.cssText='width:100%;height:100%;display:block';o.append(cv2);document.body.append(o);
+    const g=cv2.getContext('2d'),w=cv2.width,h=cv2.height,t0=performance.now();let moved=0,live=1;
+    const draw=()=>{const t=(performance.now()-t0)/1000,hy=h*.52;
+      const sky=g.createLinearGradient(0,0,0,hy);sky.addColorStop(0,'#5f7f8d');sky.addColorStop(1,'#d5cfb8');g.fillStyle=sky;g.fillRect(0,0,w,hy);
+      for(let L=0;L<3;L++){g.fillStyle=['#8ba0a2','#6c8586','#4d6765'][L];g.beginPath();g.moveTo(0,hy);for(let x=0;x<=w;x+=12)g.lineTo(x,hy-(.4+L*-.1)*h*fbm(x/(190-L*40)+L*9+t*(.12+L*.1),L*7+2)*(.9-L*.2));g.lineTo(w,hy);g.fill();}
+      const sea=g.createLinearGradient(0,hy,0,h);sea.addColorStop(0,'#7f9d9c');sea.addColorStop(1,'#1f3e47');g.fillStyle=sea;g.fillRect(0,hy,w,h-hy);
+      for(let k=0;k<70;k++){const y=hy+Math.pow(hash(k,1,91),1.6)*(h-hy),z=(y-hy)/(h-hy),x=((hash(k,2,91)*w-t*(40+z*190))%w+w)%w;g.fillStyle=`rgba(225,238,234,${.12+z*.2})`;g.fillRect(x,y,30+z*90,1+z*2);}
+      boat(g,w*(.34+Math.min(1,t/2.4)*.3),h*.7,Math.max(1,h/430),t);
+      g.fillStyle='#f3ead4';g.font='700 30px "Nanum Myeongjo",serif';g.textAlign='center';g.fillText(`${from.name}에서 ${to.name}로`,w/2,h*.16);};
+    const id=setInterval(()=>{if(live)draw();},33);draw();setTimeout(()=>o.style.opacity=1,20);
+    setTimeout(()=>{moved=1;P.x=(to.x+.5)*T;P.y=(to.y+1.5)*T;P.vx=P.vy=0;cwx=P.x;cwy=P.y;camH=hz(cwx,cwy);mobs=mobs.filter(e=>e.boss||e.fixed||e.keep&&!e.raid);save();},900);
+    setTimeout(()=>{o.style.opacity=0;setTimeout(()=>{live=0;clearInterval(id);o.remove();sailing=0;showTitle(to.name,`배에서 내렸다 · 은자 ${won(c)}`);},380);},2300);
+  }
+  BIG.openBoat=openBoat;BIG.sail=sail;
+
+  /* ---------- 사람들 ---------- */
+  const talk=(n,lines,choices)=>say(lines.map(l=>Array.isArray(l)?l:[n.name,l,n.look]),null,choices);
+  const byeCh={label:'물러난다',fn:()=>{}};
+  const heal=()=>{P.hp=pMaxHp();P.mp=pMaxMp();};
+  const RUMOR=['황도로 가려면 고갯길 객잔에서 북쪽 산을 넘어야 하오. 나는 배도 없소.','남쪽 깊은 산에 혼자 사는 노인이 있는데, 호랑이도 그 골짜기에는 안 들어간답디다.','군웅회관은 정파도 사파도 칼을 풀고 들어가는 곳이오. 은자만 내면 누구든 빌릴 수 있지.','천검문 돌계단이 백팔 개라오. 세다가 숨이 차서 다 센 사람이 없소.','설검각은 한여름에도 눈이 있답니다. 산이 워낙 높아서.','산적 놈들이 요즘 마을만 골라 턴다오. 지나는 길에 보거든 좀 도와주시오.','변경나루에서 내리면 마교 산이 코앞이오. 뱃사공도 거기선 말을 아끼지.'];
+  const pickOf=(a,k)=>a[Math.floor(hash(k,Math.floor(time/20),17)*a.length)];
+  const rob=['#7a6a4a','#5a6a5a','#6a5a4a','#4e5a68','#7a5a4a','#66604a'];
+  const plain=(i,o={})=>Object.assign({robe:rob[i%6],trim:'#3a2c20',weapon:null,kind:'musa'},o);
+  const npcs0=setupNpcs;
+  setupNpcs=function(...a){
+    npcs0(...a);
+    PLACES.forEach((t,i)=>{
+      const base={town:t.id,realm:0,hideRealm:true};
+      if(t.big==='village'){
+        const n=addNpc({...base,id:t.id+'_el',name:t.name+' 촌장',title:'촌장',dx:0,dy:-2,look:plain(i,{beard:true,hair:'#d8d8d8',gat:true,kind:'dopo'})});
+        n.talk=()=>elder(n,t);
+        addNpc({...base,id:t.id+'_sh',name:t.name+' 가게',title:'민가 상점',dx:3,dy:7,shop:['potion',...[['h_gat','s_mh'],['a_hm','h_jr'],['w_cg','j_by'],['a_cp','s_by']][i%4]],look:plain(i+2,{female:i%2===0,longhair:i%2===0,band:'#7a5a3a'})});
+      }else if(t.big==='inn'){
+        const n=addNpc({...base,id:t.id+'_h',name:t.host,title:t.name+' 주인',dx:0,dy:-2,look:plain(i,{band:'#e0d0b0'})});n.talk=()=>innTalk(n,t);
+        addNpc({...base,id:t.id+'_sh',name:t.name+' 봇짐장수',title:'잡화',dx:-3,dy:2,shop:['potion','w_cg','a_cp','h_jr','s_mh','j_by'],look:plain(i+1,{hat:true})});
+      }else if(t.big==='rest'){
+        const n=addNpc({...base,id:t.id+'_h',name:'쉼터지기',title:t.name,dx:1,dy:0,look:plain(i,{beard:true,hair:'#b8b8b8'})});
+        n.talk=()=>talk(n,['앉았다 가시오. 물값은 안 받소.',pickOf(RUMOR,i)],[{label:'잠시 쉬어 간다',fn:()=>rest()},byeCh]);
+      }else if(t.big==='dock'){
+        const n=addNpc({...base,id:t.id+'_h',name:t.name+' 사공',title:'뱃사공',dx:t.to[0]*2+(t.to[0]?0:-1),dy:t.to[1]*2+(t.to[1]?0:1),look:plain(i,{hat:true,beard:i%2===0})});
+        n.talk=()=>talk(n,['어디로 모실까. 배는 물가에만 닿으니, 그다음은 손님 두 발로 가셔야 하오.'],[{label:'배를 탄다',fn:()=>openBoat(t)},{label:'소문을 듣는다',fn:()=>later(.05,()=>talk(n,[pickOf(RUMOR,i)]))},byeCh]);
+      }else if(t.big==='market'){
+        const S=(id,name,title,dx,dy,shop,look)=>addNpc({...base,id,name,title,dx,dy,shop,look});
+        S('mk_drug','약재상 구만덕','약재전',9,-5,['potion'],plain(1,{gat:true,beard:true}));
+        S('mk_gem','보석상 채연옥','보석전',4,-6,['s_mh','s_by','s_ds','j_by','j_hy'],plain(3,{female:true,longhair:true}));
+        S('mk_silk','비단상 한여진','비단전',-9,-5,['a_cp','a_hm','a_yh','a_ur','a_hcu','a_cyg','h_gat','h_jr'],plain(4,{female:true,longhair:true}));
+        S('mk_smith','대장장이 쇠돌','대장간',-11,3,['w_cg','w_yy','w_hc','w_gd','w_gkg','w_jps','w_shb','w_bcc'],plain(5,{band:'#3a2a1a',beard:true}));
+        const j=addNpc({...base,id:'mk_escort',name:'표국주 노대산',title:'여강표국',dx:11,dy:4,look:plain(0,{weapon:'saber',kind:'gap'})});j.talk=()=>jobTalk(j);
+        const r=addNpc({...base,id:'mk_rumor',name:'이야기꾼 장복',title:'강호 소문',dx:0,dy:2,look:plain(2,{gat:true,kind:'dopo'})});r.talk=()=>rumorTalk(r);
+        const h=addNpc({...base,id:'mk_inn',name:'시장 객잔 주모',title:'시장 객잔',dx:-8,dy:13,look:plain(3,{female:true,band:'#e0d0b0'})});h.talk=()=>innTalk(h,{...t,lines:['시장통이라 시끄러워도 잠은 잘 옵니다.','여강 시장에 없는 물건은 강호에도 없다는 말이 있지요.']});
+      }else if(t.big==='hall'){
+        const n=addNpc({...base,id:'hall_keeper',name:'회관지기 서문겸',title:'군웅회관',dx:0,dy:-3,look:plain(1,{gat:true,kind:'dopo',beard:true})});n.talk=()=>hallTalk(n);
+        addNpc({...base,id:'hall_guard',name:'회관 무사',title:'군웅회관',dx:3,dy:-3,look:plain(3,{weapon:'spear',helm:true,kind:'gap'}),talk:SAY('회관 무사',['칼은 차고 들어가셔도 되지만, 뽑으시면 나가셔야 합니다.','정파도 사파도 여기서는 손님입니다.'])});
+      }
+    });
+    for(const n of npcs)if(n.shop&&!n.talk)n.talk=()=>openShop(n);
+  };
+  const folk0=setupFolk;
+  setupFolk=function(...a){const L=PLACES.filter(p=>['village','market','inn','hall'].includes(p.big));for(const p of L)p.base=true;try{folk0(...a);}finally{for(const p of L)delete p.base;}};
+
+  /* 객잔: 묵으면 몸이 낫는다 */
+  function innTalk(n,t){const c=100;talk(n,[pickOf(t.lines||['어서 오시오.'],1),`하룻밤 은자 ${c}이오.`],[{label:`묵는다 · 은자 ${c}`,fn:()=>{if(P.silver<c){toast('은자가 모자란다');return;}P.silver-=c;rest();}},{label:'소문을 듣는다',fn:()=>later(.05,()=>talk(n,[pickOf(RUMOR,t.x)]))},byeCh]);}
+
+  /* 표국: 물건을 다른 마을 촌장에게 전한다 */
+  const villages=PLACES.filter(p=>p.big==='village');
+  function jobTalk(n){
+    const s=st();
+    if(s.job){const to=townById(s.job.to);talk(n,[`${to.name}에 보낼 짐은 아직이시오? 촌장에게 전해 주면 되오.`],[{label:'길을 안내받는다',fn:()=>go(to)},{label:'짐을 돌려준다',fn:()=>{delete s.job;save();toast('표행을 그만두었다');}},byeCh]);return;}
+    const here=townById('b_market'),L=[...villages].sort(()=>Math.random()-.5).slice(0,3);
+    talk(n,['마을마다 보낼 짐이 쌓였는데 사람이 모자라오. 하나 맡아 주시겠소?','품삯은 짐을 받은 촌장이 드릴 게요.'],[...L.map(v=>{const p=Math.round(pay()*(.35+Math.hypot(v.x-here.x,v.y-here.y)/1100)/10)*10;return {label:`${v.name} · 품삯 은자 ${won(p)}`,fn:()=>{s.job={to:v.id,pay:p};save();toast(`${v.name} 촌장에게 짐을 전하자`,'#ffe08a');go(v);}};}),byeCh]);
+  }
+  function go(t){routeTo2({x:(t.x+.5)*T,y:(t.y-.5)*T},t.name+'(으)로 간다');}
+
+  /* 소문꾼: 지금 도적이 노리는 마을을 알려 준다 */
+  const ready=v=>(st().cd[v.id]||0)<Date.now();
+  function rumorTalk(n){
+    const L=villages.filter(ready).sort((a,b)=>Math.hypot(a.x*T-P.x,a.y*T-P.y)-Math.hypot(b.x*T-P.x,b.y*T-P.y)).slice(0,3);
+    if(!L.length){talk(n,['요즘은 도적 이야기가 쏙 들어갔소. 누가 다 쓸어 버렸다던데.',pickOf(RUMOR,3)]);return;}
+    talk(n,['산적 놈들이 노리는 마을이 있다 하오. 한발 먼저 가면 막을 수 있을 게요.'],[...L.map(v=>({label:v.name+'로 간다',fn:()=>{st().hot=v.id;go(v);}})),byeCh]);
+  }
+
+  /* 촌장 */
+  function elder(n,v){
+    const s=st(),k=s.saved[v.id]||0;
+    if(s.job?.to===v.id){const p=s.job.pay;delete s.job;P.silver+=p;giveMastery(40);save();talk(n,['표국에서 보낸 짐이구려. 먼 길 고생하셨소.',['',`(품삯으로 은자 ${won(p)}을 받았다.)`]]);return;}
+    if(RAID?.v===v){talk(n,['도적이오! 제발 저놈들을 좀 쫓아 주시오!']);return;}
+    talk(n,[...(v.lines||[]),k?`지난번에 도적을 막아 주신 은혜는 온 마을이 잊지 않고 있소. 벌써 ${k}번이나 되는구려.`:'요즘은 도적이 언제 올지 몰라 밤마다 돌아가며 망을 본다오.']);
+  }
+
+  /* ---------- 산적과 도적 ---------- */
+  const B0={human:true,realm:3,hp:4000,atk:100,def:10,spd:190,r:16,range:52,wind:.44,aggro:900,tm:'h',leap:true,silver:[0,0]};
+  ET.bigbandit={...B0,name:'산적',look:{robe:'#5a4630',trim:'#2c2018',weapon:'saber',blade:'#a8a298',band:'#6a3a24',beard:true,kind:'musa'}};
+  ET.bigthief={...B0,name:'도적',spd:215,look:{robe:'#33363c',trim:'#1c1c20',weapon:'sword',blade:'#a8b0b8',mask:true,kind:'musa'}};
+  ET.bigaxe={...B0,name:'산적 도끼잡이',spd:165,range:60,wind:.55,look:{robe:'#4a3a34',trim:'#7a5a34',weapon:'axe',blade:'#9a948a',band:'#3a2a20',s:1.08,kind:'gap'}};
+  ET.bigchief={...B0,name:'산적 두목',elite:true,spd:195,range:66,wind:.5,look:{robe:'#5a2a22',trim:'#b08a4a',weapon:'saber',blade:'#c0b8a8',beard:true,longhair:true,s:1.22,kind:'gap'}};
+  const avg=(a,d)=>{let s=0;for(let k=0;k<6;k++)s+=calc(a,d,1).v||0;return s/6;};
+  function fit(e,hits,frac){
+    e.realm=P.realm;e.hp=e.maxHp=Math.max(150,Math.round(avg(P,e)*hits));
+    const want=Math.max(3,pMaxHp()*frac);let lo=0,hi=20;e.atk=hi;for(let k=0;k<34&&avg(e,P)<want;k++){lo=hi;hi*=2;e.atk=hi;}
+    for(let k=0;k<9;k++){const m=(lo+hi)/2;e.atk=m;if(avg(e,P)<want)lo=m;else hi=m;}e.atk=Math.round(hi);
+  }
+  let RAID=null,tick=0;
+  function spawnRaid(v){
+    const a0=Math.random()*7,thief=Math.random()<.4,L=[],n=9+Math.floor(Math.random()*4);
+    const add=(type,hits,frac)=>{for(let k=0;k<50;k++){const a=a0+(Math.random()-.5)*1.7,d=(v.r-3+Math.random()*7)*T,x=(v.x+.5)*T+Math.cos(a)*d,y=(v.y+.5)*T+Math.sin(a)*d;if(!canStand(x,y,16,false)||Math.hypot(x-P.x,y-P.y)<260)continue;
+      const e=makeMob(type,x,y);e.raid=v.id;e.keep=true;e.hostile=true;fit(e,hits,frac);e.state='chase';mobs.push(e);L.push(e);return;}};
+    for(let k=0;k<n;k++)add(thief?'bigthief':k%4===3?'bigaxe':'bigbandit',4.5,.022);
+    add('bigchief',24,.05);if(L.length<4){for(const e of L)e.dead=true;mobs=mobs.filter(e=>!e.dead);return;}
+    if(thief)L[L.length-1].name='도적 우두머리';
+    RAID={v,L,t:0,n:L.length,who:thief?'도적':'산적'};showTitle(v.name,`${RAID.who}이 마을을 덮쳤다`);shake=8;
+    toast(`${RAID.who} ${L.length}명을 물리치고 ${v.name}을 지키자`,'#ffb080');
+  }
+  function endRaid(win){
+    const {v,L}=RAID,s=st();RAID=null;s.cd[v.id]=Date.now()+(win?10:4)*60000;delete s.hot;
+    if(!win){for(const e of L)e.dead=true;mobs=mobs.filter(e=>!e.dead);toast(`${v.name}이 약탈당했다. 도적은 다시 온다`,'#ff9a7a');save();return;}
+    s.saved[v.id]=(s.saved[v.id]||0)+1;const sum=Object.values(s.saved).reduce((a,b)=>a+b,0),p=Math.round(pay()*1.1);P.silver+=p;P.potions+=3;giveMastery(90);let more='';
+    if(sum%5===0){P.bag.push('c_dh');more=' · 대환단 1';}
+    const el=npcs.find(n=>n.id===v.id+'_el');later(.7,()=>{if(!DLG&&el)talk(el,['살았소! 이 은혜를 어찌 갚아야 할지. 마을 사람들이 조금씩 모았으니 받아 주시오.',['',`(은자 ${won(p)} · 환단 3${more}을 받았다. 지금까지 지켜 낸 마을 ${sum}번)`]]);});save();
+  }
+  const busy=()=>!!(M!==WORLD||INT||DLG||P.qa||!P.alive||typeof WAR!=='undefined'&&WAR||typeof CS!=='undefined'&&CS||engagedBoss);
+  function raidTick(){
+    if(RAID){
+      RAID.L=RAID.L.filter(e=>!e.dead&&mobs.includes(e));const v=RAID.v,far=M!==WORLD||Math.hypot(P.x/T-v.x,P.y/T-v.y)>75||!P.alive;
+      if(!RAID.L.length&&!far)endRaid(true);else if(far)endRaid(false);return;
+    }
+    if(busy())return;
+    for(const v of villages){const d=Math.hypot(P.x/T-v.x,P.y/T-v.y);if(d>v.r+16)continue;const s=st();
+      if(!ready(v))return;if(s.hot!==v.id&&Math.random()>.5){s.cd[v.id]=Date.now()+150000;return;}spawnRaid(v);return;}
+  }
+  const upd0=update;
+  update=function(dt){upd0(dt);if(!running||!worldReady)return;tick-=dt;if(tick<=0){tick=.6;raidTick();}};
+  BIG.raid=()=>RAID;BIG.startRaid=id=>spawnRaid(townById(id));BIG.fit=fit;
+
+  /* ---------- 군웅회관: 회합을 연다 ---------- */
+  const SIDES={
+    jp:{n:'정파',ids:['bingju','cgmaster','bwm_m','thg_m','ggj_m','chunggae'],cost:50000},
+    sp:{n:'사파',ids:['hyeolsu','hrg_m','dub_m','gjj_m'],cost:50000},
+    all:{n:'정사 연합',ids:['bingju','cgmaster','chunggae','hyeolsu','hrg_m','dub_m'],cost:90000}
+  };
+  /* 회합에서 저마다 하는 말. 사람마다 말투가 다르다 */
+  const WORDS={
+    road:{q:'강호의 길을 어떻게 지킬 것인가',bingju:'설검각은 북쪽 고갯길을 맡겠어. 눈길에는 우리 아이들이 익숙하니까.',cgmaster:'천검문이 큰길에 순찰을 세우겠소. 도적 따위에게 정파의 길을 내줄 수는 없지.',bwm_m:'구름도 길이 막히면 돌아가오. 백운문은 마을마다 약을 나누어 두겠소.',thg_m:'길이 고요해야 도도 고요한 법. 태허관도 사람을 내리다.',ggj_m:'소승의 주먹은 마을 앞에 두겠소. 아미타불.',chunggae:'순찰은 자네들이 하게. 나는 술 마시다 도적이 보이면 두들겨 주지.',hyeolsu:'산적 단속? 우습군. 내 허락 없이 마을을 터는 놈은 사파도 아니다. 내가 정리하지.',hrg_m:'마을 터는 놈은 낭인도 못 된다. 보이면 벤다.',dub_m:'도적들 우물에 뭘 좀 타 둘까요? …농담이에요, 반쯤은.',gjj_m:'길목의 밤은 귀검장이 보겠다. 낮은 다른 사람을 찾아라.'},
+    trade:{q:'배와 시장의 이익을 어떻게 나눌 것인가',bingju:'설검각은 이익을 바라지 않아. 다만 겨울 식량만은 제값에 들어오게 해 줘.',cgmaster:'통행세는 없애야 하오. 백성에게 걷은 돈으로 검을 벼릴 수는 없소.',bwm_m:'흐르는 물에 금을 그을 수는 없는 일이오.',thg_m:'나누는 것보다 덜 가지는 편이 다툼이 적지요.',ggj_m:'절에는 시주면 족하오. 장사는 장사꾼에게 맡기시지요.',chunggae:'돈 얘기라면 나는 빼 주게. 주머니에 구멍이 났거든.',hyeolsu:'나루 셋은 흑풍채가 지킨다. 지키는 값은 받아야지.',hrg_m:'혈랑곡은 가죽을 판다. 값을 깎지만 않으면 불만 없다.',dub_m:'약재 값은 제가 정하게 해 주세요. 독도 약재니까요.',gjj_m:'돈은 됐다. 쇠나 제때 보내라.'},
+    dark:{q:'마교와 흑월궁을 어떻게 막을 것인가',bingju:'혼자 맞서면 하나씩 무너져. 봉화가 오르면 어느 문파든 달려가기로 하자.',cgmaster:'천검문이 앞에 서겠소. 뒤를 부탁하오.',bwm_m:'다친 이를 옮길 배를 나루마다 두어야 하오.',thg_m:'결계와 진법은 태허관이 살피리다.',ggj_m:'소승은 문을 지키는 일밖에 모르오. 그러니 문은 맡기시지요.',chunggae:'싸움이 나면 부르게. 그때까지는 자고 있겠네.',hyeolsu:'정파 뒤에 숨을 생각은 없다. 앞자리는 반씩 나누지.',hrg_m:'늑대는 무리로 싸운다. 이번만은 너희도 무리로 쳐 주마.',dub_m:'좁은 골목은 저한테 맡기세요. 숨을 오래 참는 사람만 따라오시고요.',gjj_m:'결계가 깨지면 우리 문이 먼저다. 그러니 가장 먼저 베겠다.'}
+  };
+  function hallTalk(n){
+    const s=st(),left=Math.ceil(((s.met||0)-Date.now())/60000);
+    if(left>0){talk(n,[`방금 회합이 끝나 자리를 치우는 중입니다. ${left}분쯤 뒤에 다시 여실 수 있습니다.`]);return;}
+    talk(n,['군웅회관입니다. 정파도 사파도 칼을 뽑지 않는 자리지요.','자리를 빌리시면 각 문파에 기별을 넣어 드립니다. 어느 분들을 모실까요?'],
+      [...Object.entries(SIDES).map(([k,v])=>({label:`${v.n} 회합 · 은자 ${won(v.cost)}`,fn:()=>{if(P.silver<v.cost){toast('은자가 모자란다');return;}later(.05,()=>talk(n,['무엇을 의논하시겠습니까?'],[...Object.entries(WORDS).map(([w,o])=>({label:o.q,fn:()=>meet(k,w)})),byeCh]));}})),byeCh]);
+  }
+  let guests=null;
+  const mk0=makeInterior;
+  makeInterior=function(b){const I=mk0(b);if(b.town==='b_hall'&&b.role==='hall'&&guests){I.courtPresent=true;guests.forEach((n,i)=>I.npcs.push({...n,x:(I.w/2+((i%3)-1)*2.1)*T,y:(1.65+Math.floor(i/3)*1.1)*T,seated:true}));}return I;};
+  function meet(side,topic){
+    const S=SIDES[side],w=WORDS[topic],b=BUILDINGS.find(b=>b.town==='b_hall'&&b.role==='hall'),L=S.ids.map(id=>npcs.find(n=>n.id===id)).filter(n=>n&&!n.dead);
+    if(!b||L.length<2){toast('모실 수 있는 문주가 모자란다');return;}
+    if(P.silver<S.cost)return;P.silver-=S.cost;guests=L;P.noEnterT=0;enterBuilding(b);
+    setTimeout(()=>{guests=null;if(!INT||INT.b!==b)return;say([['회관지기 서문겸',`오늘의 의제는 「${w.q}」입니다.`],[ME,'먼 길 와 주셔서 고맙소. 생각을 들려주시오.'],...L.filter(n=>w[n.id]).map(n=>[n.name,w[n.id],n.look]),[ME,'뜻은 다 들었소. 오늘 정한 것은 흑사천도 함께 지키겠소.'],['','각 문파가 약조를 적은 글에 차례로 이름을 올렸다.']],()=>{
+      const s=st();s.met=Date.now()+20*60000;s.meets=(s.meets||0)+1;giveMastery(260);P.potions+=5;for(const v of villages)s.cd[v.id]=topic==='road'?Date.now()+15*60000:s.cd[v.id]||0;
+      save();toast(topic==='road'?'회합을 마쳤다 · 무공 수련 · 환단 5 · 한동안 마을에 도적이 들지 않는다':'회합을 마쳤다 · 무공 수련 · 환단 5','#ffe08a');});},1500);
+  }
+  BIG.meet=meet;
+  /* 이름 정리: 새 마을 사람이 끼어들어 예전 사람들의 이름이 바뀌지 않게, 예전 사람끼리 먼저 정리하고 새 사람이 비킨다 */
+  /* 문파가 커져 자리 찾기 난수가 달라졌다. 마교·흑월궁 단역의 이름과 성별은 예전 그대로 둔다 (* 여성) */
+  const OLDNAMES='ma_wpb:문준,서문진,허량,문현,하성,당검;ma_jyb:마풍,진후,모용율,하월,진도,도후;ma_yugok:하진,민운,독고건,진학,문풍,차월;ma_heuksae:엄철,도선,송서*,임후,허풍,설천;ma_jinyeom:진진,왕성,독고소화*,임영,문후,소준;ma_heukyeomgwan:방하*,유설*,강결,황보천,연령*,위지령*;ma_mawol:서문결,송범,송연*,유현,한천,한운;ma_ma_s1:사도혁,사마령*,조현,최수*,왕광,왕월;ma_ma_s2:독고명,문란*,조수*,양희*,송청,유청;ma_ma_s3:황보란*,설준,모용철,백린*,백율,모용찬;ma_tp_hyeolbul:노린,하란*,민준,독고선,사마산,황보청;sj_sjs:노찬,장찬,임혁,임태,황보수*,진후,설진,남궁선,송서*,당웅,문서*,최정,마건,구란*,곽서*,연천,당하*,송철;sj_nug:고운,표설,표하*,임월,연석,도월,사마희*;sj_bcd:곽광,양옥*,하결,위지도,노설*,백성,표진*;sj_har:위지풍,엄선,표설*,방린*,조선,설월,곽청;sj_gwiwol:하아*,강건,유도,차철,모용진,모용태,강석;sj_mukhyeon:송하,진범,한악,윤현,석풍,문천,방범;sj_cheonroe:사마란*,독고석,한찬,엄수*,사마월*,당결,노린*;sj_saryu:하범,남궁무진,위지준,고호,최휘,마하,표철;sj_amcheon:위지란*,연성,마풍,장령*,임기,당영,황보설;sj_sj_s1:독고소화*,마옥*,사마호,한설*,문하*,곽령*,위지기;sj_sj_s2:허호,독고성,민검,백율,마태,표아*,진건;sj_sj_s3:장령*,제갈광,소설*,진옥*,유결,임검,유소화*;sj_tp_heukyeon:고하,허하*,최영,임혁,사마결,백월,차서*';
+  const dedupe0=dedupeNames;dedupeNames=function(){
+    for(const g of OLDNAMES.split(';')){const [k,l]=g.split(':');l.split(',').forEach((v,i)=>{
+      const n=npcs.find(n=>n.id===k+'_'+i);if(!n)return;const fem=v.endsWith('*'),nm=fem?v.slice(0,-1):v;
+      if(!!n.look.female!==fem){n.look.female=n.look.longhair=fem;if(k[0]==='s')n.look.kind=fem?'jangsam':'dopo';n.art=k[0]==='m'?(fem?'rose':i?'assassin':'warlord'):(fem?'frost':'supreme');}
+      renameNpc(n,nm);});}
+    const fresh=n=>!!townById(n.town)?.big,all=npcs.slice(),neu=all.filter(fresh);
+    npcs.length=0;npcs.push(...all.filter(n=>!fresh(n)));dedupe0();
+    const used=new Set(npcs.map(n=>n.name));npcs.length=0;npcs.push(...all);
+    neu.forEach((n,i)=>{if(!/^[가-힣]{2,4}$/.test(n.name)||!used.has(n.name)){used.add(n.name);return;}
+      if(['쉼터지기'].includes(n.name))return;const G=n.look&&n.look.female?GIVF:GIVM;
+      for(let k=0;k<400;k++){const nn=SUR[Math.floor(hash(i,k,901)*SUR.length)]+G[Math.floor(hash(k,i,902)*G.length)];if(!used.has(nn)){used.add(nn);renameNpc(n,nn);break;}}});
+  };
+}
+/* ===== Claude: zw_big_water ===== */
+/* 큰 강호 · 물과 다리, 도약, 집 안 (사용자 2026-12-28 "물을 조금 더 현실감 있게 … 점프를 하면 그 강이나 집처럼 장애물을 넘어갈 수 있게 … 집 안으로")
+   설계와 진행 기록: 클로드패치/큰강호_설계.md */
+{
+  const BIG=window.BIG;
+  /* ---------- 물: 물가는 얕고 밝고, 가운데로 갈수록 깊고 어둡다 ---------- */
+  let DEEP=null;
+  const fin0=BIG.finish;
+  BIG.finish=function(){
+    fin0();DEEP=new Uint8Array(N*N);const q=[];
+    for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(tiles[i]!==TL.WATER)continue;
+      if([i-1,i+1,i-N,i+N].some(j=>tiles[j]!==TL.WATER&&tiles[j]!==TL.BRIDGE)){DEEP[i]=1;q.push(i);}}
+    for(let a=0;a<q.length;a++){const i=q[a],d=DEEP[i];if(d>=6)continue;for(const j of [i-1,i+1,i-N,i+N])if(tiles[j]===TL.WATER&&!DEEP[j]){DEEP[j]=d+1;q.push(j);}}
+  };
+  const water0=paintedWater;
+  const seg=(x0,y0,x1,y1)=>{ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();};
+  paintedWater=function(cx,cy,tx,ty){
+    if(M!==WORLD||!DEEP)return water0(cx,cy,tx,ty);
+    const i=ty*N+tx,d=DEEP[i]||7,g=ctx,land=j=>tiles[j]!==TL.WATER&&tiles[j]!==TL.BRIDGE;
+    g.beginPath();g.moveTo(cx,cy-33.6);g.lineTo(cx+67,cy);g.lineTo(cx,cy+33.6);g.lineTo(cx-67,cy);g.closePath();
+    g.fillStyle=d===1?'rgba(158,186,150,.26)':d===2?'rgba(96,150,140,.12)':`rgba(6,30,48,${Math.min(.46,(d-2)*.085)})`;g.fill();
+    /* 물결: 칸을 넘어 이어지는 긴 줄이 천천히 흐른다 */
+    g.lineCap='round';
+    for(let k=0;k<3;k++){
+      const s=hash(tx,ty,160+k),ph=(time*(.055+.02*k)+s)%1,x=cx+(s-.5)*58+(ph-.5)*26,y=cy+(hash(tx,ty,170+k)-.5)*34,a=Math.sin(ph*Math.PI),L=11+15*hash(tx,ty,180+k);
+      g.strokeStyle=`rgba(${d<3?'232,240,222':'176,212,214'},${(.05+.15*a).toFixed(3)})`;g.lineWidth=1+a*.8;
+      g.beginPath();g.moveTo(x-L,y+1.5);g.quadraticCurveTo(x-L*.4,y-2.6*a,x,y);g.quadraticCurveTo(x+L*.45,y+2.4*a,x+L,y-1);g.stroke();
+    }
+    if(d>1)return;
+    /* 물가: 뒤쪽 땅은 젖은 흙벽이 보이고, 어느 쪽이든 흰 거품이 밀려왔다 나간다 */
+    const wave=2.5+2*Math.sin(time*1.3+(tx+ty)*.7),back=(x0,y0,x1,y1)=>{g.fillStyle='#4a3d2c';g.beginPath();g.moveTo(x0,y0-1);g.lineTo(x1,y1-1);g.lineTo(x1,y1+9);g.lineTo(x0,y0+9);g.closePath();g.fill();g.strokeStyle='rgba(20,26,24,.5)';g.lineWidth=2;seg(x0,y0+9,x1,y1+9);g.strokeStyle='rgba(236,244,236,.5)';g.lineWidth=1.8;seg(x0,y0+10+wave,x1,y1+10+wave);};
+    if(land(i-N))back(cx,cy-33,cx+66,cy);
+    if(land(i-1))back(cx-66,cy,cx,cy-33);
+    g.strokeStyle='rgba(236,244,236,.42)';g.lineWidth=1.8;
+    if(land(i+N))seg(cx-66,cy-wave,cx,cy+33-wave);
+    if(land(i+1))seg(cx,cy+33-wave,cx+66,cy-wave);
+  };
+
+  /* ---------- 나무다리: 널과 난간 ---------- */
+  BIG.bridge=function(tx,ty,cx,cy){
+    const i=ty*N+tx,wet=j=>tiles[j]===TL.WATER,g=ctx,pt=(u,v)=>[cx+(u-v)*66,cy+(u+v-1)*33];
+    const along=(wet(i-N)||wet(i+N))&&!(wet(i-1)||wet(i+1));                    /* 다리가 동서로 놓였는가 */
+    for(let k=0;k<5;k++){const a=k/5,b=(k+1)/5,q=along?[pt(a,0),pt(b,0),pt(b,1),pt(a,1)]:[pt(0,a),pt(1,a),pt(1,b),pt(0,b)],m=.86+hash(tx*5+k,ty,75)*.24;
+      g.fillStyle=`rgb(${Math.round(126*m)},${Math.round(94*m)},${Math.round(62*m)})`;g.beginPath();q.forEach((p,n)=>n?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill();
+      g.strokeStyle='rgba(40,24,12,.6)';g.lineWidth=1.3;seg(...q[0],...q[along?3:1]);}
+    const side=(a,b)=>{g.fillStyle='#4a3220';g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineTo(b[0],b[1]+9);g.lineTo(a[0],a[1]+9);g.closePath();g.fill();},rail=(a,b)=>{g.strokeStyle='#5d412a';g.lineWidth=4;for(const f of [.12,.88]){const x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f;seg(x,y,x,y-22);}g.lineWidth=3;seg(a[0],a[1]-19,b[0],b[1]-19);seg(a[0],a[1]-10,b[0],b[1]-10);};
+    if(wet(i+N))side(pt(0,1),pt(1,1));if(wet(i+1))side(pt(1,1),pt(1,0));
+    if(wet(i-N))rail(pt(0,0),pt(1,0));if(wet(i-1))rail(pt(0,1),pt(0,0));
+  };
+
+  /* ---------- 도약: 달리던 쪽에 물·집·나무·벼랑이 막아서면 순보(Space)가 그것을 뛰어넘는다 ----------
+     성벽과 결계는 못 넘고, 단혼협 둘레에서도 못 넘는다(이야기의 관문이다). 경지가 오를수록 멀리, 높이 뛴다. */
+  const reach=()=>Math.min(16,5+Math.floor((P.realm||0)*.9)),climb=()=>12+(P.realm||0)*4;
+  const inGate=(x,y)=>typeof BAR!=='undefined'&&Math.hypot(x-BAR[0],y-BAR[1])<70;
+  BIG.findLeap=function(a){
+    if(M!==WORLD||INT||!P.alive)return null;const c=Math.cos(a),s=Math.sin(a),x0=P.x/T,y0=P.y/T,h0=hz(P.x,P.y)/HU,R=reach();let hit=0,rock=0;
+    if(inGate(x0,y0))return null;const r0=regionAt(P.x,P.y);
+    for(let d=.5;d<=R+2;d+=.25){
+      const x=x0+c*d,y=y0+s*d,i=Math.floor(y)*N+Math.floor(x);if(x<3||y<3||x>N-3||y>N-3)return null;
+      const t=tiles[i];if(t===TL.WALL||t===TL.BARRIER||t===TL.ENTR)return null;
+      const block=BLOCK[t]===1;if(t===TL.MOUNT)rock+=.25;if(rock>3.5)return null;
+      if(!hit){if(block||!canStand(x*T,y*T,14,true))hit=d;else if(d>2.4)return null;continue;}
+      if(d>R)return null;
+      if(!block&&d-hit>.6&&canStand(x*T,y*T,16,true)){const r=regionAt(x*T,y*T);if(r!==r0&&[r,r0].some(k=>k===4||k===6))return null;if(BIGH[i]-h0>climb())return null;return [x*T,y*T,d];}
+    }return null;
+  };
+  let nextLeap=0;
+  const dash0=dash;
+  dash=function(...args){
+    if(!P.leap&&time>=nextLeap&&P.alive&&!(P.dashT>0)&&!DLG){
+      const to=BIG.findLeap(P.moving?P.moveDir:P.aim);
+      if(to){const m=.34+to[2]*.045;P.leap={x0:P.x,y0:P.y,x1:to[0],y1:to[1],h0:hz(P.x,P.y),h1:hz(to[0],to[1]),t:0,m,top:46+to[2]*11,f:0};nextLeap=time+m+.35;P.moveTo=null;P.route=null;P.anim=null;fx.push({k:'ring',x:P.x,y:P.y,r0:8,r1:52,t:.25,max:.25,col:'220,226,214'});return;}
+    }
+    return dash0(...args);
+  };
+  const upd0=update;
+  update=function(dt){
+    const l=P.leap;if(!l||M!==WORLD||INT||!P.alive){P.leap=null;return upd0(dt);}
+    P.inv=Math.max(P.inv||0,.1);P.vx=P.vy=0;upd0(dt);if(P.leap!==l||M!==WORLD||INT){P.leap=null;return;}
+    l.t+=dt;const k=Math.min(1,l.t/l.m);P.x=l.x0+(l.x1-l.x0)*k;P.y=l.y0+(l.y1-l.y0)*k;P.vx=P.vy=0;P.moveTo=null;P.face=Math.atan2(l.y1-l.y0,l.x1-l.x0);
+    l.f=l.h0+(l.h1-l.h0)*k+Math.sin(k*Math.PI)*l.top-hz(P.x,P.y);trail.push({x:P.x,y:P.y,t:.2,face:P.face});
+    if(k>=1){P.x=l.x1;P.y=l.y1;P.leap=null;fx.push({k:'ring',x:P.x,y:P.y,r0:8,r1:64,t:.25,max:.25,col:'206,200,180'});burst(P.x,P.y,6,'#a89c84',110);}
+  };
+  const float0=floatH;floatH=function(){return P.leap?Math.max(0,P.leap.f):float0();};
+
+  /* ---------- 집 안: 집마다 다르게 ---------- */
+  const F=(I,x,y,w,h,kind,o={})=>I.furn.push({x,y,w,h,kind,ht:20,...o});
+  const ROOMS={
+    ondol:(I,w)=>{F(I,.35,.35,2.3,1.5,'bed2');F(I,3,.3,1.5,.7,'cabinet',{ht:58});F(I,w-2,.35,1.6,.9,'chest');F(I,w-1.1,2.1,.8,.8,'jar');F(I,.35,2.9,1.1,1.1,'brazier');F(I,w-2.5,3.1,1.3,1.1,'table');},
+    kitchen:(I,w)=>{F(I,.35,.35,2.8,1.1,'hearth');for(let k=0;k<3;k++)F(I,w-1.1-k*.95,.35,.8,.8,'jar');F(I,w-1.1,1.4,.8,.8,'jar');F(I,.35,2.5,1.6,1.3,'table');F(I,w-1.5,3,1.1,1.3,'sacks');},
+    loom:(I,w)=>{F(I,.5,.5,1.9,1.5,'loom');F(I,w-2.7,.35,2.3,1.5,'bed2');F(I,w-1.2,2.6,.8,1.3,'chest');F(I,.35,2.9,1.1,1.1,'brazier');F(I,2.9,.3,.9,.6,'cabinet',{ht:46});},
+    study:(I,w)=>{F(I,.3,.35,.75,2.6,'shelf',{ht:74});F(I,1.6,.3,2.6,.5,'screen');F(I,2,1.3,1.8,1,'desk');F(I,w-2.6,.35,2.2,1.5,'bed2');F(I,w-1,2.6,.7,.7,'lamp');},
+    herb:(I,w)=>{F(I,.35,.3,3.2,.7,'cabinet',{ht:78});F(I,w-1.6,.4,1.2,1.2,'brazier');F(I,.35,2.2,1.1,1.6,'sacks');F(I,w-2.1,2.8,1.6,1.2,'table');F(I,4,.35,.8,.8,'jar');},
+    guard:(I,w)=>{F(I,.35,.35,2.3,1.5,'bed2');F(I,w-2.7,.35,2.3,1.5,'bed2');F(I,3.1,.3,w-6.2>1?w-6.2:1,.5,'rack');F(I,.35,2.6,1.2,1.2,'table');F(I,w-1.3,2.7,.9,.9,'brazier');},
+    smith:(I,w)=>{F(I,.35,.35,2.4,1.4,'forge');F(I,3.2,1,.9,.7,'anvil');F(I,w-3,.3,2.6,.5,'rack');F(I,w-1.2,2.1,.8,.8,'jar');F(I,.35,2.6,1.2,1.4,'sacks');},
+    books:(I,w)=>{for(let k=0;k<3;k++)F(I,.35+k*1.9,.35,1.5,.6,'cabinet',{ht:82});F(I,.3,1.8,.75,2.3,'shelf',{ht:78});F(I,w-1.05,.35,.75,3,'shelf',{ht:78});F(I,w/2-.9,2.1,1.8,1,'desk');},
+    train:(I,w)=>{F(I,.6,.3,2.4,.5,'rack');F(I,w-3,.3,2.4,.5,'rack');F(I,.5,2,.7,.7,'dummy');F(I,w-1.2,2,.7,.7,'dummy');},
+    store:(I,w)=>{for(const [x,y] of [[.35,.35],[1.7,.35],[.35,1.7],[w-1.5,.35],[w-1.5,1.7]])F(I,x,y,1.1,1.1,hash(x*10|0,y*10|0,4)<.5?'sacks':'chest');F(I,3.3,.35,.8,.8,'jar');},
+    shop:(I,w)=>{F(I,.4,1.5,w*.5-.6,.8,'counter',{ht:28});F(I,.35,.3,w*.45,.6,'cabinet',{ht:72});F(I,w-1.5,.35,1.1,1.3,'sacks');F(I,w-1.1,2.2,.7,.7,'lamp');}
+  };
+  const BYUSE={'대장간':'smith','약방':'herb','약재전':'herb','장경각':'books','연무장':'train','병기고':'train','망루':'guard','숙소':'guard','창고':'store','표국':'store','비단전':'shop','곡물전':'shop','보석전':'shop','촌장 집':'study','나루집':'kitchen','쉼터':'ondol','오두막':'ondol'};
+  const FOLKSAY=['밥은 자셨소? 찬은 없어도 한 숟갈 뜨고 가시오.','신은 벗고… 아이고, 무사님은 그냥 계셔도 됩니다.','비가 새던 지붕을 어제 겨우 고쳤답니다.','아이가 크면 무공을 배우겠다는데, 저는 글을 배웠으면 하지요.','밤에는 문을 두 겹으로 잠급니다. 도적이 무서워서요.','겨울 땔감이 모자라 걱정이랍니다.','장에 가면 소금부터 사야 해요. 자꾸 잊어버려서 큰일이지요.','우리 집 양반은 나루에 일 나갔어요. 해 지면 옵니다.'];
+  const mk0=makeInterior;
+  makeInterior=function(b){
+    const I=mk0(b),big=['hall','palace','home'].includes(b.role),s=hash(Math.round(b.x),Math.round(b.y),41);
+    if(!big&&b.role!=='inn'&&['house','hut','tower','base'].includes(b.role)&&b.town!=='sm2x'){
+      I.w=b.role==='hut'?7:7+Math.floor(s*3);I.h=6+(hash(b.x|0,b.y|0,42)<.4?1:0);I.furn=[];
+      const home=['ondol','kitchen','loom','study','herb'],k=BYUSE[b.use]||home[Math.floor(hash(b.x|0,b.y|0,43)*home.length)];ROOMS[k](I,I.w);I.room=k;
+      if(/^(민가|촌장 집)$/.test(b.use||'')){const fem=hash(b.x|0,b.y|0,44)<.5,name=fem?'집주인 아낙':'집주인';
+        I.npcs.push({id:'house_'+(b.x|0)+'_'+(b.y|0),name,title:'민가',realm:0,hideRealm:true,r:15,face:Math.PI*.25,walk:0,x:(I.w/2+.9)*T,y:2.5*T,look:{robe:['#7a6a4a','#5a6a5a','#6a5a4a','#4e5a68'][Math.floor(s*4)],trim:'#3a2c20',weapon:null,female:fem,longhair:fem,kind:'musa',s:.95},talk:SAY(name,[FOLKSAY[Math.floor(hash(b.x|0,b.y|0,45)*FOLKSAY.length)],FOLKSAY[Math.floor(hash(b.x|0,b.y|0,46)*FOLKSAY.length)]].filter((v,n,a)=>a.indexOf(v)===n))});}
+    }else if(b.role==='inn'){F(I,I.w-1.1,4.6,.7,.7,'lamp');F(I,3.7,.35,.8,.8,'jar');}
+    else if(big){F(I,1.6,.4,.7,.7,'lamp');F(I,I.w-2.3,.4,.7,.7,'lamp');}
+    I.furn.push({x:0,y:0,w:0,h:0,kind:'rug',ht:0,I,c:Math.floor(s*4)});
+    return I;
+  };
+  const cyl=(f,z,w,h,col,top)=>{const p=P3(f.x+f.w/2,f.y+f.h/2,z),g=ctx;g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(p[0],p[1]+2,w*1.15,w*.55,0,0,7);g.fill();const d=g.createLinearGradient(p[0]-w,0,p[0]+w,0);d.addColorStop(0,tint(col,.16));d.addColorStop(1,tint(col,-.32));g.fillStyle=d;g.beginPath();g.ellipse(p[0],p[1]-h*.5,w,h*.55,0,0,7);g.fill();g.fillStyle=top;g.beginPath();g.ellipse(p[0],p[1]-h*.95,w*.62,w*.28,0,0,7);g.fill();return p;};
+  const glow=(p,r,a)=>{const g=ctx.createRadialGradient(p[0],p[1],2,p[0],p[1],r);g.addColorStop(0,`rgba(255,190,96,${a})`);g.addColorStop(1,'rgba(255,170,80,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fill();};
+  const furn0=drawFurn;
+  drawFurn=function(f){
+    const x0=f.x,y0=f.y,x1=x0+f.w,y1=y0+f.h,k=f.kind,g=ctx;
+    if(k==='rug'){const I=f.I,big=I.w>10,a=I.w/2-(big?2.6:1.5),b=I.w/2+(big?2.6:1.5),c=I.h-(big?5.8:3.2),d=I.h-1,q=(m,col)=>quad(P3(a+m,c+m,0),P3(b-m,c+m,0),P3(b-m,d-m,0),P3(a+m,d-m,0),col),C=[['#6a2f28','#8d4a38'],['#35495a','#516a78'],['#55502e','#776f42'],['#4d3850','#6d5270']][f.c];q(0,C[0]);q(.12,C[1]);q(.24,C[0]);
+      for(let x=1.4;x<I.w-1;x+=3){const p=P3(x+.6,0,64);glow(p,70,.10);}return;}
+    if(k==='bed2'){isoBox(x0,y0,x1,y1,0,10,'#6a4a2c','#4a3220','#5a3c26');isoBox(x0+.1,y0+.1,x1-.1,y1-.1,10,15,'#c9bfa4','#9d947c','#b0a68c');isoBox(x0+.8,y0+.1,x1-.1,y1-.1,15,20,'#6b7f8c','#4a5a66','#586a76');isoBox(x0+.15,y0+.3,x0+.6,y1-.3,15,22,'#e6dcc4','#c2b89e','#d2c8ae');return;}
+    if(k==='cabinet'){isoBox(x0,y0,x1,y1,0,f.ht,'#6a4628','#4c301b','#58391f');const n=Math.max(2,Math.round(f.w*2)),m=Math.max(3,Math.round(f.ht/18));for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=P3(x0+(i+.12)*f.w/n,y1,(j+.14)*f.ht/m),b=P3(x0+(i+.88)*f.w/n,y1,(j+.14)*f.ht/m),c=P3(x0+(i+.88)*f.w/n,y1,(j+.86)*f.ht/m),d=P3(x0+(i+.12)*f.w/n,y1,(j+.86)*f.ht/m);quad(a,b,c,d,'#7d5532');g.fillStyle='#c8a45a';g.fillRect((a[0]+c[0])/2-1.5,(a[1]+c[1])/2-1.5,3,3);}return;}
+    if(k==='jar'){const p=cyl(f,0,19,38,'#5a4334','#2a1c14');g.strokeStyle='rgba(230,200,160,.25)';g.lineWidth=2;g.beginPath();g.arc(p[0]-7,p[1]-20,8,2.4,4);g.stroke();return;}
+    if(k==='brazier'){const p=cyl(f,0,20,20,'#5d564e','#2a1a12');g.fillStyle='#d8682a';for(let i=0;i<5;i++){g.beginPath();g.arc(p[0]-8+i*4,p[1]-20+(i%2)*2,2.6,0,7);g.fill();}glow([p[0],p[1]-20],60+3*Math.sin(time*5),.28);return;}
+    if(k==='lamp'){const p=P3(x0+f.w/2,y0+f.h/2,0);g.fillStyle='#3c2818';g.fillRect(p[0]-2,p[1]-62,4,62);g.beginPath();g.ellipse(p[0],p[1],12,6,0,0,7);g.fill();g.fillStyle='#efd9a6';g.fillRect(p[0]-11,p[1]-88,22,28);g.strokeStyle='#5a3a20';g.lineWidth=2;g.strokeRect(p[0]-11,p[1]-88,22,28);seg(p[0],p[1]-88,p[0],p[1]-60);glow([p[0],p[1]-74],96,.26);return;}
+    if(k==='sacks'){for(const [u,v,z,c] of [[.3,.3,0,'#a08c64'],[.7,.35,0,'#8f7d58'],[.45,.72,0,'#ab9870'],[.5,.45,20,'#9a8760']]){const p=P3(x0+f.w*u,y0+f.h*v,z);g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(p[0],p[1]+2,20,9,0,0,7);g.fill();g.fillStyle=c;g.beginPath();g.ellipse(p[0],p[1]-12,17,15,0,0,7);g.fill();g.fillStyle=tint(c,-.3);g.fillRect(p[0]-4,p[1]-30,8,7);}return;}
+    if(k==='hearth'||k==='forge'){const z=k==='forge'?40:28;isoBox(x0,y0,x1,y1,0,z,'#8a7f70','#5f564a','#716759');const n=k==='forge'?1:2;for(let i=0;i<n;i++){const a=P3(x0+f.w*(i+.5)/n-.22,y1,4),b=P3(x0+f.w*(i+.5)/n+.22,y1,4),c=P3(x0+f.w*(i+.5)/n+.22,y1,18),d=P3(x0+f.w*(i+.5)/n-.22,y1,18);quad(a,b,c,d,'#1c100a');glow([(a[0]+b[0])/2,(a[1]+c[1])/2],46+4*Math.sin(time*6+i),.42);const p=P3(x0+f.w*(i+.5)/n,y0+f.h/2,z);g.fillStyle=k==='forge'?'#c4531e':'#2b2724';g.beginPath();g.ellipse(p[0],p[1]-3,26,12,0,0,7);g.fill();if(k==='forge')glow([p[0],p[1]-6],84,.4);else{g.fillStyle='#4a443e';g.beginPath();g.ellipse(p[0],p[1]-7,20,8,0,0,7);g.fill();}}return;}
+    if(k==='anvil'){isoBox(x0+.2,y0+.15,x1-.2,y1-.15,0,16,'#5a4028','#3e2a18','#4a3320');isoBox(x0,y0+.1,x1,y1-.1,16,27,'#8b9096','#565a60','#6c7077');return;}
+    if(k==='rack'){isoBox(x0,y0+.2,x1,y1,0,6,'#5a3c22','#3e2816','#4a301c');const n=Math.max(3,Math.round(f.w*2.4));for(let i=0;i<n;i++){const p=P3(x0+(i+.5)*f.w/n,y0+.35,4),t=i%3;g.strokeStyle='#5b3d24';g.lineWidth=3.4;seg(p[0],p[1],p[0]-3,p[1]-(t===1?92:62));g.fillStyle='#bfc6cc';g.beginPath();if(t===1){g.moveTo(p[0]-3,p[1]-114);g.lineTo(p[0]+3,p[1]-94);g.lineTo(p[0]-8,p[1]-92);}else{g.moveTo(p[0]-5,p[1]-88);g.lineTo(p[0]+1,p[1]-58);g.lineTo(p[0]-7,p[1]-58);}g.fill();}const a=P3(x0,y0+.35,44),b=P3(x1,y0+.35,44);g.strokeStyle='#6e4a2c';g.lineWidth=5;seg(...a,...b);return;}
+    if(k==='desk'){isoBox(x0+.08,y0+.08,x1-.08,y1-.08,0,17,'#4a2e1a','#33200f','#3e2714');isoBox(x0,y0,x1,y1,17,21,'#7d5532','#573821','#69452a');const p=P3(x0+f.w*.5,y0+f.h*.5,21);quad(P3(x0+f.w*.3,y0+.15,21.5),P3(x0+f.w*.75,y0+.15,21.5),P3(x0+f.w*.75,y1-.15,21.5),P3(x0+f.w*.3,y1-.15,21.5),'#eee4cc');g.strokeStyle='#2a221a';g.lineWidth=1.4;for(let i=0;i<4;i++)seg(p[0]-8+i*7,p[1]-6+i*2,p[0]-14+i*7,p[1]+3+i*2);g.lineWidth=2.5;seg(p[0]+28,p[1]-2,p[0]+38,p[1]-16);return;}
+    if(k==='screen'){const n=4;for(let i=0;i<n;i++){const o=i%2?.22:0,u=i%2?0:.22,a=x0+i*f.w/n,b=x0+(i+1)*f.w/n;quad(P3(a,y0+o,0),P3(b,y0+u,0),P3(b,y0+u,78),P3(a,y0+o,78),i%2?'#d8cca8':'#e4d9b8');g.strokeStyle='#4a2f1c';g.lineWidth=3;const c=[P3(a,y0+o,0),P3(b,y0+u,0),P3(b,y0+u,78),P3(a,y0+o,78)];g.beginPath();c.forEach((p,j)=>j?g.lineTo(...p):g.moveTo(...p));g.closePath();g.stroke();const m=P3((a+b)/2,y0+.1,20);g.strokeStyle='rgba(50,60,56,.75)';g.lineWidth=2;g.beginPath();g.moveTo(m[0]-12,m[1]);g.quadraticCurveTo(m[0]-2,m[1]-34-i*4,m[0]+4,m[1]-20);g.quadraticCurveTo(m[0]+8,m[1]-30,m[0]+13,m[1]-6);g.stroke();}return;}
+    if(k==='loom'){for(const [u,v] of [[0,0],[f.w-.12,0],[0,f.h-.12],[f.w-.12,f.h-.12]])isoBox(x0+u,y0+v,x0+u+.12,y0+v+.12,0,v?34:70,'#6e4a2c','#4a301b','#5a3b22');isoBox(x0,y0,x1,y0+.12,64,70,'#7a5230','#54371f','#64422a');isoBox(x0,y1-.12,x1,y1,28,34,'#7a5230','#54371f','#64422a');g.strokeStyle='rgba(232,222,196,.75)';g.lineWidth=1;for(let i=1;i<16;i++)seg(...P3(x0+f.w*i/16,y0+.1,66),...P3(x0+f.w*i/16,y1-.1,33));quad(P3(x0+.12,y1-.7,41),P3(x1-.12,y1-.7,41),P3(x1-.12,y1-.08,33),P3(x0+.12,y1-.08,33),'#8d4a42');return;}
+    if(k==='dummy'){const p=P3(x0+f.w/2,y0+f.h/2,0);g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(p[0],p[1],20,9,0,0,7);g.fill();g.fillStyle='#6a4a2c';g.fillRect(p[0]-8,p[1]-78,16,78);g.fillStyle='#8a6a42';g.fillRect(p[0]-12,p[1]-66,24,34);g.strokeStyle='#4a3018';g.lineWidth=5;seg(p[0]-30,p[1]-60,p[0]+30,p[1]-52);g.lineWidth=1.5;for(let i=0;i<4;i++)seg(p[0]-12,p[1]-60+i*8,p[0]+12,p[1]-58+i*8);return;}
+    furn0(f);
+  };
+  /* 들길 달리기: 땅이 두 배로 넓어진 만큼, 싸우지 않고 고을 밖을 달리면 두 숨 만에 속도가 붙는다(최대 두 배, 초당 천 픽셀까지).
+     고을 안·싸움·전쟁·건물·던전에서는 예전 속도 그대로다. 그래서 전투의 거리 감각은 바뀌지 않는다 */
+  let runT=0,calm=0,hp0=0;
+  const mv0=mvMul;mvMul=function(){
+    const m=mv0();if(runT<=0)return m;
+    const base=(P.gongToggle&&P.mp>=5?P.gongSpd*((P.mast.bobeop||0)>=99.99?1.25:1):P.spd)*Math.min(1.3,pSpdMul())*m;
+    return m*(1+(Math.max(1,Math.min(2,1000/Math.max(1,base)))-1)*runT);
+  };
+  const up0=update;update=function(dt,...a){
+    const r=up0(dt,...a);
+    if(P.hp<hp0-.5||P.target||P.anim)calm=0;else calm+=dt;hp0=P.hp;
+    const open=running&&M===WORLD&&!INT&&!WAR&&P.alive&&P.moving&&calm>1.2&&!townAt(P.x,P.y,2);
+    runT=open?Math.min(1,runT+dt/1.6):Math.max(0,runT-dt*4);BIG.runT=runT;
+    return r;
+  };
+}
 /* ===== Claude: zx_geomma_alive ===== */
 /* 검마는 죽지 않았다 (사용자 2026-12-25 "검마가 죽은 뒤로 안 나오는 것 같은데 안 죽은 걸로 하고 나오게 하자")
    원본 7장(c7After)은 Q.step>=58이면 검마를 away·gone7로 숨겼다(순위표·문파대전·살아 있는 강호에서 빠졌다).
@@ -25977,11 +26815,11 @@ const treeClearing={road:0,thin:0,left:0};
    - 패산문(paesan): 패산군 남궁혁이 세운 사파 문파. 이야기 속에서 패산군은 문파를 떠나 산속 오두막에 숨어 살고,
      옛 대장로 곽진산이 문주를 이어 맡고 있다. 문파대전에는 패산군이 패산문 문도로 나선다(zz_sect_arena).
    이름은 모두 새로 지었다(게임 안에 같은 이름 없음 확인). */
-const SAPA_TOWN={id:'paesan',name:'패산문',x:480,y:240};
+const SAPA_TOWN={id:'paesan',name:'패산문',x:BW(480,240)[0],y:BW(480,240)[1]};
 /* 지도는 boot()의 genWorld에서 TOWNS로 그려지므로 불러들일 때 바로 넣는다. 부모를 흑풍채(hp)로 두어 사파 문파가 된다. */
 if(!TOWNS.some(t=>t.id===SAPA_TOWN.id)){
   TOWNS.push({...SAPA_TOWN,style:'brown',r:12,tpl:'L',base:true,added:true});
-  NEW_SECTS.push([SAPA_TOWN.id,SAPA_TOWN.name,SAPA_TOWN.x,SAPA_TOWN.y,'brown','hp']);
+  NEW_SECTS.push([SAPA_TOWN.id,SAPA_TOWN.name,SAPA_TOWN.x,SAPA_TOWN.y,'brown','temple']);
 }
 {
   const LORD='sapa_lord';
