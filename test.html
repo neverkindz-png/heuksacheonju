@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-29 09:26:23 c7bde10 · 올극판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2027-01-01 12:49:33 f4113ab · 올극판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 · 강과 담 뛰어넘기</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3451,7 +3451,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2026-12-29 09:26:23 c7bde10 · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2027-01-01 12:49:33 f4113ab · 올극판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -23774,6 +23774,7 @@ GCOL[OUTER_GRADE]='#35f2d0';
   /* 얼굴로 쓸 그림과 자를 자리. 옷을 갈아입지 않은 사람은 null (예전 얼굴을 쓴다) */
   function portraitOf(id){
     if(!id)return null;
+    const road=window.BIG?.faceOf?.(id);if(road)return road;   /* 촌장 · 사공 · 봇짐장수 · 서문겸 · 노대산 */
     if(id==='chamwol'||id==='jinak')return {image:imageFor('npc-outfits/'+id+'-face.png')};   /* 이계의 열 사람 (CX-022) */
     if(id==='okc_y'||id==='magyoju'&&pqOn())return {image:imageFor('npc-outfits/young-akho-face.png?rev=1')};
     if(id==='jin10'&&!LEADER_LOOK.has(id))return {image:imageFor('jinmujin/stand.png'),at:[47,97],span:76};
@@ -26797,8 +26798,9 @@ const treeClearing={road:0,thin:0,left:0};
   const FILES=[...seq('b_bank_',6),...seq('b_cliff_',7),...[1,2,3,4,5,6].flatMap(k=>seq('b_crag_'+k+'_',3)),...seq('b_edge_grass_',6),...seq('b_edge_snow_',4),...seq('b_edge_stone_',4),
     ...seq('b_farm_',4),...seq('b_gate_',5),...seq('b_stall_',6),
     ...'boat brazier bridge_l bridge_r bridge_rail_l bridge_rail_r cairn cart chief dock escort fence_l fence_r field hall hay hermit landing laundry market_gate nets pier_l pier_r rail_l rail_post rail_r rest roadinn_0 roadinn_1 sail sect_bwm sect_cg sect_ggj sect_sm2 sect_thg shop_gem shop_grain shop_herb shop_silk signpost stair_back stair_l stair_r well zelkova'.split(' ').map(k=>'b_'+k),
-    ...'anvil bed_r brazier cabinet_r chest desk forge_r hearth_r jar lamp medicine_r rack_r sacks screen_r shelf_l table'.split(' ').map(k=>'f_'+k),
-    ...'ferry_post hermit_fern hermit_grove hermit_path hermit_pine hermit_ridge inn_trough market_baskets'.split(' ').map(k=>'x_'+k)];
+    ...'anvil bed_r brazier cabinet_r chest counter desk dummy floor_plain floor_rich forge_r hearth_r jar lamp loom medicine_r rack_r rug sacks screen_r shelf_l table wall_plain wall_rich'.split(' ').map(k=>'f_'+k),
+    ...'empty_stall ferry_post first_step hermit_fern hermit_grove hermit_path hermit_pine hermit_ridge inn_trough market_bales market_baskets restbench ripples snow_step soot vein'.split(' ').map(k=>'x_'+k),
+    ...'bandit_axe bandit_chief bandit_saber chief escort ferryman hallkeeper leap peddler'.split(' ').map(k=>'p_'+k)];
   /* 들판이 어두운 편이라 길가 풀은 그대로 놓으면 떠 보인다. 부를 때 한 번 낮춰 둔다 */
   const TONE=[[/^b_edge_grass/,'22,34,16',.42],[/^b_edge_stone/,'20,20,18',.22],[/^b_bank/,'20,26,16',.26],[/^b_field/,'20,26,14',.16],[/^b_zelkova/,'16,26,12',.2]];
   const toned=(k,im)=>{const t=TONE.find(t=>t[0].test(k));if(!t)return im;const c=mkCanvas(im.naturalWidth,im.naturalHeight),g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=`rgba(${t[1]},${t[2]})`;g.fillRect(0,0,c.width,c.height);return c;};
@@ -26891,6 +26893,7 @@ const treeClearing={road:0,thin:0,left:0};
   BIG.bridgeArt=function(tx,ty,cx,cy){
     if(!ART.b_bridge_l)return false;const i=ty*N+tx,wet=j=>tiles[j]===TL.WATER,along=(wet(i-N)||wet(i+N))&&!(wet(i-1)||wet(i+1)),pier=pierSet.has(i);
     const ew=pier?pierSet.has(i-1)||pierSet.has(i+1)&&!pierSet.has(i-N):along,k=(pier?'b_pier_':'b_bridge_')+(ew?'r':'l');
+    if(pier&&hash(tx,ty,631)<.4)flat.push(['x_ripples',cx,cy+74,118,false,0,1]);   /* 말뚝 둘레의 잔물결 */
     flat.push([k,cx,pier?cy+65:cy+38,133,false,pier?100:100,1]);
     if(!pier){
       if(wet(i-N))tall.push([tx+ty+.45,'b_bridge_rail_r',cx-33,cy-76]);if(wet(i+N))tall.push([tx+ty+1.55,'b_bridge_rail_r',cx-99,cy-43]);
@@ -26914,16 +26917,21 @@ const treeClearing={road:0,thin:0,left:0};
         if(h(4)<.7)solid(x+8,y-2,'b_laundry',150);
         if([[-4,8],[-3,8],[-4,9],[-3,9]].every(([a,b])=>free(x+a,y+b))){for(const [a,b] of [[-4,8],[-3,8],[-4,9],[-3,9]])add(x+a+.5,y+b+1,'b_field',133,{flat:1});add(x-2.9,y+10.5,'b_fence_r',150);}
         if(free(x+3,y+9))solid(x+3,y+9,'b_signpost',92);
+        if(h(5)<.4)solid(x-6,y-3,'x_market_bales',112);
         if(free(x+1,y+5))add(x+1.4,y+6.1,'x_market_baskets',84);
       }else if(p.big==='inn'){solid(x+4,y-3,'x_inn_trough',150);solid(x-5,y-2,'b_brazier',66);if(h(1)<.6)solid(x+2,y+5,'b_cart',132);solid(x-1,y+7,'b_signpost',92);}
-      else if(p.big==='rest'){if(p.id==='s_dol'){solid(x+3,y-3,'b_cairn',150);solid(x-3,y+2,'b_cairn',110);}else if(p.id==='s_neutinamu')solid(x+4,y-4,'b_zelkova',520);else if(!p.high&&h(1)<.6)solid(x+4,y-4,'b_zelkova',380);solid(x-3,y+3,'b_signpost',92);}
+      else if(p.big==='rest'){if(p.id==='s_dol'){solid(x+3,y-3,'b_cairn',150);solid(x-3,y+2,'b_cairn',110);}else if(p.id==='s_neutinamu')solid(x+4,y-4,'b_zelkova',520);else if(!p.high&&h(1)<.6)solid(x+4,y-4,'b_zelkova',380);solid(x-3,y+3,'b_signpost',92);solid(x+3,y+3,'x_restbench',172);}
       else if(p.big==='dock'){const [dx,dy]=p.to;solid(x-dx*2+(dx?0:3),y-dy*2+(dy?0:3),'b_nets',140);if(p.pier)add(p.pier[0]+(dx?.5:2.35),p.pier[1]+(dy?.5:2.35),'x_ferry_post',46);}
-      else if(p.big==='market'){add(x+.5,y+17,'b_market_gate',640,{gate:1});for(const [a,b] of [[-7,-7],[7,-6],[-7,6],[2,-9]])if(free(x+a,y+b))add(x+a+.5,y+b+.9,'x_market_baskets',92);solid(x+7,y+9,'b_cart',136);solid(x-3,y-3,'b_brazier',70);solid(x+3,y+3,'b_brazier',70);}
+      else if(p.big==='market'){add(x+.5,y+17,'b_market_gate',640,{gate:1});for(const [a,b] of [[-7,-7],[7,-6],[-7,6],[2,-9]])if(free(x+a,y+b))add(x+a+.5,y+b+.9,'x_market_baskets',92);solid(x+7,y+9,'b_cart',136);solid(x-12,y-2,'x_empty_stall',176);solid(x-7,y+2,'x_market_bales',124);solid(x+11,y-3,'x_market_bales',124,{flip:1});solid(x-3,y-3,'b_brazier',70);solid(x+3,y+3,'b_brazier',70);}
       else if(p.big==='hall'){solid(x-6,y-1,'b_brazier',74);solid(x+6,y-1,'b_brazier',74);}
     }
     raise0();
     for(const id in GATE){const s=BIG.HILLS[id],t=s?.t;if(!t)continue;const far=s.rp+s.steps.length+1.9;
       add(t.x+.5+s.ax*far,t.y+.5+s.ay*far,'b_gate_'+GATE[id],700,{gate:1,flip:!!s.ax});}
+    /* 계단이 시작되는 첫 단. 그림은 남쪽으로 내려가는 계단의 방향이다 */
+    for(const [id,k] of [['cg','x_first_step'],['bwm','x_first_step'],['thg','x_first_step'],['sm2','x_snow_step']]){const s=BIG.HILLS[id],t=s?.t;if(t)add(t.x+.5,t.y+s.rp+s.steps.length+1.35,k,352,{flat:1,mid:1});}
+    /* 마교 총단: 산문 양옆 벼랑 아래의 검붉은 바위 */
+    {const s=BIG.HILLS.magyo,t=s?.t;if(t)for(const w of [-16,17]){let x=t.x+s.rp+s.steps.length+6;while(x>t.x&&BLOCK[tv(x,t.y+w)]!==1)x--;add(x+1.2,t.y+w+.6,'x_vein',520,{flip:w>0});}}
     /* 이름 없는 오두막: 광장과 돌계단을 걷어 낸 숲속의 터 (코덱스 배치 예시) */
     const o=townById('hermit');if(o){const s=o.hill;for(let y=-s.rp;y<=s.rp;y++)for(let x=-s.rp;x<=s.rp;x++)if(paved(tv(o.x+x,o.y+y)))tset(o.x+x,o.y+y,TL.GROUND);
       add(o.x-4.4,o.y-6.6,'x_hermit_ridge',680);add(o.x-9.5,o.y+1.5,'x_hermit_grove',560);add(o.x+8.5,o.y-6.5,'x_hermit_pine',330,{flip:1});
@@ -26938,7 +26946,7 @@ const treeClearing={road:0,thin:0,left:0};
     const px=cwx/T,py=cwy/T,near=DECOR.filter(o=>Math.abs(o.x-px)+Math.abs(o.y-py)<46),low=near.filter(o=>o.flat);
     objs.push({d:-1e8,k:'gt',paint(){
       for(const f of F)if(f[6])put(f[0],f[1],f[2],f[3],f[4],f[5]);
-      for(const o of low){const [sx,sy]=toS(o.x*T,o.y*T);if(!o.slope){put(o.k,sx,o.k==='b_field'?sy+33:sy+60,o.w,o.flip);continue;}const im=ART[o.k];if(!im)continue;const h=im.height*o.w/im.width;ctx.save();ctx.transform(1,-o.slope,0,1,sx,sy);ctx.drawImage(im,-o.w/2,-h/2,o.w,h);ctx.restore();}
+      for(const o of low){const [sx,sy]=toS(o.x*T,o.y*T);if(o.mid){const im=ART[o.k];if(im)put(o.k,sx,sy+im.height*o.w/im.width/2,o.w);continue;}if(!o.slope){put(o.k,sx,o.k==='b_field'?sy+33:sy+60,o.w,o.flip);continue;}const im=ART[o.k];if(!im)continue;const h=im.height*o.w/im.width;ctx.save();ctx.transform(1,-o.slope,0,1,sx,sy);ctx.drawImage(im,-o.w/2,-h/2,o.w,h);ctx.restore();}
       for(const f of F)if(!f[6])put(f[0],f[1],f[2],f[3],f[4],f[5]);}});
     for(const [d,k,x,y] of T2)objs.push({d,k:'gt',paint(){const im=ART[k];if(im)ctx.drawImage(im,x,y,132,90);}});
     for(const o of near){if(o.flat||!ART[o.k])continue;const [sx,sy]=toS(o.x*T,o.y*T);
@@ -26948,11 +26956,20 @@ const treeClearing={road:0,thin:0,left:0};
 
   /* ---------- 방 안 가구 ---------- */
   /* [그림, 폭의 배수, 최대 높이] 폭은 가구가 차지한 칸에서 잰다. 불빛은 예전처럼 코드가 비춘다 */
-  const FURN={bed2:['f_bed_r',1],cabinet:['f_cabinet_r',1,170],jar:['f_jar',.64],brazier:['f_brazier',.6],table:['f_table',1.3],chest:['f_chest',.86],hearth:['f_hearth_r',1.02],screen:['f_screen_r',1.04],desk:['f_desk',1.02],lamp:['f_lamp',.5],sacks:['f_sacks',.84],forge:['f_forge_r',1.06],anvil:['f_anvil',.8],rack:['f_rack_r',1,150]};
+  const FURN={bed2:['f_bed_r',1],bed:['f_bed_r',1],cabinet:['f_cabinet_r',1,170],jar:['f_jar',.64],brazier:['f_brazier',.6],table:['f_table',1.3],chest:['f_chest',.86],hearth:['f_hearth_r',1.02],screen:['f_screen_r',1.04],desk:['f_desk',1.02],lamp:['f_lamp',.5],sacks:['f_sacks',.84],forge:['f_forge_r',1.06],anvil:['f_anvil',.8],loom:['f_loom',1],dummy:['f_dummy',.74],counter:['f_counter',1,150],rack:['f_rack_r',1,150]};
   const light=(x,y,r,a)=>{const g=ctx.createRadialGradient(x,y,2,x,y,r);g.addColorStop(0,`rgba(255,190,96,${a})`);g.addColorStop(1,'rgba(255,170,80,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();};
+  /* 깔개 그림은 붉은색 하나다. 집마다 다른 네 빛깔은 여기서 물들인다 */
+  const rugs=[],rugArt=c=>{const im=ART.f_rug;if(!im||!c)return im;if(!rugs[c]){const v=mkCanvas(im.width,im.height),g=v.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='color';g.fillStyle=['','#4b5a64','#625e44','#5c4c5e'][c];g.fillRect(0,0,v.width,v.height);g.globalCompositeOperation='destination-in';g.drawImage(im,0,0);rugs[c]=v;}return rugs[c];};
   const furn0=drawFurn;
   drawFurn=function(f){
     const at=(x,y)=>toS(x*T,y*T);
+    if(f.kind==='rug'&&rugArt(f.c)){
+      const I=f.I,big=I.w>10,a=I.w/2-(big?2.6:1.5),b=I.w/2+(big?2.6:1.5),c=I.h-(big?5.8:3.2),d=I.h-1,im=rugArt(f.c),o=at(a,c),p=at(b,c),q=at(a,d),hw=im.width/2,hh=im.height/2;
+      /* 마름모 그림의 위·오른쪽·왼쪽 모서리를 깔개 자리의 모서리에 맞춘다 */
+      const ux=(p[0]-o[0])/2,uy=(p[1]-o[1])/2,vx=(q[0]-o[0])/2,vy=(q[1]-o[1])/2;
+      ctx.save();ctx.transform((ux-vx)/hw,(uy-vy)/hw,(ux+vx)/hh,(uy+vy)/hh,o[0],o[1]);ctx.drawImage(im,-hw,0);ctx.restore();
+      for(let x=1.4;x<I.w-1;x+=3){const s=at(x+.6,0);light(s[0],s[1]-64,70,.1);}return;}
+    if(f.kind==='forge'&&ART.x_soot){const s=at(f.x+f.w*.62,f.y+f.h+.5);put('x_soot',s[0],s[1]+22,170);}
     if(f.kind==='shelf'&&ART.f_shelf_l&&f.h>=f.w){const n=Math.max(1,Math.round(f.h/1.15));for(let k=0;k<n;k++){const y=f.y+(k+1)*f.h/n,p=at(f.x+f.w,y),c=at(f.x+f.w/2,y-f.h/n/2);put('f_shelf_l',c[0],p[1]+3,158);}return;}
     let q=FURN[f.kind];if(f.kind==='cabinet'&&f.w>2.8)q=['f_medicine_r',.98,215];const im=q&&ART[q[0]];if(!im)return furn0(f);
     let w=(f.w+f.h)*66*q[1];if(q[2])w=Math.min(w,q[2]*im.width/im.height);
@@ -27026,6 +27043,69 @@ const treeClearing={road:0,thin:0,left:0};
     return result;
   };
 }
+/* ===== Claude: zw_big_zpeople ===== */
+/* 큰 강호 · 길 위의 사람들, 도적, 뛰어넘는 동작, 방 안 바닥과 벽 (요청서 GPT요청/CX-023 다-3 · 다-4, 그림 Codex)
+   그림은 ART 에 있다(zw_big_zart.js 가 부른다). 사람은 p_*: 한 칸 280×200, 네 칸 세 줄(앞·오른쪽 옆·뒤), 발끝은 칸 위에서 188.
+   그림만 바꾼다. 세기와 이야기는 그대로다. 그림이 없으면 예전 모습이 나온다. */
+{
+  const MOB={bigbandit:'bandit_saber',bigthief:'bandit_saber',bigaxe:'bandit_axe',bigchief:'bandit_chief'};
+  const who=id=>typeof id!=='string'?null:id==='hall_keeper'?'hallkeeper':id==='mk_escort'?'escort':/^v_.*_el$/.test(id)?'chief':/^d_.*_h$/.test(id)?'ferryman':/^i_.*_sh$/.test(id)?'peddler':null;
+  const K=86/183*1.12;
+  function paint(im,col,row,mirror,x,y,k,o={}){
+    ctx.save();ctx.translate(x,y);if(o.lean)ctx.rotate(mirror?-o.lean:o.lean);if(mirror)ctx.scale(-1,1);if(o.hit)ctx.filter='brightness(1.45)';
+    ctx.drawImage(im,280*col,200*row,280,200,-140*k,-188*k,280*k,200*k);ctx.restore();
+  }
+  const shadow=(x,y,s,a=.29)=>{ctx.save();ctx.fillStyle=`rgba(28,24,16,${a})`;ctx.beginPath();ctx.ellipse(x+3*s,y,17*s,5*s,0,0,7);ctx.fill();ctx.restore();};
+  const cast0=drawPaintedCast;
+  drawPaintedCast=function(e,x,y,s=1){
+    const mob=MOB[e?.type],own=mob||who(e?.id),im=own&&ART['p_'+own];
+    if(!im||e.dead)return cast0(e,x,y,s);
+    const [,dir]=faceDir(e.face||0),mirror=dir===3,row=mirror?1:dir,big=(mob?Math.max(.96,Math.min(1.2,s)):1)*(INT?1.22:1);
+    shadow(x,y,big);
+    if(mob){
+      /* 네 칸: 서기 · 걷기 · 들어 올리기 · 내려치기 */
+      const walking=e.state==='chase'||e.wm||e.charging,col=e.state==='wind'?2:e.state==='act'?3:walking?Math.floor((e.walk||0)*1.3)%2:0;
+      paint(im,col,row,mirror,x,y-(walking&&col?2:0),K*big,{hit:e.hitT>0,lean:isStaggered(e)?-.16:0});
+    }else paint(im,Math.floor(time*1.6+(e.x||0)*.01)%4,row,mirror,x,y,K*big);
+    return true;
+  };
+  /* 대화창의 얼굴 (zw_npc_outfits.js 의 portraitOf 가 먼저 묻는다). [머리 꼭대기, 머리 가운데] */
+  const HEAD={hallkeeper:[38,139],escort:[38,142],chief:[38,142],ferryman:[38,145],peddler:[38,137]};
+  window.BIG.faceOf=id=>{const k=who(id),im=k&&ART['p_'+k];return im?{image:im,at:HEAD[k],span:72}:null;};
+
+  /* 뛰어넘기: 디딤 · 솟음 · 공중 · 내려섬. 그림의 옷은 환술 세트(11)의 어두운 무복과 삿갓이라 그 차림일 때만 쓴다 */
+  const WEAR=window.BIG.leapWear=new Set([11]);
+  const hero0=packHero;
+  packHero=function(sx,sy,ghost,face,...r){
+    const l=P.leap,im=ART.p_leap;
+    if(!l||!im||INT||pqOn()||!WEAR.has(visualSetLv())||P.anim)return hero0(sx,sy,ghost,face,...r);
+    if(ghost)return true;
+    const k=l.t/l.m,col=k<.1?0:k<.34?1:k<.84?2:3,[,dir]=faceDir(P.face),mirror=dir===3;
+    shadow(sx,sy,1-.35*Math.sin(Math.min(1,k)*Math.PI),.25);
+    paint(im,col,mirror?1:dir,mirror,sx,sy-floatH(),K);return true;
+  };
+
+  /* ---------- 방 안 바닥과 벽: 전각은 문양 벽과 판석, 나머지는 흙벽과 마루 ---------- */
+  const inside0=renderInterior;
+  renderInterior=function(){
+    const I=INT,rich=['hall','palace','home'].includes(I.role),wall=ART[rich?'f_wall_rich':'f_wall_plain'],floor=ART[rich||I.room==='smith'?'f_floor_rich':'f_floor_plain'];
+    if(!wall||!floor)return inside0();
+    for(let y=0;y<I.h;y++)for(let x=0;x<I.w;x++){const [cx,cy]=toS(x*T+T/2,y*T+T/2);ctx.drawImage(floor,cx-66.6,cy-33.3,133.2,66.6);}
+    const H=112,side=(a,b,len)=>{const n=Math.max(1,Math.round(len/1.55)),w=wall.width,sx=(b[0]-a[0])/n,sy=(b[1]-a[1])/n;
+      for(let k=0;k<n;k++){ctx.save();ctx.transform(sx/w,sy/w,0,H/wall.height,a[0]+sx*k,a[1]+sy*k-H);ctx.drawImage(wall,-.5,0,w+1,wall.height);ctx.restore();}};
+    side(P3(0,I.h,0),P3(0,0,0),I.h);side(P3(0,0,0),P3(I.w,0,0),I.w);
+    quad(P3(0,I.h,0),P3(0,0,0),P3(0,0,H),P3(0,I.h,H),'rgba(28,18,10,.36)');quad(P3(0,0,0),P3(I.w,0,0),P3(I.w,0,H),P3(0,0,H),'rgba(28,18,10,.2)');
+    /* 흙벽에는 창을 낸다 */
+    if(!rich)for(let x=1;x<I.w-1;x+=3){
+      const a=P3(x+.3,0,46),b=P3(x+1.5,0,46),c=P3(x+1.5,0,84),d=P3(x+.3,0,84),m=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+      quad(a,b,c,d,'#d8c99f');ctx.strokeStyle='#4a2e1a';ctx.lineWidth=3;ctx.beginPath();[a,b,c,d,a].forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();
+      ctx.lineWidth=1.3;ctx.beginPath();for(let k=1;k<5;k++){ctx.moveTo(...m(a,b,k/5));ctx.lineTo(...m(d,c,k/5));}for(let k=1;k<3;k++){ctx.moveTo(...m(a,d,k/3));ctx.lineTo(...m(b,c,k/3));}ctx.stroke();}
+    quad(P3(I.w/2-.7,I.h-.35,0),P3(I.w/2+.7,I.h-.35,0),P3(I.w/2+.7,I.h,0),P3(I.w/2-.7,I.h,0),'rgba(255,220,150,.3)');
+    const objs=I.furn.map(f=>({d:f.x+f.w/2+f.y+f.h/2,f}));objs.push({d:(P.x+P.y)/T,e:P});for(const n of I.npcs)objs.push({d:(n.x+n.y)/T,e:n});
+    objs.sort((a,b)=>a.d-b.d);for(const o of objs)if(o.f)drawFurn(o.f);else drawEnt(o.e);
+  };
+}
+
 /* ===== Claude: zx_geomma_alive ===== */
 /* 검마는 죽지 않았다 (사용자 2026-12-25 "검마가 죽은 뒤로 안 나오는 것 같은데 안 죽은 걸로 하고 나오게 하자")
    원본 7장(c7After)은 Q.step>=58이면 검마를 away·gone7로 숨겼다(순위표·문파대전·살아 있는 강호에서 빠졌다).
