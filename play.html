@@ -181,7 +181,7 @@ button:disabled{opacity:.4;cursor:default}
     <div class="ch">제1장 · 검성의 유품</div>
     <p>열다섯에 검성의 문하를 떠난 천재. 구연에 흑사천을 세우고 황금단을 이끄는 자.<br>스승이 남긴 유품의 소문이 강호에 돌기 시작했다.</p>
     <div style="margin:10px 0 4px"><input id="pname" maxlength="8" placeholder="주인공의 이름 (흑사천주는 별호다)" style="padding:8px 10px;width:min(300px,80vw);background:rgba(0,0,0,.45);border:1px solid #8a6a35;color:#f3dca0;border-radius:4px;font-size:15px;text-align:center"></div><div class="btns"><button id="bnew" disabled>세상을 그리는 중…</button><button id="btest" class="ghost" hidden>시험 모드 (올극)</button><button id="bcont" class="ghost" hidden>이어하기</button></div><div class="btns" id="bch" hidden style="margin-top:8px"></div>
-    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2027-01-02 20:37:15 80f0510 · 공개판</small><div class="keys">
+    <p style="margin:8px 0"><a href="https://neverkindz-png.github.io/heuksacheonju/contact.html" target="_blank" rel="noopener" style="color:#e7bf77">게임 문의</a></p><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2027-01-02 21:40:22 93562a6 · 공개판</small><div class="keys">
       <div><b>좌클릭</b>이동 · 대화 · 요괴 공격</div><div><b>WASD</b>키보드 이동</div><div><b>Shift / Q</b>경공 (Q는 켜고 끄기)</div>
       <div><b>1</b>기본 공격 (누르고 있기)</div><div><b>= / -</b>무혼 올리기 / 낮추기</div><div><b>Z</b>자동 사냥 · 수련</div><div><b>C</b>캐릭터 정보</div><div><b>V</b>영상 녹화 시작 / 저장</div><div><b>K</b>무공 (무기별로 고르기)</div><div><b>Space · 우클릭</b>순보 · 강과 담 뛰어넘기</div>
       <div><b>E</b>대화 · 들어가기 · 휴식</div><div><b>I / M</b>소지품 / 지도</div><div><b>H</b>흑사천으로 귀환</div>
@@ -3450,7 +3450,7 @@ function mobMove(e,dt,tx,ty,sp){if(e.hx==null){e.hx=e.x;e.hy=e.y;e.orb=(hash(Mat
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fact{text-align:center;padding:6px 4px;background:rgba(0,0,0,.25);border:1px solid #3a2818;border-radius:3px}.fact b{display:block;color:#fff0c8;font-size:15px}.fact small{color:#bfa77a;font-size:11px}
 @media (max-width:820px){.cbody{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}`;document.head.appendChild(st);})();
 function charSetup(){const w=$('charw').querySelector('.win');w.classList.add('fancy');
- w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2027-01-02 20:37:15 80f0510 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
+ w.innerHTML=`<h2>인물 정보</h2><small class="build-stamp" style="display:block;margin:8px 0;color:#cbb48a;font-size:11px;text-align:center">판 2027-01-02 21:40:22 93562a6 · 공개판</small><div class="cwin"><div class="chead"><div class="seal">黑</div><div><div class="cname2" id="cnm2"></div><div class="csub" id="csub2"></div></div><div class="rbadge" id="crb"></div></div>
  <div class="cbody"><div><div class="cport"><canvas id="cport2" width="310" height="370"></canvas></div><div class="rctl2"><button class="sm" id="crdn">− 무혼</button><div class="wbar"><i id="cwb"></i><span id="cwt"></span></div><button class="sm" id="crup">무혼 +</button></div></div>
  <div style="min-width:0;display:flex;flex-direction:column;gap:10px"><div class="cards" id="ccards"></div><div class="csec">무공</div><div class="mrow" id="cmrow"></div><div class="csec">세트 · 수련</div><div class="prog" id="cprog"></div><div class="csec">세력</div><div class="facts" id="cfacts"></div></div></div></div>
  <div style="text-align:right;margin-top:10px"><button class="ghost" id="charx">닫기 (C)</button></div>`;
@@ -27328,6 +27328,220 @@ const treeClearing={road:0,thin:0,left:0};
     if(left>0)return;
     seen=null;finishDlg();(c.autoFn||c.fn)();
   },200);
+}
+
+/* ===== Claude: zw_z_sound ===== */
+/* 소리 (사용자 2027-01-02 「공격하는 소리와 상대가 맞을 때 악악 하는 소리가 아주 작게라도」)
+   소리 파일은 없다. 모두 코드로 파형을 만들어 쓴다(파일로 열어도, 태블릿에서도 그대로 난다).
+   - 휘두르는 소리: 검 · 도 · 창 · 도끼 · 권각이 다르다
+   - 적이 휘두르는 소리는 더 작게
+   - 맞는 소리: 둔탁한 타격 + 비명(남자 · 여자 · 짐승 · 강시)
+   - 비전 무공 여덟 가지와 궁극기 흑사멸천
+   메뉴의 「소리」 단추로 끔 · 작게 · 보통 · 크게. 처음에는 작게. 다른 탭에 가 있으면 나지 않는다.
+   소리를 바꾸려면 MAKE 안의 한 항목만 고치면 된다. 시험: gameSound.render('cryM0') 이 파형을 돌려준다. */
+{
+  const RATE=24000,TAU=Math.PI*2;
+  /* ---------- 파형 만들기 ---------- */
+  const seeded=s=>()=>{s=s*1664525+1013904223>>>0;return s/2147483648-1;};
+  const blank=sec=>new Float32Array(Math.ceil(sec*RATE));
+  const mixIn=(out,add,gain=1,at=0)=>{const o=Math.round(at*RATE);for(let i=0;i<add.length&&i+o<out.length;i++)out[i+o]+=add[i]*gain;return out;};
+  /* 대역 통과 거르개. freq 는 수 또는 (0~1)=>수 */
+  const band=(src,freq,q)=>{
+    const out=new Float32Array(src.length);let low=0,mid=0;
+    for(let i=0;i<src.length;i++){
+      const f=typeof freq==='function'?freq(i/src.length):freq,g=2*Math.sin(Math.PI*Math.min(f,RATE/6.5)/RATE);
+      low+=g*mid;mid+=g*(src[i]-low-mid/q);out[i]=mid/q;}
+    return out;};
+  const lowpass=(src,freq)=>{const out=new Float32Array(src.length);let a=0,b=0;
+    for(let i=0;i<src.length;i++){const f=typeof freq==='function'?freq(i/src.length):freq,k=1-Math.exp(-TAU*f/RATE);a+=k*(src[i]-a);b+=k*(a-b);out[i]=b;}return out;};
+  const noise=(sec,seed)=>{const r=seeded(seed),o=blank(sec);for(let i=0;i<o.length;i++)o[i]=r();return o;};
+  const shape=(src,env)=>{for(let i=0;i<src.length;i++)src[i]*=env(i/RATE,i/src.length);return src;};
+  const tone=(sec,freq,wave=Math.sin)=>{const o=blank(sec);let ph=0;for(let i=0;i<o.length;i++){ph+=TAU*(typeof freq==='function'?freq(i/RATE,i/o.length):freq)/RATE;o[i]=wave(ph);}return o;};
+  const hump=(rise,fall)=>(t,p)=>p<rise?p/rise:Math.pow(1-(p-rise)/(1-rise),fall);
+  /* 가장 큰 값을 맞추고 끝을 부드럽게 닫는다 */
+  const level=(o,peak)=>{let m=1e-9;for(const v of o)m=Math.max(m,Math.abs(v));const n=Math.min(o.length,RATE*.008|0);
+    for(let i=0;i<o.length;i++){o[i]*=peak/m;if(i<24)o[i]*=i/24;if(o.length-i<=n)o[i]*=(o.length-i-1)/n;}return o;};
+
+  /* 휘두름 「슉」: 바람 소리가 순간 솟았다가 낮게 떨어진다 */
+  const swish=(seed,sec,lo,hi,q,body)=>{
+    const o=shape(band(noise(sec,seed),p=>p<.12?hi*(.6+p*3.3):lo+(hi-lo)*Math.pow(1-(p-.12)/.88,1.5),q),hump(.24,1.9));
+    if(body)mixIn(o,shape(lowpass(noise(sec,seed+9),body),hump(.4,2)),2.2);
+    return o;};
+  const ring=(sec,list,decay)=>{const o=blank(sec);for(const [f,g] of list)mixIn(o,shape(tone(sec,f),t=>Math.exp(-t*decay*(1+f/6000))),g);return o;};
+
+  /* 목소리: 성대 떨림을 입 모양(공명 네 곳)에 통과시킨다 */
+  /* 부호를 번갈아 두어야 이웃한 울림이 서로 지우지 않는다 */
+  const A=[[840,1],[1280,-2.6],[2700,5],[3500,-4]],EU=[[440,1],[1280,-2.2],[2450,4],[3300,-3]];
+  const voice=(seed,{sec,f0,f1,f2,mouth=A,size=1,rough=.1,breath=.12,stop=true})=>{
+    const r=seeded(seed),src=blank(sec),air=blank(sec);let ph=0,wob=0;
+    for(let i=0;i<src.length;i++){
+      const p=i/src.length,f=p<.25?f0+(f1-f0)*p/.25:f1+(f2-f1)*(p-.25)/.75;
+      wob+=(r()-wob)*.02;ph+=f*(1+wob*rough*6)/RATE;ph%=1;
+      const pulse=ph<.55?Math.sin(Math.PI*ph/.55)**2:0;
+      src[i]=pulse-.27;air[i]=r()*breath*(.25+pulse)*.09;}
+    const edge=blank(sec);for(let i=1;i<src.length;i++)edge[i]=src[i]-src[i-1]*.94+air[i];   /* 숨소리는 작게: 크면 「악」이 아니라 「쉭」이 된다 */
+    const o=blank(sec);for(const [f,g] of mouth)mixIn(o,band(edge,f*size,f<700?5:8),g);
+    return shape(o,(t,p)=>Math.min(1,t/.012)*(stop?(p<.72?1:Math.pow(1-(p-.72)/.28,1.6)):Math.pow(1-p,1.3)));};
+  const growl=(seed,sec,f0,f2,size,rate)=>{
+    const o=voice(seed,{sec,f0:f0*.9,f1:f0,f2,size,mouth:[[420,1],[950,1.8],[1800,4]],rough:.5,breath:.35,stop:false});
+    return shape(o,t=>.62+.38*Math.sin(TAU*rate*t));};
+
+  const thud=(seed,sec,f0,f1)=>{
+    const o=shape(tone(sec,(t,p)=>f1+(f0-f1)*Math.exp(-t*38)),t=>Math.exp(-t*22));
+    return mixIn(o,shape(lowpass(noise(sec,seed),1500),t=>Math.exp(-t*60)),1.5);};
+  const slice=seed=>shape(band(noise(.11,seed),p=>5200-2600*p,1.4),t=>Math.exp(-t*42));
+  const boom=(seed,sec,f0)=>{
+    const o=shape(tone(sec,t=>26+f0*Math.exp(-t*7)),t=>Math.exp(-t*3.2));
+    mixIn(o,shape(lowpass(noise(sec,seed),p=>1400*Math.exp(-p*4)+70),t=>Math.exp(-t*3.6)),3);
+    return mixIn(o,shape(lowpass(noise(.06,seed+1),3500),t=>Math.exp(-t*50)),1.1);};
+  const gong=(sec,f)=>ring(sec,[[f,1],[f*1.51,.5],[f*2.03,.42],[f*2.74,.25],[f*3.9,.13]],2.1);
+
+  const MAKE={
+    wood:()=>level(mixIn(ring(.14,[[310,1],[655,.5],[1130,.25]],38),thud(3,.14,190,90),.7),.5),
+    sealed:()=>level(growl(71,.3,92,70,1,31),.4),
+    /* 비전 무공 */
+    s_echo:()=>{const o=blank(1);[0,.13,.26].forEach((t,i)=>mixIn(o,swish(200+i,.34,900,3200+i*500,2.2),1-i*.18,t));return level(mixIn(o,gong(.9,392),.1,.06),.5);},
+    s_evade:()=>level(mixIn(swish(210,.7,500,2600,2.5,350),shape(tone(.7,(t,p)=>520+520*p),hump(.3,2)),.1),.42),
+    s_gale:()=>level(shape(band(noise(1.9,220),p=>420+520*Math.sin(p*17)**2+500*p,2.4),hump(.25,1.5)),.5),
+    s_realm:()=>{const o=boom(230,1.5,90);for(const [f,g] of [[110,1],[165,.7],[220,.5],[330,.25]])mixIn(o,shape(tone(1.5,(t,p)=>f*(1+.5*p)),hump(.55,1.6)),g*.5);return level(o,.6);},
+    s_reach:()=>level(mixIn(swish(240,.6,300,1700,1.6,420),boom(241,.6,110),.8,.1),.55),
+    s_extinction:()=>{const o=blank(2.5);mixIn(o,shape(lowpass(noise(.42,250),p=>120+900*p),(t,p)=>p*p),4);mixIn(o,boom(251,2.1,150),1.5,.38);for(let i=0;i<9;i++)mixIn(o,thud(260+i,.16,240-i*9,70),.35,.5+i*.085+i%3*.021);return level(o,.8);},
+    s_field:()=>{const o=blank(1.7);for(const [f,g] of [[82,1],[123.5,.6],[164,.5],[247,.2]])mixIn(o,shape(tone(1.7,t=>f*(1+.006*Math.sin(TAU*5*t))),hump(.3,1.4)),g);mixIn(o,shape(band(noise(1.7,270),p=>300+700*p,3),hump(.4,1.5)),1.3);return level(o,.55);},
+    s_formless:()=>level(mixIn(ring(1.3,[[1320,1],[1987,.6],[2640,.5],[3961,.25]],3.4),swish(280,.5,1500,4200,2),.9),.36),
+    /* 궁극기: 기운이 모이고(0.75초) 화면 곳곳이 잇달아 터진다 */
+    ult:()=>{const o=blank(3.4);
+      mixIn(o,shape(lowpass(noise(.85,300),p=>90+1500*p*p),(t,p)=>p*p),4);mixIn(o,shape(tone(.85,(t,p)=>48+70*p*p),(t,p)=>p),.9);
+      mixIn(o,voice(301,{sec:.5,f0:190,f1:255,f2:190,rough:.2,breath:.2}),.28,.22);
+      [.75,.88,.98,1.1,1.21,1.33,1.47].forEach((t,i)=>mixIn(o,boom(310+i*3,1.9,150-i*8),i?.8:1.35,t));return level(o,.85);},
+  };
+  const SWING={sword:[.2,750,3300,1.7,700],saber:[.23,600,2700,1.6,600],spear:[.19,900,3500,2.2,700],axe:[.3,420,1700,1.4,420],fist:[.15,500,1700,1.5,600]};
+  for(const [k,[sec,lo,hi,q,body]] of Object.entries(SWING))for(let i=0;i<3;i++)MAKE['sw_'+k+i]=()=>{
+    const o=swish(20+i*7+k.length*31,sec*(1+i*.07),lo*(1+i*.06),hi*(1-i*.05),q,body);
+    if(k==='sword'||k==='saber')mixIn(o,ring(sec,[[2350+i*130,1],[3710+i*90,.6]],19),.012);
+    return level(o,.34);};
+  for(let i=0;i<3;i++){
+    MAKE['hit'+i]=()=>level(thud(40+i,.17,185-i*17,62),.55);
+    MAKE['cut'+i]=()=>level(mixIn(thud(50+i,.17,170-i*14,60),slice(53+i),1.5),.52);
+    MAKE['big'+i]=()=>level(mixIn(thud(60+i,.3,150-i*10,44),slice(63+i),1.1),.72);
+    /* 악! 윽! 아악! */
+    MAKE['cryW'+i]=()=>level(voice(100+i,{sec:[.17,.14,.22][i],f0:[390,430,360][i],f1:[465,500,450][i],f2:[350,390,310][i],size:1.17,mouth:i===1?EU:A,rough:.07}),.36);
+    MAKE['dieW'+i]=()=>level(voice(110+i,{sec:.42+i*.06,f0:430,f1:520-i*20,f2:270,size:1.17,rough:.1,breath:.18,stop:false}),.42);
+    MAKE['beast'+i]=()=>level(growl(120+i,.2+i*.04,[210,165,250][i],[130,105,160][i],[1.1,.9,1.3][i],[38,29,45][i]),.34);
+    MAKE['dieB'+i]=()=>level(growl(130+i,.46+i*.05,[240,180,280][i],[85,70,100][i],[1,.85,1.2][i],[27,23,33][i]),.4);
+    MAKE['me'+i]=()=>level(voice(140+i,{sec:.13+i*.015,f0:185,f1:215-i*9,f2:150,mouth:EU,rough:.12}),.42);
+  }
+  for(let i=0;i<4;i++){
+    MAKE['cryM'+i]=()=>level(voice(80+i,{sec:[.17,.14,.23,.18][i],f0:[200,175,190,225][i],f1:[262,225,275,290][i],f2:[185,165,160,205][i],size:[1,.95,1,1.04][i],mouth:i===1?EU:A,rough:.13}),.38);
+    MAKE['dieM'+i]=()=>level(voice(90+i,{sec:.42+i*.05,f0:210+i*9,f1:290-i*12,f2:118,rough:.18,breath:.2,size:.96+i*.03,stop:false}),.44);
+  }
+
+  /* ---------- 틀기 ---------- */
+  const KEY='hsj_sound_v1',NAMES=['끔','작게','보통','크게'],GAIN=[0,.3,.6,1];
+  let lv=1;try{const v=localStorage.getItem(KEY);if(v!=null&&GAIN[+v]!=null)lv=+v;}catch(e){}
+  let ac=null,out=null,playing=0;
+  const ready=new Map(),log={};
+  const wake=()=>{
+    if(!lv)return;
+    try{
+      if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();
+        const press=ac.createDynamicsCompressor();press.threshold.value=-16;press.ratio.value=6;press.attack.value=.003;press.release.value=.16;
+        out=ac.createGain();out.gain.value=GAIN[lv];press.connect(out);out.connect(ac.destination);out.input=press;}
+      if(ac.state!=='running')ac.resume().catch(()=>{});
+    }catch(e){ac=null;}};
+  for(const k of ['pointerdown','touchend','keydown'])addEventListener(k,wake,{capture:true,passive:true});
+  const bufferOf=name=>{let b=ready.get(name);if(!b){const d=MAKE[name]();b=ac.createBuffer(1,d.length,RATE);b.copyToChannel(d,0);ready.set(name,b);}return b;};
+  /* 싸우다 처음 나는 소리에서 멈칫하지 않도록 한가할 때 하나씩 미리 만든다 */
+  const names=Object.keys(MAKE);let made=0;
+  const warm=setInterval(()=>{if(!ac||!lv)return;if(made>=names.length){clearInterval(warm);return;}bufferOf(names[made++]);},60);
+  const last={};
+  const play=(name,vol=1,rate=1,pan=0,gap=0,key=name)=>{
+    if(!lv||!ac||ac.state!=='running'||document.hidden)return false;
+    const now=performance.now();if(now-(last[key]||-1e9)<gap||playing>=14)return false;last[key]=now;
+    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=bufferOf(name);s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);
+    if(ac.createStereoPanner&&pan){const p=ac.createStereoPanner();p.pan.value=Math.max(-.7,Math.min(.7,pan));g.connect(p);p.connect(out.input);}else g.connect(out.input);
+    playing++;s.onended=()=>{playing--;};s.start();log[name]=(log[name]||0)+1;return true;};
+  const any=n=>Math.floor(Math.random()*n),near=()=>.94+Math.random()*.12;
+  const panOf=e=>{const [x]=toS(e.x,e.y);return (x/VW-.5)*1.1;};
+  const seen=(x,y)=>{const [a,b]=toS(x,y);return a>-60&&b>-60&&a<VW+60&&b<VH+60;};
+
+  /* 누구의 목소리인가 */
+  const kindOf=e=>{
+    const look=e.look||e.npc?.look||{};
+    if(look.zombie)return 'sealed';
+    if(e.human||e.living||e.npc||e.warfoe||e.sectArena||look.robe&&look.weapon)return look.female||e.female||e.femaleSheet||e.npc?.look?.female?'W':'M';
+    return 'B';};
+  const pitchOf=e=>{let h=7;for(const c of String(e.name||e.type||''))h=h*31+c.charCodeAt(0)>>>0;return .92+h%17/100;};
+  const cry=(e,vol=1,chance=.6)=>{
+    if(e.dummy||time<(e.cryAt||0)||Math.random()>chance)return;
+    const k=kindOf(e),name=k==='sealed'?'sealed':k==='M'?'cryM'+any(4):k==='W'?'cryW'+any(3):'beast'+any(3);
+    if(play(name,vol,pitchOf(e)*near(),panOf(e),110,'cry'))e.cryAt=time+.45;};
+  const deathCry=e=>{const k=kindOf(e);play(k==='M'?'dieM'+any(4):k==='W'?'dieW'+any(3):k==='B'?'dieB'+any(3):'sealed',k==='sealed'?1:.95,pitchOf(e)*(k==='sealed'?.75:1)*near(),panOf(e),130,'die');};
+  const bladeOf=line=>line==='fist'?'hit':'cut';
+
+  /* ---------- 게임에 잇기 ---------- */
+  let inside=0;
+  const attack0=basicAttack;
+  basicAttack=function(...a){
+    const before=P.anim,r=attack0.apply(this,a);
+    if(P.anim&&P.anim!==before){const line=curMG()?.line;play('sw_'+(SWING[line]?line:'sword')+any(3),P.combo===3?.9:.7,near(),0,55,'swing');}
+    return r;};
+  const hit0=hitEnemy;
+  hitEnemy=function(e,...a){
+    if(!e||e.dead)return hit0.call(this,e,...a);
+    const hp=e.hp,wob=e.wob;let r;inside++;
+    try{r=hit0.call(this,e,...a);}finally{inside--;}
+    if(e.dummy){if(e.wob!==wob||e.wob===.35)play('wood',.8,near(),panOf(e),60,'hit');return r;}
+    const lost=hp-e.hp;
+    if(lost>0||e.dead){
+      const big=lost>e.maxHp*.12&&(e.boss||e.human);
+      play((big?'big':bladeOf(curMG()?.line))+any(3),big?.95:.75,near(),panOf(e),45,'hit');
+      if(!e.dead)cry(e,.85,big?.95:.6);}
+    return r;};
+  const kill0=killEnemy;
+  killEnemy=function(e,...a){const was=e?.dead,r=kill0.call(this,e,...a);if(e&&!e.dummy&&!was&&e.dead&&seen(e.x,e.y))deathCry(e);return r;};
+  const hurt0=hurtPlayer;
+  hurtPlayer=function(...a){
+    const hp=P.hp;let r;inside++;
+    try{r=hurt0.apply(this,a);}finally{inside--;}
+    if(P.hp<hp){const big=hp-P.hp>pMaxHp()*.1;play((big?'big':'hit')+any(3),big?.85:.55,.9*near(),0,70,'hurt');if(big||Math.random()<.35)play('me'+any(3),.75,near(),0,420,'me');}
+    return r;};
+  /* 대회 · 문파대전처럼 남들끼리 싸울 때: 화면에 뜨는 피해 숫자를 보고 소리를 낸다 (지속 피해는 뺀다) */
+  const float0=floater;
+  floater=function(x,y,v,col,...rest){
+    if(!inside&&typeof v==='number'&&v>0&&col!=='#9f6151'&&!CS&&seen(x,y)){
+      const e=mobs.find(m=>m.x===x&&m.y===y);
+      if(e&&e.hp>0){play('cut'+any(3),.42,near(),panOf(e),75,'far');cry(e,.5,.3);}}
+    return float0.call(this,x,y,v,col,...rest);};
+  /* 적이 휘두르는 소리: 더 작게 「슉」 (사용자 2027-01-02). 공격 동작이 나가는 순간을 본다 */
+  const LINE_OF={staff:'spear',sword:'sword',saber:'saber',spear:'spear',axe:'axe',fist:'fist'};
+  const foeSwing=e=>{const line=kindOf(e)==='B'?'fist':LINE_OF[e.skill?.line||MG[e.martialAction?.id]?.line||e.look?.weapon]||(e.look?.weapon?'sword':'fist');
+    play('sw_'+line+any(3),e.boss?.5:.36,pitchOf(e)*near(),panOf(e),80,'foe');};
+  const update0=update;
+  update=function(...a){
+    const r=update0.apply(this,a);
+    if(ac&&lv&&running&&!CS)for(const e of mobs){
+      if(e.dead||e.dummy)continue;
+      const act=e.martialAction||null,wind=e.state==='wind',charge=!!e.charging;
+      if((act&&act!==e.sndAct||!act&&e.sndWind&&!wind||charge&&!e.sndCharge)&&seen(e.x,e.y))foeSwing(e);
+      e.sndAct=act;e.sndWind=wind;e.sndCharge=charge;}
+    return r;};
+  const SECRET=Object.fromEntries(Object.entries(secretArts).map(([id,a])=>[a.name,MAKE['s_'+id]?'s_'+id:'s_realm']));
+  const title0=showTitle;
+  showTitle=function(a,b,...rest){
+    if(b==='비전 무공'&&SECRET[a])play(SECRET[a],1,1,0,200);
+    else if(b==='필살기')play('ult',1,1,0,500);
+    return title0.call(this,a,b,...rest);};
+
+  /* ---------- 소리 단추 ---------- */
+  const b=document.createElement('button');b.id='bsound';b.type='button';b.className='ghost sm';
+  const paint=()=>{b.textContent='소리 · '+NAMES[lv];b.title='누를 때마다 끔 · 작게 · 보통 · 크게로 바뀐다';};paint();
+  b.onclick=ev=>{ev.stopPropagation();b.blur();lv=(lv+1)%4;try{localStorage.setItem(KEY,lv);}catch(e){}
+    wake();if(out)out.gain.value=GAIN[lv];paint();if(lv)setTimeout(()=>play('cut0',.9),120);toast('소리 · '+NAMES[lv],'#ffe0a0');};
+  const hud0=drawHud;
+  drawHud=function(...a){const r=hud0.apply(this,a),bar=document.querySelector('#mmwrap .mbtn');if(running&&bar&&b.parentNode!==bar)bar.append(b);return r;};
+
+  window.gameSound={names,render:n=>MAKE[n](),rate:RATE,log,play,wake,state:()=>({lv,ac:ac?.state,ready:ready.size,playing}),
+    meter(){const an=ac.createAnalyser();an.fftSize=2048;out.connect(an);return an;}};
 }
 
 /* ===== Claude: zx_geomma_alive ===== */
